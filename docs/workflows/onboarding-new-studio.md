@@ -40,7 +40,7 @@ You will need the following information on hand:
 1. Enter your **Studio Name** (e.g., "Tandava Yoga"). This is the public-facing name students will see.
 2. Write a brief **Description** of your studio. Keep it to two or three sentences -- what makes your space special, what styles you teach, and the vibe students can expect.
 3. Select your **Timezone** from the dropdown (Eastern, Central, Mountain, or Pacific). All class times in your schedule will be displayed in this timezone.
-4. Select your **Currency** (USD, EUR, GBP, CAD, or AUD). This applies to all pricing across memberships, class packs, and drop-ins.
+4. Select your **Currency** (USD, EUR, GBP, CAD, AUD, or HUF). This applies to all pricing across memberships, class packs, and drop-ins. Forint prices are whole forints.
 5. Click **Save & Continue**.
 
 > **Note:** Your studio is also assigned a unique **URL slug** (e.g., `tandava-yoga`). You can customize this later from Settings > General. The slug is used in your public studio page URL.

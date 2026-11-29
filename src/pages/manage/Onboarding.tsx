@@ -15,6 +15,7 @@ import { api, isBackendConfigured } from "@/lib/backend";
 import { Textarea } from "@/components/ui/textarea";
 import { TimeZoneSelect } from "@/components/time/TimeZoneSelect";
 import { localTimeZone } from "@/lib/time/timeZones";
+import { STUDIO_CURRENCIES } from "@/lib/currency";
 import { Link } from "react-router-dom";
 import {
   Building2, MapPin, Palette, Tag, CalendarClock, DollarSign, Users,
@@ -412,7 +413,7 @@ export default function Onboarding() {
               <TimeZoneSelect id="studio-timezone" value={f.timezone ?? "UTC"} onChange={sel("timezone")} />
               <p className="text-xs text-muted-foreground">Choose your studio's local time. This is how class times appear to members.</p>
             </div>
-            <Sel label="Currency" value={f.currency ?? ""} onChange={sel("currency")} options={[["USD","USD ($)"],["EUR","EUR"],["GBP","GBP"],["CAD","CAD"]]} />
+            <Sel label="Currency" value={f.currency ?? ""} onChange={sel("currency")} options={STUDIO_CURRENCIES} />
           </div>
         </StepCard>
       );

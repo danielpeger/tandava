@@ -3,6 +3,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useMyStudio } from "@/hooks/useBooking";
 import { data as backendData, isBackendConfigured } from "@/lib/backend";
 import { toForm, toPatch, type StudioSettingsRow, showSettingsTab } from "@/lib/hosted/studioSettings";
+import { STUDIO_CURRENCIES } from "@/lib/currency";
 import { ManageLayout } from "@/components/manage/ManageLayout";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -358,11 +359,9 @@ export default function SettingsManage() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="USD">USD ($)</SelectItem>
-                        <SelectItem value="EUR">EUR</SelectItem>
-                        <SelectItem value="GBP">GBP</SelectItem>
-                        <SelectItem value="CAD">CAD</SelectItem>
-                        <SelectItem value="AUD">AUD</SelectItem>
+                        {STUDIO_CURRENCIES.map(([code, label]) => (
+                          <SelectItem key={code} value={code}>{label}</SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>
