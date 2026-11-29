@@ -15,6 +15,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import { useTranslation } from "react-i18next";
 import {
   ChevronLeft,
   ChevronRight,
@@ -181,6 +182,8 @@ const mockSchedule: ScheduledClass[] = [
 ];
 
 function DemoTeachSchedule() {
+
+  const { t } = useTranslation("common");
   const { toast } = useToast();
   const [viewMode, setViewMode] = useState<ViewMode>("week");
   const [currentWeekOffset, setCurrentWeekOffset] = useState(0);
@@ -240,9 +243,7 @@ function DemoTeachSchedule() {
           <Badge
             variant="outline"
             className="text-[10px] border-accent-gold/50 text-accent-gold"
-          >
-            Sub Requested
-          </Badge>
+          >{t("pages.teach.schedule.subRequested")}</Badge>
         );
       default:
         return null;
@@ -252,7 +253,7 @@ function DemoTeachSchedule() {
   const handleRequestSub = () => {
     if (!selectedClass) return;
     toast({
-      title: "Sub request sent",
+      title: t("pages.teach.schedule.subRequestSent"),
       description: `Sub request for ${selectedClass.name} has been submitted.`,
     });
     setSubDialogOpen(false);
@@ -273,10 +274,8 @@ function DemoTeachSchedule() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">My Schedule</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              View and manage your teaching schedule
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.mySchedule")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.teach.schedule.viewAndManageYourTeachingSchedule")}</p>
           </div>
           <div className="flex items-center gap-2">
             <Button
@@ -325,15 +324,15 @@ function DemoTeachSchedule() {
         <div className="flex flex-wrap items-center gap-4 text-xs">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded bg-primary/30 border border-primary/40" />
-            <span className="text-muted-foreground">Regular Class</span>
+            <span className="text-muted-foreground">{t("pages.teach.schedule.regularClass")}</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded bg-accent-mint/30 border border-accent-mint/60" />
-            <span className="text-muted-foreground">Subbing for Someone</span>
+            <span className="text-muted-foreground">{t("pages.teach.schedule.subbingForSomeone")}</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded bg-accent-gold/30 border border-accent-gold/40" />
-            <span className="text-muted-foreground">Sub Requested</span>
+            <span className="text-muted-foreground">{t("pages.teach.schedule.subRequested")}</span>
           </div>
         </div>
 
@@ -472,7 +471,7 @@ function DemoTeachSchedule() {
           <Card>
             <CardContent className="py-12 text-center">
               <CalendarIcon className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-              <p className="text-muted-foreground">No classes scheduled</p>
+              <p className="text-muted-foreground">{t("pages.teach.schedule.noClassesScheduled")}</p>
             </CardContent>
           </Card>
         )}
@@ -482,7 +481,7 @@ function DemoTeachSchedule() {
       <Dialog open={subDialogOpen} onOpenChange={setSubDialogOpen}>
         <DialogContent className="sm:max-w-md rounded-2xl">
           <DialogHeader>
-            <DialogTitle>Request a Sub</DialogTitle>
+            <DialogTitle>{t("pages.teach.schedule.requestASub")}</DialogTitle>
             <DialogDescription>
               Submit a request for another instructor to cover this class.
             </DialogDescription>
@@ -505,7 +504,7 @@ function DemoTeachSchedule() {
                   Reason (optional)
                 </label>
                 <Textarea
-                  placeholder="Let the team know why you need coverage..."
+                  placeholder={t("pages.teach.schedule.letTheTeamKnowWhyYouNeedCoverage")}
                   value={subReason}
                   onChange={(e) => setSubReason(e.target.value)}
                   rows={3}
@@ -521,10 +520,8 @@ function DemoTeachSchedule() {
             </div>
           )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => setSubDialogOpen(false)}>
-              Cancel
-            </Button>
-            <Button onClick={handleRequestSub}>Submit Request</Button>
+            <Button variant="outline" onClick={() => setSubDialogOpen(false)}>{t("actions.cancel")}</Button>
+            <Button onClick={handleRequestSub}>{t("pages.teach.schedule.submitRequest")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -533,6 +530,8 @@ function DemoTeachSchedule() {
 }
 
 export default function TeachSchedule() {
+
+  const { t } = useTranslation("common");
   const { isDemoMode } = useAuth();
-  return isDemoMode ? <DemoTeachSchedule /> : <TeachingClasses title="My teaching schedule" />;
+  return isDemoMode ? <DemoTeachSchedule /> : <TeachingClasses title={t("pages.teach.schedule.myTeachingSchedule")} />;
 }

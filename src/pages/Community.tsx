@@ -34,6 +34,7 @@ import {
 import { cn } from "@/lib/utils";
 import { MilestoneCelebration, EngagementNudge } from "@/components/EngagementNudge";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { useTranslation } from "react-i18next";
 
 // Mock stats data
 const stats = {
@@ -104,6 +105,8 @@ const timeOfDayIcon = {
 };
 
 const Community = () => {
+
+  const { t } = useTranslation("common");
   const { toast } = useToast();
   const [period, setPeriod] = useState<"week" | "month" | "year" | "allTime">("month");
   const [searchQuery, setSearchQuery] = useState("");
@@ -125,10 +128,8 @@ const Community = () => {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Community</h1>
-          <p className="text-muted-foreground mt-1">
-            Track your progress, connect with friends, and see how you rank
-          </p>
+          <h1 className="text-3xl font-bold tracking-tight">{t("nav.community")}</h1>
+          <p className="text-muted-foreground mt-1">{t("pages.community.trackYourProgressConnectWithFriendsAndSee")}</p>
         </div>
 
         {/* Milestone celebration — shown when user hits a milestone */}
@@ -142,9 +143,9 @@ const Community = () => {
         {/* Tabs */}
         <Tabs defaultValue="stats" className="w-full">
           <TabsList className="grid w-full sm:w-auto grid-cols-3 sm:inline-grid">
-            <TabsTrigger value="stats" className="px-6">Stats</TabsTrigger>
-            <TabsTrigger value="friends" className="px-6">Friends</TabsTrigger>
-            <TabsTrigger value="leaderboard" className="px-6">Leaderboard</TabsTrigger>
+            <TabsTrigger value="stats" className="px-6">{t("pages.community.stats")}</TabsTrigger>
+            <TabsTrigger value="friends" className="px-6">{t("pages.community.friends")}</TabsTrigger>
+            <TabsTrigger value="leaderboard" className="px-6">{t("pages.community.leaderboard")}</TabsTrigger>
           </TabsList>
 
           {/* Stats Tab */}
@@ -156,14 +157,14 @@ const Community = () => {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="week">This Week</SelectItem>
-                  <SelectItem value="month">This Month</SelectItem>
-                  <SelectItem value="year">This Year</SelectItem>
-                  <SelectItem value="allTime">All Time</SelectItem>
+                  <SelectItem value="week">{t("pages.community.thisWeek")}</SelectItem>
+                  <SelectItem value="month">{t("pages.community.thisMonth")}</SelectItem>
+                  <SelectItem value="year">{t("pages.community.thisYear")}</SelectItem>
+                  <SelectItem value="allTime">{t("pages.community.allTime")}</SelectItem>
                 </SelectContent>
               </Select>
 
-              <Button variant="outline" size="sm" onClick={() => toast({ title: "Year in Review", description: "Your practice wrapped is being generated..." })}>
+              <Button variant="outline" size="sm" onClick={() => toast({ title: t("pages.community.yearInReview"), description: t("pages.community.yourPracticeWrappedIsBeingGenerated") })}>
                 <Share2 className="h-4 w-4 me-2" />
                 View My Wrapped
               </Button>
@@ -264,7 +265,7 @@ const Community = () => {
                       <TimeIcon className="h-8 w-8 text-accent-foreground" />
                     </div>
                     <p className="text-2xl font-bold">{currentStats.peakTime}s</p>
-                    <p className="text-sm text-muted-foreground">Most active time</p>
+                    <p className="text-sm text-muted-foreground">{t("pages.community.mostActiveTime")}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -278,13 +279,13 @@ const Community = () => {
               <div className="relative flex-1">
                 <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Search by name or email..."
+                  placeholder={t("pages.community.searchByNameOrEmail")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="ps-9"
                 />
               </div>
-              <Button onClick={() => toast({ title: "Invite sent", description: "Friend request sent! They'll appear here once they accept." })}>
+              <Button onClick={() => toast({ title: t("pages.community.inviteSent"), description: t("pages.community.friendRequestSentTheyLlAppearHereOnce") })}>
                 <UserPlus className="h-4 w-4 me-2" />
                 Add Friend
               </Button>
@@ -323,9 +324,7 @@ const Community = () => {
           {/* Leaderboard Tab */}
           <TabsContent value="leaderboard" className="mt-6 space-y-6">
             <div className="flex items-center justify-between">
-              <p className="text-sm text-muted-foreground">
-                Ranked by classes attended in the last 30 days
-              </p>
+              <p className="text-sm text-muted-foreground">{t("pages.community.rankedByClassesAttendedInTheLast30")}</p>
               <Badge variant="secondary">Last 30 days</Badge>
             </div>
 
@@ -382,11 +381,11 @@ const Community = () => {
                   <div className="flex items-center gap-6 text-sm">
                     <div className="text-end">
                       <p className="font-semibold">{entry.classes}</p>
-                      <p className="text-muted-foreground text-xs">classes</p>
+                      <p className="text-muted-foreground text-xs">{t("pages.community.classes")}</p>
                     </div>
                     <div className="text-end">
                       <p className="font-semibold">{formatMinutes(entry.minutes)}</p>
-                      <p className="text-muted-foreground text-xs">practiced</p>
+                      <p className="text-muted-foreground text-xs">{t("pages.community.practiced")}</p>
                     </div>
                   </div>
                 </div>
@@ -398,7 +397,7 @@ const Community = () => {
         {/* Contextual nudge — friend activity */}
         <EngagementNudge
           type="friend_activity"
-          title="Your friends are practicing"
+          title={t("pages.community.yourFriendsArePracticing")}
           message="3 friends attended classes this week. Join them on the mat!"
           actionLabel="Browse classes"
           actionUrl="/schedule"

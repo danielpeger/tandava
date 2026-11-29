@@ -18,6 +18,7 @@ import { SEOHead } from "@/components/seo/SEOHead";
 import { MarketingShell } from "@/components/layout/MarketingShell";
 import { Band, CtaLink, Eyebrow } from "@/components/marketing/brand";
 import { PassStub, Section, TickList } from "@/components/marketing/primitives";
+import { useTranslation } from "react-i18next";
 import { OXATL_STUDIO, OXATL_LOCATIONS, OXATL_TEACHERS, OXATL_CLASS_TYPES } from "@/data/demo";
 
 // ----------------------------------------------------------------------------
@@ -147,6 +148,8 @@ const FAQ_ITEMS = [
 ];
 
 export default function Demo() {
+
+  const { t } = useTranslation("common");
   const navigate = useNavigate();
   const { switchPersona } = useDemo();
 
@@ -158,7 +161,7 @@ export default function Demo() {
   return (
     <MarketingShell maxWidth="max-w-6xl">
       <SEOHead
-        title="Live demo"
+        title={t("pages.demo.liveDemo")}
         description="Try Tandava with a sample studio: schedule, bookings, memberships and check-in. No sign-up needed."
         canonical="/demo"
       />
@@ -168,7 +171,7 @@ export default function Demo() {
           <div className="min-w-0">
             <Eyebrow>Demo studio. Sample data. Nothing is saved.</Eyebrow>
             <h1 className="mt-5 font-brand text-[2.55rem] font-extrabold leading-[0.95] tracking-[-0.045em] sm:text-[3.9rem]">
-              Click around a working studio <Band>before you set up yours.</Band>
+              {t("pages.demo.clickAroundAWorkingStudio")} <Band>{t("pages.demo.beforeYouSetUpYours")}</Band>
             </h1>
             <p className="mt-7 max-w-[54ch] text-lg leading-relaxed text-ink/75">
               {OXATL_STUDIO.name} is a made-up Austin studio with {OXATL_LOCATIONS.length} locations,{" "}
@@ -197,7 +200,7 @@ export default function Demo() {
       <Section
         id="explore"
         eyebrow="Pick a seat"
-        title="Who do you want to be?"
+        title={t("pages.demo.whoDoYouWantToBe")}
         lead="You can switch seats any time from the bar at the top of the demo."
         className="scroll-mt-6 pt-4"
       >
@@ -227,7 +230,7 @@ export default function Demo() {
       <Section
         id="screens"
         eyebrow="Screen index"
-        title="Or jump to one screen."
+        title={t("pages.demo.orJumpToOneScreen")}
         lead="Each link opens the screen as the person who'd use it."
         className="mt-20"
       >
@@ -262,7 +265,7 @@ export default function Demo() {
         </div>
       </Section>
 
-      <Section id="fit" eyebrow="Fit" title="Who it suits today." className="mt-20">
+      <Section id="fit" eyebrow="Fit" title={t("pages.demo.whoItSuitsToday")} className="mt-20">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div className="min-w-0">
             <TickList
@@ -275,7 +278,7 @@ export default function Demo() {
             />
           </div>
           <div className="min-w-0 rounded-2xl border-2 border-dashed border-ink/30 p-5">
-            <p className="font-brand-mono text-xs font-semibold uppercase tracking-[0.18em] text-ink/60">Not yet</p>
+            <p className="font-brand-mono text-xs font-semibold uppercase tracking-[0.18em] text-ink/60">{t("pages.demo.notYet")}</p>
             <ul className="mt-3 space-y-2 text-[0.95rem] text-ink/75">
               <li>Large chains that need franchise reporting</li>
               <li>Gyms built around booking equipment rather than classes</li>
@@ -285,7 +288,7 @@ export default function Demo() {
         </div>
       </Section>
 
-      <Section id="questions" eyebrow="Questions" title="Before you ask." className="mt-20">
+      <Section id="questions" eyebrow="Questions" title={t("pages.demo.beforeYouAsk")} className="mt-20">
         <div className="divide-y divide-ink/15 border-y border-ink/15">
           {FAQ_ITEMS.map((f) => (
             <details key={f.q} className="group py-1">
@@ -306,12 +309,8 @@ export default function Demo() {
       <section className="mt-20 bg-lime" aria-labelledby="demo-cta">
         <div className="max-w-6xl mx-auto grid gap-6 px-6 py-12 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div className="min-w-0">
-            <h2 id="demo-cta" className="font-brand text-3xl font-extrabold tracking-[-0.03em] sm:text-[2.6rem]">
-              Ready for your own studio?
-            </h2>
-            <p className="mt-3 max-w-[60ch] text-ink/80">
-              Add your classes, prices and Stripe. Your booking page goes live when you publish the schedule.
-            </p>
+            <h2 id="demo-cta" className="font-brand text-3xl font-extrabold tracking-[-0.03em] sm:text-[2.6rem]">{t("pages.demo.readyForYourOwnStudio")}</h2>
+            <p className="mt-3 max-w-[60ch] text-ink/80">{t("pages.demo.addYourClassesPricesAndStripeYourBooking")}</p>
           </div>
           <CtaLink to={STUDIO_SIGNUP_HREF}>
             Set up your studio <ArrowRight className="h-4 w-4" aria-hidden />

@@ -16,6 +16,14 @@
     "whatToBringText": "Chegue de 10 a 15 minutos antes para o check-in. Leve água e uma toalha, e use roupas confortáveis. Os tapetes são fornecidos, mas você pode levar o seu.",
     "cancellationPolicy": "Política de cancelamento:",
     "manageBooking": "Gerenciar sua reserva",
-    "needChanges": "Precisa alterar algo?"
+    "needChanges": "Precisa alterar algo?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

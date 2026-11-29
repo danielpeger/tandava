@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -65,6 +66,7 @@ export function ExpiredPageHandler({
   alternativePrograms = mockAlternatives,
   programType,
 }: ExpiredPageHandlerProps) {
+  const { t } = useTranslation("common");
   // Filter alternatives by program type if specified
   const relevantAlternatives = programType
     ? alternativePrograms.filter((p) => p.type === programType)
@@ -113,7 +115,7 @@ export function ExpiredPageHandler({
         <div className="max-w-4xl mx-auto text-center">
           <Badge variant="secondary" className="mb-4">
             <Clock className="h-3 w-3 me-1" />
-            This Promotion Has Ended
+            {t("expiredPage.promotionEnded")}
           </Badge>
           <h1 className="text-2xl md:text-3xl font-bold mb-3">{originalTitle}</h1>
           <p className="text-muted-foreground max-w-lg mx-auto">

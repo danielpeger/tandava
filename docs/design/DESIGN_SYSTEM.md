@@ -62,8 +62,8 @@ sets no overrides, so the tokens apply as written.
 
 ## Type
 
-- Display: Edensor Semibold (`--font-heading`, weight 600) on h1 and h2. Edensor Bold is weight 700.
-- Body: Lato 400 to 700 (`--font-sans`) for text and for h3–h6, 16px on the web, 14 to 15px in the app.
+- Display: Edensor Semibold (`--font-heading`, weight 600) on h1 only. Edensor Bold is weight 700.
+- Body: Lato 400 to 700 (`--font-sans`) for text and for h2–h6, 16px on the web, 14 to 15px in the app.
 - Labels: IBM Plex Mono 500 to 600, uppercase, tracking `0.2em` (eyebrows), or
   normal case for times and counts.
 

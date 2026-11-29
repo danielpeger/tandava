@@ -41,6 +41,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 // Mock conversation data
 const mockConversations = [
@@ -152,6 +153,8 @@ const quickReplies = [
 ];
 
 export default function SmsInbox() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
   const [filter, setFilter] = useState<"all" | "unread" | "assigned">("all");
@@ -174,8 +177,8 @@ export default function SmsInbox() {
     if (!messageInput.trim() || !selectedConversation) return;
 
     toast({
-      title: "Message sent",
-      description: "Your message has been sent successfully.",
+      title: t("pages.smsInbox.messageSent"),
+      description: t("pages.smsInbox.yourMessageHasBeenSentSuccessfully"),
     });
     setMessageInput("");
   };
@@ -189,8 +192,8 @@ export default function SmsInbox() {
       convs.map((c) => (c.id === convId ? { ...c, unread: false, unreadCount: 0 } : c))
     );
     toast({
-      title: "Marked as read",
-      description: "Conversation marked as read.",
+      title: t("pages.smsInbox.markedAsRead"),
+      description: t("pages.smsInbox.conversationMarkedAsRead"),
     });
   };
 
@@ -202,8 +205,8 @@ export default function SmsInbox() {
       setSelectedConversation(null);
     }
     toast({
-      title: "Conversation archived",
-      description: "The conversation has been archived.",
+      title: t("pages.smsInbox.conversationArchived"),
+      description: t("pages.smsInbox.theConversationHasBeenArchived"),
     });
   };
 
@@ -224,9 +227,7 @@ export default function SmsInbox() {
                 </Badge>
               )}
             </h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Two-way SMS messaging with your members
-            </p>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.smsInbox.twoWaySmsMessagingWithYourMembers")}</p>
           </div>
           <Button variant="outline" size="sm">
             <RefreshCw className="h-4 w-4 me-2" />
@@ -243,7 +244,7 @@ export default function SmsInbox() {
               <div className="relative">
                 <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Search conversations..."
+                  placeholder={t("pages.smsInbox.searchConversations")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="ps-9"
@@ -257,9 +258,9 @@ export default function SmsInbox() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All conversations</SelectItem>
-                  <SelectItem value="unread">Unread only</SelectItem>
-                  <SelectItem value="assigned">Assigned to me</SelectItem>
+                  <SelectItem value="all">{t("pages.smsInbox.allConversations")}</SelectItem>
+                  <SelectItem value="unread">{t("pages.smsInbox.unreadOnly")}</SelectItem>
+                  <SelectItem value="assigned">{t("pages.smsInbox.assignedToMe")}</SelectItem>
                 </SelectContent>
               </Select>
             </CardHeader>
@@ -313,9 +314,7 @@ export default function SmsInbox() {
                             {conv.lastMessage}
                           </p>
                           {conv.assignedTo === "me" && (
-                            <Badge variant="outline" className="text-[10px] mt-1 h-5">
-                              Assigned to me
-                            </Badge>
+                            <Badge variant="outline" className="text-[10px] mt-1 h-5">{t("pages.smsInbox.assignedToMe")}</Badge>
                           )}
                         </div>
                         {conv.unreadCount > 0 && (
@@ -464,15 +463,13 @@ export default function SmsInbox() {
                         ))}
                       </DropdownMenuContent>
                     </DropdownMenu>
-                    <span className="text-xs text-muted-foreground">
-                      Press Enter to send, Shift+Enter for new line
-                    </span>
+                    <span className="text-xs text-muted-foreground">{t("pages.smsInbox.pressEnterToSendShiftEnterForNew")}</span>
                   </div>
 
                   {/* Message Input */}
                   <div className="flex items-end gap-2">
                     <Textarea
-                      placeholder="Type your message..."
+                      placeholder={t("pages.smsInbox.typeYourMessage")}
                       value={messageInput}
                       onChange={(e) => setMessageInput(e.target.value)}
                       onKeyDown={(e) => {
@@ -500,10 +497,8 @@ export default function SmsInbox() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="text-center">
                   <MessageSquare className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold">Select a conversation</h3>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    Choose a conversation from the list to view messages
-                  </p>
+                  <h3 className="text-lg font-semibold">{t("pages.smsInbox.selectAConversation")}</h3>
+                  <p className="text-sm text-muted-foreground mt-1">{t("pages.smsInbox.chooseAConversationFromTheListToView")}</p>
                 </div>
               </div>
             )}

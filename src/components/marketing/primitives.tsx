@@ -9,6 +9,7 @@
  */
 import type { ReactNode } from "react";
 import { Eyebrow } from "./brand";
+import { useTranslation } from "react-i18next";
 
 /** Heading column on the left, content on the right, ink rule on top. */
 export function Section({
@@ -95,6 +96,7 @@ export function ScheduleBoard({
   rows: ScheduleRow[];
   className?: string;
 }) {
+  const { t } = useTranslation("common");
   return (
     <figure className={`overflow-hidden rounded-2xl border-2 border-ink bg-white ${className}`}>
       <figcaption className="flex items-baseline justify-between gap-3 border-b-2 border-ink bg-ink px-4 py-2.5 text-paper">
@@ -118,7 +120,7 @@ export function ScheduleBoard({
                   r.spots === 0 ? "bg-coral text-ink" : r.spots <= 3 ? "bg-lime text-ink" : "bg-ink/5 text-ink/70"
                 }`}
               >
-                {r.spots === 0 ? "Waitlist" : `${r.spots} left`}
+                {r.spots === 0 ? t("marketing.waitlist") : t("marketing.spotsLeft", { count: r.spots })}
               </span>
             )}
           </li>
@@ -130,7 +132,7 @@ export function ScheduleBoard({
 
 /** A member's pass, with the tear line. The check-in moment, in print. */
 export function PassStub({
-  label = "Class pass",
+  label,
   name,
   detail,
   code,
@@ -144,12 +146,14 @@ export function PassStub({
   status?: string;
   className?: string;
 }) {
+  const { t } = useTranslation("common");
+  const resolvedLabel = label ?? t("marketing.classPassLabel");
   return (
     <div
       className={`relative grid grid-cols-[minmax(0,1fr)_auto] rounded-2xl border-2 border-ink bg-white text-ink shadow-[6px_6px_0_0_rgba(14,10,18,1)] ${className}`}
     >
       <div className="min-w-0 px-4 py-3.5">
-        <p className="font-brand-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ink/60">{label}</p>
+        <p className="font-brand-mono text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ink/60">{resolvedLabel}</p>
         <p className="mt-1 truncate font-brand text-lg font-extrabold leading-tight tracking-tight">{name}</p>
         <p className="truncate text-xs text-ink/65">{detail}</p>
       </div>

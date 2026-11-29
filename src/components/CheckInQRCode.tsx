@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -88,6 +89,7 @@ export function CheckInQRCode({
   showWalletOptions = true,
   compact = false,
 }: CheckInQRCodeProps) {
+  const { t } = useTranslation("common");
   const [isRefreshing, setIsRefreshing] = useState(false);
   const { toast } = useToast();
 
@@ -106,23 +108,25 @@ export function CheckInQRCode({
     await new Promise(resolve => setTimeout(resolve, 1000));
     setIsRefreshing(false);
     toast({
-      title: "QR Code Refreshed",
-      description: "Your check-in code has been updated.",
+      title: t("checkInQr.refreshTitle"),
+      description: t("checkInQr.refreshDesc"),
     });
   };
 
   const handleCopyCode = () => {
     navigator.clipboard.writeText("CHECKIN-ABC123");
     toast({
-      title: "Code Copied",
-      description: "Manual check-in code copied to clipboard.",
+      title: t("checkInQr.copyTitle"),
+      description: t("checkInQr.copyDesc"),
     });
   };
 
   const handleAddToWallet = (wallet: "apple" | "google") => {
     toast({
-      title: `Adding to ${wallet === "apple" ? "Apple" : "Google"} Wallet`,
-      description: "This would open the wallet pass in production.",
+      title: t("checkInQr.walletTitle", {
+        wallet: wallet === "apple" ? t("checkInQr.apple") : t("checkInQr.google"),
+      }),
+      description: t("checkInQr.walletDesc"),
     });
   };
 
@@ -137,14 +141,12 @@ export function CheckInQRCode({
           <QRCodeDisplay data={qrData} size={80} />
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-sm">Your Check-In Code</h3>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Scan at the studio kiosk for quick check-in
-          </p>
+          <h3 className="font-semibold text-sm">{t("checkInQr.compactTitle")}</h3>
+          <p className="text-xs text-muted-foreground mt-0.5">{t("checkInQr.compactHint")}</p>
           <div className="flex items-center gap-2 mt-2">
             <Badge variant="outline" className="text-xs">
               <Clock className="h-3 w-3 me-1" />
-              {daysUntilExpiry}d left
+              {t("checkInQr.daysLeft", { count: daysUntilExpiry })}
             </Badge>
             <Button variant="ghost" size="sm" onClick={handleRefresh} disabled={isRefreshing}>
               <RefreshCw className={`h-3 w-3 ${isRefreshing ? "animate-spin" : ""}`} />
@@ -160,7 +162,7 @@ export function CheckInQRCode({
       <CardHeader className="text-center">
         <CardTitle className="flex items-center justify-center gap-2">
           <QrCode className="h-5 w-5" />
-          Check-In QR Code
+          {t("checkInQr.cardTitle")}
         </CardTitle>
         <CardDescription>
           Scan this code at the {studioName} kiosk for instant check-in

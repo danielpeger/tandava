@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { nativeApp } from "@/lib/native/platform";
 import { CAPTCHA_BRIDGE_ORIGIN, captchaBridgeUrl, parseBridgeMessage } from "@/lib/auth/captchaBridge";
+import { useTranslation } from "react-i18next";
 import {
   TURNSTILE_SITE_KEY,
   captchaEnabled,
@@ -103,6 +104,7 @@ function WebTurnstile({ className }: { className?: string }) {
  * Turnstile hostnames. The frame stays collapsed unless Cloudflare needs a tap.
  */
 function NativeTurnstile({ className }: { className?: string }) {
+  const { t } = useTranslation("auth");
   const frame = useRef<HTMLIFrameElement>(null);
   const [visible, setVisible] = useState(false);
   const [src] = useState(() =>
@@ -139,7 +141,7 @@ function NativeTurnstile({ className }: { className?: string }) {
     <iframe
       ref={frame}
       src={src}
-      title="Security check"
+      title={t("captcha.securityCheck")}
       className={className}
       style={{ border: 0, width: "100%", height: visible ? 72 : 0, display: "block", background: "transparent" }}
     />

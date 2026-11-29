@@ -19,9 +19,12 @@ import { HelpTip } from "@/components/help/HelpTip";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { useTranslation } from "react-i18next";
 import { Loader2, Mail } from "lucide-react";
 
 export default function SaveDetails() {
+
+  const { t } = useTranslation("booking");
   const { slug = "" } = useParams<{ slug: string }>();
   const { resetPassword, user } = useAuth();
   const { data: storefront } = useStudioStorefront(slug);
@@ -62,7 +65,7 @@ export default function SaveDetails() {
           <Card>
             <CardContent className="pt-6 space-y-3">
               <h1 className="text-xl font-semibold">You're already signed in</h1>
-              <p className="text-sm text-muted-foreground">Your details are saved. Book your next class in one tap.</p>
+              <p className="text-sm text-muted-foreground">{t("pages.saveDetails.yourDetailsAreSavedBookYourNextClass")}</p>
               <Button asChild>
                 <Link to={next}>See the schedule</Link>
               </Button>
@@ -72,7 +75,7 @@ export default function SaveDetails() {
           <Card>
             <CardContent className="pt-6 space-y-2">
               <Mail className="h-5 w-5" aria-hidden="true" />
-              <h1 className="text-xl font-semibold">Check your email</h1>
+              <h1 className="text-xl font-semibold">{t("pages.expressBooking.checkYourEmail")}</h1>
               <p className="text-sm text-muted-foreground">
                 If {email.trim()} has booked at {studioName}, a link is on its way. Open it to set a password. It works
                 once and expires after a short time.
@@ -86,7 +89,7 @@ export default function SaveDetails() {
           <Card>
             <CardContent className="pt-6 space-y-3">
               <div className="flex items-center gap-1">
-                <h1 className="text-xl font-semibold">Save your details for next time</h1>
+                <h1 className="text-xl font-semibold">{t("pages.expressBooking.saveYourDetailsForNextTime")}</h1>
                 <HelpTip id="save-your-details" />
               </div>
               <p className="text-sm text-muted-foreground">
@@ -103,11 +106,11 @@ export default function SaveDetails() {
               >
                 <Input
                   type="email"
-                  aria-label="Email you booked with"
+                  aria-label={t("pages.expressBooking.emailYouBookedWith")}
                   autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
+                  placeholder={t("pages.expressBooking.youExampleCom")}
                 />
                 <Button type="submit" disabled={state === "sending"}>
                   {state === "sending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : "Email me a link"}

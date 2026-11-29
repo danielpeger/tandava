@@ -1,22 +1,25 @@
 import { ManageLayout } from "@/components/layout/ManageLayout";
 import { SEOHead } from "@/components/seo/SEOHead";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
+import { useTranslation } from "react-i18next";
 
 export default function ManageMembers() {
+  const { t } = useTranslation("manage");
+
   return (
     <ManageLayout>
-      <SEOHead title="Manage Members" noindex />
+      <SEOHead title={t("members.seoTitle")} noindex />
 
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Members</h1>
-          <p className="text-muted-foreground">View your member directory, membership status, and attendance history.</p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("members.title")}</h1>
+          <p className="text-muted-foreground">{t("members.subtitle")}</p>
         </div>
 
         <Card>
           <CardContent className="py-12">
             <div className="text-center text-muted-foreground">
-              <p>No members yet. Members appear here once they book a class at your studio.</p>
+              <p>{t("members.emptyState")}</p>
             </div>
           </CardContent>
         </Card>

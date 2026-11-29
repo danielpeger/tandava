@@ -31,6 +31,7 @@ import {
   spotsLabel,
 } from "@/lib/discover";
 import type { DiscoverClassRow } from "@/types/database";
+import { useTranslation } from "react-i18next";
 
 const DEFAULT_CITY = "Austin";
 
@@ -46,6 +47,8 @@ function formatTime(iso: string, timeZone: string): string {
 }
 
 export default function Discover() {
+
+  const { t } = useTranslation("common");
   const [style, setStyle] = useState("");
   const [query, setQuery] = useState("");
   const { data, isLoading, isError, isFetching, refetch } = useDiscoverClasses(DEFAULT_CITY);
@@ -84,11 +87,11 @@ export default function Discover() {
 
       {!isBackendConfigured() ? (
         <Notice
-          title="Class discovery is unavailable"
+          title={t("pages.discover.classDiscoveryIsUnavailable")}
           body="This version cannot connect to class listings. Use your studio’s usual booking page while discovery is unavailable."
         />
       ) : isLoading ? (
-        <div role="status" aria-label="Loading classes" className="divide-y divide-ink/10 border-y border-ink/15">
+        <div role="status" aria-label={t("pages.discover.loadingClasses")} className="divide-y divide-ink/10 border-y border-ink/15">
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="grid grid-cols-[4.9rem_minmax(0,1fr)] gap-4 py-4">
               <span className="h-4 w-14 animate-pulse rounded bg-ink/10" />
@@ -101,7 +104,7 @@ export default function Discover() {
         </div>
       ) : isError ? (
         <Notice
-          title="We couldn't load classes"
+          title={t("pages.discover.weCouldnTLoadClasses")}
           body="Check your connection and try again. We haven't confirmed whether classes are available."
           action={{ label: isFetching ? "Trying again…" : "Try again", onClick: () => { void refetch(); }, disabled: isFetching }}
         />
@@ -114,13 +117,13 @@ export default function Discover() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onBlur={() => query && trackFunnel("discover_filtered", { kind: "query" })}
-                placeholder="Search class, studio, teacher"
-                aria-label="Search classes"
+                placeholder={t("pages.discover.searchClassStudioTeacher")}
+                aria-label={t("pages.discover.searchClasses")}
                 className="ps-9"
               />
             </div>
             {styles.length > 0 && (
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by style">
+              <div className="flex flex-wrap gap-2" role="group" aria-label={t("pages.discover.filterByStyle")}>
                 <StyleChip label="All styles" active={style === ""} onClick={() => setStyle("")} />
                 {styles.map((s) => (
                   <StyleChip
@@ -140,7 +143,7 @@ export default function Discover() {
           {thin && rows.length > 0 && (
             <Notice
               tone="soft"
-              title="Showing available classes"
+              title={t("pages.discover.showingAvailableClasses")}
               body={`These are the upcoming ${DEFAULT_CITY} classes currently listed on Tandava. For other options, ask your studio for its booking link.`}
             />
           )}
@@ -178,6 +181,8 @@ export default function Discover() {
 }
 
 function ClassRow({ c }: { c: DiscoverClassRow }) {
+
+  const { t } = useTranslation("common");
   const full = c.spots_left <= 0;
   return (
     <li>
@@ -285,6 +290,8 @@ function Notice({
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
+
+  const { t } = useTranslation("common");
   return (
     <MarketingShell>
       <div className="mkt-grid">

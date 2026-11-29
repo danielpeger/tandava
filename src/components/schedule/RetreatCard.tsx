@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Calendar, MapPin, Users, Plane } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export interface RetreatCardProps {
   id: string;
@@ -38,7 +39,9 @@ export function RetreatCard({
   tags,
   onBook,
 }: RetreatCardProps) {
+  const { t } = useTranslation("schedule");
   const isFull = spotsLeft === 0;
+  const teacherNames = teachers.map((teacher) => teacher.name).join(" & ");
 
   return (
     <div className="group rounded-2xl border border-border bg-card overflow-hidden shadow-card">
@@ -55,7 +58,7 @@ export function RetreatCard({
         <div className="absolute top-3 start-3 flex gap-2">
           <Badge variant="retreat" className="gap-1">
             <Plane className="h-3 w-3" />
-            Retreat
+            {t("common:type.retreat")}
           </Badge>
           <Badge variant="lilac">
             {duration}
@@ -97,7 +100,7 @@ export function RetreatCard({
             ))}
           </div>
           <span className="text-sm text-muted-foreground">
-            with {teachers.map((t) => t.name).join(" & ")}
+            {t("withTeachers", { names: teacherNames })}
           </span>
         </div>
 
@@ -110,7 +113,7 @@ export function RetreatCard({
           <div className="flex items-center gap-1.5">
             <Users className="h-4 w-4" />
             <span className={spotsLeft <= 3 ? "text-warning font-medium" : ""}>
-              {isFull ? "Sold out" : `${spotsLeft} spots left`}
+              {isFull ? t("soldOut") : t("spotsLeft", { count: spotsLeft })}
             </span>
           </div>
         </div>
@@ -118,7 +121,7 @@ export function RetreatCard({
         {/* Footer */}
         <div className="flex items-center justify-between pt-4 border-t border-border">
           <div>
-            <p className="text-xs text-muted-foreground">Starting from</p>
+            <p className="text-xs text-muted-foreground">{t("startingFrom")}</p>
             <p className="text-2xl font-bold">${price.toLocaleString()}</p>
           </div>
           <Button
@@ -126,7 +129,7 @@ export function RetreatCard({
             size="lg"
             onClick={() => onBook(id)}
           >
-            {isFull ? "Join Waitlist" : "View Details"}
+            {isFull ? t("booking:joinWaitlist") : t("viewDetails")}
           </Button>
         </div>
       </div>

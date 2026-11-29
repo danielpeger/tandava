@@ -25,6 +25,7 @@ import { STUDIO_APP_LIVE } from "@/config/studioApp";
 import { HOME_FAQ_IDS, homeContent, STUDIO_APP_FEATURES, WEB_FEATURES } from "@/content/marketing/pages";
 import { EXAMPLE_DAY } from "@/content/marketing/exampleSchedule";
 import { homeLd } from "@/content/marketing/schema";
+import { useTranslation } from "react-i18next";
 
 const SITE_URL = import.meta.env.VITE_APP_URL || "https://tandavastudio.com";
 
@@ -35,6 +36,8 @@ function splitHeadline(h1: string): [string, string] {
 }
 
 export default function ForStudios() {
+
+  const { t } = useTranslation("common");
   const c = homeContent(STUDIO_APP_LIVE);
   const [lead, banded] = splitHeadline(c.h1);
 
@@ -75,7 +78,7 @@ export default function ForStudios() {
         </div>
       </section>
 
-      <Section id="how" eyebrow="How it works" title="Three steps, all on the web." className="pt-4">
+      <Section id="how" eyebrow="How it works" title={t("pages.forStudios.threeStepsAllOnTheWeb")} className="pt-4">
         <RuledList items={c.steps.map((s) => ({ title: s.title, body: s.body }))} />
       </Section>
 
@@ -87,7 +90,7 @@ export default function ForStudios() {
           </div>
           <div className="min-w-0">
             <ScheduleBoard day={EXAMPLE_DAY.day} place={EXAMPLE_DAY.place} rows={EXAMPLE_DAY.rows} />
-            <p className="mt-3 text-xs text-ink/60">What members see on your booking page. Example schedule.</p>
+            <p className="mt-3 text-xs text-ink/60">{t("pages.forStudios.whatMembersSeeOnYourBookingPageExample")}</p>
           </div>
         </div>
       </Section>
@@ -116,8 +119,8 @@ export default function ForStudios() {
         </div>
       </section>
 
-      <Section id="faq" eyebrow="Questions" title="What owners ask first." className="mt-20">
-        <FaqSection audience="owner" ids={HOME_FAQ_IDS} title="Questions studio owners ask" bare />
+      <Section id="faq" eyebrow="Questions" title={t("pages.forStudios.whatOwnersAskFirst")} className="mt-20">
+        <FaqSection audience="owner" ids={HOME_FAQ_IDS} title={t("faq.defaultOwnerTitle")} bare />
       </Section>
 
       <Section id="oss" eyebrow="Open source" title={c.openSource.heading} className="mt-20">
@@ -127,7 +130,7 @@ export default function ForStudios() {
         </Link>
       </Section>
 
-      <nav className="max-w-6xl mx-auto px-6 pt-16" aria-label="Guides">
+      <nav className="max-w-6xl mx-auto px-6 pt-16" aria-label={t("pages.forStudios.guides")}>
         <Eyebrow>Read more</Eyebrow>
         <ul className="mt-3 grid gap-x-8 border-t border-ink/15 sm:grid-cols-2">
           {c.guides.map((g) => (

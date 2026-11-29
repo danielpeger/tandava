@@ -34,6 +34,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import LiveAccount from "@/pages/account/LiveAccount";
+import { useTranslation } from "react-i18next";
 
 // Sample data: demo mode only (DemoAccount). Live users get LiveAccount.
 const userData = {
@@ -73,6 +74,8 @@ const packs = [
 ];
 
 const DemoAccount = () => {
+
+  const { t } = useTranslation("common");
   const { toast } = useToast();
   const [formData, setFormData] = useState(userData);
   const [preferences, setPreferences] = useState({
@@ -85,15 +88,15 @@ const DemoAccount = () => {
 
   const handleSaveProfile = () => {
     toast({
-      title: "Profile updated",
-      description: "Your profile information has been saved.",
+      title: t("pages.account.profileUpdated"),
+      description: t("pages.account.yourProfileInformationHasBeenSaved"),
     });
   };
 
   const handleSavePreferences = () => {
     toast({
-      title: "Preferences updated",
-      description: "Your notification preferences have been saved.",
+      title: t("pages.account.preferencesUpdated"),
+      description: t("pages.account.yourNotificationPreferencesHaveBeenSaved"),
     });
   };
 
@@ -105,27 +108,21 @@ const DemoAccount = () => {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Account</h1>
-          <p className="text-muted-foreground mt-1">
-            Manage your profile, memberships, and preferences
-          </p>
+          <h1 className="text-3xl font-bold tracking-tight">{t("userMenu.account")}</h1>
+          <p className="text-muted-foreground mt-1">{t("pages.account.manageYourProfileMembershipsAndPreferences")}</p>
         </div>
 
         {/* Tabs */}
         <Tabs defaultValue="profile" className="w-full">
           <TabsList className="grid w-full sm:w-auto grid-cols-4 sm:inline-grid">
             <TabsTrigger value="profile" className="gap-2">
-              <User className="h-4 w-4 hidden sm:block" />
-              Profile
-            </TabsTrigger>
+              <User className="h-4 w-4 hidden sm:block" />{t("teachNav.profile")}</TabsTrigger>
             <TabsTrigger value="membership" className="gap-2">
               <Package className="h-4 w-4 hidden sm:block" />
               Membership
             </TabsTrigger>
             <TabsTrigger value="billing" className="gap-2">
-              <CreditCard className="h-4 w-4 hidden sm:block" />
-              Billing
-            </TabsTrigger>
+              <CreditCard className="h-4 w-4 hidden sm:block" />{t("adminNav.billing")}</TabsTrigger>
             <TabsTrigger value="preferences" className="gap-2">
               <Bell className="h-4 w-4 hidden sm:block" />
               Preferences
@@ -146,7 +143,7 @@ const DemoAccount = () => {
                       </AvatarFallback>
                     </Avatar>
                     <button
-                      onClick={() => toast({ title: "Upload photo", description: "Photo upload requires backend storage connection." })}
+                      onClick={() => toast({ title: t("pages.account.uploadPhoto"), description: t("pages.account.photoUploadRequiresBackendStorageConnection") })}
                       className="absolute bottom-0 end-0 h-8 w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-md hover:bg-primary/90 transition-colors"
                     >
                       <Camera className="h-4 w-4" />
@@ -165,15 +162,13 @@ const DemoAccount = () => {
             {/* Personal info */}
             <Card>
               <CardHeader>
-                <CardTitle>Personal Information</CardTitle>
-                <CardDescription>
-                  Update your personal details and contact information
-                </CardDescription>
+                <CardTitle>{t("pages.account.personalInformation")}</CardTitle>
+                <CardDescription>{t("pages.account.updateYourPersonalDetailsAndContactInformation")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="firstName">First name</Label>
+                    <Label htmlFor="firstName">{t("pages.account.firstName")}</Label>
                     <Input
                       id="firstName"
                       value={formData.firstName}
@@ -181,7 +176,7 @@ const DemoAccount = () => {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="lastName">Last name</Label>
+                    <Label htmlFor="lastName">{t("pages.account.lastName")}</Label>
                     <Input
                       id="lastName"
                       value={formData.lastName}
@@ -192,7 +187,7 @@ const DemoAccount = () => {
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
+                    <Label htmlFor="email">{t("contact.email")}</Label>
                     <Input
                       id="email"
                       type="email"
@@ -201,7 +196,7 @@ const DemoAccount = () => {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="phone">Phone</Label>
+                    <Label htmlFor="phone">{t("pages.account.phone")}</Label>
                     <Input
                       id="phone"
                       value={formData.phone}
@@ -212,16 +207,16 @@ const DemoAccount = () => {
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="pronouns">Pronouns</Label>
+                    <Label htmlFor="pronouns">{t("pages.account.pronouns")}</Label>
                     <Input
                       id="pronouns"
                       value={formData.pronouns}
                       onChange={(e) => setFormData({ ...formData, pronouns: e.target.value })}
-                      placeholder="e.g., she/her, he/him, they/them"
+                      placeholder={t("pages.account.eGSheHerHeHimTheyThem")}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="dob">Date of birth</Label>
+                    <Label htmlFor="dob">{t("pages.account.dateOfBirth")}</Label>
                     <Input
                       id="dob"
                       type="date"
@@ -243,29 +238,27 @@ const DemoAccount = () => {
                       id="instagram"
                       value={formData.instagramHandle}
                       onChange={(e) => setFormData({ ...formData, instagramHandle: e.target.value })}
-                      placeholder="yourusername"
+                      placeholder={t("pages.account.yourusername")}
                       className="ps-8"
                     />
                   </div>
-                  <p className="text-xs text-muted-foreground">
-                    Connect with your yoga community on Instagram
-                  </p>
+                  <p className="text-xs text-muted-foreground">{t("pages.account.connectWithYourYogaCommunityOnInstagram")}</p>
                 </div>
 
                 <Separator />
 
                 <div className="space-y-2">
-                  <Label>Emergency Contact</Label>
+                  <Label>{t("pages.account.emergencyContact")}</Label>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <Input
-                      placeholder="Contact name"
+                      placeholder={t("pages.account.contactName")}
                       value={formData.emergencyContactName}
                       onChange={(e) =>
                         setFormData({ ...formData, emergencyContactName: e.target.value })
                       }
                     />
                     <Input
-                      placeholder="Contact phone"
+                      placeholder={t("pages.account.contactPhone")}
                       value={formData.emergencyContactPhone}
                       onChange={(e) =>
                         setFormData({ ...formData, emergencyContactPhone: e.target.value })
@@ -275,17 +268,17 @@ const DemoAccount = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="notes">Notes for teachers</Label>
+                  <Label htmlFor="notes">{t("pages.account.notesForTeachers")}</Label>
                   <Textarea
                     id="notes"
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    placeholder="Any injuries, conditions, or preferences you'd like teachers to know about"
+                    placeholder={t("pages.account.anyInjuriesConditionsOrPreferencesYouDLike")}
                     rows={3}
                   />
                 </div>
 
-                <Button onClick={handleSaveProfile}>Save Changes</Button>
+                <Button onClick={handleSaveProfile}>{t("pages.account.saveChanges")}</Button>
               </CardContent>
             </Card>
 
@@ -297,10 +290,8 @@ const DemoAccount = () => {
                     <GraduationCap className="h-4 w-4 text-foreground" />
                   </div>
                   <div>
-                    <CardTitle>Practice & Trainings</CardTitle>
-                    <CardDescription>
-                      Add your training and certifications
-                    </CardDescription>
+                    <CardTitle>{t("pages.account.practiceTrainings")}</CardTitle>
+                    <CardDescription>{t("pages.account.addYourTrainingAndCertifications")}</CardDescription>
                   </div>
                 </div>
               </CardHeader>
@@ -308,36 +299,36 @@ const DemoAccount = () => {
                 {/* Workshops & Trainings Summary */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="workshopsAttended">Workshops attended</Label>
+                    <Label htmlFor="workshopsAttended">{t("pages.account.workshopsAttended")}</Label>
                     <Input
                       id="workshopsAttended"
                       type="number"
                       min="0"
                       value={formData.workshopsAttended}
                       onChange={(e) => setFormData({ ...formData, workshopsAttended: e.target.value })}
-                      placeholder="Optional"
+                      placeholder={t("pages.account.optional")}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="trainingsCompleted">Trainings completed</Label>
+                    <Label htmlFor="trainingsCompleted">{t("pages.account.trainingsCompleted")}</Label>
                     <Input
                       id="trainingsCompleted"
                       type="number"
                       min="0"
                       value={formData.trainingsCompleted}
                       onChange={(e) => setFormData({ ...formData, trainingsCompleted: e.target.value })}
-                      placeholder="Optional"
+                      placeholder={t("pages.account.optional")}
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="additionalTrainings">Other trainings or certifications</Label>
+                  <Label htmlFor="additionalTrainings">{t("pages.account.otherTrainingsOrCertifications")}</Label>
                   <Textarea
                     id="additionalTrainings"
                     value={formData.additionalTrainingsNote}
                     onChange={(e) => setFormData({ ...formData, additionalTrainingsNote: e.target.value })}
-                    placeholder="e.g., Aerial YTT, Restorative, Trauma-informed modules, Prenatal certification..."
+                    placeholder={t("pages.account.eGAerialYttRestorativeTraumaInformedModules")}
                     rows={2}
                   />
                 </div>
@@ -355,12 +346,8 @@ const DemoAccount = () => {
                       }
                     />
                     <div className="space-y-1">
-                      <Label htmlFor="hasYtt" className="cursor-pointer font-medium">
-                        I have completed a Yoga Teacher Training (YTT)
-                      </Label>
-                      <p className="text-sm text-muted-foreground">
-                        Share your Yoga Alliance certification levels and training details
-                      </p>
+                      <Label htmlFor="hasYtt" className="cursor-pointer font-medium">{t("pages.account.iHaveCompletedAYogaTeacherTrainingYtt")}</Label>
+                      <p className="text-sm text-muted-foreground">{t("pages.account.shareYourYogaAllianceCertificationLevelsAndTrain")}</p>
                     </div>
                   </div>
 
@@ -374,7 +361,7 @@ const DemoAccount = () => {
                     <div className="mt-4 p-5 rounded-2xl border-2 border-lilac/50 bg-lilac/10 space-y-5">
                       <div className="flex items-center gap-2 mb-2">
                         <Award className="h-5 w-5 text-foreground" />
-                        <span className="font-semibold">Yoga Alliance Levels</span>
+                        <span className="font-semibold">{t("pages.account.yogaAllianceLevels")}</span>
                       </div>
 
                       {/* YTT Level Checkboxes */}
@@ -420,33 +407,33 @@ const DemoAccount = () => {
                       {/* YTT Details */}
                       <div className="space-y-4">
                         <div className="space-y-2">
-                          <Label htmlFor="yttSchool">Primary YTT School / Program</Label>
+                          <Label htmlFor="yttSchool">{t("pages.account.primaryYttSchoolProgram")}</Label>
                           <Input
                             id="yttSchool"
                             value={formData.yttSchoolName}
                             onChange={(e) => setFormData({ ...formData, yttSchoolName: e.target.value })}
-                            placeholder="e.g., Oxatl Yoga"
+                            placeholder={t("pages.account.eGOxatlYoga")}
                           />
                         </div>
 
                         <div className="grid sm:grid-cols-2 gap-4">
                           <div className="space-y-2">
-                            <Label htmlFor="yttLocation">Training Location</Label>
+                            <Label htmlFor="yttLocation">{t("pages.account.trainingLocation")}</Label>
                             <Input
                               id="yttLocation"
                               value={formData.yttTrainingLocation}
                               onChange={(e) => setFormData({ ...formData, yttTrainingLocation: e.target.value })}
-                              placeholder="City, Country (e.g., Seattle, WA, USA)"
+                              placeholder={t("pages.account.cityCountryEGSeattleWaUsa")}
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="yttYear">Year Completed</Label>
+                            <Label htmlFor="yttYear">{t("pages.account.yearCompleted")}</Label>
                             <Select
                               value={formData.yttTrainingYear}
                               onValueChange={(value) => setFormData({ ...formData, yttTrainingYear: value })}
                             >
                               <SelectTrigger>
-                                <SelectValue placeholder="Select year" />
+                                <SelectValue placeholder={t("pages.account.selectYear")} />
                               </SelectTrigger>
                               <SelectContent>
                                 {years.map((year) => (
@@ -463,7 +450,7 @@ const DemoAccount = () => {
                   </div>
                 </div>
 
-                <Button onClick={handleSaveProfile}>Save Trainings</Button>
+                <Button onClick={handleSaveProfile}>{t("pages.account.saveTrainings")}</Button>
               </CardContent>
             </Card>
           </TabsContent>
@@ -473,8 +460,8 @@ const DemoAccount = () => {
             {/* Active membership */}
             <Card>
               <CardHeader>
-                <CardTitle>Current Membership</CardTitle>
-                <CardDescription>Your active membership and benefits</CardDescription>
+                <CardTitle>{t("pages.account.currentMembership")}</CardTitle>
+                <CardDescription>{t("pages.account.yourActiveMembershipAndBenefits")}</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="flex items-center justify-between p-4 rounded-2xl bg-mint/30">
@@ -485,14 +472,14 @@ const DemoAccount = () => {
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="font-semibold">{membership.type}</h3>
-                        <Badge variant="mint">Active</Badge>
+                        <Badge variant="mint">{t("status.active")}</Badge>
                       </div>
                       <p className="text-sm text-muted-foreground">
                         Renews {membership.renewsAt} • ${membership.price}/month
                       </p>
                     </div>
                   </div>
-                  <Button variant="outline" onClick={() => toast({ title: "Manage membership", description: "Membership management requires Stripe integration." })}>Manage</Button>
+                  <Button variant="outline" onClick={() => toast({ title: t("pages.account.manageMembership"), description: t("pages.account.membershipManagementRequiresStripeIntegration") })}>Manage</Button>
                 </div>
               </CardContent>
             </Card>
@@ -500,8 +487,8 @@ const DemoAccount = () => {
             {/* Class packs */}
             <Card>
               <CardHeader>
-                <CardTitle>Class Packs & Passes</CardTitle>
-                <CardDescription>Your active packs and passes</CardDescription>
+                <CardTitle>{t("pages.account.classPacksPasses")}</CardTitle>
+                <CardDescription>{t("pages.account.yourActivePacksAndPasses")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
                 {packs.map((pack, i) => (
@@ -523,7 +510,7 @@ const DemoAccount = () => {
                     <Badge variant="secondary">{pack.remaining} left</Badge>
                   </div>
                 ))}
-                <Button variant="outline" className="w-full" onClick={() => toast({ title: "Browse packs", description: "Redirecting to available class packs and passes." })}>
+                <Button variant="outline" className="w-full" onClick={() => toast({ title: t("pages.account.browsePacks"), description: t("pages.account.redirectingToAvailableClassPacksAndPasses") })}>
                   Purchase More
                   <ChevronRight className="h-4 w-4 ms-1" />
                 </Button>
@@ -535,8 +522,8 @@ const DemoAccount = () => {
           <TabsContent value="billing" className="mt-6 space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Payment Methods</CardTitle>
-                <CardDescription>Manage your payment methods</CardDescription>
+                <CardTitle>{t("pages.account.paymentMethods")}</CardTitle>
+                <CardDescription>{t("pages.account.manageYourPaymentMethods")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex items-center justify-between p-4 rounded-2xl border">
@@ -546,12 +533,12 @@ const DemoAccount = () => {
                     </div>
                     <div>
                       <h4 className="font-medium">•••• •••• •••• 4242</h4>
-                      <p className="text-sm text-muted-foreground">Expires 12/27</p>
+                      <p className="text-sm text-muted-foreground">{t("pages.account.expires1227")}</p>
                     </div>
                   </div>
                   <Badge variant="secondary">Default</Badge>
                 </div>
-                <Button variant="outline" className="w-full" onClick={() => toast({ title: "Add payment method", description: "Payment methods require Stripe integration." })}>
+                <Button variant="outline" className="w-full" onClick={() => toast({ title: t("pages.account.addPaymentMethod"), description: t("pages.account.paymentMethodsRequireStripeIntegration") })}>
                   Add Payment Method
                 </Button>
               </CardContent>
@@ -559,8 +546,8 @@ const DemoAccount = () => {
 
             <Card>
               <CardHeader>
-                <CardTitle>Billing History</CardTitle>
-                <CardDescription>View your past invoices and payments</CardDescription>
+                <CardTitle>{t("pages.account.billingHistory")}</CardTitle>
+                <CardDescription>{t("pages.account.viewYourPastInvoicesAndPayments")}</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
@@ -590,16 +577,14 @@ const DemoAccount = () => {
             {/* Class Notifications */}
             <Card>
               <CardHeader>
-                <CardTitle>Class Notifications</CardTitle>
-                <CardDescription>Reminders for your booked classes</CardDescription>
+                <CardTitle>{t("pages.account.classNotifications")}</CardTitle>
+                <CardDescription>{t("pages.account.remindersForYourBookedClasses")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium">Email reminders</p>
-                    <p className="text-sm text-muted-foreground">
-                      Receive email reminders 24h and 1h before classes
-                    </p>
+                    <p className="font-medium">{t("pages.account.emailReminders")}</p>
+                    <p className="text-sm text-muted-foreground">{t("pages.account.receiveEmailReminders24hAnd1hBeforeClasses")}</p>
                   </div>
                   <Switch
                     checked={preferences.emailClassReminders}
@@ -613,10 +598,8 @@ const DemoAccount = () => {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium">SMS reminders</p>
-                    <p className="text-sm text-muted-foreground">
-                      Receive text message reminders before classes
-                    </p>
+                    <p className="font-medium">{t("pages.account.smsReminders")}</p>
+                    <p className="text-sm text-muted-foreground">{t("pages.account.receiveTextMessageRemindersBeforeClasses")}</p>
                   </div>
                   <Switch
                     checked={preferences.smsClassReminders}
@@ -631,16 +614,14 @@ const DemoAccount = () => {
             {/* Newsletter & Marketing */}
             <Card>
               <CardHeader>
-                <CardTitle>Newsletter & Updates</CardTitle>
-                <CardDescription>Stay in the loop with studios and events</CardDescription>
+                <CardTitle>{t("pages.account.newsletterUpdates")}</CardTitle>
+                <CardDescription>{t("pages.account.stayInTheLoopWithStudiosAndEvents")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium">Newsletter</p>
-                    <p className="text-sm text-muted-foreground">
-                      Weekly digest with new studios, featured classes, and wellness tips
-                    </p>
+                    <p className="font-medium">{t("pages.account.newsletter")}</p>
+                    <p className="text-sm text-muted-foreground">{t("pages.account.weeklyDigestWithNewStudiosFeaturedClassesAnd")}</p>
                   </div>
                   <Switch
                     checked={preferences.newsletterEmail}
@@ -654,10 +635,8 @@ const DemoAccount = () => {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium">Marketing emails</p>
-                    <p className="text-sm text-muted-foreground">
-                      Special offers, new workshops, and studio promotions
-                    </p>
+                    <p className="font-medium">{t("pages.account.marketingEmails")}</p>
+                    <p className="text-sm text-muted-foreground">{t("pages.account.specialOffersNewWorkshopsAndStudioPromotions")}</p>
                   </div>
                   <Switch
                     checked={preferences.marketingEmails}
@@ -672,12 +651,12 @@ const DemoAccount = () => {
             {/* Privacy */}
             <Card>
               <CardHeader>
-                <CardTitle>Privacy</CardTitle>
-                <CardDescription>Control your privacy settings</CardDescription>
+                <CardTitle>{t("pages.account.privacy")}</CardTitle>
+                <CardDescription>{t("pages.account.controlYourPrivacySettings")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label>Leaderboard visibility</Label>
+                  <Label>{t("pages.account.leaderboardVisibility")}</Label>
                   <Select
                     value={preferences.leaderboardVisibility}
                     onValueChange={(value) =>
@@ -691,17 +670,15 @@ const DemoAccount = () => {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="PUBLIC">Public - Anyone can see my stats</SelectItem>
-                      <SelectItem value="FRIENDS">Friends Only - Only friends can see</SelectItem>
+                      <SelectItem value="PUBLIC">{t("pages.account.publicAnyoneCanSeeMyStats")}</SelectItem>
+                      <SelectItem value="FRIENDS">{t("pages.account.friendsOnlyOnlyFriendsCanSee")}</SelectItem>
                       <SelectItem value="HIDDEN">Hidden - Don't show me on leaderboard</SelectItem>
                     </SelectContent>
                   </Select>
-                  <p className="text-xs text-muted-foreground">
-                    Controls who can see your stats on the studio leaderboard
-                  </p>
+                  <p className="text-xs text-muted-foreground">{t("pages.account.controlsWhoCanSeeYourStatsOnThe")}</p>
                 </div>
 
-                <Button onClick={handleSavePreferences}>Save Preferences</Button>
+                <Button onClick={handleSavePreferences}>{t("pages.account.savePreferences")}</Button>
               </CardContent>
             </Card>
           </TabsContent>
@@ -713,6 +690,7 @@ const DemoAccount = () => {
 
 /** Live: the person's real account. Demo: the sample account above. */
 const Account = () => {
+  const { t } = useTranslation("common");
   const { isDemoMode } = useAuth();
   return isDemoMode ? <DemoAccount /> : <LiveAccount />;
 };

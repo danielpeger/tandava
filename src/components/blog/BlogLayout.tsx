@@ -7,6 +7,7 @@
  */
 
 import { ReactNode, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { LEGAL_LINKS } from "@/content/legal";
@@ -33,6 +34,7 @@ const TandavaMark = ({ className }: { className?: string }) => (
 );
 
 export function BlogLayout({ children, activeCategory }: BlogLayoutProps) {
+  const { t } = useTranslation("common");
   const { pathname } = useLocation();
   // Only surface categories that actually have published posts.
   const categories = getCategoriesWithCounts();
@@ -49,7 +51,7 @@ export function BlogLayout({ children, activeCategory }: BlogLayoutProps) {
         href="#blog-main"
         className="sr-only absolute start-4 top-4 z-[70] rounded-md bg-card px-3 py-2 text-sm font-medium shadow-md focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
       >
-        Skip to main content
+        {t("blogLayout.skipToMain")}
       </a>
 
       {/* Header */}
@@ -61,12 +63,12 @@ export function BlogLayout({ children, activeCategory }: BlogLayoutProps) {
           >
             <TandavaMark className="h-8 w-8 text-primary" />
             <span className="text-xl font-display font-bold tracking-tight">
-              Tandava{" "}
-              <span className="font-normal text-muted-foreground">Blog</span>
+              {t("blogLayout.title")}{" "}
+              <span className="font-normal text-muted-foreground">{t("blogLayout.subtitle")}</span>
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Blog categories">
+          <nav className="hidden items-center gap-1 md:flex" aria-label={t("blogLayout.categoriesAria")}>
             {categories.map((cat) => (
               <Link
                 key={cat.slug}
@@ -88,13 +90,13 @@ export function BlogLayout({ children, activeCategory }: BlogLayoutProps) {
               to="/tools/studio-calculator"
               className="hidden rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:inline-flex"
             >
-              Profitability calculator
+              {t("blogLayout.profitCalc")}
             </Link>
             <Link
               to="/demo"
               className="hidden rounded-full border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:inline-flex"
             >
-              Try the demo
+              {t("blogLayout.tryDemo")}
             </Link>
           </div>
         </div>
@@ -110,21 +112,18 @@ export function BlogLayout({ children, activeCategory }: BlogLayoutProps) {
           <div className="max-w-sm">
             <div className="flex items-center gap-2">
               <TandavaMark className="h-6 w-6 text-primary" />
-              <span className="font-display text-lg font-bold">Tandava</span>
+              <span className="font-display text-lg font-bold">{t("blogLayout.title")}</span>
             </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Studio management for yoga, pilates, and movement
-              studios. Insights for studio owners, teachers, and operators.
-            </p>
+            <p className="mt-3 text-sm text-muted-foreground">{t("blogLayout.footerBlurb")}</p>
           </div>
 
-          <nav aria-label="Blog footer" className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm">
-            <span className="col-span-2 font-semibold text-foreground">Topics</span>
+          <nav aria-label={t("blogLayout.footerAria")} className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm">
+            <span className="col-span-2 font-semibold text-foreground">{t("blogLayout.topics")}</span>
             <Link
               to="/tools/studio-calculator"
               className="col-span-2 text-muted-foreground transition-colors hover:text-foreground"
             >
-              Studio profitability calculator
+              {t("blogLayout.studioProfitCalc")}
             </Link>
             {categories.map((cat) => (
               <Link
@@ -138,10 +137,10 @@ export function BlogLayout({ children, activeCategory }: BlogLayoutProps) {
           </nav>
         </div>
         <div className="container mt-8 flex flex-col items-center justify-between gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <span>&copy; {new Date().getFullYear()} Tandava. Studio software for yoga, pilates, and movement.</span>
+          <span>{t("blogLayout.copyright", { year: new Date().getFullYear() })}</span>
           <span className="flex flex-wrap justify-center gap-x-4 gap-y-2">
             <Link to="/for-studios" className="transition-colors hover:text-foreground">
-              For studios
+              {t("blogLayout.forStudios")}
             </Link>
             {LEGAL_LINKS.map((l) => (
               <Link key={l.to} to={l.to} className="transition-colors hover:text-foreground">{l.label}</Link>

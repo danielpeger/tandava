@@ -5,6 +5,7 @@
  * Serves as both confirmation and receipt for tax purposes.
  */
 
+import { useTranslation } from "react-i18next";
 import {
   EmailLayout,
   EmailHeading,
@@ -82,6 +83,7 @@ export function PurchaseReceiptEmail({
   browseClassesLink,
   manageSubscriptionLink,
 }: PurchaseReceiptEmailProps) {
+  const { t } = useTranslation("email");
   return (
     <EmailLayout
       studioName={studioName}

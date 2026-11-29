@@ -12,10 +12,13 @@ import { SEOHead } from "@/components/seo/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 type Result = { ok: boolean; studioName?: string | null; error?: string };
 
 export default function Unsubscribe() {
+
+  const { t } = useTranslation("common");
   const [params] = useSearchParams();
   const token = params.get("t") ?? "";
   const [studioName, setStudioName] = useState<string | null>(null);
@@ -43,11 +46,11 @@ export default function Unsubscribe() {
 
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead title="Unsubscribe" description="Stop marketing emails from a studio." noindex />
+      <SEOHead title={t("pages.unsubscribe.unsubscribe")} description="Stop marketing emails from a studio." noindex />
       <main className="mx-auto max-w-md px-4 py-12">
         <Card>
           <CardContent className="pt-6 space-y-3">
-            {state === "loading" && <Loader2 className="h-5 w-5 animate-spin" aria-label="Loading" />}
+            {state === "loading" && <Loader2 className="h-5 w-5 animate-spin" aria-label={t("pages.emailUpdatesConfirm.loading")} />}
             {state === "invalid" && (
               <>
                 <h1 className="text-xl font-semibold">This link doesn't work</h1>
@@ -59,7 +62,7 @@ export default function Unsubscribe() {
             )}
             {(state === "ready" || state === "saving" || state === "error") && (
               <>
-                <h1 className="text-xl font-semibold">Unsubscribe</h1>
+                <h1 className="text-xl font-semibold">{t("pages.unsubscribe.unsubscribe")}</h1>
                 <p className="text-sm text-muted-foreground">
                   Stop marketing emails from {from}? Booking confirmations and receipts still arrive.
                 </p>

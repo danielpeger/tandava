@@ -31,6 +31,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useMyBookings } from "@/hooks/useBooking";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { splitMyBookings, type MyBookingView } from "@/lib/myBookings";
+import { useTranslation } from "react-i18next";
 
 interface BookingItem {
   id: string;
@@ -268,6 +269,8 @@ function toItem(v: MyBookingView): BookingItem {
 }
 
 const MySchedule = () => {
+
+  const { t } = useTranslation("schedule");
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
   const [selectedBooking, setSelectedBooking] = useState<BookingItem | null>(null);
   const [canceledIds, setCanceledIds] = useState<Set<string>>(new Set());
@@ -302,12 +305,12 @@ const MySchedule = () => {
       const { error } = await backendData.cancelBooking(selectedBooking.id);
       setCancelling(false);
       if (error) {
-        toast({ title: "Not cancelled", description: error.message, variant: "destructive" });
+        toast({ title: t("pages.my.notCancelled"), description: error.message, variant: "destructive" });
         return;
       }
       await queryClient.invalidateQueries({ queryKey: ["my-bookings"] });
       toast({
-        title: "Booking cancelled",
+        title: t("pages.my.bookingCancelled"),
         description: `Your ${selectedBooking.title} booking is cancelled. The studio's cancellation policy applies.`,
       });
       setCancelDialogOpen(false);
@@ -316,7 +319,7 @@ const MySchedule = () => {
     }
     setCanceledIds((prev) => new Set(prev).add(selectedBooking.id));
     toast({
-      title: "Booking canceled",
+      title: t("pages.my.bookingCanceled"),
       description: `Your ${selectedBooking.title} booking has been canceled. No fee applied.`,
     });
     setCancelDialogOpen(false);
@@ -327,7 +330,7 @@ const MySchedule = () => {
     setRatedIds((prev) => new Set(prev).add(id));
     const booking = pastBookings.find((b) => b.id === id);
     toast({
-      title: "Thanks for your feedback!",
+      title: t("pages.my.thanksForYourFeedback"),
       description: `You rated ${booking?.title ?? "this class"}. Your teacher appreciates it.`,
     });
   };
@@ -335,14 +338,12 @@ const MySchedule = () => {
   return (
     <AppLayout>
       {/* A personal page: never indexed. */}
-      <SEOHead title="My schedule" noindex />
+      <SEOHead title={t("pages.my.mySchedule")} noindex />
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">My Schedule</h1>
-          <p className="text-muted-foreground mt-1">
-            Manage your upcoming classes, workshops, and appointments
-          </p>
+          <h1 className="text-3xl font-bold tracking-tight">{t("pages.my.mySchedule2")}</h1>
+          <p className="text-muted-foreground mt-1">{t("pages.my.manageYourUpcomingClassesWorkshopsAndAppointment")}</p>
         </div>
 
         {/* Tabs */}
@@ -351,9 +352,7 @@ const MySchedule = () => {
             <TabsTrigger value="upcoming" className="px-8">
               Upcoming ({activeUpcoming.length})
             </TabsTrigger>
-            <TabsTrigger value="past" className="px-8">
-              Past
-            </TabsTrigger>
+            <TabsTrigger value="past" className="px-8">{t("pages.my.past")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="upcoming" className="mt-6">
@@ -376,7 +375,7 @@ const MySchedule = () => {
             ) : (
               <div className="rounded-xl border bg-card p-12 text-center">
                 <Calendar className="h-12 w-12 mx-auto mb-4 text-muted-foreground/50" />
-                <h3 className="text-lg font-semibold mb-2">No upcoming bookings</h3>
+                <h3 className="text-lg font-semibold mb-2">{t("pages.my.noUpcomingBookings")}</h3>
                 <p className="text-muted-foreground mb-4">
                   You don't have any classes, workshops, or appointments scheduled.
                 </p>
@@ -407,10 +406,8 @@ const MySchedule = () => {
             ) : (
               <div className="rounded-xl border bg-card p-12 text-center">
                 <Calendar className="h-12 w-12 mx-auto mb-4 text-muted-foreground/50" />
-                <h3 className="text-lg font-semibold mb-2">No past bookings</h3>
-                <p className="text-muted-foreground">
-                  Your booking history will appear here.
-                </p>
+                <h3 className="text-lg font-semibold mb-2">{t("pages.my.noPastBookings")}</h3>
+                <p className="text-muted-foreground">{t("pages.my.yourBookingHistoryWillAppearHere")}</p>
               </div>
             )}
           </TabsContent>
@@ -421,7 +418,7 @@ const MySchedule = () => {
       <Dialog open={cancelDialogOpen} onOpenChange={setCancelDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Cancel Booking?</DialogTitle>
+            <DialogTitle>{t("pages.my.cancelBooking")}</DialogTitle>
             <DialogDescription>
               Are you sure you want to cancel your booking for{" "}
               <span className="font-medium text-foreground">
@@ -442,9 +439,7 @@ const MySchedule = () => {
             <Button variant="outline" onClick={() => setCancelDialogOpen(false)}>
               Keep Booking
             </Button>
-            <Button variant="destructive" onClick={handleConfirmCancel} disabled={cancelling}>
-              Cancel Booking
-            </Button>
+            <Button variant="destructive" onClick={handleConfirmCancel} disabled={cancelling}>{t("pages.my.cancelBooking2")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -61,6 +61,7 @@ import {
   User,
 } from "lucide-react";
 import type { PublicOccurrenceRow } from "@/types/database";
+import { useTranslation } from "react-i18next";
 
 // ---------------------------------------------------------------------------
 // Demo fixture
@@ -185,6 +186,8 @@ function writePending(value: PendingGuest | null) {
 }
 
 export default function ExpressBooking() {
+
+  const { t } = useTranslation("booking");
   const { slug, occurrenceId } = useParams<{ slug: string; occurrenceId: string }>();
   const [searchParams] = useSearchParams();
   const live = isBackendConfigured();
@@ -301,7 +304,7 @@ export default function ExpressBooking() {
       <Shell>
         <div className="flex items-center justify-center py-32 text-muted-foreground">
           <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-          <span className="sr-only">Loading class details</span>
+          <span className="sr-only">{t("pages.expressBooking.loadingClassDetails")}</span>
         </div>
       </Shell>
     );
@@ -320,7 +323,7 @@ export default function ExpressBooking() {
       <Shell>
         <Notice
           tone="error"
-          title="We couldn't load that class"
+          title={t("pages.expressBooking.weCouldnTLoadThatClass")}
           body="The link may be out of date, or this studio may not have instant booking turned on. You can still book with an account, or pick another time from the schedule."
           action={{ to: `/auth/register?next=${encodeURIComponent(bookingPath)}`, label: "Book with an account" }}
           secondaryAction={slug ? { to: `/s/${slug}`, label: "See the schedule" } : undefined}
@@ -342,7 +345,7 @@ export default function ExpressBooking() {
       <Shell>
         <Notice
           tone="success"
-          title="You're booked"
+          title={t("bookedTitle")}
           body={`Your payment went through and your spot in ${row.offering_name} is held. Stripe emails your receipt.`}
           action={slug ? { to: `/s/${slug}`, label: `Back to ${row.studio_name}` } : undefined}
         />
@@ -411,7 +414,7 @@ export default function ExpressBooking() {
         <Notice
           tone="info"
           icon={<Mail className="h-5 w-5" aria-hidden="true" />}
-          title="Sign in to finish booking"
+          title={t("pages.expressBooking.signInToFinishBooking")}
           body={
             result.message ??
             "Check your email for a sign-in link, or sign in directly to finish booking."
@@ -440,7 +443,7 @@ export default function ExpressBooking() {
         <ClassSummary row={row} spotsLeft={eligibility.spotsLeft} />
         <Notice
           tone="error"
-          title="This class can't be booked"
+          title={t("pages.expressBooking.thisClassCanTBeBooked")}
           body={rejectMessage(eligibility.reason!)}
           action={slug ? { to: `/s/${slug}`, label: "See other times" } : undefined}
         />
@@ -457,7 +460,7 @@ export default function ExpressBooking() {
         {paymentCancelled && (
           <Notice
             tone="info"
-            title="Payment cancelled"
+            title={t("pages.expressBooking.paymentCancelled")}
             body="Nothing was charged and your spot was not held."
             inline
           />
@@ -478,8 +481,8 @@ export default function ExpressBooking() {
     return <Shell>
       <ClassSummary row={row} spotsLeft={eligibility?.spotsLeft ?? 0} />
       <Card><CardContent className="pt-6 space-y-4">
-        <h2 className="text-lg font-semibold">Keep your booking in one place</h2>
-        <p className="text-sm text-muted-foreground">Sign in or create an account to book this class. We’ll keep your selection ready.</p>
+        <h2 className="text-lg font-semibold">{t("pages.expressBooking.keepYourBookingInOnePlace")}</h2>
+        <p className="text-sm text-muted-foreground">{t("pages.expressBooking.signInOrCreateAnAccountToBook")}</p>
         <Button asChild className="w-full"><Link to={signInHref}>Sign in to book</Link></Button>
       </CardContent></Card>
     </Shell>;
@@ -503,7 +506,7 @@ export default function ExpressBooking() {
       {paymentCancelled && (
         <Notice
           tone="info"
-          title="Payment cancelled"
+          title={t("pages.expressBooking.paymentCancelled")}
           body="Nothing was charged and your spot was not held. Fill in the form again when you're ready."
           inline
         />
@@ -619,7 +622,7 @@ export default function ExpressBooking() {
                   .
                 </p>
               ) : (
-                <p>This class is free. No payment needed.</p>
+                <p>{t("pages.expressBooking.thisClassIsFreeNoPaymentNeeded")}</p>
               )}
             </div>
 
@@ -658,9 +661,7 @@ export default function ExpressBooking() {
             </Button>
 
             {!live && (
-              <p className="text-xs text-muted-foreground text-center">
-                Demo mode: submitting simulates the confirmation. No booking is created.
-              </p>
+              <p className="text-xs text-muted-foreground text-center">{t("pages.expressBooking.demoModeSubmittingSimulatesTheConfirmationNoBook")}</p>
             )}
           </form>
         </CardContent>
@@ -695,6 +696,7 @@ function SaveAccountCard({
   next: string;
   onDone?: () => void;
 }) {
+  const { t } = useTranslation("booking");
   const { resetPassword } = useAuth();
   const captchaReady = useCaptchaReady();
   const autoSent = useRef(false);
@@ -735,7 +737,7 @@ function SaveAccountCard({
       <Notice
         tone="info"
         icon={<Mail className="h-5 w-5" aria-hidden="true" />}
-        title="Check your email"
+        title={t("pages.expressBooking.checkYourEmail")}
         body={`We sent a link to ${email.trim()}. Open it to set a password and your booking at ${studioName} stays with your account.`}
         footnote="The link works once and expires after a short time. Nothing changes if you ignore it."
         inline
@@ -747,7 +749,7 @@ function SaveAccountCard({
     <Card>
       <CardContent className="pt-6 space-y-3">
         <div>
-          <h2 className="font-semibold leading-tight">Save your details for next time</h2>
+          <h2 className="font-semibold leading-tight">{t("pages.expressBooking.saveYourDetailsForNextTime")}</h2>
           <p className="text-sm text-muted-foreground mt-1">
             Set a password on the email you booked with. Next time it's one tap, and you can buy
             a class pack or membership at {studioName}.
@@ -763,11 +765,11 @@ function SaveAccountCard({
         >
           <Input
             type="email"
-            aria-label="Email you booked with"
+            aria-label={t("pages.expressBooking.emailYouBookedWith")}
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
+            placeholder={t("pages.expressBooking.youExampleCom")}
           />
           <Button type="submit" disabled={state === "sending" || !captchaReady} className="shrink-0">
             {state === "sending" ? (
@@ -819,6 +821,8 @@ function toCalendarEvent(row: PublicOccurrenceRow, occurrenceId: string, signedI
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
+
+  const { t } = useTranslation("booking");
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto w-full max-w-lg px-4 py-10 space-y-5">{children}</div>
@@ -833,6 +837,8 @@ function ClassSummary({
   row: PublicOccurrenceRow;
   spotsLeft: number;
 }) {
+
+  const { t } = useTranslation("booking");
   return (
     <Card>
       <CardContent className="pt-6 space-y-3">
@@ -846,9 +852,7 @@ function ClassSummary({
               {spotsLeft} {spotsLeft === 1 ? "spot" : "spots"} left
             </Badge>
           ) : (
-            <Badge variant="outline" className="shrink-0">
-              Full
-            </Badge>
+            <Badge variant="outline" className="shrink-0">{t("full")}</Badge>
           )}
         </div>
 
@@ -901,6 +905,7 @@ function Field({
   autoComplete?: string;
   required?: boolean;
 }) {
+  const { t } = useTranslation("booking");
   const describedBy = [error ? `${id}-error` : null, hint ? `${id}-hint` : null]
     .filter(Boolean)
     .join(" ");
@@ -908,7 +913,7 @@ function Field({
     <div className="space-y-1.5">
       <Label htmlFor={id}>
         {label}
-        {!required && <span className="text-muted-foreground font-normal"> (optional)</span>}
+        {!required && <span className="text-muted-foreground font-normal">{t("pages.expressBooking.optional")}</span>}
       </Label>
       <Input
         id={id}
@@ -953,6 +958,8 @@ function Notice({
   icon?: React.ReactNode;
   inline?: boolean;
 }) {
+
+  const { t } = useTranslation("booking");
   const toneIcon =
     icon ??
     (tone === "success" ? (

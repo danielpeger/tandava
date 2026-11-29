@@ -16,6 +16,14 @@
     "whatToBringText": "कृपया चेक-इन के लिए 10-15 मिनट पहले पहुँचें। पानी और तौलिया साथ लाएँ और आरामदायक कपड़े पहनें। मैट उपलब्ध हैं, पर आप अपनी मैट भी ला सकते हैं।",
     "cancellationPolicy": "रद्दीकरण नीति:",
     "manageBooking": "अपनी बुकिंग प्रबंधित करें",
-    "needChanges": "कुछ बदलना है?"
+    "needChanges": "कुछ बदलना है?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

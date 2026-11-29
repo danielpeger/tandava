@@ -7,6 +7,7 @@
  * argue with a black box.
  */
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ChevronDown, RotateCcw } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -121,6 +122,7 @@ export function AdvancedDrawer({
   onPatchAssumptions,
   onResetKeys,
 }: Props) {
+  const { t } = useTranslation("common");
   const [open, setOpen] = useState(false);
   const reduced = usePrefersReducedMotion();
 
@@ -137,12 +139,12 @@ export function AdvancedDrawer({
         >
           <span>
             <span className="block text-sm font-medium text-foreground">
-              Every assumption, editable
+              {t("tools.studioCalc.advancedDrawer.title")}
             </span>
             <span className="block text-[11px] text-muted-foreground">
               {modified.size > 0
-                ? `${modified.size} changed from the preset`
-                : "Open only if you disagree with a default"}
+                ? t("tools.studioCalc.advancedDrawer.changedFromPreset", { count: modified.size })
+                : t("tools.studioCalc.advancedDrawer.openIfDisagree")}
             </span>
           </span>
           <ChevronDown

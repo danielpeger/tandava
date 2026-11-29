@@ -3,6 +3,7 @@
  * results. Templates rather than generation, so every claim ties to a number
  * that is visible elsewhere on the page.
  */
+import { useTranslation } from "react-i18next";
 import { FileText } from "lucide-react";
 import type { StudioInputs, StudioResults } from "@/lib/studioEcon";
 import { buildNarrative } from "@/lib/studioNarrative";

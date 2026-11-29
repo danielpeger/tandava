@@ -16,6 +16,14 @@
     "whatToBringText": "Harap tiba 10-15 menit lebih awal untuk check-in. Bawa air minum dan handuk, serta kenakan pakaian yang nyaman. Matras disediakan, tetapi Anda boleh membawa sendiri.",
     "cancellationPolicy": "Kebijakan Pembatalan:",
     "manageBooking": "Kelola pemesanan Anda",
-    "needChanges": "Perlu melakukan perubahan?"
+    "needChanges": "Perlu melakukan perubahan?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

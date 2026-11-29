@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 interface SubscriptionCardProps {
   type: "individual" | "studio" | "series" | "unlimited";
@@ -31,6 +32,7 @@ export function SubscriptionCard({
   isPopular,
   onSelect,
 }: SubscriptionCardProps) {
+  const { t } = useTranslation("common");
   return (
     <div
       className={cn(
@@ -41,7 +43,7 @@ export function SubscriptionCard({
       {/* Popular badge */}
       {isPopular && (
         <Badge className="absolute -top-3 left-1/2 -translate-x-1/2">
-          Most Popular
+          {t("onDemand.mostPopular")}
         </Badge>
       )}
 
@@ -73,7 +75,7 @@ export function SubscriptionCard({
         className="w-full"
         variant={type === "unlimited" ? "default" : "outline"}
       >
-        {type === "individual" ? "Purchase" : "Subscribe"}
+        {type === "individual" ? t("onDemand.purchase") : t("onDemand.subscribe")}
       </Button>
     </div>
   );

@@ -37,6 +37,7 @@ import {
   Filter,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
 // Build today's schedule from demo data
@@ -60,6 +61,8 @@ function timeToMinutes(time: string): number {
 const allStyles = OXATL_CLASS_TYPES.map((ct) => ct.name);
 
 const Index = () => {
+
+  const { t } = useTranslation("common");
   const { profile } = useAuth();
   const isLoggedIn = !!profile;
 
@@ -148,7 +151,7 @@ const Index = () => {
               {isLoggedIn && (
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent-sage/15 text-accent-sage text-sm font-medium">
                   <Flame className="h-4 w-4" />
-                  <span>8 class streak</span>
+                  <span>{t("pages.index.s8ClassStreak")}</span>
                   <span className="text-muted-foreground">·</span>
                   <Link to="/community" className="hover:underline">
                     #4 this month
@@ -206,10 +209,10 @@ const Index = () => {
             <Select value={selectedStyle} onValueChange={setSelectedStyle}>
               <SelectTrigger className="w-[140px] h-8 text-xs">
                 <Filter className="h-3 w-3 me-1" />
-                <SelectValue placeholder="Style" />
+                <SelectValue placeholder={t("pages.index.style")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Styles</SelectItem>
+                <SelectItem value="all">{t("pages.index.allStyles")}</SelectItem>
                 {allStyles.map((style) => (
                   <SelectItem key={style} value={style}>{style}</SelectItem>
                 ))}
@@ -292,7 +295,7 @@ const Index = () => {
 
         {/* ---- What We Offer ---- */}
         <section>
-          <h2 className="text-2xl font-semibold mb-4">Class Styles</h2>
+          <h2 className="text-2xl font-semibold mb-4">{t("pages.index.classStyles")}</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {OXATL_CLASS_TYPES.map((ct) => (
               <Link
@@ -322,7 +325,7 @@ const Index = () => {
         {/* ---- Our Teachers ---- */}
         <section>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-2xl font-semibold">Our Teachers</h2>
+            <h2 className="text-2xl font-semibold">{t("pages.index.ourTeachers")}</h2>
             <Link
               to="/instructors"
               className="text-sm text-primary hover:underline flex items-center gap-1"
@@ -368,24 +371,24 @@ const Index = () => {
 
         {/* ---- Pricing ---- */}
         <section>
-          <h2 className="text-2xl font-semibold mb-4">Pricing</h2>
+          <h2 className="text-2xl font-semibold mb-4">{t("pages.index.pricing")}</h2>
           <div className="grid sm:grid-cols-3 gap-3">
             <Card className="hover:border-primary/30 transition-colors">
               <CardContent className="p-5 text-center">
-                <p className="text-sm text-muted-foreground mb-1">Drop-in</p>
+                <p className="text-sm text-muted-foreground mb-1">{t("pages.index.dropIn")}</p>
                 <p className="text-3xl font-bold">$25</p>
-                <p className="text-xs text-muted-foreground mt-1">per class</p>
+                <p className="text-xs text-muted-foreground mt-1">{t("pages.index.perClass")}</p>
                 <Button variant="outline" className="mt-3 w-full" size="sm" asChild>
                   <Link to="/schedule">Book a Class</Link>
                 </Button>
               </CardContent>
             </Card>
             <Card className="border-primary/50 hover:border-primary transition-colors relative">
-              <Badge className="absolute -top-2.5 left-1/2 -translate-x-1/2">Most Popular</Badge>
+              <Badge className="absolute -top-2.5 left-1/2 -translate-x-1/2">{t("onDemand.mostPopular")}</Badge>
               <CardContent className="p-5 text-center">
-                <p className="text-sm text-muted-foreground mb-1">Unlimited Monthly</p>
+                <p className="text-sm text-muted-foreground mb-1">{t("pages.index.unlimitedMonthly")}</p>
                 <p className="text-3xl font-bold">$149</p>
-                <p className="text-xs text-muted-foreground mt-1">per month</p>
+                <p className="text-xs text-muted-foreground mt-1">{t("pages.index.perMonth")}</p>
                 <Button className="mt-3 w-full" size="sm" asChild>
                   <Link to={isLoggedIn ? "/account" : "/auth/register"}>
                     {isLoggedIn ? "Manage Membership" : "Start Membership"}
@@ -395,7 +398,7 @@ const Index = () => {
             </Card>
             <Card className="hover:border-primary/30 transition-colors">
               <CardContent className="p-5 text-center">
-                <p className="text-sm text-muted-foreground mb-1">10-Class Pack</p>
+                <p className="text-sm text-muted-foreground mb-1">{t("pages.index.s10ClassPack")}</p>
                 <p className="text-3xl font-bold">$200</p>
                 <p className="text-xs text-muted-foreground mt-1">$20 per class</p>
                 <Button variant="outline" className="mt-3 w-full" size="sm" asChild>
@@ -410,7 +413,7 @@ const Index = () => {
 
         {/* ---- Locations with Image Placeholders ---- */}
         <section>
-          <h2 className="text-2xl font-semibold mb-4">Our Locations</h2>
+          <h2 className="text-2xl font-semibold mb-4">{t("pages.index.ourLocations")}</h2>
           <div className="grid sm:grid-cols-3 gap-3">
             {OXATL_LOCATIONS.map((loc, idx) => {
               // Gradient placeholders to simulate image carousel
@@ -464,10 +467,8 @@ const Index = () => {
         {/* ---- CTA (only if not logged in) ---- */}
         {!isLoggedIn && (
           <section className="rounded-2xl bg-gradient-to-br from-primary/10 to-accent/5 p-8 md:p-10 text-center">
-            <h2 className="text-2xl md:text-3xl font-semibold mb-3">Ready to start your practice?</h2>
-            <p className="text-muted-foreground mb-5 max-w-lg mx-auto">
-              Join our community of practitioners. Your first class is on us.
-            </p>
+            <h2 className="text-2xl md:text-3xl font-semibold mb-3">{t("pages.index.readyToStartYourPractice")}</h2>
+            <p className="text-muted-foreground mb-5 max-w-lg mx-auto">{t("pages.index.joinOurCommunityOfPractitionersYourFirstClass")}</p>
             <div className="flex flex-wrap justify-center gap-3">
               <Button asChild size="lg">
                 <Link to="/schedule">

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,7 @@ export function PromoVisual({
   alt,
   className,
 }: PromoVisualProps) {
+  const { t } = useTranslation("common");
   const [key, setKey] = useState(0);
 
   const handleReplay = () => {
@@ -41,6 +43,7 @@ export function PromoVisual({
             variant="ghost"
             size="icon-sm"
             onClick={handleReplay}
+            aria-label={t("promoVisual.replay")}
             className="absolute bottom-2 end-2 bg-background/80 hover:bg-background text-foreground"
           >
             <RotateCcw className="h-3 w-3" />

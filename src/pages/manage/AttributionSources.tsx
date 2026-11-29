@@ -10,6 +10,7 @@ import { isBackendConfigured } from "@/lib/backend";
 import { useMyAdminStudio, useAttributionSources } from "@/hooks/useAttribution";
 import { sourceLine, summariseSources } from "@/lib/analytics/sources";
 import { formatPrice } from "@/lib/reference-data";
+import { useTranslation } from "react-i18next";
 import type { AttributionModel, AttributionSourceRow } from "@/types/attribution";
 
 /** Shown only when no backend is configured (demo / local preview). */
@@ -28,10 +29,14 @@ const RANGES = [
 ] as const;
 
 function Num({ value }: { value: number }) {
+
+  const { t } = useTranslation("manage");
   return <span className="tabular-nums">{value.toLocaleString()}</span>;
 }
 
 export default function AttributionSources() {
+
+  const { t } = useTranslation("manage");
   const live = isBackendConfigured();
   const [days, setDays] = useState<number>(30);
   const [model, setModel] = useState<AttributionModel>("first");
@@ -48,15 +53,12 @@ export default function AttributionSources() {
       <div className="space-y-6 max-w-5xl">
         <div>
           <Link to="/manage" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="h-4 w-4" /> Dashboard
-          </Link>
+            <ArrowLeft className="h-4 w-4" />{t("nav.dashboard")}</Link>
           <div className="mt-2 flex items-center gap-2">
-            <h1 className="text-2xl font-semibold">Where students come from</h1>
+            <h1 className="text-2xl font-semibold">{t("pages.analyticsHub.whereStudentsComeFrom")}</h1>
             <HelpTip id="attribution" />
           </div>
-          <p className="text-sm text-muted-foreground mt-1">
-            Visits, new people, bookings and money, by the link or site that brought them.
-          </p>
+          <p className="text-sm text-muted-foreground mt-1">{t("pages.attributionSources.visitsNewPeopleBookingsAndMoneyByThe")}</p>
           {!live && (
             <Badge variant="secondary" className="mt-2">Sample data</Badge>
           )}
@@ -67,7 +69,7 @@ export default function AttributionSources() {
             type="single"
             value={String(days)}
             onValueChange={(v) => v && setDays(Number(v))}
-            aria-label="Date range"
+            aria-label={t("pages.attributionSources.dateRange")}
           >
             {RANGES.map((r) => (
               <ToggleGroupItem key={r.days} value={String(r.days)} size="sm">
@@ -80,7 +82,7 @@ export default function AttributionSources() {
               type="single"
               value={model}
               onValueChange={(v) => v && setModel(v as AttributionModel)}
-              aria-label="Credit the"
+              aria-label={t("pages.attributionSources.creditThe")}
             >
               <ToggleGroupItem value="first" size="sm">First visit</ToggleGroupItem>
               <ToggleGroupItem value="last" size="sm">Last visit</ToggleGroupItem>
@@ -107,7 +109,7 @@ export default function AttributionSources() {
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-lg">By channel</CardTitle>
+            <CardTitle className="text-lg">{t("pages.attributionSources.byChannel")}</CardTitle>
             <CardDescription>
               Tap a channel to see each source and campaign.{" "}
               {model === "first"
@@ -116,15 +118,13 @@ export default function AttributionSources() {
             </CardDescription>
           </CardHeader>
           <CardContent className="px-0 sm:px-6">
-            {live && query.isLoading && <p className="px-6 text-sm text-muted-foreground">Loading…</p>}
+            {live && query.isLoading && <p className="px-6 text-sm text-muted-foreground">{t("pages.attributionSources.loading")}</p>}
             {live && query.isError && (
-              <p className="px-6 text-sm text-destructive">
-                Couldn't load the report. Only owners and admins can see it.
-              </p>
+              <p className="px-6 text-sm text-destructive">{t("pages.attributionSources.couldnTLoadTheReportOnlyOwnersAnd")}</p>
             )}
             {live && !query.isLoading && !query.isError && channels.length === 0 && (
               <div className="px-6 py-4 text-sm text-muted-foreground space-y-2">
-                <p>No tracked visits in this range yet.</p>
+                <p>{t("pages.attributionSources.noTrackedVisitsInThisRangeYet")}</p>
                 <p>
                   Visits to your booking page, your embedded schedule and instant-booking links are counted from now
                   on. Tag the links you share so they show up by name.
@@ -134,12 +134,12 @@ export default function AttributionSources() {
             {channels.length > 0 && (
               <div className="divide-y">
                 <div className="hidden sm:grid grid-cols-[1fr_repeat(5,6rem)] gap-2 px-2 pb-2 text-xs text-muted-foreground">
-                  <span>Channel</span>
-                  <span className="text-right">Visits</span>
-                  <span className="text-right">New people</span>
-                  <span className="text-right">Bookings</span>
-                  <span className="text-right">Booked per 100</span>
-                  <span className="text-right">Money in</span>
+                  <span>{t("pages.attributionSources.channel")}</span>
+                  <span className="text-right">{t("pages.attributionSources.visits")}</span>
+                  <span className="text-right">{t("pages.attributionSources.newPeople")}</span>
+                  <span className="text-right">{t("pages.attributionSources.bookings")}</span>
+                  <span className="text-right">{t("pages.attributionSources.bookedPer100")}</span>
+                  <span className="text-right">{t("pages.attributionSources.moneyIn")}</span>
                 </div>
                 {channels.map((c) => {
                   const expanded = open === c.channel;
@@ -157,16 +157,16 @@ export default function AttributionSources() {
                             {c.label}
                           </span>
                           <span className="sm:text-right text-muted-foreground sm:text-foreground">
-                            <span className="sm:hidden">Visits </span><Num value={c.sessions} />
+                            <span className="sm:hidden">{t("pages.attributionSources.visits")}</span><Num value={c.sessions} />
                           </span>
                           <span className="text-right">
-                            <span className="sm:hidden text-muted-foreground">New </span><Num value={c.newPeople} />
+                            <span className="sm:hidden text-muted-foreground">{t("pages.attributionSources.new")}</span><Num value={c.newPeople} />
                           </span>
                           <span className="sm:text-right">
-                            <span className="sm:hidden text-muted-foreground">Bookings </span><Num value={c.bookings} />
+                            <span className="sm:hidden text-muted-foreground">{t("pages.attributionSources.bookings")}</span><Num value={c.bookings} />
                           </span>
                           <span className="text-right">
-                            <span className="sm:hidden text-muted-foreground">Per 100 </span>
+                            <span className="sm:hidden text-muted-foreground">{t("pages.attributionSources.per100")}</span>
                             {c.bookingRate === null ? "–" : c.bookingRate}
                           </span>
                           <span className="col-span-2 sm:col-span-1 sm:text-right font-medium">{money(c.revenueCents)}</span>
@@ -200,7 +200,7 @@ export default function AttributionSources() {
                 <p className="text-sm font-medium flex items-center gap-1">
                   Want your posts to show up by name? <HelpTip id="attribution-tags" />
                 </p>
-                <p className="text-sm text-muted-foreground">Tag the links you share, especially your Instagram bio link.</p>
+                <p className="text-sm text-muted-foreground">{t("pages.attributionSources.tagTheLinksYouShareEspeciallyYourInstagram")}</p>
               </div>
             </div>
             <Link to="/manage/utm-builder" className="text-sm font-medium text-primary hover:underline shrink-0">

@@ -2,31 +2,34 @@ import { AdminLayout } from "@/components/layout/AdminLayout";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useTranslation } from "react-i18next";
 
 export default function AdminSettings() {
+  const { t } = useTranslation("manage");
+
   const envVars = [
-    { key: "VITE_SUPABASE_URL", label: "Supabase URL", category: "Database" },
-    { key: "VITE_SUPABASE_ANON_KEY", label: "Supabase Anon Key", category: "Database" },
-    { key: "VITE_STRIPE_PUBLISHABLE_KEY", label: "Stripe Publishable Key", category: "Payments" },
-    { key: "VITE_SENTRY_DSN", label: "Sentry DSN", category: "Monitoring" },
-    { key: "VITE_APP_URL", label: "App URL", category: "Application" },
-    { key: "VITE_APP_NAME", label: "App Name", category: "Application" },
-  ];
+    { key: "VITE_SUPABASE_URL", labelKey: "adminSettings.envVars.supabaseUrl", categoryKey: "adminSettings.envVars.database" },
+    { key: "VITE_SUPABASE_ANON_KEY", labelKey: "adminSettings.envVars.supabaseAnonKey", categoryKey: "adminSettings.envVars.database" },
+    { key: "VITE_STRIPE_PUBLISHABLE_KEY", labelKey: "adminSettings.envVars.stripePublishableKey", categoryKey: "adminSettings.envVars.payments" },
+    { key: "VITE_SENTRY_DSN", labelKey: "adminSettings.envVars.sentryDsn", categoryKey: "adminSettings.envVars.monitoring" },
+    { key: "VITE_APP_URL", labelKey: "adminSettings.envVars.appUrl", categoryKey: "adminSettings.envVars.application" },
+    { key: "VITE_APP_NAME", labelKey: "adminSettings.envVars.appName", categoryKey: "adminSettings.envVars.application" },
+  ] as const;
 
   return (
     <AdminLayout>
-      <SEOHead title="Platform Settings" noindex />
+      <SEOHead title={t("adminSettings.seoTitle")} noindex />
 
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
-          <p className="text-muted-foreground">Instance configuration and environment status.</p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("adminSettings.title")}</h1>
+          <p className="text-muted-foreground">{t("adminSettings.subtitle")}</p>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Environment Configuration</CardTitle>
-            <CardDescription>Status of required environment variables. Set these in your .env file.</CardDescription>
+            <CardTitle className="text-base">{t("adminSettings.envTitle")}</CardTitle>
+            <CardDescription>{t("adminSettings.envDesc")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
@@ -36,11 +39,11 @@ export default function AdminSettings() {
                 return (
                   <div key={v.key} className="flex items-center justify-between py-2 border-b border-border last:border-0">
                     <div>
-                      <p className="text-sm font-medium">{v.label}</p>
+                      <p className="text-sm font-medium">{t(v.labelKey)}</p>
                       <code className="text-xs text-muted-foreground">{v.key}</code>
                     </div>
                     <Badge variant={isSet ? "default" : "secondary"}>
-                      {isSet ? "Configured" : "Not Set"}
+                      {isSet ? t("adminSettings.configured") : t("adminSettings.notSet")}
                     </Badge>
                   </div>
                 );

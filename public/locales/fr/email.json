@@ -16,6 +16,14 @@
     "whatToBringText": "Merci d'arriver 10 à 15 minutes en avance pour l'accueil. Apporte de l'eau, une serviette et porte une tenue confortable. Les tapis sont fournis, mais tu peux apporter le tien.",
     "cancellationPolicy": "Conditions d'annulation :",
     "manageBooking": "Gérer ta réservation",
-    "needChanges": "Besoin de modifier quelque chose ?"
+    "needChanges": "Besoin de modifier quelque chose ?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

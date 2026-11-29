@@ -35,6 +35,12 @@ vi.mock('@/lib/native/platform', async () => ({
   ...await import('../../lib/native/platform'),
   isNativeApp: () => true,
 }));
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (key: string) => key,
+    i18n: { language: 'en' },
+  }),
+}));
 
 let NativeStatus: typeof import('./NativeStatus').NativeStatus;
 

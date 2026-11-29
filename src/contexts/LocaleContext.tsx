@@ -91,8 +91,8 @@ interface LocaleContextType {
 }
 
 const DEFAULT_STUDIO_SETTINGS: StudioLocaleSettings = {
-  defaultLocale: 'en',
-  supportedLocales: ['en'],
+  defaultLocale: 'hu',
+  supportedLocales: ['hu', 'en'],
   currency: 'USD',
   timezone: 'America/Chicago',
 };

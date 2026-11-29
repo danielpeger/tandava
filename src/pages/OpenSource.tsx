@@ -11,6 +11,7 @@ import { ArrowRight } from "lucide-react";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { MarketingShell } from "@/components/layout/MarketingShell";
 import { Band, CtaAnchor, Eyebrow } from "@/components/marketing/brand";
+import { useTranslation } from "react-i18next";
 import { RuledList, Section, TickList } from "@/components/marketing/primitives";
 
 const REPO = "https://github.com/TaylorONeal/tandava";
@@ -35,10 +36,12 @@ echo "VITE_DEMO_MODE=true" > .env.local
 npm run dev`;
 
 export default function OpenSource() {
+
+  const { t } = useTranslation("common");
   return (
     <MarketingShell maxWidth="max-w-6xl">
       <SEOHead
-        title="Open source yoga studio software you can self-host"
+        title={t("pages.openSource.openSourceYogaStudioSoftwareYouCanSelf")}
         description="Open source scheduling, memberships, booking and payments for yoga, pilates and movement studios. AGPL-3.0. Read the code, self-host it, or contribute."
         canonical="/open-source"
       />
@@ -63,11 +66,11 @@ export default function OpenSource() {
         </div>
       </section>
 
-      <Section id="built" eyebrow="Architecture" title="How it is built" className="pt-4">
+      <Section id="built" eyebrow="Architecture" title={t("pages.openSource.howItIsBuilt")} className="pt-4">
         <RuledList items={STACK} />
       </Section>
 
-      <Section id="local" eyebrow="Try it" title="Run it locally" lead="Demo mode needs no backend and loads sample data from a fictional studio." className="mt-16">
+      <Section id="local" eyebrow="Try it" title={t("pages.openSource.runItLocally")} lead="Demo mode needs no backend and loads sample data from a fictional studio." className="mt-16">
         <pre className="overflow-x-auto rounded-2xl bg-ink p-5 font-brand-mono text-sm leading-relaxed text-lime"><code>{QUICKSTART}</code></pre>
         <p className="mt-3 text-sm text-ink/70">
           Or <Link to="/demo" className="font-semibold underline underline-offset-4">try the same demo in your browser</Link>.
@@ -77,14 +80,14 @@ export default function OpenSource() {
       <Section
         id="selfhost"
         eyebrow="Self-hosting"
-        title="What you need"
+        title={t("pages.openSource.whatYouNeed")}
         lead="You own the operations: migrations, backups, upgrades and support. That is the trade for owning the data and the code."
         className="mt-16"
       >
         <TickList items={SELF_HOST_NEEDS} />
       </Section>
 
-      <Section id="license" eyebrow="AGPL-3.0" title="License and contributing" className="mt-16">
+      <Section id="license" eyebrow="AGPL-3.0" title={t("pages.openSource.licenseAndContributing")} className="mt-16">
         <p className="max-w-[62ch] leading-relaxed text-ink/75">
           You can use and modify Tandava freely. If you run a modified version as a service for others, you share your
           changes under the same license. Issues, docs fixes and pull requests are welcome.

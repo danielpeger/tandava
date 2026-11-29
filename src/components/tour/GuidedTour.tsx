@@ -9,7 +9,9 @@
  */
 
 import { useState, useEffect, useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useRoleTours } from "./useRoleTours";
 import { Button } from "@/components/ui/button";
 import {
   ChevronRight,
@@ -45,147 +47,7 @@ export interface TourConfig {
   steps: TourStep[];
 }
 
-// ============================================================================
-// ROLE-SPECIFIC TOUR CONFIGS
-// ============================================================================
-
-export const OWNER_TOUR: TourConfig = {
-  id: "tour-owner",
-  name: "Studio Owner Tour",
-  steps: [
-    {
-      route: "/manage",
-      title: "Owner Dashboard",
-      body: "This is your dashboard: today's schedule, key numbers, recent activity and alerts. Revenue, attendance trends and open action items are here too.",
-      hint: "Try clicking different date ranges on the charts or review the alerts panel.",
-    },
-    {
-      route: "/manage/schedule",
-      title: "Schedule Management",
-      body: "Create and manage your class schedule with recurring rules, one-off changes, and substitutions. Each class shows enrollment, capacity, and waitlist status in real time.",
-      hint: "Try adding a new class or editing an existing one.",
-    },
-    {
-      route: "/manage/students",
-      title: "Member Management",
-      body: "Every member's profile, visit history, membership status, and waivers in one place. Filter by status, search by name, and click any member for their full record.",
-      hint: "Try searching for a member or filtering by membership type.",
-    },
-    {
-      route: "/manage/financials",
-      title: "Financial Overview",
-      body: "Memberships, class packs, transactions, and revenue tracking. See MRR, churn, and payment health. Export reports for your accountant.",
-      hint: "Try the export button or switch between membership and class pack views.",
-    },
-    {
-      route: "/manage/analytics",
-      title: "Analytics & Reports",
-      body: "Attendance patterns, revenue trends, teacher performance, and retention metrics. Make data-driven decisions about your schedule and pricing.",
-      hint: "Explore the different analytics tabs and chart views.",
-    },
-    {
-      route: "/manage/settings",
-      title: "Studio Settings",
-      body: "Configure your studio: locations, policies, branding, payment processing, notification preferences, and feature toggles. Everything is customizable.",
-      hint: "Review the different settings sections to see what's configurable.",
-    },
-  ],
-};
-
-export const TEACHER_TOUR: TourConfig = {
-  id: "tour-teacher",
-  name: "Instructor Tour",
-  steps: [
-    {
-      route: "/teach",
-      title: "Instructor Dashboard",
-      body: "Your personal teaching hub. See upcoming classes, recent activity, and key stats. Quick access to your schedule, sub requests, and earnings.",
-      hint: "Check your upcoming classes and any pending sub requests.",
-    },
-    {
-      route: "/teach/schedule",
-      title: "Your Teaching Schedule",
-      body: "All your assigned classes across locations. See enrollment numbers, request substitutes when you need coverage, and manage your teaching calendar.",
-      hint: "Try requesting a sub for one of your upcoming classes.",
-    },
-    {
-      route: "/teach/earnings",
-      title: "Earnings & Pay",
-      body: "Track your pay across classes, workshops, and tips. See breakdowns by period, with per-class and hourly rate visibility.",
-      hint: "Switch between time periods to see earnings trends.",
-    },
-    {
-      route: "/teach/availability",
-      title: "Set Your Availability",
-      body: "Tell the studio when you're available to teach. Set weekly recurring availability and manage sub preferences so the right opportunities come your way.",
-      hint: "Toggle days on/off and set your preferred time ranges.",
-    },
-    {
-      route: "/teach/profile",
-      title: "Your Public Profile",
-      body: "Manage what students see about you: bio, specialties, certifications, and teaching style. A strong profile helps students find and connect with you.",
-      hint: "Update your bio and add specialties.",
-    },
-  ],
-};
-
-export const FRONTDESK_TOUR: TourConfig = {
-  id: "tour-frontdesk",
-  name: "Front Desk Tour",
-  steps: [
-    {
-      route: "/staff/checkin",
-      title: "Member Check-In",
-      body: "The daily check-in view. See today's classes, search for members, and process check-ins. Members can also self-check-in via kiosk mode or QR code.",
-      hint: "Try checking in a member from the roster.",
-    },
-    {
-      route: "/staff/waitlist",
-      title: "Waitlist Management",
-      body: "When classes hit capacity, members join the waitlist. Promote members when spots open, configure auto-promotion rules, and track response deadlines.",
-      hint: "Try promoting a waitlisted member and see the confirmation flow.",
-    },
-  ],
-};
-
-export const MEMBER_TOUR: TourConfig = {
-  id: "tour-member",
-  name: "Member Tour",
-  steps: [
-    {
-      route: "/home",
-      title: "Your Home",
-      body: "Welcome to your practice hub. Quick-book your favorite classes, see upcoming sessions, track your practice streak, and stay connected with the community.",
-      hint: "Try booking a class from the quick-book section.",
-    },
-    {
-      route: "/schedule",
-      title: "Browse Classes",
-      body: "Find classes by style, teacher, time, or location. Filter and search to find your perfect practice. Click any class to see details and book your spot.",
-      hint: "Try filtering by class style or searching for a teacher.",
-    },
-    {
-      route: "/my-schedule",
-      title: "Your Schedule",
-      body: "All your upcoming and past bookings in one place. Cancel or modify bookings, see your waitlist status, and review your class history.",
-      hint: "Check your upcoming bookings and past attendance.",
-    },
-    {
-      route: "/account",
-      title: "Your Account",
-      body: "Membership details, class pack balance, billing history, and notification preferences. Everything about your account in one place.",
-      hint: "Review your membership status and billing history.",
-    },
-  ],
-};
-
-// Map role → tour config
-export const ROLE_TOURS: Record<string, TourConfig> = {
-  owner: OWNER_TOUR,
-  teacher: TEACHER_TOUR,
-  front_desk: FRONTDESK_TOUR,
-  student: MEMBER_TOUR,
-};
+// Role tour copy lives in public/locales/*/common.json (`tour.configs.*`).
 
 // ============================================================================
 // TOUR COMPONENT
@@ -199,6 +61,7 @@ interface GuidedTourProps {
 }
 
 export function GuidedTour({ tour, currentStep, onStepChange, onDismiss }: GuidedTourProps) {
+  const { t } = useTranslation("common");
   const location = useLocation();
   const navigate = useNavigate();
   const step = tour.steps[currentStep];
@@ -229,7 +92,7 @@ export function GuidedTour({ tour, currentStep, onStepChange, onDismiss }: Guide
               {currentStep + 1} / {tour.steps.length}
             </span>
             <button
-              aria-label="Close guided tour"
+              aria-label={t("tour.chrome.closeAria")}
               onClick={onDismiss}
               className="text-muted-foreground hover:text-foreground transition-colors"
             >
@@ -248,7 +111,7 @@ export function GuidedTour({ tour, currentStep, onStepChange, onDismiss }: Guide
 
         {/* Content */}
         <div className="p-4 max-h-[50dvh] overflow-y-auto">
-          <p className="text-xs text-muted-foreground mb-2">Sample data · Payments and messages are simulated.</p>
+          <p className="text-xs text-muted-foreground mb-2">{t("tour.chrome.sampleDataNote")}</p>
           <h3 className="font-semibold mb-1.5">{step.title}</h3>
           <p className="text-sm text-muted-foreground leading-relaxed mb-3">{step.body}</p>
 
@@ -261,7 +124,9 @@ export function GuidedTour({ tour, currentStep, onStepChange, onDismiss }: Guide
 
           {!isOnCorrectPage && (
             <p className="text-xs text-amber-600 mb-3">
-              <button className="underline min-h-11" onClick={() => navigate(step.route)}>Open this page to explore this feature.</button>
+              <button className="underline min-h-11" onClick={() => navigate(step.route)}>
+                {t("tour.chrome.openPageCta")}
+              </button>
             </p>
           )}
         </div>
@@ -276,12 +141,12 @@ export function GuidedTour({ tour, currentStep, onStepChange, onDismiss }: Guide
             className="text-xs"
           >
             <ChevronLeft className="w-3.5 h-3.5 me-1" />
-            Previous
+            {t("tour.chrome.previous")}
           </Button>
 
           {isLast ? (
             <Button size="sm" onClick={onDismiss} className="text-xs">
-              Finish Tour
+              {t("tour.chrome.finishTour")}
             </Button>
           ) : (
             <Button
@@ -289,7 +154,7 @@ export function GuidedTour({ tour, currentStep, onStepChange, onDismiss }: Guide
               onClick={() => goToStep(currentStep + 1)}
               className="text-xs"
             >
-              Next
+              {t("tour.chrome.next")}
               <ChevronRight className="w-3.5 h-3.5 ms-1" />
             </Button>
           )}
@@ -310,6 +175,7 @@ interface TourLauncherProps {
 }
 
 export function TourLauncher({ tour, onStart, onSkip }: TourLauncherProps) {
+  const { t } = useTranslation("common");
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-background/80 backdrop-blur-sm">
       <div className="bg-card border border-border rounded-2xl shadow-xl w-[420px] max-w-[calc(100vw-2rem)] p-6">
@@ -319,14 +185,13 @@ export function TourLauncher({ tour, onStart, onSkip }: TourLauncherProps) {
           </div>
           <div>
             <h2 className="font-semibold">{tour.name}</h2>
-            <p className="text-xs text-muted-foreground">{tour.steps.length} stops</p>
+            <p className="text-xs text-muted-foreground">
+              {t("tour.chrome.stops", { count: tour.steps.length })}
+            </p>
           </div>
         </div>
 
-        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-          Take a quick guided tour to see what's available in this view.
-          We'll highlight key features and show you where everything is.
-        </p>
+        <p className="text-sm text-muted-foreground leading-relaxed mb-4">{t("tour.chrome.launcherIntro")}</p>
 
         <div className="space-y-1.5 mb-6">
           {tour.steps.map((step, i) => (
@@ -341,10 +206,10 @@ export function TourLauncher({ tour, onStart, onSkip }: TourLauncherProps) {
 
         <div className="flex items-center justify-between">
           <Button variant="ghost" size="sm" onClick={onSkip}>
-            Skip tour
+            {t("tour.chrome.skipTour")}
           </Button>
           <Button size="sm" onClick={onStart}>
-            Start tour
+            {t("tour.chrome.startTour")}
             <ChevronRight className="w-3.5 h-3.5 ms-1" />
           </Button>
         </div>
@@ -358,7 +223,8 @@ export function TourLauncher({ tour, onStart, onSkip }: TourLauncherProps) {
 // ============================================================================
 
 export function useTour(role: string | null) {
-  const tour = role ? ROLE_TOURS[role] : null;
+  const roleTours = useRoleTours();
+  const tour = role ? roleTours[role] ?? null : null;
   const [step, setStep] = useState<number | null>(null);
   const [showLauncher, setShowLauncher] = useState(false);
 

@@ -14,12 +14,14 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { useTranslation } from "react-i18next";
 import type { StudioResults } from "@/lib/studioEcon";
 import { money, count } from "@/lib/studioNarrative";
 import { CHART, CHART_HEIGHT_SM } from "./theme";
 import { usePrefersReducedMotion } from "./useAnimatedNumber";
 
 export function RoomEconomics({ results }: { results: StudioResults }) {
+  const { t } = useTranslation("common");
   const reduced = usePrefersReducedMotion();
   if (results.perRoom.length < 2) return null;
 
@@ -40,7 +42,7 @@ export function RoomEconomics({ results }: { results: StudioResults }) {
 
   return (
     <section className="rounded-xl border border-border bg-card p-4">
-      <h3 className="text-sm font-medium text-foreground">Room economics</h3>
+      <h3 className="text-sm font-medium text-foreground">{t("tools.studioCalc.roomEconomics.title")}</h3>
       <p className="mt-0.5 text-[11px] text-muted-foreground">
         Break-even headcount against the average the model has you running.
       </p>

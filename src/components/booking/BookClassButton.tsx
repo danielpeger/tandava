@@ -19,6 +19,7 @@ import { checkoutDropIn } from "@/lib/stripe";
 import { authHref } from "@/lib/authReturn";
 import { trackFunnel } from "@/lib/funnel";
 import { captureSettled, currentSessionId } from "@/lib/analytics/session";
+import { useTranslation } from "react-i18next";
 
 interface Props {
   occurrenceId: string;
@@ -27,6 +28,7 @@ interface Props {
 }
 
 export function BookClassButton({ occurrenceId, studioSlug, className }: Props) {
+  const { t } = useTranslation("booking");
   const { user } = useAuth();
   const { toast } = useToast();
   const book = useBookClassAuto();
@@ -45,7 +47,7 @@ export function BookClassButton({ occurrenceId, studioSlug, className }: Props) 
   if (!user) {
     return (
       <Button asChild variant="outline" size="sm" className={className}>
-        <Link to={authHref("/auth/register", `/s/${studioSlug}?class=${occurrenceId}`)}>Book</Link>
+        <Link to={authHref("/auth/register", `/s/${studioSlug}?class=${occurrenceId}`)}>{t("book")}</Link>
       </Button>
     );
   }
@@ -54,7 +56,7 @@ export function BookClassButton({ occurrenceId, studioSlug, className }: Props) 
     return (
       <Button variant="secondary" size="sm" className={className} disabled>
         <Check className="me-1 h-4 w-4" />
-        {done === "waitlisted" ? "On waitlist" : "Booked"}
+        {done === "waitlisted" ? t("onWaitlist") : t("bookedLabel")}
       </Button>
     );
   }
@@ -75,11 +77,13 @@ export function BookClassButton({ occurrenceId, studioSlug, className }: Props) 
         setDone(result.status);
         trackFunnel("booking_completed", { source: result.source_type, status: result.status });
         toast({
-          title: result.status === "waitlisted" ? "You're on the waitlist" : "You're booked",
+          title: result.status === "waitlisted" ? t("waitlistTitle") : t("bookedTitle"),
           description:
             result.status === "waitlisted"
-              ? "We'll confirm your spot if one opens up."
-              : `Covered by your ${result.source_type === "membership" ? "membership" : "class pack"}.`,
+              ? t("waitlistSpotOpens")
+              : result.source_type === "membership"
+                ? t("coveredByMembership")
+                : t("coveredByClassPack"),
         });
         return;
       }
@@ -91,14 +95,16 @@ export function BookClassButton({ occurrenceId, studioSlug, className }: Props) 
       if (!isCurrent()) return;
       setRedirecting(false);
       if (error) {
-        toast({ title: "Couldn't start checkout", description: error, variant: "destructive" });
+        toast({ title: t("checkoutStartFailed"), description: error, variant: "destructive" });
       }
     } catch (err) {
       if (!isCurrent()) return;
-      const message = err instanceof Error ? err.message : "Could not book this class. Check My Schedule before trying again.";
+      const fallback = t("couldNotBookRetry");
+      const message = err instanceof Error ? err.message : fallback;
+      const alreadyBooked = message.startsWith("Already booked");
       toast({
-        title: message.startsWith("Already booked") ? "You already have a booking" : "Couldn't book this class",
-        description: message.startsWith("Already booked") ? "Check My Schedule for your current booking status." : message,
+        title: alreadyBooked ? t("alreadyBookedTitle") : t("couldNotBook"),
+        description: alreadyBooked ? t("alreadyBookedDesc") : message,
         variant: message.startsWith("Already booked") ? "default" : "destructive",
       });
     } finally {
@@ -110,7 +116,7 @@ export function BookClassButton({ occurrenceId, studioSlug, className }: Props) 
   const busy = submitting || book.isPending || redirecting;
   return (
     <Button variant="outline" size="sm" className={className} onClick={onClick} disabled={busy}>
-      {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Book"}
+      {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : t("book")}
     </Button>
   );
 }

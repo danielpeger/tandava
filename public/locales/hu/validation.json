@@ -1,0 +1,17 @@
+{
+  "emailRequired": "Az e-mail megadása kötelező",
+  "emailInvalid": "Kérjük, érvényes e-mail címet adj meg",
+  "passwordMinLength": "A jelszónak legalább {{min}} karakter hosszúnak kell lennie",
+  "phoneInvalid": "Kérjük, érvényes telefonszámot adj meg",
+  "urlInvalid": "Kérjük, érvényes URL-t adj meg",
+  "handleMinLength": "A felhasználónévnek legalább {{min}} karakter hosszúnak kell lennie",
+  "handleMaxLength": "A felhasználónév legfeljebb {{max}} karakter lehet",
+  "handleFormat": "A felhasználónév csak betűket, számokat, aláhúzást és kötőjelet tartalmazhat",
+  "fieldRequired": "A(z) {{field}} megadása kötelező",
+  "fieldInvalidUrl": "Kérjük, érvényes {{field}} értéket adj meg",
+  "endTimeAfterStart": "A befejezés időpontja a kezdés után kell legyen",
+  "endDateAfterStart": "A befejezés dátuma a kezdés után kell legyen",
+  "mustBePositive": "A(z) {{field}} értékének 0-nál nagyobbnak kell lennie",
+  "mustBeValidAmount": "A(z) {{field}} érvényes összeg kell legyen",
+  "mustBePositiveNumber": "A(z) {{field}} pozitív szám kell legyen"
+}

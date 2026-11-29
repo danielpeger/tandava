@@ -23,6 +23,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 // Mock studio data
 const mockStudio = {
@@ -177,6 +178,8 @@ type KioskView = "scanner" | "manual_search" | "class_detail" | "success" | "err
 type ErrorType = "no_booking" | "already_checked_in" | "early_arrival" | null;
 
 const Kiosk = () => {
+
+  const { t } = useTranslation("booking");
   const { studioId } = useParams<{ studioId: string }>();
   const [currentTime, setCurrentTime] = useState(new Date());
   const [view, setView] = useState<KioskView>("scanner");
@@ -386,7 +389,7 @@ const Kiosk = () => {
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
             <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-background/80 backdrop-blur">
               <Camera className="w-4 h-4 text-muted-foreground" />
-              <span className="text-sm text-muted-foreground">Camera Active</span>
+              <span className="text-sm text-muted-foreground">{t("pages.kiosk.cameraActive")}</span>
             </div>
           </div>
         </div>
@@ -394,10 +397,8 @@ const Kiosk = () => {
 
       {/* Instructions */}
       <div className="text-center mb-8">
-        <h2 className="text-2xl font-semibold mb-2">Scan your QR code to check in</h2>
-        <p className="text-muted-foreground">
-          Hold your phone up to the camera with your booking QR code visible
-        </p>
+        <h2 className="text-2xl font-semibold mb-2">{t("pages.kiosk.scanYourQrCodeToCheckIn")}</h2>
+        <p className="text-muted-foreground">{t("pages.kiosk.holdYourPhoneUpToTheCameraWith")}</p>
       </div>
 
       {/* Demo button */}
@@ -414,7 +415,7 @@ const Kiosk = () => {
       {/* Manual check-in option */}
       <div className="flex items-center gap-4 text-muted-foreground">
         <div className="h-px w-20 bg-border" />
-        <span className="text-sm">or</span>
+        <span className="text-sm">{t("pages.kiosk.or")}</span>
         <div className="h-px w-20 bg-border" />
       </div>
 
@@ -436,14 +437,14 @@ const Kiosk = () => {
         <Button variant="ghost" size="icon" onClick={resetToScanner}>
           <X className="w-6 h-6" />
         </Button>
-        <h2 className="text-2xl font-semibold">Find Your Booking</h2>
+        <h2 className="text-2xl font-semibold">{t("pages.kiosk.findYourBooking")}</h2>
       </div>
 
       {/* Search input */}
       <div className="relative mb-6">
         <Search className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
         <Input
-          placeholder="Search by name or phone number..."
+          placeholder={t("pages.kiosk.searchByNameOrPhoneNumber")}
           value={searchQuery}
           onChange={(e) => handleSearch(e.target.value)}
           className="ps-12 h-14 text-lg"
@@ -494,14 +495,14 @@ const Kiosk = () => {
           ) : searchQuery.length >= 2 ? (
             <div className="text-center py-12 text-muted-foreground">
               <Search className="w-12 h-12 mx-auto mb-4 opacity-50" />
-              <p className="text-lg">No members found</p>
-              <p className="text-sm">Try a different name or phone number</p>
+              <p className="text-lg">{t("pages.kiosk.noMembersFound")}</p>
+              <p className="text-sm">{t("pages.kiosk.tryADifferentNameOrPhoneNumber")}</p>
             </div>
           ) : (
             <div className="text-center py-12 text-muted-foreground">
               <Keyboard className="w-12 h-12 mx-auto mb-4 opacity-50" />
-              <p className="text-lg">Start typing to search</p>
-              <p className="text-sm">Enter your name or phone number</p>
+              <p className="text-lg">{t("pages.kiosk.startTypingToSearch")}</p>
+              <p className="text-sm">{t("pages.kiosk.enterYourNameOrPhoneNumber")}</p>
             </div>
           )}
         </div>
@@ -532,24 +533,24 @@ const Kiosk = () => {
           <Card className="hover:scale-100">
             <CardContent className="p-4 text-center">
               <p className="text-3xl font-bold text-primary">{selectedClass.spotsBooked}</p>
-              <p className="text-sm text-muted-foreground">Booked</p>
+              <p className="text-sm text-muted-foreground">{t("bookedLabel")}</p>
             </CardContent>
           </Card>
           <Card className="hover:scale-100">
             <CardContent className="p-4 text-center">
               <p className="text-3xl font-bold text-success">{selectedClass.checkedIn}</p>
-              <p className="text-sm text-muted-foreground">Checked In</p>
+              <p className="text-sm text-muted-foreground">{t("pages.kiosk.checkedIn")}</p>
             </CardContent>
           </Card>
           <Card className="hover:scale-100">
             <CardContent className="p-4 text-center">
               <p className="text-3xl font-bold">{selectedClass.spotsTotal - selectedClass.spotsBooked}</p>
-              <p className="text-sm text-muted-foreground">Available</p>
+              <p className="text-sm text-muted-foreground">{t("pages.kiosk.available")}</p>
             </CardContent>
           </Card>
         </div>
 
-        <h3 className="font-semibold mb-4">Attendees</h3>
+        <h3 className="font-semibold mb-4">{t("pages.kiosk.attendees")}</h3>
         <ScrollArea className="flex-1">
           <div className="space-y-2">
             {attendees.map((member) => {
@@ -578,9 +579,7 @@ const Kiosk = () => {
                   </div>
                   {isCheckedIn ? (
                     <Badge className="bg-success text-success-foreground">
-                      <Check className="w-3 h-3 me-1" />
-                      Checked In
-                    </Badge>
+                      <Check className="w-3 h-3 me-1" />{t("pages.kiosk.checkedIn")}</Badge>
                   ) : (
                     <Badge variant="outline">Pending</Badge>
                   )}
@@ -590,7 +589,7 @@ const Kiosk = () => {
             {attendees.length === 0 && (
               <div className="text-center py-8 text-muted-foreground">
                 <Users className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                <p>No attendees yet</p>
+                <p>{t("pages.kiosk.noAttendeesYet")}</p>
               </div>
             )}
           </div>
@@ -646,14 +645,12 @@ const Kiosk = () => {
 
       {/* Message */}
       <div className="text-center">
-        <p className="text-2xl font-medium gradient-text">Enjoy your practice!</p>
+        <p className="text-2xl font-medium gradient-text">{t("pages.kiosk.enjoyYourPractice")}</p>
       </div>
 
       {/* Auto-return indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
-        <p className="text-sm text-muted-foreground animate-pulse">
-          Returning to check-in in a few seconds...
-        </p>
+        <p className="text-sm text-muted-foreground animate-pulse">{t("pages.kiosk.returningToCheckInInAFewSeconds")}</p>
       </div>
     </div>
   );
@@ -818,7 +815,7 @@ const Kiosk = () => {
           </div>
           <div>
             <h1 className="text-xl font-semibold">{mockStudio.name}</h1>
-            <p className="text-sm text-muted-foreground">Self Check-In</p>
+            <p className="text-sm text-muted-foreground">{t("pages.kiosk.selfCheckIn")}</p>
           </div>
         </div>
 
@@ -846,9 +843,7 @@ const Kiosk = () => {
 
       {/* Footer */}
       <footer className="h-12 border-t border-border flex items-center justify-center bg-card/30">
-        <p className="text-sm text-muted-foreground">
-          Need help? Ask our front desk team
-        </p>
+        <p className="text-sm text-muted-foreground">{t("pages.kiosk.needHelpAskOurFrontDeskTeam")}</p>
       </footer>
     </div>
   );

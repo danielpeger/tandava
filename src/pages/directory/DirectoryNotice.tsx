@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { updateMailto } from "@/lib/directory";
 
 function NoticeBody({ email, compact }: { email: string; compact: boolean }) {
+
+  const { t } = useTranslation("common");
   return (
     <>
       <p>
@@ -49,6 +52,7 @@ export function DirectoryNotice({
   compact?: boolean;
   collapseOnScroll?: boolean;
 }) {
+  const { t } = useTranslation("common");
   const ref = useRef<HTMLElement>(null);
   const past = useScrolledPast(ref);
   const [open, setOpen] = useState(false);
@@ -62,7 +66,7 @@ export function DirectoryNotice({
     <>
       <aside
         ref={ref}
-        aria-label="About this directory"
+        aria-label={t("pages.directory.directoryNotice.aboutThisDirectory")}
         className="border-l-4 border-ink/30 bg-white px-5 py-4 text-sm leading-relaxed text-ink/75"
       >
         <NoticeBody email={email} compact={compact} />

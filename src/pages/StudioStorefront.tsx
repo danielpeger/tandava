@@ -28,6 +28,7 @@ import { authHref } from "@/lib/authReturn";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useTranslation } from "react-i18next";
 import { Calendar, Clock, Flame, MapPin, ArrowRight, Loader2 } from "lucide-react";
 
 const CYCLE_LABEL: Record<string, string> = {
@@ -38,6 +39,8 @@ const CYCLE_LABEL: Record<string, string> = {
 };
 
 export default function StudioStorefront({ slug: slugProp }: { slug?: string } = {}) {
+
+  const { t } = useTranslation("common");
   const params = useParams<{ slug: string }>();
   const [searchParams] = useSearchParams();
   // Slug comes from the route (/s/:slug) or, on a studio subdomain, the host.
@@ -60,7 +63,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
     return (
       <Shell>
         <Empty
-          title="Studio pages are live-only"
+          title={t("pages.studioStorefront.studioPagesAreLiveOnly")}
           body="Public studio storefronts load from a connected backend and aren't available in the demo."
         />
       </Shell>
@@ -82,7 +85,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
     return (
       <Shell>
         <Empty
-          title="Studio not available"
+          title={t("pages.studioStorefront.studioNotAvailable")}
           body="This studio doesn't exist or hasn't made its page public yet."
         />
       </Shell>
@@ -131,7 +134,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
 
       {/* Offerings */}
       {offerings.length > 0 && (
-        <Section title="Classes">
+        <Section title={t("pages.demo.classes")}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {offerings.map((o) => (
               <Card key={o.id} className="h-full">
@@ -165,7 +168,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
 
       {/* Upcoming schedule */}
       {upcoming.length > 0 && (
-        <Section title="Upcoming classes">
+        <Section title={t("pages.studioStorefront.upcomingClasses")}>
           <div className="grid gap-2">
             {upcoming.map((c) => {
               return (
@@ -207,7 +210,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
 
       {/* Pricing */}
       {(memberships.length > 0 || packs.length > 0) && (
-        <Section title="Membership & pricing">
+        <Section title={t("pages.studioStorefront.membershipPricing")}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {memberships.map((m) => (
               <Card key={m.id} className="h-full">
@@ -222,7 +225,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
                   <p className="mt-1 text-xs text-muted-foreground">
                     {m.classes_per_cycle == null ? "Unlimited classes" : `${m.classes_per_cycle} classes / cycle`}
                   </p>
-                  {m.purchase_scope === "in_person" && <p className="mt-2 text-xs text-muted-foreground">In-person classes only. Online classes and recordings are not included.</p>}
+                  {m.purchase_scope === "in_person" && <p className="mt-2 text-xs text-muted-foreground">{t("pages.studioStorefront.inPersonClassesOnlyOnlineClassesAndRecordings")}</p>}
                   <PurchaseButton
                     kind="membership"
                     purchaseScope={m.purchase_scope}
@@ -243,7 +246,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
                   <p className="mt-1 text-xs text-muted-foreground">
                     {p.class_count} classes · valid {p.validity_days} days
                   </p>
-                  {p.purchase_scope === "in_person" && <p className="mt-2 text-xs text-muted-foreground">In-person classes only. Online classes and recordings are not included.</p>}
+                  {p.purchase_scope === "in_person" && <p className="mt-2 text-xs text-muted-foreground">{t("pages.studioStorefront.inPersonClassesOnlyOnlineClassesAndRecordings")}</p>}
                   <PurchaseButton
                     kind="class_pack"
                     purchaseScope={p.purchase_scope}
@@ -262,7 +265,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
       )}
 
       {offerings.length === 0 && upcoming.length === 0 && memberships.length === 0 && packs.length === 0 && (
-        <Empty title="Coming soon" body={`${studio.name} is still setting up its classes and schedule.`} />
+        <Empty title={t("pages.studioStorefront.comingSoon")} body={`${studio.name} is still setting up its classes and schedule.`} />
       )}
     </Shell>
   );
@@ -281,6 +284,8 @@ function Shell({
   registerHref?: string;
   loginHref?: string;
 }) {
+
+  const { t } = useTranslation("common");
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border">
@@ -305,7 +310,7 @@ function Shell({
       <main className="max-w-5xl mx-auto px-6 py-8">{children}</main>
       <footer className="border-t border-border mt-16">
         <div className="max-w-5xl mx-auto px-6 py-6 text-xs text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> Powered by Tandava</span>
+          <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" />{t("embed.poweredBy")}</span>
           {LEGAL_LINKS.map((l) => (
             <Link key={l.to} to={l.to} className="hover:text-foreground">{l.label}</Link>
           ))}
@@ -316,6 +321,8 @@ function Shell({
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
+
+  const { t } = useTranslation("common");
   return (
     <section className="mb-10">
       <h2 className="text-xl font-semibold mb-4">{title}</h2>
@@ -325,6 +332,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 function Empty({ title, body }: { title: string; body: string }) {
+
+  const { t } = useTranslation("common");
   return (
     <div className="text-center py-24">
       <MapPin className="h-10 w-10 text-muted-foreground/40 mx-auto" />

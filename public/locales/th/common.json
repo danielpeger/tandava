@@ -77,7 +77,13 @@
     "class_other": "{{count}} คลาส",
     "studio_other": "{{count}} สตูดิโอ",
     "spot_other": "{{count}} ที่",
-    "remaining": "เหลือ {{count}}"
+    "remaining": "เหลือ {{count}}",
+    "hour_one": "{{count}} hour",
+    "day_one": "{{count}} day",
+    "week_one": "{{count}} week",
+    "class_one": "{{count}} class",
+    "studio_one": "{{count}} studio",
+    "spot_one": "{{count}} spot"
   },
   "language": {
     "label": "ภาษา",
@@ -104,7 +110,232 @@
     "title": "เดโมสตูดิโอโอเพนซอร์ส Tandava",
     "switchRole": "สลับ:",
     "studioOwner": "เจ้าของสตูดิโอ",
-    "demoMode": "(โหมดเดโม)"
+    "demoMode": "(โหมดเดโม)",
+    "pages": {
+      "root": {
+        "title": "Demo Landing",
+        "description": "Choose a role to explore the platform from different perspectives.",
+        "techNote": "This is the demo entry point. In production, this would be the studio's public website."
+      },
+      "home": {
+        "title": "Studio Home",
+        "description": "The main landing page: today's classes, offerings, teachers, pricing, and locations.",
+        "techNote": "Uses Oxatl Yoga demo data. Built from OXATL_SCHEDULE, OXATL_CLASS_TYPES, OXATL_TEACHERS, and OXATL_LOCATIONS."
+      },
+      "schedule": {
+        "title": "Class Schedule",
+        "description": "Browse, filter, and book classes. Shows classes, workshops, retreats, and private sessions.",
+        "techNote": "Schedule data from schedule_rules (recurring) and class_occurrences (individual). BookingModal handles payment flow."
+      },
+      "my-schedule": {
+        "title": "My Schedule",
+        "description": "View upcoming and past bookings. Cancel bookings, rate past classes.",
+        "techNote": "Bookings table with status: BOOKED, CHECKED_IN, CANCELED, NO_SHOW, WAITLISTED."
+      },
+      "community": {
+        "title": "Community & Stats",
+        "description": "Practice stats, streaks, leaderboards, friend connections. Gamification layer for retention.",
+        "techNote": "Powered by engagement_profiles table. Streaks, milestones, and friend activity computed server-side."
+      },
+      "account": {
+        "title": "Account Settings",
+        "description": "Profile info, memberships, payment methods, billing history, notification preferences.",
+        "techNote": "Profile stored in profiles table. Memberships link through member_memberships with entitlement tracking."
+      },
+      "on-demand": {
+        "title": "On-Demand Library",
+        "description": "Browse recorded classes by style, duration, and difficulty. Stream or download for offline.",
+        "techNote": "Video content stored in Supabase Storage with streaming via signed URLs. Progress tracking per user."
+      },
+      "studios": {
+        "title": "Studios",
+        "description": "Browse studio locations with details, photos, and class schedules per location.",
+        "techNote": "Studios and locations tables with RLS. Each location has rooms with capacity constraints."
+      },
+      "instructors": {
+        "title": "Instructors",
+        "description": "Meet the teaching team: bios, specialties, certifications, and schedules.",
+        "techNote": "Teacher profiles with specialties array. Schedule pulls from class_occurrences by teacher_id."
+      },
+      "manage": {
+        "title": "Management Dashboard",
+        "description": "The owner dashboard: today's schedule, KPIs, alerts, and recent activity at a glance.",
+        "techNote": "KPIs from analytics_daily. Alerts computed from bookings, memberships, and class_occurrences."
+      },
+      "manage_schedule": {
+        "title": "Schedule Management",
+        "description": "Manage the weekly class schedule. Find subs, cancel classes, notify students.",
+        "techNote": "Uses schedule_rules for recurring patterns, class_occurrences for instances. Overrides don't change the rule."
+      },
+      "manage_students": {
+        "title": "Student Management",
+        "description": "Search all students: profiles, memberships, visit history, engagement status, waivers.",
+        "techNote": "Student list filtered by studio_id via RLS. Engagement profiles provide churn risk levels."
+      },
+      "manage_teachers": {
+        "title": "Teacher Management",
+        "description": "Manage instructor profiles, pay rates, availability, certifications, and performance.",
+        "techNote": "Teacher profiles with pay_rate, specialties, certification tracking. Linked to schedule via teacher_id."
+      },
+      "manage_offerings": {
+        "title": "Class Offerings",
+        "description": "Define class types: names, descriptions, durations, levels, capacity, and colors.",
+        "techNote": "Offerings table defines templates. class_occurrences reference offering_id for each scheduled class."
+      },
+      "manage_events": {
+        "title": "Events & Workshops",
+        "description": "Create workshops, trainings, retreats, and series with tiered pricing and registration.",
+        "techNote": "Events are separate from regular classes, with their own sessions, pricing tiers, and registration flow."
+      },
+      "manage_financials": {
+        "title": "Financials",
+        "description": "Membership types, class packs, transaction history. The financial backbone of the studio.",
+        "techNote": "Transactions table tracks all payments. Stripe Connect handles payment processing."
+      },
+      "manage_analytics": {
+        "title": "Analytics Hub",
+        "description": "Studio health score, benchmark comparisons, and routes to detailed analytics dashboards.",
+        "techNote": "Aggregates from analytics_daily, engagement_profiles, mrr_snapshots, and clv_cohorts."
+      },
+      "manage_settings": {
+        "title": "Studio Settings",
+        "description": "Configure studio info, locations, rooms, policies, branding, and integrations.",
+        "techNote": "Settings stored on studios table. Theme customization uses CSS custom properties."
+      },
+      "manage_import": {
+        "title": "Data Import",
+        "description": "Move from another platform with a CSV file. Columns are mapped for you and the data is checked for problems.",
+        "techNote": "Import connectors recognize MindBody, Momence, Walla layouts. Dry-run mode validates first."
+      },
+      "manage_onboarding": {
+        "title": "Studio Onboarding",
+        "description": "Guided setup: Fresh Start, Import & Setup, or Quick Launch paths.",
+        "techNote": "Progress in studio_onboarding table. All steps skippable and revisitable."
+      },
+      "manage_products": {
+        "title": "Products",
+        "description": "Retail products: mats, props, merchandise. Track inventory and sales.",
+        "techNote": "Products table with variants, pricing, and inventory levels per location."
+      },
+      "manage_inventory": {
+        "title": "Inventory",
+        "description": "Track product stock levels across locations. Low-stock alerts and reorder points.",
+        "techNote": "Inventory tracked per location. Purchase orders link to vendors for restocking."
+      },
+      "manage_reports": {
+        "title": "Reports",
+        "description": "Reports on attendance, revenue, teacher performance and retention.",
+        "techNote": "Reports query analytics_daily and transaction tables with date range filtering."
+      },
+      "manage_promo-codes": {
+        "title": "Promo Codes",
+        "description": "Create and manage promotional codes for discounts on memberships and class packs.",
+        "techNote": "Promo codes with usage limits, expiry dates, and percentage or fixed amount discounts."
+      },
+      "manage_campaigns": {
+        "title": "Campaigns",
+        "description": "Email and SMS marketing campaigns to reach students with announcements and promotions.",
+        "techNote": "Campaign builder with audience segmentation, scheduling, and delivery tracking."
+      },
+      "manage_tasks": {
+        "title": "Tasks",
+        "description": "Studio tasks: assign and track operational to-dos for your team.",
+        "techNote": "Simple task system with assignment, due dates, and completion tracking."
+      },
+      "manage_sms-inbox": {
+        "title": "SMS Inbox",
+        "description": "Two-way SMS messaging with students. Send reminders, respond to questions.",
+        "techNote": "SMS via Twilio integration. Messages stored with conversation threading."
+      },
+      "manage_landing-pages": {
+        "title": "Landing Pages",
+        "description": "Create custom landing pages for promotions, events, and seasonal campaigns.",
+        "techNote": "Simple page builder with configurable sections, images, and CTAs."
+      },
+      "manage_utm-builder": {
+        "title": "UTM Builder",
+        "description": "Generate UTM-tagged links for tracking marketing campaign effectiveness.",
+        "techNote": "Generates UTM parameters for Google Analytics tracking. Stores link history."
+      },
+      "manage_notification-settings": {
+        "title": "Notification Settings",
+        "description": "Configure which notifications to receive and how: email, SMS, or in-app.",
+        "techNote": "Notification preferences per user. Provider-agnostic: Resend, SendGrid, SMTP, or console."
+      },
+      "teach": {
+        "title": "Teacher Dashboard",
+        "description": "Your teaching overview: today's classes with check-in, upcoming schedule, tips, and sub requests.",
+        "techNote": "Filtered by teacher's profile_id. Shows only their classes and earnings."
+      },
+      "teach_schedule": {
+        "title": "Teaching Schedule",
+        "description": "Your full class schedule: upcoming and past classes with enrollment numbers.",
+        "techNote": "class_occurrences filtered by teacher_id. Shows booked/capacity for each class."
+      },
+      "teach_subs": {
+        "title": "Sub Management",
+        "description": "Request subs for your classes or pick up open sub opportunities from other teachers.",
+        "techNote": "Sub requests table with status tracking. Available subs matched by specialty."
+      },
+      "teach_earnings": {
+        "title": "Earnings",
+        "description": "Track your pay: base rate, tips, sub classes. Pay period summaries and history.",
+        "techNote": "Earnings calculated from class_occurrences with teacher pay rates plus tip allocations."
+      },
+      "teach_availability": {
+        "title": "Availability",
+        "description": "Set your weekly availability and time-off requests for scheduling.",
+        "techNote": "Availability stored as recurring patterns. Time-off requests go to studio owner for approval."
+      },
+      "teach_profile": {
+        "title": "Teacher Profile",
+        "description": "Edit your public teacher profile: bio, specialties, certifications, and photo.",
+        "techNote": "Teacher profile data visible on the public Instructors page."
+      },
+      "staff_checkin": {
+        "title": "Front Desk Check-in",
+        "description": "Check in members for today's classes. Search by name, view class rosters, and track attendance.",
+        "techNote": "Front desk staff see a simplified layout focused on daily operations."
+      },
+      "staff_waitlist": {
+        "title": "Waitlist Management",
+        "description": "View and manage class waitlists. Promote members when spots open up.",
+        "techNote": "Waitlist auto-promotion can be enabled in Feature Settings."
+      },
+      "admin": {
+        "title": "Platform Admin",
+        "description": "Platform-wide administration: manage studios, users, billing, and system settings.",
+        "techNote": "Platform admin bypasses studio RLS to access all data. Separated from studio management."
+      }
+    },
+    "fallback": {
+      "title": "Page",
+      "description": "Explore this section of the platform.",
+      "techNote": "Check the source code for implementation details."
+    },
+    "panel": {
+      "openTitle": "Open demo panel",
+      "labelVertical": "DEMO",
+      "brandTitle": "Tandava Demo",
+      "interactiveBadge": "Interactive Preview",
+      "viewingAs": "Viewing as",
+      "active": "Active",
+      "whatYoureSeeing": "What you're seeing",
+      "studentAccessNote": "Students see the public-facing experience",
+      "roleAccessNote": "{{role}}s can access this page",
+      "showTech": "Show technical details",
+      "hideTech": "Hide technical details",
+      "roleCanAccess": "{{role}} can access",
+      "yourStudio": "Your own studio",
+      "yourStudioBody": "This is sample data. Set up your studio and we host it: add classes and prices, connect Stripe, publish your booking page.",
+      "setUpStudio": "Set up your studio",
+      "selfHostPrompt": "Want to self-host?",
+      "openSource": "Open source",
+      "restartTour": "Restart {{role}} Tour",
+      "viewGithub": "View on GitHub",
+      "documentation": "Documentation",
+      "footer": "AGPL-3.0 Licensed. Your studio, your data, your freedom."
+    }
   },
   "contact": {
     "yourName": "ชื่อของคุณ",
@@ -122,5 +353,1101 @@
     "fillRequired": "กรุณากรอกหัวข้อและข้อความ",
     "failedToSend": "ส่งไม่สำเร็จ",
     "somethingWentWrong": "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง"
+  },
+  "errors": {
+    "signOutFailed": "Could not sign out",
+    "tryAgain": "Please try again.",
+    "appCrashTitle": "Something went wrong",
+    "appCrashDesc": "Tandava encountered an error during startup.",
+    "reload": "Reload"
+  },
+  "teachNav": {
+    "dashboard": "Dashboard",
+    "mySchedule": "My Schedule",
+    "availability": "Availability",
+    "subs": "Subs",
+    "earnings": "Earnings",
+    "profile": "Profile",
+    "instructor": "Instructor"
+  },
+  "staffNav": {
+    "title": "Front Desk",
+    "checkIn": "Check-in",
+    "waitlist": "Waitlist"
+  },
+  "adminNav": {
+    "backToApp": "Back to App",
+    "title": "Platform Admin",
+    "subtitle": "Manage your Tandava instance",
+    "dashboard": "Dashboard",
+    "studios": "Studios",
+    "users": "Users",
+    "billing": "Billing",
+    "analytics": "Analytics",
+    "feedback": "Feedback",
+    "announcements": "Announcements",
+    "settings": "Settings"
+  },
+  "skipToContent": "Skip to content",
+  "embed": {
+    "registerEvent": "Register for this event",
+    "viewDetailsRegister": "View details & register",
+    "poweredBy": "Powered by Tandava"
+  },
+  "accountDeletion": {
+    "title": "Delete account",
+    "intro": "Request deletion of your Tandava account and personal data. Financial and legally required records may need to be retained. Submitting a request does not immediately cancel subscriptions or upcoming bookings. You can request deletion now; billing, bookings and any studio ownership will be resolved during review.",
+    "statusPending": "Request received",
+    "statusProcessing": "Deletion in progress",
+    "statusCompleted": "Deletion completed",
+    "reference": "Reference: {{id}}",
+    "submitted": "Submitted {{date}}.",
+    "expectedBy": "Expected by {{date}}. We will explain any records that must be legally retained. A request is not confirmation that your account has been deleted.",
+    "confirmHint": "Sign in again before confirming. Studio owners can submit a request before ownership transfer or studio closure is resolved.",
+    "unavailable": "Deletion requests are unavailable. Please try again later.",
+    "typeDelete": "Type DELETE to request account deletion",
+    "submitting": "Submitting…",
+    "requestDeletion": "Request account deletion",
+    "verifyError": "Request could not be verified. Refresh before retrying."
+  },
+  "appNames": {
+    "studio": "Tandava Studio",
+    "member": "Tandava"
+  },
+  "onDemand": {
+    "completed": "Completed",
+    "mostPopular": "Most Popular",
+    "purchase": "Purchase",
+    "subscribe": "Subscribe",
+    "access": {
+      "free": "Free",
+      "members_only": "Members",
+      "class_pack": "Class Pack",
+      "purchase": "Purchase",
+      "rental": "Rental",
+      "subscription": "Subscription"
+    }
+  },
+  "newsletter": {
+    "defaultHeading": "Stay in the loop",
+    "defaultDescription": "Class updates, workshops, and community news. No spam.",
+    "subscribedConfirm": "You're subscribed! Check your email to confirm.",
+    "subscribedShort": "Subscribed! Check your email.",
+    "emailPlaceholder": "your@email.com",
+    "emailPlaceholderShort": "Email for updates",
+    "subscribe": "Subscribe"
+  },
+  "blog": {
+    "minRead": "{{count}} min read",
+    "breadcrumb": "Blog"
+  },
+  "timeZone": {
+    "searchPlaceholder": "Search by city or region…",
+    "searchAria": "Search time zones",
+    "empty": "No matching time zone. Try a nearby city."
+  },
+  "native": {
+    "shareStudio": "Share studio",
+    "offlineBanner": "You're offline. Reconnect before booking or recording attendance."
+  },
+  "checkoutLegal": {
+    "prefix": "By paying you agree to the",
+    "terms": "Terms",
+    "renewal": "Memberships renew until you cancel.",
+    "refundsPrefix": "Refunds follow the studio's policy (",
+    "refundPolicy": "refund policy",
+    "suffix": ")."
+  },
+  "helpTip": {
+    "about": "About: {{question}}",
+    "whatDoesMean": "What does {{label}} mean?",
+    "planned": "Planned, not live yet."
+  },
+  "marketing": {
+    "waitlist": "Waitlist",
+    "spotsLeft": "{{count}} left",
+    "classPassLabel": "Class pass"
+  },
+  "faq": {
+    "defaultOwnerTitle": "Questions studio owners ask",
+    "plannedBadge": "planned"
+  },
+  "tools": {
+    "skipToMain": "Skip to main content",
+    "brandTools": "Tools",
+    "blog": "Blog",
+    "tryDemo": "Try the demo",
+    "footerTagline": "Studio software for yoga, pilates, and movement.",
+    "forStudios": "For studios",
+    "github": "GitHub",
+    "studioCalc": {
+      "glossary": {
+        "ebitda": "Earnings before interest, tax, depreciation and amortization. Roughly: what the studio produces in a month before your loan payment, before the build-out you are still paying off, and before tax. It is not take-home pay.",
+        "breakEvenMembers": "The member count at which the studio stops losing money, holding your price, schedule and visit frequency steady. Below it you are covering the shortfall from somewhere else.",
+        "marginOfSafety": "How far attendance can fall before the studio stops paying for itself. Under 10 percent you are running the business from the bank balance rather than from the plan.",
+        "rentPct": "Rent divided by total revenue. Under 12 percent is healthy, 12 to 15 percent is worth watching, above 15 percent the lease is setting the agenda. Every $4 per square foot on the lease is about 10 members of break-even.",
+        "rentPerSf": "All-in rent per square foot per year: base rent plus an allowance for triple-net pass-throughs such as taxes, insurance and common area. Advertised asking rents are lower and are not what you pay. Set by the market tier, editable here.",
+        "utilities": "Power, gas and water for a 2,700 square foot unheated studio. The model scales this by your actual size and raises it for heated rooms, so the number in the cost breakdown will differ from what you type here.",
+        "heated": "Marks this room as a hot room. Heating drives utilities up by roughly a third and increases towel and laundry volume, both of which the model recalculates. It changes cost only, never revenue.",
+        "utilization": "Visits divided by total seats on the schedule. A 60-mat room running 10 students is paying rent on 50 empty mats every class. Low utilization usually means the room was sized for the January peak rather than for a Tuesday afternoon.",
+        "contributionPerVisit": "What one more student on a mat is actually worth after the costs that scale with them, mainly card processing and revenue-linked marketing. This is the number that divides into fixed cost to give break-even.",
+        "revenuePerVisit": "Average revenue across every visit, blending members, packs, drop-ins and any aggregator traffic. Aggregator visits pull it down.",
+        "breakEvenHeads": "Average students per class needed across the whole schedule to cover cost. Individual classes will sit either side of it; this is the schedule-wide average.",
+        "seasonalReserve": "Cash to hold against the months that run negative, sized at 2.5 times the total depth of those months. An annually profitable studio can still fail because it could not pay an August rent bill.",
+        "visitFreq": "How many times an average member actually comes in per month. The single most sensitive input on this page after rent, and the one most owners overestimate.",
+        "memberCount": "People on a recurring membership. Pack holders and drop-ins are modelled separately, off the visit mix.",
+        "aggregator": "Third-party class marketplaces. They net you less per visit than your own channels but fill seats that would otherwise be empty. The question is whether they fill your off-peak or displace full-price students at peak."
+      },
+      "infoTipAria": "What does {{label}} mean?",
+      "narrativeTitle": "What the model says",
+      "presetHeading": "Start from a studio",
+      "editorsPick": "Editor's pick",
+      "editorsPickAria": "Editor's pick. {{reason}}",
+      "edited": "edited",
+      "costGroups": {
+        "occupancy": "Occupancy",
+        "labor": "Labor",
+        "opex": "Operating",
+        "variable": "Variable"
+      },
+      "mobileStats": {
+        "ebitda": "EBITDA / mo",
+        "breakEven": "Break-even",
+        "rent": "Rent",
+        "unreachable": "unreachable",
+        "jumpAria": "Jump to results. EBITDA {{ebitda}} a month, break-even {{breakEven}} members against {{members}} now, rent {{rentPct}} of revenue."
+      },
+      "classPass": {
+        "title": "Aggregator dilution",
+        "subtitle": "Revenue per visit at {{share}} of visits through the marketplace.",
+        "srOnly": "Revenue per visit is {{without}} without aggregator visits and {{with}} with them, a difference of {{delta}} per visit.",
+        "ownChannels": "Your own channels only",
+        "blended": "Blended with aggregator",
+        "perVisit": "{{delta}} per visit",
+        "materialNote": "Above roughly 15% of visits, the studio is effectively repricing itself. The question worth answering is whether these visits fill off-peak seats or displace full-price students at peak.",
+        "lowShareNote": "At this share the dilution is manageable, and off-peak seats that would otherwise be empty are worth more filled than empty."
+      },
+      "costDonut": {
+        "title": "Where the money goes",
+        "subtitle": "{{cost}} of cost a month",
+        "srOnly": "Monthly cost breakdown: {{summary}}. Fixed and step-fixed costs are {{share}} of the total.",
+        "fixedShareCaption": "the share of cost that does not care how many students show up"
+      },
+      "tierSelect": {
+        "market": "Market",
+        "tiersAria": "About the rent figures in these market tiers",
+        "tiersTooltip": "Rent is quoted all-in: base rent plus an allowance for triple-net pass-throughs. Asking rents you see advertised are lower and are not what you pay. These are modelled estimates, not comps for a specific space.",
+        "tierLabel": "Tier {{tier}}",
+        "rentPerSf": "${{rent}}/sf/yr all-in"
+      },
+      "softwareSelect": {
+        "label": "Studio software",
+        "estimateAria": "How these software costs were estimated",
+        "monthlyCostAria": "Monthly software cost in dollars",
+        "fiveYear": "Software over 5 years: {{chosen}}.",
+        "selfHostedLess": "Self-hosted at {{baseline}} would be {{difference}} less.",
+        "lowestTier": "That is already the lowest tier on this list."
+      },
+      "seasonality": {
+        "title": "Twelve months of cash",
+        "noNegative": "No cash-negative months in this scenario.",
+        "negativeSummary": "{{monthCount}} cash-negative {{monthsLabel}}, deepest in {{month}} at {{amount}}.",
+        "month": "month",
+        "months": "months",
+        "srMonthly": "Monthly net cash: {{summary}}."
+      },
+      "breakEvenMountain": {
+        "title": "Net cash by member count"
+      },
+      "roomEconomics": {
+        "title": "Room economics"
+      },
+      "advancedDrawer": {
+        "title": "Every assumption, editable",
+        "changedFromPreset": "{{count}} changed from the preset",
+        "openIfDisagree": "Open only if you disagree with a default"
+      }
+    }
+  },
+  "calendar": {
+    "title": "Add to calendar",
+    "apple": "Apple Calendar",
+    "google": "Google Calendar",
+    "outlook": "Outlook",
+    "otherIcs": "Other (.ics)"
+  },
+  "pageShared": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "tryAgain": "Try again",
+    "close": "Close",
+    "back": "Back",
+    "search": "Search"
+  },
+  "pages": {
+    "account": {
+      "eGSheHerHeHimTheyThem": "e.g., she/her, he/him, they/them",
+      "yourusername": "yourusername",
+      "contactName": "Contact name",
+      "contactPhone": "Contact phone",
+      "anyInjuriesConditionsOrPreferencesYouDLike": "Any injuries, conditions, or preferences you'd like teachers to know about",
+      "optional": "Optional",
+      "eGAerialYttRestorativeTraumaInformedModules": "e.g., Aerial YTT, Restorative, Trauma-informed modules, Prenatal certification...",
+      "eGOxatlYoga": "e.g., Oxatl Yoga",
+      "cityCountryEGSeattleWaUsa": "City, Country (e.g., Seattle, WA, USA)",
+      "selectYear": "Select year",
+      "profileUpdated": "Profile updated",
+      "yourProfileInformationHasBeenSaved": "Your profile information has been saved.",
+      "preferencesUpdated": "Preferences updated",
+      "yourNotificationPreferencesHaveBeenSaved": "Your notification preferences have been saved.",
+      "uploadPhoto": "Upload photo",
+      "photoUploadRequiresBackendStorageConnection": "Photo upload requires backend storage connection.",
+      "manageMembership": "Manage membership",
+      "membershipManagementRequiresStripeIntegration": "Membership management requires Stripe integration.",
+      "browsePacks": "Browse packs",
+      "redirectingToAvailableClassPacksAndPasses": "Redirecting to available class packs and passes.",
+      "addPaymentMethod": "Add payment method",
+      "paymentMethodsRequireStripeIntegration": "Payment methods require Stripe integration.",
+      "manageYourProfileMembershipsAndPreferences": "Manage your profile, memberships, and preferences",
+      "personalInformation": "Personal Information",
+      "updateYourPersonalDetailsAndContactInformation": "Update your personal details and contact information",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "phone": "Phone",
+      "pronouns": "Pronouns",
+      "dateOfBirth": "Date of birth",
+      "connectWithYourYogaCommunityOnInstagram": "Connect with your yoga community on Instagram",
+      "emergencyContact": "Emergency Contact",
+      "notesForTeachers": "Notes for teachers",
+      "saveChanges": "Save Changes",
+      "practiceTrainings": "Practice & Trainings",
+      "addYourTrainingAndCertifications": "Add your training and certifications",
+      "workshopsAttended": "Workshops attended",
+      "trainingsCompleted": "Trainings completed",
+      "otherTrainingsOrCertifications": "Other trainings or certifications",
+      "iHaveCompletedAYogaTeacherTrainingYtt": "I have completed a Yoga Teacher Training (YTT)",
+      "shareYourYogaAllianceCertificationLevelsAndTrain": "Share your Yoga Alliance certification levels and training details",
+      "yogaAllianceLevels": "Yoga Alliance Levels",
+      "primaryYttSchoolProgram": "Primary YTT School / Program",
+      "trainingLocation": "Training Location",
+      "yearCompleted": "Year Completed",
+      "year": "year",
+      "saveTrainings": "Save Trainings",
+      "currentMembership": "Current Membership",
+      "yourActiveMembershipAndBenefits": "Your active membership and benefits",
+      "classPacksPasses": "Class Packs & Passes",
+      "yourActivePacksAndPasses": "Your active packs and passes",
+      "paymentMethods": "Payment Methods",
+      "manageYourPaymentMethods": "Manage your payment methods",
+      "expires1227": "Expires 12/27",
+      "billingHistory": "Billing History",
+      "viewYourPastInvoicesAndPayments": "View your past invoices and payments",
+      "classNotifications": "Class Notifications",
+      "remindersForYourBookedClasses": "Reminders for your booked classes",
+      "emailReminders": "Email reminders",
+      "receiveEmailReminders24hAnd1hBeforeClasses": "Receive email reminders 24h and 1h before classes",
+      "smsReminders": "SMS reminders",
+      "receiveTextMessageRemindersBeforeClasses": "Receive text message reminders before classes",
+      "newsletterUpdates": "Newsletter & Updates",
+      "stayInTheLoopWithStudiosAndEvents": "Stay in the loop with studios and events",
+      "newsletter": "Newsletter",
+      "weeklyDigestWithNewStudiosFeaturedClassesAnd": "Weekly digest with new studios, featured classes, and wellness tips",
+      "marketingEmails": "Marketing emails",
+      "specialOffersNewWorkshopsAndStudioPromotions": "Special offers, new workshops, and studio promotions",
+      "privacy": "Privacy",
+      "controlYourPrivacySettings": "Control your privacy settings",
+      "leaderboardVisibility": "Leaderboard visibility",
+      "publicAnyoneCanSeeMyStats": "Public - Anyone can see my stats",
+      "friendsOnlyOnlyFriendsCanSee": "Friends Only - Only friends can see",
+      "hiddenDonTShowMeOnLeaderboard": "Hidden - Don't show me on leaderboard",
+      "controlsWhoCanSeeYourStatsOnThe": "Controls who can see your stats on the studio leaderboard",
+      "savePreferences": "Save Preferences",
+      "liveAccount": {
+        "checkYourDetails": "Check your details",
+        "notSaved": "Not saved",
+        "profileSaved": "Profile saved",
+        "billingPageUnavailable": "Billing page unavailable",
+        "yourProfileMembershipsAndClassPacks": "Your profile, memberships and class packs",
+        "teachersAndFrontDesk": "Teachers and front desk:",
+        "studioOwners": "Studio owners:",
+        "studiosYouBookWithSeeTheseDetails": "Studios you book with see these details.",
+        "membershipsAndClassPacks": "Memberships and class packs",
+        "acrossEveryStudioYouBookWith": "Across every studio you book with.",
+        "loading": "Loading…",
+        "theseCouldNotBeLoadedRefreshToTry": "These could not be loaded. Refresh to try again.",
+        "noMembershipsOrClassPacksYet": "No memberships or class packs yet."
+      },
+      "notificationPreferences": {
+        "whenYouBookOrCancelAClass": "When you book or cancel a class",
+        "remindersBeforeYourScheduledClasses": "Reminders before your scheduled classes",
+        "whenASpotOpensUpInAFull": "When a spot opens up in a full class",
+        "whenAClassYouReBookedForIs": "When a class you're booked for is cancelled",
+        "whenASubstituteTeacherIsAssigned": "When a substitute teacher is assigned",
+        "remindersBeforeYourMembershipExpires": "Reminders before your membership expires",
+        "whenYourClassPackIsRunningLow": "When your class pack is running low",
+        "announcementsForSpecialWorkshopsAndEvents": "Announcements for special workshops and events",
+        "preferencesSaved": "Preferences saved",
+        "yourNotificationPreferencesHaveBeenUpdated": "Your notification preferences have been updated.",
+        "notificationPreferences": "Notification Preferences",
+        "chooseHowAndWhenYouWantToBe": "Choose how and when you want to be notified",
+        "notificationChannels": "Notification Channels",
+        "enableOrDisableNotificationChannelsYouCanFine": "Enable or disable notification channels. You can fine-tune each notification type below.",
+        "receiveNotificationsViaEmail": "Receive notifications via email",
+        "sms": "SMS",
+        "receiveTextMessageNotifications": "Receive text message notifications",
+        "pushNotifications": "Push Notifications",
+        "browserAndMobilePushAlerts": "Browser and mobile push alerts",
+        "notificationsRelatedToYourClassBookingsAndSchedu": "Notifications related to your class bookings and schedule",
+        "accountNotifications": "Account Notifications",
+        "updatesAboutYourMembershipAndAccountStatus": "Updates about your membership and account status",
+        "promotionsEvents": "Promotions & Events",
+        "stayUpdatedOnNewWorkshopsEventsAndSpecial": "Stay updated on new workshops, events, and special offers",
+        "chooseWhenYouWantToReceiveClassReminders": "Choose when you want to receive class reminders",
+        "remindMeBeforeClass": "Remind me before class",
+        "s30MinutesBefore": "30 minutes before",
+        "s1HourBefore": "1 hour before",
+        "s2HoursBefore": "2 hours before",
+        "s3HoursBefore": "3 hours before",
+        "s4HoursBefore": "4 hours before",
+        "pauseNotificationsDuringSpecificHours": "Pause notifications during specific hours",
+        "startTime": "Start time",
+        "endTime": "End time",
+        "pushAndSmsNotificationsWillBeHeldDuring": "Push and SMS notifications will be held during quiet hours. Urgent notifications (like class cancellations) will still be delivered.",
+        "controlMarketingAndPromotionalCommunications": "Control marketing and promotional communications",
+        "weeklyDigestWithStudioNewsAndWellnessTips": "Weekly digest with studio news and wellness tips",
+        "promotionalOffers": "Promotional offers",
+        "specialDiscountsAndPromotionalCampaigns": "Special discounts and promotional campaigns"
+      }
+    },
+    "blog": {
+      "blogStudioGrowthGuidesProductUpdates": "Blog | Studio Growth, Guides & Product Updates",
+      "theTandavaBlog": "The Tandava Blog",
+      "description": "description",
+      "featuredPost": "Featured post",
+      "browseByTopic": "Browse by topic",
+      "latestArticles": "Latest articles",
+      "runYourStudioOnTandava": "Run your studio on Tandava",
+      "blogCategory": {
+        "breadcrumb": "Breadcrumb"
+      },
+      "blogPost": {
+        "postNotFound": "Post not found",
+        "thisArticleMayHaveMovedOrIsnT": "This article may have moved or isn't published yet.",
+        "tags": "Tags:",
+        "keepReading": "Keep reading"
+      }
+    },
+    "community": {
+      "searchByNameOrEmail": "Search by name or email...",
+      "yourFriendsArePracticing": "Your friends are practicing",
+      "yearInReview": "Year in Review",
+      "yourPracticeWrappedIsBeingGenerated": "Your practice wrapped is being generated...",
+      "inviteSent": "Invite sent",
+      "friendRequestSentTheyLlAppearHereOnce": "Friend request sent! They'll appear here once they accept.",
+      "trackYourProgressConnectWithFriendsAndSee": "Track your progress, connect with friends, and see how you rank",
+      "stats": "Stats",
+      "friends": "Friends",
+      "leaderboard": "Leaderboard",
+      "thisWeek": "This Week",
+      "thisMonth": "This Month",
+      "thisYear": "This Year",
+      "allTime": "All Time",
+      "i1": "i + 1",
+      "style": "style",
+      "teacher": "teacher",
+      "mostActiveTime": "Most active time",
+      "rankedByClassesAttendedInTheLast30": "Ranked by classes attended in the last 30 days",
+      "classes": "classes",
+      "formatminutesEntryMinutes": "formatMinutes(entry.minutes)",
+      "practiced": "practiced"
+    },
+    "demo": {
+      "liveDemo": "Live demo",
+      "whoDoYouWantToBe": "Who do you want to be?",
+      "orJumpToOneScreen": "Or jump to one screen.",
+      "whoItSuitsToday": "Who it suits today.",
+      "beforeYouAsk": "Before you ask.",
+      "theWholeStudioFromOneDashboard": "The whole studio from one dashboard.",
+      "todaySClassesAndWhoSWalkingIn": "Today's classes and who's walking in.",
+      "whatYouTeachWhoSComingWhatYou": "What you teach, who's coming, what you've earned.",
+      "whatAStudentSeesWhenTheyBook": "What a student sees when they book.",
+      "classes": "Classes",
+      "weeklyClassesOneOffChangesThreeLocations": "Weekly classes, one-off changes, three locations.",
+      "aTeacherAsksForCoverQualifiedTeachersHear": "A teacher asks for cover; qualified teachers hear about it.",
+      "whenASpotOpensTheNextPersonMoves": "When a spot opens, the next person moves in.",
+      "recordedClassesMembersCanStream": "Recorded classes members can stream.",
+      "peopleAndCheckIn": "People and check-in",
+      "scanAPassSearchANameOrRun": "Scan a pass, search a name or run the kiosk.",
+      "visitsWaiversAndNotesForEachStudent": "Visits, waivers and notes for each student.",
+      "practiceStreaksAndMilestonesForMembers": "Practice streaks and milestones for members.",
+      "whichRemindersAndConfirmationsGoOutAndWhen": "Which reminders and confirmations go out, and when.",
+      "money": "Money",
+      "membershipsPacksDropInsAndWorkshopsThroughStripe": "Memberships, packs, drop-ins and workshops through Stripe.",
+      "revenueAttendanceAndRetentionByClassAndTeacher": "Revenue, attendance and retention by class and teacher.",
+      "pickADateRangeFilterExportToCsv": "Pick a date range, filter, export to CSV.",
+      "yourDataAndYourSite": "Your data and your site",
+      "bringStudentsAndHistoryOverFromYourOld": "Bring students and history over from your old system.",
+      "emailAGroupOfYourStudents": "Email a group of your students.",
+      "yourScheduleOnYourOwnSiteWithOne": "Your schedule on your own site with one line of code.",
+      "takeEverythingWithYouAnyTime": "Take everything with you, any time.",
+      "clickAroundAWorkingStudio": "Click around a working studio",
+      "beforeYouSetUpYours": "before you set up yours.",
+      "stringI1Padstart20": "String(i + 1).padStart(2, \"0\")",
+      "tagSRole": "TAG[s.role]",
+      "notYet": "Not yet",
+      "weReOnboardingOurFirstStudiosInAustin": "We're onboarding our first studios in Austin and working with each owner directly.",
+      "readyForYourOwnStudio": "Ready for your own studio?",
+      "addYourClassesPricesAndStripeYourBooking": "Add your classes, prices and Stripe. Your booking page goes live when you publish the schedule."
+    },
+    "discover": {
+      "classDiscoveryIsUnavailable": "Class discovery is unavailable",
+      "loadingClasses": "Loading classes",
+      "weCouldnTLoadClasses": "We couldn't load classes",
+      "searchClassStudioTeacher": "Search class, studio, teacher",
+      "searchClasses": "Search classes",
+      "filterByStyle": "Filter by style",
+      "showingAvailableClasses": "Showing available classes",
+      "formatdayGDay": "formatDay(g.day)",
+      "spotslabelCSpotsLeft": "spotsLabel(c.spots_left)",
+      "title": "title",
+      "body": "body"
+    },
+    "emailUpdatesConfirm": {
+      "confirmEmailUpdates": "Confirm email updates",
+      "loading": "Loading",
+      "thisLinkDoesnTWork": "This link doesn't work",
+      "youUnsubscribedAfterThisEmail": "You unsubscribed after this email",
+      "emailUpdates": "Email updates",
+      "weCouldnTSaveThatPleaseTryAgain": "We couldn't save that. Please try again in a minute.",
+      "youReIn": "You're in"
+    },
+    "forStudios": {
+      "threeStepsAllOnTheWeb": "Three steps, all on the web.",
+      "whatOwnersAskFirst": "What owners ask first.",
+      "guides": "Guides",
+      "whatMembersSeeOnYourBookingPageExample": "What members see on your booking page. Example schedule.",
+      "cPilotHeading": "c.pilot.heading",
+      "cPilotBody": "c.pilot.body",
+      "cOpensourceBody": "c.openSource.body"
+    },
+    "index": {
+      "style": "Style",
+      "oxatlStudioName": "OXATL_STUDIO.name",
+      "oxatlStudioDescription": "OXATL_STUDIO.description",
+      "s8ClassStreak": "8 class streak",
+      "todaySClasses": "Today's Classes",
+      "allStyles": "All Styles",
+      "formattimeClsTime": "formatTime(cls.time)",
+      "linkToScheduleBook": "<Link to=\"/schedule\">Book",
+      "classStyles": "Class Styles",
+      "ourTeachers": "Our Teachers",
+      "teacherProfileDisplayName": "teacher.profile.display_name",
+      "pricing": "Pricing",
+      "dropIn": "Drop-in",
+      "perClass": "per class",
+      "linkToScheduleBookAClass": "<Link to=\"/schedule\">Book a Class",
+      "unlimitedMonthly": "Unlimited Monthly",
+      "perMonth": "per month",
+      "s10ClassPack": "10-Class Pack",
+      "ourLocations": "Our Locations",
+      "readyToStartYourPractice": "Ready to start your practice?",
+      "joinOurCommunityOfPractitionersYourFirstClass": "Join our community of practitioners. Your first class is on us.",
+      "questionsWeDLoveToHearFromYou": "Questions? We'd love to hear from you."
+    },
+    "instructorDetail": {
+      "powerVinyasaFlow": "Power Vinyasa Flow",
+      "armBalanceWorkshop": "Arm Balance Workshop",
+      "vinyasaAndYinClassesInASecondFloor": "Vinyasa and yin classes in a second-floor studio downtown.",
+      "heatedClassesInAModernIndustrialSpace": "Heated classes in a modern industrial space.",
+      "classSelected": "Class selected",
+      "openingBookingDetails": "Opening booking details...",
+      "linkCopied": "Link copied",
+      "instructorProfileLinkCopiedToClipboard": "Instructor profile link copied to clipboard.",
+      "instructordataName": "instructorData.name",
+      "instructordataTagline": "instructorData.tagline",
+      "instructordataRating": "instructorData.rating",
+      "upcomingClasses": "Upcoming Classes",
+      "about": "About",
+      "reviews": "Reviews",
+      "bio": "Bio",
+      "reviewsComingSoon": "Reviews coming soon"
+    },
+    "instructors": {
+      "searchInstructors": "Search instructors...",
+      "specialty": "Specialty",
+      "studio": "Studio",
+      "meetTheTeachersGuidingYourPractice": "Meet the teachers guiding your practice",
+      "allSpecialties": "All Specialties",
+      "vinyasa": "Vinyasa",
+      "yin": "Yin",
+      "hotYoga": "Hot Yoga",
+      "meditation": "Meditation",
+      "ashtanga": "Ashtanga",
+      "allStudios": "All Studios",
+      "oxatlYoga": "Oxatl Yoga",
+      "hotYogaCollective": "Hot Yoga Collective",
+      "zenGardenYoga": "Zen Garden Yoga",
+      "noInstructorsMatchYourFilters": "No instructors match your filters."
+    },
+    "onDemand": {
+      "searchClasses": "Search classes...",
+      "vinyasaFlow": "Vinyasa Flow",
+      "dynamicBreathLinkedMovementToBuildHeatAnd": "Dynamic, breath-linked movement to build heat and strength",
+      "yinRestore": "Yin & Restore",
+      "deepStretchesAndRelaxationForFlexibilityAndCalm": "Deep stretches and relaxation for flexibility and calm",
+      "powerYoga": "Power Yoga",
+      "challengingSequencesToBuildMuscleAndEndurance": "Challenging sequences to build muscle and endurance",
+      "guidedPracticesForMindfulnessAndInnerPeace": "Guided practices for mindfulness and inner peace",
+      "breathwork": "Breathwork",
+      "pranayamaTechniquesForEnergyAndStressRelief": "Pranayama techniques for energy and stress relief",
+      "selfCare": "Self-Care",
+      "gentlePracticesForRecoveryAndSelfCompassion": "Gentle practices for recovery and self-compassion",
+      "singleClass": "Single Class",
+      "purchaseIndividualOnDemandClasses": "Purchase individual on-demand classes",
+      "studioPass": "Studio Pass",
+      "unlimitedAccessToOneStudioSLibrary": "Unlimited access to one studio's library",
+      "seriesBundle": "Series Bundle",
+      "completeMultiClassPrograms": "Complete multi-class programs",
+      "unlimited": "Unlimited",
+      "everythingEverywhereAlways": "Everything, everywhere, always",
+      "morningEnergyFlow": "Morning Energy Flow",
+      "deepHipOpening": "Deep Hip Opening",
+      "powerHourChallenge": "Power Hour Challenge",
+      "stressReliefMeditation": "Stress Relief Meditation",
+      "eveningWindDown": "Evening Wind Down",
+      "coreStrengthFlow": "Core Strength Flow",
+      "chooseAPlan": "Choose a plan",
+      "selectAMembershipOrPassToAccessThis": "Select a membership or pass to access this class.",
+      "classPassUsed": "Class pass used",
+      "purchaseComplete": "Purchase complete",
+      "selected": "Selected",
+      "practiceAnytimeAnywhere": "Practice Anytime, Anywhere",
+      "hundredsOfClassesFromWorldClassTeachersYour": "Hundreds of classes from world-class teachers. Your progress syncs across all your devices.",
+      "exploreByStyle": "Explore by Style",
+      "browseAll": "Browse All",
+      "continueWatching": "Continue Watching",
+      "myLibrary": "My Library",
+      "noClassesInProgress": "No classes in progress",
+      "chooseYourAccess": "Choose Your Access",
+      "buyASingleClassOrGetUnlimitedAccess": "Buy a single class or get unlimited access.",
+      "freeToWatch": "Free to watch",
+      "noMembershipOrPurchaseRequired": "No membership or purchase required.",
+      "includedWithYourMembership": "Included with your membership",
+      "watchAsManyTimesAsYouLike": "Watch as many times as you like.",
+      "membersOnly": "Members only",
+      "subscribeToAStudioPassOrUnlimitedPlan": "Subscribe to a studio pass or unlimited plan to access.",
+      "use1ClassFromYourPack": "Use 1 class from your pack",
+      "requiresAClassPack": "Requires a class pack",
+      "purchaseAClassPackToAccessThisVideo": "Purchase a class pack to access this video.",
+      "buyOnceAndAccessForeverDownloadForOffline": "Buy once and access forever. Download for offline viewing.",
+      "accessFor48HoursAfterPurchase": "Access for 48 hours after purchase.",
+      "useAClassPass": "Use a class pass?",
+      "s48HourRental": "/ 48-hour rental",
+      "ownForever": "/ own forever",
+      "s1Class": "1 class"
+    },
+    "openSource": {
+      "openSourceYogaStudioSoftwareYouCanSelf": "Open source yoga studio software you can self-host",
+      "howItIsBuilt": "How it is built",
+      "runItLocally": "Run it locally",
+      "whatYouNeed": "What you need",
+      "licenseAndContributing": "License and contributing",
+      "stack": "Stack",
+      "tenancy": "Tenancy",
+      "sameCodeAsHosted": "Same code as hosted",
+      "studioSoftwareYouCanBandToneTealRead": "Studio software you can <Band tone=\"teal\">read, run and change."
+    },
+    "studioDetail": {
+      "armBalanceInversionWorkshop": "Arm Balance & Inversion Workshop",
+      "buildConfidenceInArmBalancesAndInversionsWith": "Build confidence in arm balances and inversions with progressive drills, partner assists, and wall work.",
+      "s200HourYogaTeacherTraining": "200-Hour Yoga Teacher Training",
+      "comprehensiveYogaAllianceCertifiedTeacherTrainin": "Comprehensive Yoga Alliance certified teacher training.",
+      "all12WeekendsRyt200Eligible": "All 12 weekends · RYT-200 eligible",
+      "first3WeekendsNoCertification": "First 3 weekends · no certification",
+      "soundBathMeditationEvening": "Sound Bath & Meditation Evening",
+      "immerseYourselfInCrystalSingingBowlsGongsAnd": "Immerse yourself in crystal singing bowls, gongs, and chimes.",
+      "addedToWaitlist": "Added to waitlist",
+      "weLlNotifyYouIfASpotOpens": "We'll notify you if a spot opens up.",
+      "registrationStarted": "Registration started",
+      "eventLinkCopiedToClipboard": "Event link copied to clipboard.",
+      "para": "para",
+      "eventTeacherName": "event.teacher.name",
+      "eventTeacherBio": "event.teacher.bio",
+      "whatToBring": "What to Bring",
+      "requirements": "Requirements"
+    },
+    "studioStorefront": {
+      "studioPagesAreLiveOnly": "Studio pages are live-only",
+      "studioNotAvailable": "Studio not available",
+      "upcomingClasses": "Upcoming classes",
+      "membershipPricing": "Membership & pricing",
+      "comingSoon": "Coming soon",
+      "cOfferingName": "c.offering_name",
+      "inPersonClassesOnlyOnlineClassesAndRecordings": "In-person classes only. Online classes and recordings are not included.",
+      "formatpricePPriceCentsCurrency": "formatPrice(p.price_cents, currency)",
+      "studionameTCharat0": "(studioName ?? \"T\").charAt(0)",
+      "studionameTandava": "studioName ?? \"Tandava"
+    },
+    "studios": {
+      "searchEventsTeachersTopics": "Search events, teachers, topics...",
+      "allTypes": "All Types",
+      "buildConfidenceInArmBalancesAndInversionsWith": "Build confidence in arm balances and inversions with progressive drills, partner assists, and wall work. All levels welcome, with options for every body.",
+      "comprehensiveYogaAllianceCertifiedTeacherTrainin": "Comprehensive Yoga Alliance certified teacher training. 12 weekends covering asana, anatomy, philosophy, sequencing, and teaching methodology.",
+      "immerseYourselfInCrystalSingingBowlsGongsAnd": "Immerse yourself in crystal singing bowls, gongs, and chimes. Guided meditation followed by 45 minutes of restorative sound healing.",
+      "yinYogaDeepDiveSeries": "Yin Yoga Deep Dive Series",
+      "aFourWeekExplorationOfYinYogaTargeting": "A four-week exploration of yin yoga targeting different meridian lines each week. Learn to hold, breathe, and release with intention.",
+      "springEquinoxRetreat": "Spring Equinox Retreat",
+      "twoDayImmersiveRetreatInTheHillsNorth": "Two-day immersive retreat in the hills north of the city. Morning practices, nature walks, workshops, farm-to-table meals, and evening ceremonies.",
+      "prenatalYogaWorkshop": "Prenatal Yoga Workshop",
+      "gentleYogaAndBreathingTechniquesForExpectingMoth": "Gentle yoga and breathing techniques for expecting mothers. Focus on comfort, strength, and relaxation through all trimesters.",
+      "workshopsTrainingsRetreatsAndSpecialEventsAtOxat": "Workshops, trainings, retreats, and special events at Oxatl Yoga",
+      "workshops": "Workshops",
+      "trainings": "Trainings",
+      "specialEvents": "Special Events",
+      "retreats": "Retreats",
+      "series": "Series",
+      "upcoming": "Upcoming",
+      "noEventsFoundMatchingYourSearch": "No events found matching your search.",
+      "formatpriceEventPricecents": "formatPrice(event.priceCents)"
+    },
+    "unsubscribe": {
+      "unsubscribe": "Unsubscribe",
+      "youReUnsubscribed": "You're unsubscribed"
+    },
+    "directory": {
+      "directoryAbout": {
+        "howTheStudioDirectoryWorks": "How the studio directory works",
+        "whatThisIs": "What this is",
+        "whereListingsComeFrom": "Where listings come from",
+        "accuracy": "Accuracy",
+        "updateOrRemoveAListing": "Update or remove a listing",
+        "ourSiteChecker": "Our site checker",
+        "howThe": "How the",
+        "directoryWorks": "directory works.",
+        "toOptOutBlockThatUserAgentIn": "To opt out, block that user agent in robots.txt or email us and we will stop checking your site."
+      },
+      "directoryNotice": {
+        "aboutThisDirectory": "About this directory"
+      },
+      "studioDirectory": {
+        "searchStudioNeighborhoodStyle": "Search studio, neighborhood, style",
+        "searchStudios": "Search studios",
+        "findA": "Find a",
+        "yogaStudio": "yoga studio.",
+        "noStudiosMatchTheseFilters": "No studios match these filters.",
+        "statusLabelSStatus": "STATUS_LABEL[s.status]",
+        "temporarilyClosed": "Temporarily closed",
+        "all": "All"
+      },
+      "studioDirectoryDetail": {
+        "studioNotFound": "Studio not found",
+        "weDonTListThatStudio": "We don't list that studio",
+        "itMayHaveBeenRemovedAtTheStudio": "It may have been removed at the studio's request, or the link is wrong.",
+        "sStatusNote": "s.status_note"
+      }
+    },
+    "embed": {
+      "embedLayout": {},
+      "embedSchedule": {
+        "loadingClasses": "Loading classes…",
+        "noUpcomingClassesRightNowCheckBackSoon": "No upcoming classes right now. Check back soon."
+      }
+    },
+    "legal": {
+      "legalPage": {
+        "policies": "Policies",
+        "offAnalyticsIsOffInThisBrowserAnalytics": "off ? \"Analytics is off in this browser.\" : \"Analytics is on in this browser.",
+        "text": "text"
+      },
+      "supportPage": {
+        "support": "Support",
+        "contactTheStudioThatRunsThisSite": "Contact the studio that runs this site.",
+        "supportSummary": "SUPPORT_SUMMARY"
+      }
+    },
+    "marketing": {
+      "landingPage": {
+        "whatPeopleAsk": "What people ask.",
+        "related": "Related",
+        "pageH1": "page.h1",
+        "readyWhenYouAre": "Ready when you are",
+        "studiosSignUpOnTheWebSetupTakes": "Studios sign up on the web. Setup takes no card, and pricing is agreed with you before you take a single payment."
+      }
+    },
+    "staff": {
+      "staffCheckin": {
+        "searchMembersByName": "Search members by name",
+        "searchByName": "Search by name...",
+        "checkedIn": "Checked in",
+        "classCheckIn": "Class Check-in",
+        "searchTheSampleRosterByNameToSimulate": "Search the sample roster by name to simulate check-in.",
+        "searchqueryNoMembersMatchYourSearchNoMembers": "searchQuery ? \"No members match your search.\" : \"No members booked for this class yet."
+      },
+      "staffWaitlist": {
+        "memberPromoted": "Member promoted",
+        "bookingConfirmed": "Booking confirmed",
+        "removedFromWaitlist": "Removed from waitlist",
+        "memberHasBeenRemovedAndNotified": "Member has been removed and notified.",
+        "autoPromotionTriggered": "Auto-promotion triggered",
+        "nextPersonOnEachWaitlistHasBeenNotified": "Next person on each waitlist has been notified.",
+        "configureHowWaitlistPromotionsAreHandled": "Configure how waitlist promotions are handled",
+        "responseDeadline": "Response deadline",
+        "notificationChannels": "Notification channels",
+        "pushNotification": "Push notification",
+        "full": "Full",
+        "waitlistIsEmpty": "Waitlist is empty.",
+        "classesAtCapacity": "Classes at capacity",
+        "membersWaiting": "Members waiting",
+        "pendingResponse": "Pending response",
+        "confirmedToday": "Confirmed today"
+      }
+    },
+    "studio": {
+      "scanCheckin": {
+        "scanPasses": "Scan passes",
+        "membersOpenMyScheduleAndTapCheckIn": "Members open My Schedule and tap Check-in pass. Scan it and they're in.",
+        "scanningIsForStudioStaffAskTheStudio": "Scanning is for studio staff. Ask the studio owner to add you as front desk or teacher.",
+        "scanningWorksInTheTandavaStudioAppOn": "Scanning works in the Tandava Studio app on iPhone. On the web, check people in from the class roster."
+      }
+    },
+    "teach": {
+      "availability": {
+        "availabilitySaved": "Availability saved",
+        "yourWeeklyAvailabilityHasBeenUpdated": "Your weekly availability has been updated.",
+        "setYourWeeklyTeachingAvailability": "Set your weekly teaching availability",
+        "day": "day",
+        "to": "to",
+        "unavailable": "Unavailable",
+        "availableForSubs": "Available for subs",
+        "otherTeachersCanSeeYouAsAvailableFor": "Other teachers can see you as available for sub requests",
+        "subRadius": "Sub radius"
+      },
+      "dashboard": {
+        "searchStudents": "Search students...",
+        "teachingDashboard": "Teaching dashboard",
+        "allStudentsCheckedIn": "All students checked in",
+        "streamStarting": "Stream starting",
+        "virtualClassStreamIsBeingPrepared": "Virtual class stream is being prepared...",
+        "noStudentsMatchYourSearch": "No students match your search.",
+        "classesThisWeek": "Classes This Week",
+        "periodEarnings": "Period Earnings",
+        "openSubOpps": "Open Sub Opps",
+        "opensubopportunitiesLength": "openSubOpportunities.length",
+        "availableToClaim": "Available to claim",
+        "tipsThisPeriod": "Tips This Period",
+        "s3TipsReceived": "3 tips received",
+        "currentPeriod": "Current Period",
+        "basePay": "Base Pay",
+        "tips": "Tips",
+        "subClasses": "Sub Classes",
+        "total": "Total"
+      },
+      "earnings": {
+        "selectPeriod": "Select period",
+        "exportComplete": "Export complete",
+        "yourEarningsReportHasBeenDownloaded": "Your earnings report has been downloaded.",
+        "trackYourTeachingIncomeAndTips": "Track your teaching income and tips",
+        "current": "(Current)",
+        "currentperiodLabel": "currentPeriod.label",
+        "currentperiodClasscount": "currentPeriod.classCount",
+        "classBreakdown": "Class Breakdown",
+        "dateTime": "Date/Time",
+        "type": "Type",
+        "attendance": "Attendance",
+        "earningsTrend": "Earnings Trend"
+      },
+      "profile": {
+        "myProfile": "My Profile",
+        "tellStudentsAboutYourselfYourTeachingStyleAnd": "Tell students about yourself, your teaching style, and what to expect...",
+        "addSpecialty": "Add specialty...",
+        "yourInstructorProfileHasBeenSaved": "Your instructor profile has been saved.",
+        "manageYourPublicInstructorProfile": "Manage your public instructor profile",
+        "s49Rating": "4.9 rating",
+        "s1240ClassesTaught": "• 1,240 classes taught",
+        "thisAppearsOnYourPublicProfile": "This appears on your public profile",
+        "specialties": "Specialties",
+        "stylesAndFocusAreasYouTeach": "Styles and focus areas you teach",
+        "add": "Add"
+      },
+      "schedule": {
+        "letTheTeamKnowWhyYouNeedCoverage": "Let the team know why you need coverage...",
+        "myTeachingSchedule": "My teaching schedule",
+        "subRequestSent": "Sub request sent",
+        "viewAndManageYourTeachingSchedule": "View and manage your teaching schedule",
+        "regularClass": "Regular Class",
+        "subbingForSomeone": "Subbing for Someone",
+        "subRequested": "Sub Requested",
+        "noClassesScheduled": "No classes scheduled",
+        "requestASub": "Request a Sub",
+        "submitRequest": "Submit Request"
+      },
+      "subs": {
+        "subClaimed": "Sub claimed!",
+        "requestCancelled": "Request cancelled",
+        "findCoverageOrPickUpExtraClasses": "Find coverage or pick up extra classes",
+        "classesThatNeedCoverageMatchingYourQualification": "Classes that need coverage matching your qualifications",
+        "noOpenSubOpportunitiesRightNow": "No open sub opportunities right now",
+        "checkBackLaterForNewRequests": "Check back later for new requests",
+        "pendingRequests": "Pending Requests",
+        "pastRequests": "Past Requests",
+        "noSubRequestsYet": "No sub requests yet",
+        "requestASubFromYourScheduleWhenYou": "Request a sub from your schedule when you need coverage",
+        "claimThisSub": "Claim This Sub",
+        "selectedopportunityTime": "selectedOpportunity.time",
+        "selectedopportunityRoom": "selectedOpportunity.room",
+        "compensation": "Compensation"
+      }
+    },
+    "tools": {
+      "studioCalculator": {
+        "yogaStudioProfitabilityCalculatorBreakEvenCostsA": "Yoga Studio Profitability Calculator: Break-Even, Costs, and Cash Flow",
+        "yogaStudioProfitabilityCalculator": "Yoga Studio Profitability Calculator",
+        "calcHeroPromise": "CALC_HERO_PROMISE",
+        "howYogaStudioEconomicsActuallyWork": "How yoga studio economics actually work",
+        "paragraph": "paragraph",
+        "frequentlyAskedQuestions": "Frequently asked questions",
+        "theWholeScenarioInNumbers": "The whole scenario, in numbers"
+      }
+    }
+  },
+  "tour": {
+    "configs": {
+      "owner": {
+        "id": "tour-owner",
+        "name": "Studio Owner Tour",
+        "steps": [
+          {
+            "route": "/manage",
+            "title": "Owner Dashboard",
+            "body": "This is your dashboard: today's schedule, key numbers, recent activity and alerts. Revenue, attendance trends and open action items are here too.",
+            "hint": "Try clicking different date ranges on the charts or review the alerts panel."
+          },
+          {
+            "route": "/manage/schedule",
+            "title": "Schedule Management",
+            "body": "Create and manage your class schedule with recurring rules, one-off changes, and substitutions. Each class shows enrollment, capacity, and waitlist status in real time.",
+            "hint": "Try adding a new class or editing an existing one."
+          },
+          {
+            "route": "/manage/students",
+            "title": "Member Management",
+            "body": "Every member's profile, visit history, membership status, and waivers in one place. Filter by status, search by name, and click any member for their full record.",
+            "hint": "Try searching for a member or filtering by membership type."
+          },
+          {
+            "route": "/manage/financials",
+            "title": "Financial Overview",
+            "body": "Memberships, class packs, transactions, and revenue tracking. See MRR, churn, and payment health. Export reports for your accountant.",
+            "hint": "Try the export button or switch between membership and class pack views."
+          },
+          {
+            "route": "/manage/analytics",
+            "title": "Analytics & Reports",
+            "body": "Attendance patterns, revenue trends, teacher performance, and retention metrics. Make data-driven decisions about your schedule and pricing.",
+            "hint": "Explore the different analytics tabs and chart views."
+          },
+          {
+            "route": "/manage/settings",
+            "title": "Studio Settings",
+            "body": "Configure your studio: locations, policies, branding, payment processing, notification preferences, and feature toggles. Everything is customizable.",
+            "hint": "Review the different settings sections to see what's configurable."
+          }
+        ]
+      },
+      "teacher": {
+        "id": "tour-teacher",
+        "name": "Instructor Tour",
+        "steps": [
+          {
+            "route": "/teach",
+            "title": "Instructor Dashboard",
+            "body": "Your personal teaching hub. See upcoming classes, recent activity, and key stats. Quick access to your schedule, sub requests, and earnings.",
+            "hint": "Check your upcoming classes and any pending sub requests."
+          },
+          {
+            "route": "/teach/schedule",
+            "title": "Your Teaching Schedule",
+            "body": "All your assigned classes across locations. See enrollment numbers, request substitutes when you need coverage, and manage your teaching calendar.",
+            "hint": "Try requesting a sub for one of your upcoming classes."
+          },
+          {
+            "route": "/teach/earnings",
+            "title": "Earnings & Pay",
+            "body": "Track your pay across classes, workshops, and tips. See breakdowns by period, with per-class and hourly rate visibility.",
+            "hint": "Switch between time periods to see earnings trends."
+          },
+          {
+            "route": "/teach/availability",
+            "title": "Set Your Availability",
+            "body": "Tell the studio when you're available to teach. Set weekly recurring availability and manage sub preferences so the right opportunities come your way.",
+            "hint": "Toggle days on/off and set your preferred time ranges."
+          },
+          {
+            "route": "/teach/profile",
+            "title": "Your Public Profile",
+            "body": "Manage what students see about you: bio, specialties, certifications, and teaching style. A strong profile helps students find and connect with you.",
+            "hint": "Update your bio and add specialties."
+          }
+        ]
+      },
+      "front_desk": {
+        "id": "tour-frontdesk",
+        "name": "Front Desk Tour",
+        "steps": [
+          {
+            "route": "/staff/checkin",
+            "title": "Member Check-In",
+            "body": "The daily check-in view. See today's classes, search for members, and process check-ins. Members can also self-check-in via kiosk mode or QR code.",
+            "hint": "Try checking in a member from the roster."
+          },
+          {
+            "route": "/staff/waitlist",
+            "title": "Waitlist Management",
+            "body": "When classes hit capacity, members join the waitlist. Promote members when spots open, configure auto-promotion rules, and track response deadlines.",
+            "hint": "Try promoting a waitlisted member and see the confirmation flow."
+          }
+        ]
+      },
+      "student": {
+        "id": "tour-member",
+        "name": "Member Tour",
+        "steps": [
+          {
+            "route": "/home",
+            "title": "Your Home",
+            "body": "Welcome to your practice hub. Quick-book your favorite classes, see upcoming sessions, track your practice streak, and stay connected with the community.",
+            "hint": "Try booking a class from the quick-book section."
+          },
+          {
+            "route": "/schedule",
+            "title": "Browse Classes",
+            "body": "Find classes by style, teacher, time, or location. Filter and search to find your perfect practice. Click any class to see details and book your spot.",
+            "hint": "Try filtering by class style or searching for a teacher."
+          },
+          {
+            "route": "/my-schedule",
+            "title": "Your Schedule",
+            "body": "All your upcoming and past bookings in one place. Cancel or modify bookings, see your waitlist status, and review your class history.",
+            "hint": "Check your upcoming bookings and past attendance."
+          },
+          {
+            "route": "/account",
+            "title": "Your Account",
+            "body": "Membership details, class pack balance, billing history, and notification preferences. Everything about your account in one place.",
+            "hint": "Review your membership status and billing history."
+          }
+        ]
+      }
+    },
+    "chrome": {
+      "sampleDataNote": "Sample data · Payments and messages are simulated.",
+      "previous": "Previous",
+      "next": "Next",
+      "finishTour": "Finish Tour",
+      "closeAria": "Close guided tour",
+      "openPageCta": "Open this page to explore this feature.",
+      "launcherIntro": "Take a quick guided tour to see what's available in this view. We'll highlight key features and show you where everything is.",
+      "stops": "{{count}} stops",
+      "skipTour": "Skip tour",
+      "startTour": "Start tour"
+    }
+  },
+  "marketingShell": {
+    "skipToMain": "Skip to main content",
+    "homeSrOnly": "home",
+    "primaryNavAria": "Primary",
+    "nav": {
+      "forStudios": "For studios",
+      "studioApp": "Studio app",
+      "findClass": "Find a class",
+      "openSource": "Open source"
+    },
+    "signIn": "Sign in",
+    "setUp": "Set up",
+    "setUpYourStudio": "your studio",
+    "blog": "Blog",
+    "footerLocation": "Purafield Studio, Austin, Texas"
+  },
+  "blogLayout": {
+    "skipToMain": "Skip to main content",
+    "title": "Tandava",
+    "subtitle": "Blog",
+    "categoriesAria": "Blog categories",
+    "allPosts": "All posts",
+    "backToBlog": "Back to blog",
+    "footerTagline": "Studio software for yoga, pilates, and movement.",
+    "profitCalc": "Profitability calculator",
+    "tryDemo": "Try the demo",
+    "footerAria": "Blog footer",
+    "topics": "Topics",
+    "studioProfitCalc": "Studio profitability calculator",
+    "footerBlurb": "Studio management for yoga, pilates, and movement studios. Insights for studio owners, teachers, and operators.",
+    "copyright": "© {{year}} Tandava. Studio software for yoga, pilates, and movement.",
+    "forStudios": "For studios"
+  },
+  "checkInQr": {
+    "title": "Your Check-In Code",
+    "refreshTitle": "QR Code Refreshed",
+    "refreshDesc": "Your check-in code has been updated.",
+    "copyTitle": "Code Copied",
+    "copyDesc": "Manual check-in code copied to clipboard.",
+    "walletTitle": "Adding to {{wallet}} Wallet",
+    "walletDesc": "This would open the wallet pass in production.",
+    "apple": "Apple",
+    "google": "Google",
+    "compactTitle": "Your Check-In Code",
+    "compactHint": "Scan at the studio kiosk for quick check-in",
+    "daysLeft": "{{count}}d left",
+    "cardTitle": "Check-In QR Code"
+  },
+  "engagementNudge": {
+    "share": "Share",
+    "continue": "Continue"
+  },
+  "videoPlayer": {
+    "play": "Play",
+    "pause": "Pause",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "settings": "Settings",
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Exit fullscreen"
+  },
+  "seo": {
+    "defaultDescription": "Studio software for yoga, pilates and movement studios: schedule, class packs, memberships, online booking and check-in.",
+    "defaultTitle": "{{siteName}} | Studio software for yoga and pilates studios",
+    "titleSuffix": "{{title}} | {{siteName}}"
+  },
+  "promoVisual": {
+    "replay": "Replay animation"
+  },
+  "studioApp": {
+    "availabilityLive": "On the App Store for iPhone",
+    "availabilitySoon": "Coming soon to the App Store"
+  },
+  "expiredPage": {
+    "promotionEnded": "This Promotion Has Ended"
+  },
+  "checkInPass": {
+    "qrAlt": "Check-in QR code for {{title}}",
+    "drawFailed": "The pass could not be drawn. Your name on the roster still works.",
+    "drawing": "Drawing your pass…",
+    "brightnessTip": "Turn your screen brightness up if the scan is slow."
+  },
+  "attribution": {
+    "title": "How they found you",
+    "beforeTracking": "Before tracking started",
+    "guestBooking": "Booked as a guest",
+    "memberBooking": "Booked",
+    "membershipStart": "Started a membership",
+    "packPurchase": "Bought a class pack",
+    "eventRegistration": "Registered for an event",
+    "accountClaimed": "Saved their details"
+  },
+  "teach": {
+    "attendanceRecorded": "Attendance recorded",
+    "attendanceConfirmed": "Attendance confirmed from roster",
+    "attendanceError": "Attendance was not confirmed. Refresh the roster and try again."
   }
 }

@@ -62,6 +62,7 @@ import {
   Megaphone,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 import type {
   Campaign,
   CampaignType,
@@ -91,11 +92,12 @@ interface CampaignRow {
   createdAt: string;
 }
 
-const mockCampaigns: CampaignRow[] = [
+function buildMockCampaigns(t: (key: string) => string): CampaignRow[] {
+  return [
   {
     id: "c1",
     name: "February New Member Welcome",
-    description: "Welcome series for new members who joined in February",
+    description: t("pages.campaigns.welcomeSeriesForNewMembersWhoJoinedIn"),
     campaignType: "email",
     status: "active",
     scheduledAt: "2025-02-01T09:00:00",
@@ -115,7 +117,7 @@ const mockCampaigns: CampaignRow[] = [
   {
     id: "c2",
     name: "Valentine's Day Workshop Promo",
-    description: "Partner yoga workshop promotion with early bird discount",
+    description: t("pages.campaigns.partnerYogaWorkshopPromotionWithEarlyBirdDiscoun"),
     campaignType: "email",
     status: "scheduled",
     scheduledAt: "2025-02-10T10:00:00",
@@ -135,7 +137,7 @@ const mockCampaigns: CampaignRow[] = [
   {
     id: "c3",
     name: "Class Reminder - 24hr",
-    description: "Automated reminder 24 hours before booked class",
+    description: t("pages.campaigns.automatedReminder24HoursBeforeBookedClass"),
     campaignType: "sms",
     status: "active",
     scheduledAt: null,
@@ -155,7 +157,7 @@ const mockCampaigns: CampaignRow[] = [
   {
     id: "c4",
     name: "Membership Expiring Soon",
-    description: "Push notification for members with expiring membership",
+    description: t("pages.campaigns.pushNotificationForMembersWithExpiringMembership"),
     campaignType: "push",
     status: "active",
     scheduledAt: null,
@@ -175,7 +177,7 @@ const mockCampaigns: CampaignRow[] = [
   {
     id: "c5",
     name: "January Newsletter",
-    description: "Monthly studio newsletter with updates and tips",
+    description: t("pages.campaigns.monthlyStudioNewsletterWithUpdatesAndTips"),
     campaignType: "email",
     status: "completed",
     scheduledAt: "2025-01-15T09:00:00",
@@ -195,7 +197,7 @@ const mockCampaigns: CampaignRow[] = [
   {
     id: "c6",
     name: "Win-back Lapsed Members",
-    description: "Re-engagement campaign for members who haven't visited in 30+ days",
+    description: t("pages.campaigns.reEngagementCampaignForMembersWhoHavenT"),
     campaignType: "email",
     status: "draft",
     scheduledAt: null,
@@ -215,7 +217,7 @@ const mockCampaigns: CampaignRow[] = [
   {
     id: "c7",
     name: "New Class Announcement",
-    description: "Announcing the new Hot Pilates class starting next month",
+    description: t("pages.campaigns.announcingTheNewHotPilatesClassStartingNext"),
     campaignType: "push",
     status: "completed",
     scheduledAt: "2025-01-20T12:00:00",
@@ -235,7 +237,7 @@ const mockCampaigns: CampaignRow[] = [
   {
     id: "c8",
     name: "Flash Sale - Class Packs",
-    description: "24-hour flash sale on 10-class packs",
+    description: t("pages.campaigns.s24HourFlashSaleOn10ClassPacks"),
     campaignType: "sms",
     status: "paused",
     scheduledAt: "2025-02-05T08:00:00",
@@ -253,6 +255,7 @@ const mockCampaigns: CampaignRow[] = [
     createdAt: "2025-02-04T14:00:00",
   },
 ];
+}
 
 const savedSegments = [
   { id: "s1", name: "Active Members", count: 1245 },
@@ -311,6 +314,9 @@ function formatRate(numerator: number, denominator: number): string {
 type WizardStep = "setup" | "audience" | "content" | "review";
 
 export default function CampaignsManage() {
+
+  const { t } = useTranslation("manage");
+  const mockCampaigns = buildMockCampaigns(t);
   const { toast } = useToast();
   const [campaigns, setCampaigns] = useState(mockCampaigns);
   const [searchQuery, setSearchQuery] = useState("");
@@ -403,7 +409,7 @@ export default function CampaignsManage() {
     };
     setCampaigns((prev) => [newCampaign, ...prev]);
     toast({
-      title: "Campaign duplicated",
+      title: t("pages.campaigns.campaignDuplicated"),
       description: `"${newCampaign.name}" created as draft`,
     });
   };
@@ -411,7 +417,7 @@ export default function CampaignsManage() {
   const handleDelete = (campaign: CampaignRow) => {
     setCampaigns((prev) => prev.filter((c) => c.id !== campaign.id));
     toast({
-      title: "Campaign deleted",
+      title: t("pages.campaigns.campaignDeleted"),
       description: campaign.name,
     });
   };
@@ -526,10 +532,8 @@ export default function CampaignsManage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Campaigns</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Create and manage email, SMS, and push notification campaigns
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.campaigns")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.campaigns.createAndManageEmailSmsAndPushNotification")}</p>
           </div>
           <Button onClick={() => { resetWizard(); setCreateOpen(true); }}>
             <Plus className="h-4 w-4 me-2" />
@@ -543,7 +547,7 @@ export default function CampaignsManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Total Campaigns</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.campaigns.totalCampaigns")}</p>
                   <p className="text-xl font-bold mt-0.5">{totalCampaigns}</p>
                 </div>
                 <Megaphone className="h-5 w-5 text-muted-foreground" />
@@ -554,7 +558,7 @@ export default function CampaignsManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Total Sent</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.campaigns.totalSent")}</p>
                   <p className="text-xl font-bold mt-0.5">{totalSent.toLocaleString()}</p>
                 </div>
                 <Send className="h-5 w-5 text-muted-foreground" />
@@ -565,7 +569,7 @@ export default function CampaignsManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Avg Open Rate</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.campaigns.avgOpenRate")}</p>
                   <p className="text-xl font-bold mt-0.5 text-accent-sage">
                     {avgOpenRate.toFixed(1)}%
                   </p>
@@ -578,7 +582,7 @@ export default function CampaignsManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Avg Click Rate</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.campaigns.avgClickRate")}</p>
                   <p className="text-xl font-bold mt-0.5 text-primary">
                     {avgClickRate.toFixed(1)}%
                   </p>
@@ -601,8 +605,8 @@ export default function CampaignsManage() {
             <div className="h-48 flex items-center justify-center bg-secondary/30 rounded-xl border border-dashed border-border">
               <div className="text-center">
                 <TrendingUp className="h-8 w-8 mx-auto text-muted-foreground/50 mb-2" />
-                <p className="text-sm text-muted-foreground">Campaign analytics chart</p>
-                <p className="text-xs text-muted-foreground">Visualize sends, opens, and clicks over time</p>
+                <p className="text-sm text-muted-foreground">{t("pages.campaigns.campaignAnalyticsChart")}</p>
+                <p className="text-xs text-muted-foreground">{t("pages.campaigns.visualizeSendsOpensAndClicksOverTime")}</p>
               </div>
             </div>
           </CardContent>
@@ -612,18 +616,18 @@ export default function CampaignsManage() {
         <div className="flex flex-col sm:flex-row gap-3">
           <Tabs value={statusTab} onValueChange={setStatusTab} className="flex-1">
             <TabsList>
-              <TabsTrigger value="all">All</TabsTrigger>
-              <TabsTrigger value="drafts">Drafts</TabsTrigger>
-              <TabsTrigger value="scheduled">Scheduled</TabsTrigger>
-              <TabsTrigger value="active">Active</TabsTrigger>
-              <TabsTrigger value="completed">Completed</TabsTrigger>
+              <TabsTrigger value="all">{t("pages.campaigns.all")}</TabsTrigger>
+              <TabsTrigger value="drafts">{t("pages.campaigns.drafts")}</TabsTrigger>
+              <TabsTrigger value="scheduled">{t("pages.campaigns.scheduled")}</TabsTrigger>
+              <TabsTrigger value="active">{t("pages.campaigns.active")}</TabsTrigger>
+              <TabsTrigger value="completed">{t("pages.campaigns.completed")}</TabsTrigger>
             </TabsList>
           </Tabs>
           <div className="flex gap-2">
             <div className="relative flex-1 sm:flex-initial sm:w-64">
               <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search campaigns..."
+                placeholder={t("pages.campaigns.searchCampaigns")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="ps-10"
@@ -632,13 +636,13 @@ export default function CampaignsManage() {
             <Select value={typeFilter} onValueChange={setTypeFilter}>
               <SelectTrigger className="w-36">
                 <Filter className="h-4 w-4 me-2" />
-                <SelectValue placeholder="Type" />
+                <SelectValue placeholder={t("pages.campaigns.type")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Types</SelectItem>
-                <SelectItem value="email">Email</SelectItem>
-                <SelectItem value="sms">SMS</SelectItem>
-                <SelectItem value="push">Push</SelectItem>
+                <SelectItem value="all">{t("pages.campaigns.allTypes")}</SelectItem>
+                <SelectItem value="email">{t("pages.campaigns.email")}</SelectItem>
+                <SelectItem value="sms">{t("pages.campaigns.sms")}</SelectItem>
+                <SelectItem value="push">{t("pages.campaigns.push")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -650,7 +654,7 @@ export default function CampaignsManage() {
             <Card>
               <CardContent className="p-8 text-center">
                 <Megaphone className="h-10 w-10 mx-auto text-muted-foreground/30 mb-3" />
-                <p className="text-muted-foreground">No campaigns found</p>
+                <p className="text-muted-foreground">{t("pages.campaigns.noCampaignsFound")}</p>
                 <p className="text-sm text-muted-foreground mt-1">
                   {searchQuery || typeFilter !== "all"
                     ? "Try adjusting your filters"
@@ -688,9 +692,7 @@ export default function CampaignsManage() {
                               </Badge>
                               {campaign.isAbTest && (
                                 <Badge variant="outline" className="text-[10px]">
-                                  <Beaker className="h-2.5 w-2.5 me-1" />
-                                  A/B Test
-                                </Badge>
+                                  <Beaker className="h-2.5 w-2.5 me-1" />{t("pages.campaigns.aBTest")}</Badge>
                               )}
                             </div>
                             {campaign.description && (
@@ -709,17 +711,13 @@ export default function CampaignsManage() {
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end" className="w-44 rounded-xl">
-                                <DropdownMenuItem className="rounded-lg cursor-pointer" onClick={() => toast({ title: "Edit mode", description: "Campaign editor opened." })}>
-                                  <Edit className="h-4 w-4 me-2" />
-                                  Edit
-                                </DropdownMenuItem>
+                                <DropdownMenuItem className="rounded-lg cursor-pointer" onClick={() => toast({ title: t("pages.campaigns.editMode"), description: t("pages.campaigns.campaignEditorOpened") })}>
+                                  <Edit className="h-4 w-4 me-2" />{t("shared.edit")}</DropdownMenuItem>
                                 <DropdownMenuItem
                                   className="rounded-lg cursor-pointer"
                                   onClick={() => handleDuplicate(campaign)}
                                 >
-                                  <Copy className="h-4 w-4 me-2" />
-                                  Duplicate
-                                </DropdownMenuItem>
+                                  <Copy className="h-4 w-4 me-2" />{t("pages.events.duplicate")}</DropdownMenuItem>
                                 {(campaign.status === "active" || campaign.status === "paused") && (
                                   <DropdownMenuItem
                                     className="rounded-lg cursor-pointer"
@@ -743,9 +741,7 @@ export default function CampaignsManage() {
                                   className="rounded-lg cursor-pointer text-destructive"
                                   onClick={() => handleDelete(campaign)}
                                 >
-                                  <Trash2 className="h-4 w-4 me-2" />
-                                  Delete
-                                </DropdownMenuItem>
+                                  <Trash2 className="h-4 w-4 me-2" />{t("shared.delete")}</DropdownMenuItem>
                               </DropdownMenuContent>
                             </DropdownMenu>
                           </div>
@@ -779,24 +775,24 @@ export default function CampaignsManage() {
                             <div className="flex items-center gap-1.5 text-xs">
                               <Send className="h-3 w-3 text-muted-foreground" />
                               <span className="font-medium">{campaign.totalSent.toLocaleString()}</span>
-                              <span className="text-muted-foreground">sent</span>
+                              <span className="text-muted-foreground">{t("pages.campaigns.sent")}</span>
                             </div>
                             <div className="flex items-center gap-1.5 text-xs">
                               <ArrowUpRight className="h-3 w-3 text-muted-foreground" />
                               <span className="font-medium">{deliveryRate}</span>
-                              <span className="text-muted-foreground">delivered</span>
+                              <span className="text-muted-foreground">{t("pages.campaigns.delivered")}</span>
                             </div>
                             {campaign.campaignType !== "sms" && (
                               <div className="flex items-center gap-1.5 text-xs">
                                 <Eye className="h-3 w-3 text-accent-sage" />
                                 <span className="font-medium text-accent-sage">{openRate}</span>
-                                <span className="text-muted-foreground">opened</span>
+                                <span className="text-muted-foreground">{t("pages.campaigns.opened")}</span>
                               </div>
                             )}
                             <div className="flex items-center gap-1.5 text-xs">
                               <MousePointerClick className="h-3 w-3 text-primary" />
                               <span className="font-medium text-primary">{clickRate}</span>
-                              <span className="text-muted-foreground">clicked</span>
+                              <span className="text-muted-foreground">{t("pages.campaigns.clicked")}</span>
                             </div>
                             {campaign.totalConverted > 0 && (
                               <div className="flex items-center gap-1.5 text-xs">
@@ -804,7 +800,7 @@ export default function CampaignsManage() {
                                 <span className="font-medium text-accent-coral">
                                   {campaign.totalConverted}
                                 </span>
-                                <span className="text-muted-foreground">converted</span>
+                                <span className="text-muted-foreground">{t("pages.campaigns.converted")}</span>
                               </div>
                             )}
                           </div>
@@ -886,10 +882,10 @@ export default function CampaignsManage() {
               {wizardStep === "setup" && (
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="campaignName">Campaign Name *</Label>
+                    <Label htmlFor="campaignName">{t("pages.campaigns.campaignName")}</Label>
                     <Input
                       id="campaignName"
-                      placeholder="e.g. February Newsletter"
+                      placeholder={t("pages.campaigns.eGFebruaryNewsletter")}
                       value={newCampaign.name}
                       onChange={(e) =>
                         setNewCampaign({ ...newCampaign, name: e.target.value })
@@ -897,10 +893,10 @@ export default function CampaignsManage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="campaignDesc">Description</Label>
+                    <Label htmlFor="campaignDesc">{t("pages.audienceSegments.description")}</Label>
                     <Textarea
                       id="campaignDesc"
-                      placeholder="Brief description of this campaign..."
+                      placeholder={t("pages.campaigns.briefDescriptionOfThisCampaign")}
                       value={newCampaign.description}
                       onChange={(e) =>
                         setNewCampaign({ ...newCampaign, description: e.target.value })
@@ -909,7 +905,7 @@ export default function CampaignsManage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Campaign Type *</Label>
+                    <Label>{t("pages.campaigns.campaignType")}</Label>
                     <div className="grid grid-cols-3 gap-3">
                       {(["email", "sms", "push"] as CampaignType[]).map((type) => {
                         const Icon = typeIcons[type];
@@ -934,7 +930,7 @@ export default function CampaignsManage() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label>Schedule</Label>
+                    <Label>{t("nav.schedule")}</Label>
                     <div className="flex gap-3">
                       <button
                         type="button"
@@ -948,7 +944,7 @@ export default function CampaignsManage() {
                         }`}
                       >
                         <Send className="h-5 w-5 mx-auto mb-1 text-primary" />
-                        <p className="text-sm font-medium">Send Now</p>
+                        <p className="text-sm font-medium">{t("pages.campaigns.sendNow")}</p>
                       </button>
                       <button
                         type="button"
@@ -962,13 +958,13 @@ export default function CampaignsManage() {
                         }`}
                       >
                         <Calendar className="h-5 w-5 mx-auto mb-1 text-primary" />
-                        <p className="text-sm font-medium">Schedule</p>
+                        <p className="text-sm font-medium">{t("nav.schedule")}</p>
                       </button>
                     </div>
                     {newCampaign.scheduleType === "scheduled" && (
                       <div className="grid grid-cols-2 gap-3 mt-3">
                         <div className="space-y-1">
-                          <Label htmlFor="schedDate" className="text-xs">Date</Label>
+                          <Label htmlFor="schedDate" className="text-xs">{t("pages.campaigns.date")}</Label>
                           <Input
                             id="schedDate"
                             type="date"
@@ -979,7 +975,7 @@ export default function CampaignsManage() {
                           />
                         </div>
                         <div className="space-y-1">
-                          <Label htmlFor="schedTime" className="text-xs">Time</Label>
+                          <Label htmlFor="schedTime" className="text-xs">{t("pages.campaigns.time")}</Label>
                           <Input
                             id="schedTime"
                             type="time"
@@ -1005,13 +1001,11 @@ export default function CampaignsManage() {
                     }
                   >
                     <TabsList className="grid grid-cols-2 w-full">
-                      <TabsTrigger value="segment">Saved Segments</TabsTrigger>
-                      <TabsTrigger value="filter">Custom Filter</TabsTrigger>
+                      <TabsTrigger value="segment">{t("pages.campaigns.savedSegments")}</TabsTrigger>
+                      <TabsTrigger value="filter">{t("pages.campaigns.customFilter")}</TabsTrigger>
                     </TabsList>
                     <TabsContent value="segment" className="space-y-3 mt-4">
-                      <p className="text-sm text-muted-foreground">
-                        Select one or more saved audience segments
-                      </p>
+                      <p className="text-sm text-muted-foreground">{t("pages.campaigns.selectOneOrMoreSavedAudienceSegments")}</p>
                       <div className="space-y-2">
                         {savedSegments.map((segment) => (
                           <label
@@ -1051,11 +1045,9 @@ export default function CampaignsManage() {
                       </div>
                     </TabsContent>
                     <TabsContent value="filter" className="space-y-4 mt-4">
-                      <p className="text-sm text-muted-foreground">
-                        Create a custom filter to target specific members
-                      </p>
+                      <p className="text-sm text-muted-foreground">{t("pages.campaigns.createACustomFilterToTargetSpecificMembers")}</p>
                       <div className="space-y-2">
-                        <Label>Membership Type</Label>
+                        <Label>{t("pages.campaigns.membershipType")}</Label>
                         <div className="grid grid-cols-2 gap-2">
                           {membershipTypes.map((type) => (
                             <label
@@ -1090,10 +1082,10 @@ export default function CampaignsManage() {
                         </div>
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="tags">Tags (comma-separated)</Label>
+                        <Label htmlFor="tags">{t("pages.campaigns.tagsCommaSeparated")}</Label>
                         <Input
                           id="tags"
-                          placeholder="e.g. VIP, Newsletter, Promo"
+                          placeholder={t("pages.campaigns.eGVipNewsletterPromo")}
                           value={newCampaign.tags.join(", ")}
                           onChange={(e) =>
                             setNewCampaign({
@@ -1104,7 +1096,7 @@ export default function CampaignsManage() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="lastVisit">Last Visit (days ago)</Label>
+                        <Label htmlFor="lastVisit">{t("pages.campaigns.lastVisitDaysAgo")}</Label>
                         <Select
                           value={newCampaign.lastVisitDays}
                           onValueChange={(v) =>
@@ -1112,16 +1104,16 @@ export default function CampaignsManage() {
                           }
                         >
                           <SelectTrigger>
-                            <SelectValue placeholder="Any time" />
+                            <SelectValue placeholder={t("pages.campaigns.anyTime")} />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="">Any time</SelectItem>
-                            <SelectItem value="7">Within last 7 days</SelectItem>
-                            <SelectItem value="14">Within last 14 days</SelectItem>
-                            <SelectItem value="30">Within last 30 days</SelectItem>
-                            <SelectItem value="30+">More than 30 days ago</SelectItem>
-                            <SelectItem value="60+">More than 60 days ago</SelectItem>
-                            <SelectItem value="90+">More than 90 days ago</SelectItem>
+                            <SelectItem value="">{t("pages.campaigns.anyTime")}</SelectItem>
+                            <SelectItem value="7">{t("pages.campaigns.withinLast7Days")}</SelectItem>
+                            <SelectItem value="14">{t("pages.campaigns.withinLast14Days")}</SelectItem>
+                            <SelectItem value="30">{t("pages.campaigns.withinLast30Days")}</SelectItem>
+                            <SelectItem value="30+">{t("pages.campaigns.moreThan30DaysAgo")}</SelectItem>
+                            <SelectItem value="60+">{t("pages.campaigns.moreThan60DaysAgo")}</SelectItem>
+                            <SelectItem value="90+">{t("pages.campaigns.moreThan90DaysAgo")}</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -1135,9 +1127,7 @@ export default function CampaignsManage() {
                           <p className="text-sm font-medium">
                             Estimated Recipients: {estimatedRecipients.toLocaleString()}
                           </p>
-                          <p className="text-xs text-muted-foreground">
-                            Based on selected segments
-                          </p>
+                          <p className="text-xs text-muted-foreground">{t("pages.campaigns.basedOnSelectedSegments")}</p>
                         </div>
                       </CardContent>
                     </Card>
@@ -1153,10 +1143,8 @@ export default function CampaignsManage() {
                     <div className="flex items-center gap-3">
                       <Beaker className="h-5 w-5 text-primary" />
                       <div>
-                        <p className="text-sm font-medium">A/B Testing</p>
-                        <p className="text-xs text-muted-foreground">
-                          Test two versions to find the winner
-                        </p>
+                        <p className="text-sm font-medium">{t("pages.campaigns.aBTesting")}</p>
+                        <p className="text-xs text-muted-foreground">{t("pages.campaigns.testTwoVersionsToFindTheWinner")}</p>
                       </div>
                     </div>
                     <Switch
@@ -1172,7 +1160,7 @@ export default function CampaignsManage() {
                       {/* A/B Test Settings */}
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <Label>Winner Criteria</Label>
+                          <Label>{t("pages.campaigns.winnerCriteria")}</Label>
                           <Select
                             value={newCampaign.winnerCriteria}
                             onValueChange={(v) =>
@@ -1186,8 +1174,8 @@ export default function CampaignsManage() {
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="open_rate">Open Rate</SelectItem>
-                              <SelectItem value="click_rate">Click Rate</SelectItem>
+                              <SelectItem value="open_rate">{t("pages.campaigns.openRate")}</SelectItem>
+                              <SelectItem value="click_rate">{t("pages.campaigns.clickRate")}</SelectItem>
                             </SelectContent>
                           </Select>
                         </div>
@@ -1213,17 +1201,15 @@ export default function CampaignsManage() {
                       <Card>
                         <CardHeader className="pb-2">
                           <CardTitle className="text-sm flex items-center gap-2">
-                            <Badge className="bg-primary/20 text-primary">A</Badge>
-                            Variant A
-                          </CardTitle>
+                            <Badge className="bg-primary/20 text-primary">A</Badge>{t("pages.campaigns.variantA")}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3">
                           {newCampaign.campaignType === "email" && (
                             <div className="space-y-2">
-                              <Label htmlFor="varASubject">Subject Line *</Label>
+                              <Label htmlFor="varASubject">{t("pages.campaigns.subjectLine")}</Label>
                               <Input
                                 id="varASubject"
-                                placeholder="Email subject..."
+                                placeholder={t("pages.campaigns.emailSubject")}
                                 value={newCampaign.variantASubject}
                                 onChange={(e) =>
                                   setNewCampaign({
@@ -1245,7 +1231,7 @@ export default function CampaignsManage() {
                             </Label>
                             <Textarea
                               id="varABody"
-                              placeholder="Write your message..."
+                              placeholder={t("pages.campaigns.writeYourMessage")}
                               value={newCampaign.variantABody}
                               onChange={(e) =>
                                 setNewCampaign({
@@ -1263,17 +1249,15 @@ export default function CampaignsManage() {
                       <Card>
                         <CardHeader className="pb-2">
                           <CardTitle className="text-sm flex items-center gap-2">
-                            <Badge className="bg-accent-gold/20 text-accent-gold">B</Badge>
-                            Variant B
-                          </CardTitle>
+                            <Badge className="bg-accent-gold/20 text-accent-gold">B</Badge>{t("pages.campaigns.variantB")}</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3">
                           {newCampaign.campaignType === "email" && (
                             <div className="space-y-2">
-                              <Label htmlFor="varBSubject">Subject Line *</Label>
+                              <Label htmlFor="varBSubject">{t("pages.campaigns.subjectLine")}</Label>
                               <Input
                                 id="varBSubject"
-                                placeholder="Email subject..."
+                                placeholder={t("pages.campaigns.emailSubject")}
                                 value={newCampaign.variantBSubject}
                                 onChange={(e) =>
                                   setNewCampaign({
@@ -1295,7 +1279,7 @@ export default function CampaignsManage() {
                             </Label>
                             <Textarea
                               id="varBBody"
-                              placeholder="Write your message..."
+                              placeholder={t("pages.campaigns.writeYourMessage")}
                               value={newCampaign.variantBBody}
                               onChange={(e) =>
                                 setNewCampaign({
@@ -1315,10 +1299,10 @@ export default function CampaignsManage() {
                       {newCampaign.campaignType === "email" && (
                         <>
                           <div className="space-y-2">
-                            <Label htmlFor="subject">Subject Line *</Label>
+                            <Label htmlFor="subject">{t("pages.campaigns.subjectLine")}</Label>
                             <Input
                               id="subject"
-                              placeholder="e.g. Your February newsletter is here!"
+                              placeholder={t("pages.campaigns.eGYourFebruaryNewsletterIsHere")}
                               value={newCampaign.subject}
                               onChange={(e) =>
                                 setNewCampaign({ ...newCampaign, subject: e.target.value })
@@ -1326,10 +1310,10 @@ export default function CampaignsManage() {
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor="preview">Preview Text</Label>
+                            <Label htmlFor="preview">{t("pages.campaigns.previewText")}</Label>
                             <Input
                               id="preview"
-                              placeholder="Text that appears after the subject in inbox..."
+                              placeholder={t("pages.campaigns.textThatAppearsAfterTheSubjectInInbox")}
                               value={newCampaign.previewText}
                               onChange={(e) =>
                                 setNewCampaign({ ...newCampaign, previewText: e.target.value })
@@ -1383,20 +1367,20 @@ export default function CampaignsManage() {
                 <div className="space-y-4">
                   <Card>
                     <CardHeader className="pb-2">
-                      <CardTitle className="text-sm">Campaign Summary</CardTitle>
+                      <CardTitle className="text-sm">{t("pages.campaigns.campaignSummary")}</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="grid grid-cols-2 gap-4 text-sm">
                         <div>
-                          <p className="text-muted-foreground">Name</p>
+                          <p className="text-muted-foreground">{t("pages.campaigns.name")}</p>
                           <p className="font-medium">{newCampaign.name}</p>
                         </div>
                         <div>
-                          <p className="text-muted-foreground">Type</p>
+                          <p className="text-muted-foreground">{t("pages.campaigns.type")}</p>
                           <p className="font-medium capitalize">{newCampaign.campaignType}</p>
                         </div>
                         <div>
-                          <p className="text-muted-foreground">Schedule</p>
+                          <p className="text-muted-foreground">{t("nav.schedule")}</p>
                           <p className="font-medium">
                             {newCampaign.scheduleType === "now"
                               ? "Send immediately"
@@ -1404,7 +1388,7 @@ export default function CampaignsManage() {
                           </p>
                         </div>
                         <div>
-                          <p className="text-muted-foreground">A/B Test</p>
+                          <p className="text-muted-foreground">{t("pages.campaigns.aBTest")}</p>
                           <p className="font-medium">{newCampaign.isAbTest ? "Enabled" : "Disabled"}</p>
                         </div>
                       </div>
@@ -1413,12 +1397,12 @@ export default function CampaignsManage() {
 
                   <Card>
                     <CardHeader className="pb-2">
-                      <CardTitle className="text-sm">Audience</CardTitle>
+                      <CardTitle className="text-sm">{t("pages.campaigns.audience")}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       {newCampaign.selectedSegments.length > 0 ? (
                         <div className="space-y-2">
-                          <p className="text-sm text-muted-foreground">Selected Segments:</p>
+                          <p className="text-sm text-muted-foreground">{t("pages.campaigns.selectedSegments")}</p>
                           <div className="flex flex-wrap gap-2">
                             {savedSegments
                               .filter((s) => newCampaign.selectedSegments.includes(s.id))
@@ -1434,7 +1418,7 @@ export default function CampaignsManage() {
                         </div>
                       ) : (
                         <div className="space-y-2">
-                          <p className="text-sm text-muted-foreground">Custom Filter:</p>
+                          <p className="text-sm text-muted-foreground">{t("pages.campaigns.customFilter2")}</p>
                           {newCampaign.membershipTypes.length > 0 && (
                             <p className="text-sm">
                               Membership:{" "}
@@ -1454,13 +1438,13 @@ export default function CampaignsManage() {
 
                   <Card>
                     <CardHeader className="pb-2">
-                      <CardTitle className="text-sm">Content Preview</CardTitle>
+                      <CardTitle className="text-sm">{t("pages.campaigns.contentPreview")}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       {newCampaign.isAbTest ? (
                         <div className="space-y-3">
                           <div className="p-3 rounded-lg bg-primary/5 border border-primary/20">
-                            <p className="text-xs font-medium text-primary mb-1">Variant A</p>
+                            <p className="text-xs font-medium text-primary mb-1">{t("pages.campaigns.variantA")}</p>
                             {newCampaign.campaignType === "email" && (
                               <p className="text-sm font-medium">{newCampaign.variantASubject}</p>
                             )}
@@ -1469,7 +1453,7 @@ export default function CampaignsManage() {
                             </p>
                           </div>
                           <div className="p-3 rounded-lg bg-accent-gold/5 border border-accent-gold/20">
-                            <p className="text-xs font-medium text-accent-gold mb-1">Variant B</p>
+                            <p className="text-xs font-medium text-accent-gold mb-1">{t("pages.campaigns.variantB")}</p>
                             {newCampaign.campaignType === "email" && (
                               <p className="text-sm font-medium">{newCampaign.variantBSubject}</p>
                             )}
@@ -1507,9 +1491,7 @@ export default function CampaignsManage() {
                 )}
               </div>
               <div className="flex gap-2">
-                <Button variant="outline" onClick={() => setCreateOpen(false)}>
-                  Cancel
-                </Button>
+                <Button variant="outline" onClick={() => setCreateOpen(false)}>{t("shared.cancel")}</Button>
                 {wizardStep === "review" ? (
                   <Button onClick={handleCreateCampaign}>
                     <Send className="h-4 w-4 me-2" />

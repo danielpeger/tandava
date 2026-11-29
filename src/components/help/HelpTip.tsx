@@ -1,6 +1,7 @@
 import { Info } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { helpById } from "@/content/help";
+import { useTranslation } from "react-i18next";
 
 /**
  * The info icon next to a setting or a choice. Opens the help entry in a
@@ -8,6 +9,7 @@ import { helpById } from "@/content/help";
  * person to decide something gets one (docs/HELP-AND-FAQ.md).
  */
 export function HelpTip({ id, label }: { id: string; label?: string }) {
+  const { t } = useTranslation("common");
   const entry = helpById(id);
   if (!entry) return null;
   return (
@@ -15,7 +17,7 @@ export function HelpTip({ id, label }: { id: string; label?: string }) {
       <PopoverTrigger asChild>
         <button
           type="button"
-          aria-label={label ?? `About: ${entry.question}`}
+          aria-label={label ?? t("helpTip.about", { question: entry.question })}
           className="inline-flex h-5 w-5 items-center justify-center rounded-full text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Info className="h-4 w-4" aria-hidden="true" />
@@ -29,7 +31,7 @@ export function HelpTip({ id, label }: { id: string; label?: string }) {
           </p>
         ))}
         {entry.status === "planned" && (
-          <p className="mt-2 text-xs text-muted-foreground">Planned, not live yet.</p>
+          <p className="mt-2 text-xs text-muted-foreground">{t("helpTip.planned")}</p>
         )}
       </PopoverContent>
     </Popover>

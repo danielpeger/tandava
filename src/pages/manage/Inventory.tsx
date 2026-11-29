@@ -48,6 +48,7 @@ import {
   Check,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 interface InventoryItem {
   id: string;
@@ -126,6 +127,8 @@ function formatDateTime(iso: string): string {
 }
 
 export default function InventoryManage() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const [inventory, setInventory] = useState(mockInventory);
   const [movements] = useState(mockMovements);
@@ -212,7 +215,7 @@ export default function InventoryManage() {
         )
       );
       toast({
-        title: "Stock adjusted",
+        title: t("pages.inventory.stockAdjusted"),
         description: `${selectedItem.productName} at ${selectedItem.locationName} adjusted by ${adjustmentAmount > 0 ? "+" : ""}${adjustmentAmount}`,
       });
       setAdjustOpen(false);
@@ -242,7 +245,7 @@ export default function InventoryManage() {
         })
       );
       toast({
-        title: "Transfer complete",
+        title: t("pages.inventory.transferComplete"),
         description: `${transferQuantity}x ${selectedItem.productName} transferred to ${destLocation?.name}`,
       });
       setTransferOpen(false);
@@ -265,7 +268,7 @@ export default function InventoryManage() {
         )
       );
       toast({
-        title: "Count recorded",
+        title: t("pages.inventory.countRecorded"),
         description: `${selectedItem.productName} count updated${diff !== 0 ? ` (${diff > 0 ? "+" : ""}${diff} variance)` : ""}`,
       });
       setCountOpen(false);
@@ -278,16 +281,14 @@ export default function InventoryManage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Inventory</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.inventory")}</h1>
             <p className="text-sm text-muted-foreground mt-1">
               {totalOnHand} total units across {locations.length} locations
             </p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" size="sm">
-              <Download className="h-4 w-4 me-2" />
-              Export
-            </Button>
+              <Download className="h-4 w-4 me-2" />{t("shared.export")}</Button>
             <Button variant="outline" size="sm">
               <RefreshCw className="h-4 w-4 me-2" />
               Full Count
@@ -335,7 +336,7 @@ export default function InventoryManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Total On Hand</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.inventory.totalOnHand")}</p>
                   <p className="text-xl font-bold mt-0.5">{totalOnHand}</p>
                 </div>
                 <Package className="h-5 w-5 text-muted-foreground" />
@@ -346,7 +347,7 @@ export default function InventoryManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Reserved</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.inventory.reserved")}</p>
                   <p className="text-xl font-bold mt-0.5">{totalReserved}</p>
                 </div>
                 <ShoppingBag className="h-5 w-5 text-primary" />
@@ -357,7 +358,7 @@ export default function InventoryManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Low Stock Items</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.inventory.lowStockItems")}</p>
                   <p className="text-xl font-bold mt-0.5 text-accent-gold">
                     {lowStockItems.length}
                   </p>
@@ -370,7 +371,7 @@ export default function InventoryManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Out of Stock</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.inventory.outOfStock")}</p>
                   <p className="text-xl font-bold mt-0.5 text-destructive">
                     {outOfStockItems.length}
                   </p>
@@ -386,7 +387,7 @@ export default function InventoryManage() {
           <div className="relative flex-1 max-w-md">
             <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search products..."
+              placeholder={t("pages.inventory.searchProducts")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="ps-10"
@@ -395,10 +396,10 @@ export default function InventoryManage() {
           <Select value={locationFilter} onValueChange={setLocationFilter}>
             <SelectTrigger className="w-48">
               <MapPin className="h-4 w-4 me-2 text-muted-foreground" />
-              <SelectValue placeholder="All Locations" />
+              <SelectValue placeholder={t("pages.inventory.allLocations")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Locations</SelectItem>
+              <SelectItem value="all">{t("pages.inventory.allLocations")}</SelectItem>
               {locations.map((loc) => (
                 <SelectItem key={loc.id} value={loc.id}>
                   {loc.name}
@@ -409,12 +410,12 @@ export default function InventoryManage() {
           <Select value={stockFilter} onValueChange={setStockFilter}>
             <SelectTrigger className="w-40">
               <Filter className="h-4 w-4 me-2 text-muted-foreground" />
-              <SelectValue placeholder="Stock Status" />
+              <SelectValue placeholder={t("pages.inventory.stockStatus")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Stock Levels</SelectItem>
-              <SelectItem value="low">Low Stock Only</SelectItem>
-              <SelectItem value="out">Out of Stock Only</SelectItem>
+              <SelectItem value="all">{t("pages.inventory.allStockLevels")}</SelectItem>
+              <SelectItem value="low">{t("pages.inventory.lowStockOnly")}</SelectItem>
+              <SelectItem value="out">{t("pages.inventory.outOfStockOnly")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -454,12 +455,12 @@ export default function InventoryManage() {
                 }
                 onCheckedChange={handleSelectAll}
               />
-              <span>Product</span>
-              <span>Location</span>
-              <span>On Hand</span>
-              <span>Reserved</span>
-              <span>Available</span>
-              <span>Status</span>
+              <span>{t("pages.inventory.product")}</span>
+              <span>{t("pages.inventory.location")}</span>
+              <span>{t("pages.inventory.onHand")}</span>
+              <span>{t("pages.inventory.reserved")}</span>
+              <span>{t("pages.inventory.available")}</span>
+              <span>{t("pages.financials.status")}</span>
               <span></span>
             </div>
 
@@ -513,13 +514,9 @@ export default function InventoryManage() {
                   </div>
                   <div className="hidden md:block">
                     {isOutOfStock ? (
-                      <Badge className="text-[10px] bg-destructive/20 text-destructive">
-                        Out of Stock
-                      </Badge>
+                      <Badge className="text-[10px] bg-destructive/20 text-destructive">{t("pages.inventory.outOfStock")}</Badge>
                     ) : isLowStock ? (
-                      <Badge className="text-[10px] bg-accent-gold/20 text-accent-gold">
-                        Low Stock
-                      </Badge>
+                      <Badge className="text-[10px] bg-accent-gold/20 text-accent-gold">{t("pages.products.lowStock")}</Badge>
                     ) : (
                       <Badge className="text-[10px] bg-accent-sage/20 text-accent-sage">
                         In Stock
@@ -624,19 +621,19 @@ export default function InventoryManage() {
             <div className="space-y-4 py-4">
               <div className="flex items-center justify-center gap-6">
                 <div className="text-center">
-                  <p className="text-xs text-muted-foreground mb-1">Current</p>
+                  <p className="text-xs text-muted-foreground mb-1">{t("pages.inventory.current")}</p>
                   <p className="text-2xl font-bold">{selectedItem?.onHand ?? 0}</p>
                 </div>
                 <div className="text-2xl text-muted-foreground">→</div>
                 <div className="text-center">
-                  <p className="text-xs text-muted-foreground mb-1">New</p>
+                  <p className="text-xs text-muted-foreground mb-1">{t("pages.attributionSources.new")}</p>
                   <p className="text-2xl font-bold">
                     {Math.max(0, (selectedItem?.onHand ?? 0) + adjustmentAmount)}
                   </p>
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>Adjustment</Label>
+                <Label>{t("pages.inventory.adjustment")}</Label>
                 <div className="flex items-center gap-2">
                   <Button
                     variant="outline"
@@ -661,26 +658,24 @@ export default function InventoryManage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>Reason</Label>
+                <Label>{t("pages.inventory.reason")}</Label>
                 <Select>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select reason..." />
+                    <SelectValue placeholder={t("pages.inventory.selectReason")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="received">Received shipment</SelectItem>
-                    <SelectItem value="damaged">Damaged/Defective</SelectItem>
-                    <SelectItem value="returned">Customer return</SelectItem>
-                    <SelectItem value="correction">Correction</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
+                    <SelectItem value="received">{t("pages.inventory.receivedShipment")}</SelectItem>
+                    <SelectItem value="damaged">{t("pages.inventory.damagedDefective")}</SelectItem>
+                    <SelectItem value="returned">{t("pages.inventory.customerReturn")}</SelectItem>
+                    <SelectItem value="correction">{t("pages.inventory.correction")}</SelectItem>
+                    <SelectItem value="other">{t("pages.inventory.other")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setAdjustOpen(false)}>
-                Cancel
-              </Button>
-              <Button onClick={confirmAdjust}>Confirm</Button>
+              <Button variant="outline" onClick={() => setAdjustOpen(false)}>{t("shared.cancel")}</Button>
+              <Button onClick={confirmAdjust}>{t("pages.inventory.confirm")}</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -696,7 +691,7 @@ export default function InventoryManage() {
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label>Quantity to Transfer</Label>
+                <Label>{t("pages.inventory.quantityToTransfer")}</Label>
                 <div className="flex items-center gap-2">
                   <Button
                     variant="outline"
@@ -737,10 +732,10 @@ export default function InventoryManage() {
                 </p>
               </div>
               <div className="space-y-2">
-                <Label>Destination Location</Label>
+                <Label>{t("pages.inventory.destinationLocation")}</Label>
                 <Select value={transferDestination} onValueChange={setTransferDestination}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select destination..." />
+                    <SelectValue placeholder={t("pages.inventory.selectDestination")} />
                   </SelectTrigger>
                   <SelectContent>
                     {locations
@@ -755,9 +750,7 @@ export default function InventoryManage() {
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setTransferOpen(false)}>
-                Cancel
-              </Button>
+              <Button variant="outline" onClick={() => setTransferOpen(false)}>{t("shared.cancel")}</Button>
               <Button onClick={confirmTransfer} disabled={!transferDestination}>
                 <ArrowRightLeft className="h-4 w-4 me-2" />
                 Transfer
@@ -778,14 +771,14 @@ export default function InventoryManage() {
             <div className="space-y-4 py-4">
               <div className="flex items-center justify-center gap-6">
                 <div className="text-center">
-                  <p className="text-xs text-muted-foreground mb-1">System Count</p>
+                  <p className="text-xs text-muted-foreground mb-1">{t("pages.inventory.systemCount")}</p>
                   <p className="text-2xl font-bold text-muted-foreground">
                     {selectedItem?.onHand ?? 0}
                   </p>
                 </div>
                 <div className="text-2xl text-muted-foreground">vs</div>
                 <div className="text-center">
-                  <p className="text-xs text-muted-foreground mb-1">Physical Count</p>
+                  <p className="text-xs text-muted-foreground mb-1">{t("pages.inventory.physicalCount")}</p>
                   <p className="text-2xl font-bold">{countQuantity}</p>
                 </div>
               </div>
@@ -798,7 +791,7 @@ export default function InventoryManage() {
                 </div>
               )}
               <div className="space-y-2">
-                <Label>Physical Count</Label>
+                <Label>{t("pages.inventory.physicalCount")}</Label>
                 <div className="flex items-center gap-2">
                   <Button
                     variant="outline"
@@ -825,9 +818,7 @@ export default function InventoryManage() {
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setCountOpen(false)}>
-                Cancel
-              </Button>
+              <Button variant="outline" onClick={() => setCountOpen(false)}>{t("shared.cancel")}</Button>
               <Button onClick={confirmCount}>
                 <Check className="h-4 w-4 me-2" />
                 Record Count

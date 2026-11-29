@@ -17,6 +17,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { useTranslation } from "react-i18next";
 import { AlertTriangle } from "lucide-react";
 import type { StudioResults } from "@/lib/studioEcon";
 import { money, count } from "@/lib/studioNarrative";
@@ -24,6 +25,7 @@ import { CHART, CHART_HEIGHT } from "./theme";
 import { usePrefersReducedMotion } from "./useAnimatedNumber";
 
 export function SeasonalityWave({ results }: { results: StudioResults }) {
+  const { t } = useTranslation("common");
   const reduced = usePrefersReducedMotion();
 
   const trough = useMemo(
@@ -45,14 +47,22 @@ export function SeasonalityWave({ results }: { results: StudioResults }) {
 
   return (
     <section className="rounded-xl border border-border bg-card p-4">
-      <h3 className="text-sm font-medium text-foreground">Twelve months of cash</h3>
+      <h3 className="text-sm font-medium text-foreground">{t("tools.studioCalc.seasonality.title")}</h3>
       <p className="mt-0.5 text-[11px] text-muted-foreground">
         {results.cashNegativeMonths === 0
-          ? "No cash-negative months in this scenario."
-          : `${count(results.cashNegativeMonths)} cash-negative ${results.cashNegativeMonths === 1 ? "month" : "months"}, deepest in ${trough.label} at ${money(trough.netCash)}.`}
+          ? t("tools.studioCalc.seasonality.noNegative")
+          : t("tools.studioCalc.seasonality.negativeSummary", {
+              monthCount: count(results.cashNegativeMonths),
+              monthsLabel:
+                results.cashNegativeMonths === 1
+                  ? t("tools.studioCalc.seasonality.month")
+                  : t("tools.studioCalc.seasonality.months"),
+              month: trough.label,
+              amount: money(trough.netCash),
+            })}
       </p>
 
-      <p className="sr-only">Monthly net cash: {summary}.</p>
+      <p className="sr-only">{t("tools.studioCalc.seasonality.srMonthly", { summary })}</p>
 
       <div style={{ height: CHART_HEIGHT }} className="mt-3">
         <ResponsiveContainer width="100%" height="100%">

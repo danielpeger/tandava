@@ -4,6 +4,7 @@ import { ManageLayout } from "@/components/manage/ManageLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useTranslation } from "react-i18next";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Select,
@@ -36,6 +37,8 @@ import {
 // ---------------------------------------------------------------------------
 
 function InfoTip({ text }: { text: string }) {
+
+  const { t } = useTranslation("manage");
   const [open, setOpen] = useState(false);
   return (
     <span className="relative inline-flex items-center">
@@ -43,7 +46,7 @@ function InfoTip({ text }: { text: string }) {
         type="button"
         onClick={() => setOpen(!open)}
         className="ms-1 text-muted-foreground hover:text-foreground transition-colors"
-        aria-label="More info"
+        aria-label={t("pages.analyticsHub.moreInfo")}
       >
         <HelpCircle className="h-3.5 w-3.5" />
       </button>
@@ -214,13 +217,14 @@ const clvTrend = [
 // ---------------------------------------------------------------------------
 
 function riskBadge(level: string) {
+  const { t } = useTranslation("manage");
   switch (level) {
     case "high":
       return <Badge className="text-[10px] bg-destructive/10 text-destructive">High Risk</Badge>;
     case "medium":
-      return <Badge className="text-[10px] bg-accent-gold/20 text-accent-gold">Medium</Badge>;
+      return <Badge className="text-[10px] bg-accent-gold/20 text-accent-gold">{t("pages.tasks.medium")}</Badge>;
     default:
-      return <Badge className="text-[10px] bg-accent-sage/20 text-accent-sage">Low</Badge>;
+      return <Badge className="text-[10px] bg-accent-sage/20 text-accent-sage">{t("pages.tasks.low")}</Badge>;
   }
 }
 
@@ -238,6 +242,8 @@ function cohortCellColor(value: number | null) {
 // ---------------------------------------------------------------------------
 
 export default function MemberAnalytics() {
+
+  const { t } = useTranslation("manage");
   const [period, setPeriod] = useState("this_month");
 
   // For the engagement distribution histogram, find the max count for scaling
@@ -258,14 +264,10 @@ export default function MemberAnalytics() {
                 to="/manage/analytics"
                 className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
               >
-                <ChevronLeft className="h-3.5 w-3.5" />
-                Analytics
-              </Link>
+                <ChevronLeft className="h-3.5 w-3.5" />{t("pages.analyticsHub.analytics")}</Link>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight">Member Analytics</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Retention, engagement, and lifetime value insights
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("pages.analyticsHub.memberAnalytics")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.memberAnalytics.retentionEngagementAndLifetimeValueInsights")}</p>
           </div>
           <div className="flex items-center gap-2">
             <Select value={period} onValueChange={setPeriod}>
@@ -273,27 +275,25 @@ export default function MemberAnalytics() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="this_week">This Week</SelectItem>
-                <SelectItem value="this_month">This Month</SelectItem>
-                <SelectItem value="last_month">Last Month</SelectItem>
-                <SelectItem value="this_quarter">This Quarter</SelectItem>
-                <SelectItem value="this_year">This Year</SelectItem>
+                <SelectItem value="this_week">{t("pages.analyticsHub.thisWeek")}</SelectItem>
+                <SelectItem value="this_month">{t("pages.analyticsHub.thisMonth")}</SelectItem>
+                <SelectItem value="last_month">{t("pages.analyticsHub.lastMonth")}</SelectItem>
+                <SelectItem value="this_quarter">{t("pages.analyticsHub.thisQuarter")}</SelectItem>
+                <SelectItem value="this_year">{t("pages.analyticsHub.thisYear")}</SelectItem>
               </SelectContent>
             </Select>
             <Button variant="outline" size="sm">
-              <Download className="h-4 w-4 me-2" />
-              Export
-            </Button>
+              <Download className="h-4 w-4 me-2" />{t("shared.export")}</Button>
           </div>
         </div>
 
         {/* ---- Tabs ---- */}
         <Tabs defaultValue="overview">
           <TabsList className="w-full sm:w-auto">
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="engagement">Engagement</TabsTrigger>
-            <TabsTrigger value="cohorts">Cohorts</TabsTrigger>
-            <TabsTrigger value="ltv">Lifetime Value</TabsTrigger>
+            <TabsTrigger value="overview">{t("pages.dataConnectors.overview")}</TabsTrigger>
+            <TabsTrigger value="engagement">{t("pages.memberAnalytics.engagement")}</TabsTrigger>
+            <TabsTrigger value="cohorts">{t("pages.memberAnalytics.cohorts")}</TabsTrigger>
+            <TabsTrigger value="ltv">{t("pages.memberAnalytics.lifetimeValue")}</TabsTrigger>
           </TabsList>
 
           {/* ================================================================
@@ -341,7 +341,7 @@ export default function MemberAnalytics() {
               <Card>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg">Member Funnel</CardTitle>
+                    <CardTitle className="text-lg">{t("pages.memberAnalytics.memberFunnel")}</CardTitle>
                     <InfoTip text="Shows how students progress from their first trial through long-term membership. Each step shows what percentage of students advance." />
                   </div>
                 </CardHeader>
@@ -382,7 +382,7 @@ export default function MemberAnalytics() {
               <Card>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg">Retention Curve</CardTitle>
+                    <CardTitle className="text-lg">{t("pages.memberAnalytics.retentionCurve")}</CardTitle>
                     <InfoTip text="What percentage of students are still active after each time period. Industry benchmark for yoga studios is around 70% at 90 days." />
                   </div>
                 </CardHeader>
@@ -417,9 +417,7 @@ export default function MemberAnalytics() {
                       </div>
                     </div>
                   ))}
-                  <p className="text-xs text-muted-foreground pt-1">
-                    Retention is measured from each student's first class date.
-                  </p>
+                  <p className="text-xs text-muted-foreground pt-1">{t("pages.memberAnalytics.retentionIsMeasuredFromEachStudentSFirst")}</p>
                 </CardContent>
               </Card>
             </div>
@@ -442,8 +440,8 @@ export default function MemberAnalytics() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-border">
-                        <th className="text-start py-2 pe-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Name</th>
-                        <th className="text-start py-2 pe-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Last Visit</th>
+                        <th className="text-start py-2 pe-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("pages.campaigns.name")}</th>
+                        <th className="text-start py-2 pe-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("pages.memberDetail.lastVisit")}</th>
                         <th className="text-start py-2 pe-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Days Since</th>
                         <th className="text-start py-2 pe-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">Risk Level</th>
                         <th className="text-start py-2 pe-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">
@@ -484,7 +482,7 @@ export default function MemberAnalytics() {
               <Card>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg">Engagement Score Distribution</CardTitle>
+                    <CardTitle className="text-lg">{t("pages.memberAnalytics.engagementScoreDistribution")}</CardTitle>
                     <InfoTip text="Shows how your students are spread across engagement levels. A healthy studio has most students in the 61-100 range." />
                   </div>
                 </CardHeader>
@@ -553,7 +551,7 @@ export default function MemberAnalytics() {
               {/* Preferred Time Slots */}
               <Card>
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-lg">Preferred Time Slots</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.memberAnalytics.preferredTimeSlots")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {timeSlots.map((ts) => (
@@ -581,7 +579,7 @@ export default function MemberAnalytics() {
               {/* Style Preferences */}
               <Card>
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-lg">Style Preferences</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.memberAnalytics.stylePreferences")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {stylePreferences.map((s) => (
@@ -600,20 +598,20 @@ export default function MemberAnalytics() {
               <Card>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg">Activation Metrics</CardTitle>
+                    <CardTitle className="text-lg">{t("pages.memberAnalytics.activationMetrics")}</CardTitle>
                     <InfoTip text="Activation means a trial member books and attends their second class. Faster activation correlates with higher long-term retention." />
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="p-4 rounded-xl bg-secondary/50 text-center">
                     <Clock className="h-5 w-5 text-primary mx-auto" />
-                    <p className="text-2xl font-bold mt-2">4.2 days</p>
-                    <p className="text-xs text-muted-foreground">Avg Time to Activate</p>
+                    <p className="text-2xl font-bold mt-2">{t("pages.memberAnalytics.s42Days")}</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.memberAnalytics.avgTimeToActivate")}</p>
                   </div>
                   <div className="p-4 rounded-xl bg-secondary/50 text-center">
                     <UserCheck className="h-5 w-5 text-accent-sage mx-auto" />
                     <p className="text-2xl font-bold mt-2">71%</p>
-                    <p className="text-xs text-muted-foreground">Activation Rate</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.memberAnalytics.activationRate")}</p>
                   </div>
                   <p className="text-xs text-muted-foreground">
                     Students who activate within 7 days retain at 2x the rate of those who take
@@ -632,7 +630,7 @@ export default function MemberAnalytics() {
             <Card>
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">Monthly Cohort Retention</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.memberAnalytics.monthlyCohortRetention")}</CardTitle>
                   <InfoTip text="Each row is a group of students who signed up in the same month. The columns show what percentage are still active in subsequent months. Green is good, red needs attention." />
                 </div>
               </CardHeader>
@@ -685,7 +683,7 @@ export default function MemberAnalytics() {
             <Card>
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">Cohort by Acquisition Source</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.memberAnalytics.cohortByAcquisitionSource")}</CardTitle>
                   <InfoTip text="Compares retention across the channel that brought each student in. This helps you understand which marketing channels attract students who stick around." />
                 </div>
               </CardHeader>
@@ -694,9 +692,7 @@ export default function MemberAnalytics() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-border">
-                        <th className="text-start py-2 pe-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                          Source
-                        </th>
+                        <th className="text-start py-2 pe-4 text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("pages.salesAnalytics.source")}</th>
                         {["Month 1", "Month 2", "Month 3", "Month 4"].map((col) => (
                           <th
                             key={col}
@@ -725,9 +721,7 @@ export default function MemberAnalytics() {
                     </tbody>
                   </table>
                 </div>
-                <p className="text-xs text-muted-foreground mt-3">
-                  Referral students retain significantly better than promo or walk-in acquisitions.
-                </p>
+                <p className="text-xs text-muted-foreground mt-3">{t("pages.memberAnalytics.referralStudentsRetainSignificantlyBetterThanPro")}</p>
               </CardContent>
             </Card>
           </TabsContent>
@@ -759,7 +753,7 @@ export default function MemberAnalytics() {
               <Card>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg">CLV by Acquisition Source</CardTitle>
+                    <CardTitle className="text-lg">{t("pages.memberAnalytics.clvByAcquisitionSource")}</CardTitle>
                     <InfoTip text="Which channels bring the most valuable long-term students? Higher CLV means students from that channel spend more over their lifetime." />
                   </div>
                 </CardHeader>
@@ -768,9 +762,9 @@ export default function MemberAnalytics() {
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="border-b border-border">
-                          <th className="text-start py-2 pe-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">Source</th>
-                          <th className="text-end py-2 px-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">Students</th>
-                          <th className="text-end py-2 px-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">Avg CLV</th>
+                          <th className="text-start py-2 pe-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("pages.salesAnalytics.source")}</th>
+                          <th className="text-end py-2 px-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("nav.students")}</th>
+                          <th className="text-end py-2 px-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("pages.salesAnalytics.avgClv")}</th>
                           <th className="text-end py-2 px-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">Avg Classes</th>
                           <th className="text-end py-2 ps-3 text-xs font-medium text-muted-foreground uppercase tracking-wider">Avg Months</th>
                         </tr>
@@ -795,7 +789,7 @@ export default function MemberAnalytics() {
               <Card>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg">CLV Trend by Cohort</CardTitle>
+                    <CardTitle className="text-lg">{t("pages.memberAnalytics.clvTrendByCohort")}</CardTitle>
                     <InfoTip text="Average customer lifetime value for each monthly cohort. An upward trend means newer students are on track to be more valuable." />
                   </div>
                 </CardHeader>
@@ -830,7 +824,7 @@ export default function MemberAnalytics() {
             <Card>
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">Revenue Concentration</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.memberAnalytics.revenueConcentration")}</CardTitle>
                   <InfoTip text="The Pareto principle applied to your studio: what share of revenue comes from your most active students. A lower number means revenue is more evenly distributed, which is healthier." />
                 </div>
               </CardHeader>
@@ -838,11 +832,11 @@ export default function MemberAnalytics() {
                 <div className="flex items-center gap-6">
                   <div className="p-5 rounded-xl bg-secondary/50 text-center flex-shrink-0">
                     <p className="text-3xl font-bold text-primary">62%</p>
-                    <p className="text-xs text-muted-foreground mt-1">of total revenue</p>
+                    <p className="text-xs text-muted-foreground mt-1">{t("pages.memberAnalytics.ofTotalRevenue")}</p>
                   </div>
                   <div className="space-y-2">
                     <p className="text-sm">
-                      Your <span className="font-semibold">top 20% of students</span> generate{" "}
+                      Your <span className="font-semibold">{t("pages.memberAnalytics.top20OfStudents")}</span> generate{" "}
                       <span className="font-semibold text-primary">62%</span> of total revenue.
                     </p>
                     <p className="text-xs text-muted-foreground">
@@ -854,8 +848,8 @@ export default function MemberAnalytics() {
                       <div className="h-full bg-accent-sage/30" style={{ width: "38%" }} />
                     </div>
                     <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-                      <span>Top 20% of students</span>
-                      <span>Remaining 80%</span>
+                      <span>{t("pages.memberAnalytics.top20OfStudents2")}</span>
+                      <span>{t("pages.memberAnalytics.remaining80")}</span>
                     </div>
                   </div>
                 </div>
@@ -868,7 +862,7 @@ export default function MemberAnalytics() {
                 <div className="flex items-start gap-3">
                   <HelpCircle className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                   <div className="space-y-2">
-                    <p className="text-sm font-semibold">What is Customer Lifetime Value (CLV)?</p>
+                    <p className="text-sm font-semibold">{t("pages.memberAnalytics.whatIsCustomerLifetimeValueClv")}</p>
                     <p className="text-sm text-muted-foreground">
                       CLV is the total revenue a student generates over their entire time as a
                       member of your studio. It includes membership fees, class packs, workshops,

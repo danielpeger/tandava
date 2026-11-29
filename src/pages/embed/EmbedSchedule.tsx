@@ -6,6 +6,7 @@ import { EmbedLayout, openHosted } from "./EmbedLayout";
 import { usePublicSchedule } from "@/hooks/useBooking";
 import { isBackendConfigured } from "@/lib/backend";
 import { Clock, MapPin } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { describeClassTime, deviceTimeZone } from "@/lib/time/classTime";
 
 interface Row {
@@ -55,6 +56,8 @@ function bookPath(slug: string | undefined, occurrenceId: string): string {
 }
 
 export default function EmbedSchedule() {
+
+  const { t } = useTranslation("common");
   const { slug } = useParams();
   const live = isBackendConfigured();
   const { data: schedule, isLoading } = usePublicSchedule(slug);
@@ -95,13 +98,11 @@ export default function EmbedSchedule() {
         <h2 className="text-base font-semibold mb-1">{title}</h2>
 
         {live && isLoading && (
-          <p className="py-6 text-center text-sm text-muted-foreground">Loading classes…</p>
+          <p className="py-6 text-center text-sm text-muted-foreground">{t("pages.embed.embedSchedule.loadingClasses")}</p>
         )}
 
         {live && !isLoading && rows.length === 0 && (
-          <p className="py-6 text-center text-sm text-muted-foreground">
-            No upcoming classes right now. Check back soon.
-          </p>
+          <p className="py-6 text-center text-sm text-muted-foreground">{t("pages.embed.embedSchedule.noUpcomingClassesRightNowCheckBackSoon")}</p>
         )}
 
         {rows.map((r) => {
@@ -134,7 +135,7 @@ export default function EmbedSchedule() {
           );
         })}
 
-        <p className="pt-1 text-center text-[10px] text-muted-foreground">Powered by Tandava</p>
+        <p className="pt-1 text-center text-[10px] text-muted-foreground">{t("embed.poweredBy")}</p>
       </div>
     </EmbedLayout>
   );

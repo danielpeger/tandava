@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { useTranslation } from "react-i18next";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   Dialog,
@@ -58,6 +59,8 @@ const mockStudents: Student[] = [
 ];
 
 export default function StudentsManage() {
+
+  const { t } = useTranslation("manage");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
@@ -79,16 +82,14 @@ export default function StudentsManage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Students</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.students")}</h1>
             <p className="text-sm text-muted-foreground mt-1">
               {mockStudents.length} total students, {mockStudents.filter((s) => s.membershipStatus === "active").length} active members
             </p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" size="sm">
-              <Download className="h-4 w-4 me-2" />
-              Export
-            </Button>
+              <Download className="h-4 w-4 me-2" />{t("shared.export")}</Button>
             <Button size="sm">
               <UserPlus className="h-4 w-4 me-2" />
               Add Student
@@ -101,7 +102,7 @@ export default function StudentsManage() {
           <div className="relative flex-1 max-w-sm">
             <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search by name or email..."
+              placeholder={t("pages.students.searchByNameOrEmail")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="ps-9"
@@ -117,11 +118,11 @@ export default function StudentsManage() {
           <CardContent className="p-0">
             {/* Table Header */}
             <div className="hidden md:grid grid-cols-[2fr,1fr,1fr,1fr,1fr,auto] gap-4 px-4 py-3 border-b border-border text-xs font-medium text-muted-foreground uppercase tracking-wider">
-              <span>Student</span>
-              <span>Membership</span>
-              <span>Classes</span>
-              <span>Last Visit</span>
-              <span>Revenue</span>
+              <span>{t("pages.financials.student")}</span>
+              <span>{t("pages.memberDetail.membership")}</span>
+              <span>{t("pages.liveOfferings.classes")}</span>
+              <span>{t("pages.memberDetail.lastVisit")}</span>
+              <span>{t("pages.demoDashboard.revenue")}</span>
               <span></span>
             </div>
 
@@ -175,14 +176,14 @@ export default function StudentsManage() {
                   ) : student.classPackRemaining ? (
                     <p className="text-sm">{student.classPackRemaining} classes left</p>
                   ) : (
-                    <p className="text-xs text-muted-foreground">No active plan</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.students.noActivePlan")}</p>
                   )}
                 </div>
 
                 {/* Classes */}
                 <div className="hidden md:block">
                   <p className="text-sm font-medium">{student.totalClasses}</p>
-                  <p className="text-xs text-muted-foreground">total</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.students.total")}</p>
                 </div>
 
                 {/* Last Visit */}
@@ -270,22 +271,22 @@ export default function StudentsManage() {
               <div className="grid grid-cols-3 gap-3">
                 <div className="text-center p-3 rounded-xl bg-secondary/50">
                   <p className="text-xl font-bold">{selectedStudent.totalClasses}</p>
-                  <p className="text-xs text-muted-foreground">Classes</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.liveOfferings.classes")}</p>
                 </div>
                 <div className="text-center p-3 rounded-xl bg-secondary/50">
                   <p className="text-xl font-bold">${selectedStudent.lifetimeRevenue.toLocaleString()}</p>
-                  <p className="text-xs text-muted-foreground">Lifetime Revenue</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.memberDetail.lifetimeRevenue")}</p>
                 </div>
                 <div className="text-center p-3 rounded-xl bg-secondary/50">
                   <p className="text-xl font-bold">{selectedStudent.lastVisit}</p>
-                  <p className="text-xs text-muted-foreground">Last Visit</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.memberDetail.lastVisit")}</p>
                 </div>
               </div>
 
               {/* Membership/Pack */}
               <Card>
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm">Active Plan</CardTitle>
+                  <CardTitle className="text-sm">{t("pages.students.activePlan")}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   {selectedStudent.membershipType ? (
@@ -302,20 +303,20 @@ export default function StudentsManage() {
                           {selectedStudent.membershipStatus}
                         </Badge>
                       </div>
-                      <Button variant="outline" size="sm">Manage</Button>
+                      <Button variant="outline" size="sm">{t("pages.students.manage")}</Button>
                     </div>
                   ) : selectedStudent.classPackRemaining ? (
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium">{selectedStudent.classPackRemaining} classes remaining</p>
-                        <p className="text-xs text-muted-foreground">10-Class Pack</p>
+                        <p className="text-xs text-muted-foreground">{t("pages.students.s10ClassPack")}</p>
                       </div>
-                      <Button variant="outline" size="sm">Manage</Button>
+                      <Button variant="outline" size="sm">{t("pages.students.manage")}</Button>
                     </div>
                   ) : (
                     <div className="text-center py-2">
-                      <p className="text-sm text-muted-foreground mb-2">No active membership or pack</p>
-                      <Button size="sm">Add Membership</Button>
+                      <p className="text-sm text-muted-foreground mb-2">{t("pages.students.noActiveMembershipOrPack")}</p>
+                      <Button size="sm">{t("pages.students.addMembership")}</Button>
                     </div>
                   )}
                 </CardContent>

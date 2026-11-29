@@ -1,23 +1,26 @@
-import { ManageLayout } from "@/components/layout/ManageLayout";
+import { ManageLayout } from "@/components/manage/ManageLayout";
 import { SEOHead } from "@/components/seo/SEOHead";
+import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar, Users, DollarSign, TrendingUp } from "lucide-react";
 
 export default function ManageDashboard() {
+  const { t } = useTranslation("manage");
+
   return (
     <ManageLayout>
-      <SEOHead title="Studio Dashboard" noindex />
+      <SEOHead title={t("dashboard.title")} noindex />
 
       <div className="space-y-8">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Studio Dashboard</h1>
-          <p className="text-muted-foreground">Your studio at a glance.</p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("dashboard.title")}</h1>
+          <p className="text-muted-foreground">{t("dashboard.subtitle")}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Bookings Today</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">{t("dashboard.bookingsToday")}</CardTitle>
               <Calendar className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -27,7 +30,7 @@ export default function ManageDashboard() {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Active Members</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">{t("dashboard.activeMembers")}</CardTitle>
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -37,7 +40,7 @@ export default function ManageDashboard() {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Revenue (Month)</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">{t("dashboard.revenueMonth")}</CardTitle>
               <DollarSign className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -47,7 +50,7 @@ export default function ManageDashboard() {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Retention</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">{t("dashboard.retention")}</CardTitle>
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -58,12 +61,10 @@ export default function ManageDashboard() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Getting Started</CardTitle>
+            <CardTitle>{t("pages.manageDashboard.gettingStarted")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <p className="text-muted-foreground">
-              Welcome to your studio management dashboard. Here's what you can do:
-            </p>
+            <p className="text-muted-foreground">{t("pages.manageDashboard.welcomeToYourStudioManagementDashboardHereS")}</p>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
                 <div className="h-1.5 w-1.5 rounded-full bg-accent-teal" />

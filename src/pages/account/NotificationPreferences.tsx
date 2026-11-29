@@ -31,6 +31,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 // Mock notification preferences
 const defaultPreferences = {
@@ -122,6 +123,8 @@ const notificationTypes = [
 ];
 
 export default function NotificationPreferences() {
+
+  const { t } = useTranslation("common");
   const { toast } = useToast();
   const [preferences, setPreferences] = useState(defaultPreferences);
 
@@ -148,8 +151,8 @@ export default function NotificationPreferences() {
 
   const handleSave = () => {
     toast({
-      title: "Preferences saved",
-      description: "Your notification preferences have been updated.",
+      title: t("pages.account.notificationPreferences.preferencesSaved"),
+      description: t("pages.account.notificationPreferences.yourNotificationPreferencesHaveBeenUpdated"),
     });
   };
 
@@ -168,20 +171,16 @@ export default function NotificationPreferences() {
             </Link>
           </Button>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Notification Preferences</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Choose how and when you want to be notified
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("pages.account.notificationPreferences.notificationPreferences")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.account.notificationPreferences.chooseHowAndWhenYouWantToBe")}</p>
           </div>
         </div>
 
         {/* Channel Toggles */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Notification Channels</CardTitle>
-            <CardDescription>
-              Enable or disable notification channels. You can fine-tune each notification type below.
-            </CardDescription>
+            <CardTitle className="text-lg">{t("pages.account.notificationPreferences.notificationChannels")}</CardTitle>
+            <CardDescription>{t("pages.account.notificationPreferences.enableOrDisableNotificationChannelsYouCanFine")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between p-3 rounded-xl bg-secondary/50">
@@ -190,8 +189,8 @@ export default function NotificationPreferences() {
                   <Mail className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <p className="font-medium">Email</p>
-                  <p className="text-sm text-muted-foreground">Receive notifications via email</p>
+                  <p className="font-medium">{t("contact.email")}</p>
+                  <p className="text-sm text-muted-foreground">{t("pages.account.notificationPreferences.receiveNotificationsViaEmail")}</p>
                 </div>
               </div>
               <Switch
@@ -206,8 +205,8 @@ export default function NotificationPreferences() {
                   <MessageSquare className="h-5 w-5 text-accent-sage" />
                 </div>
                 <div>
-                  <p className="font-medium">SMS</p>
-                  <p className="text-sm text-muted-foreground">Receive text message notifications</p>
+                  <p className="font-medium">{t("pages.account.notificationPreferences.sms")}</p>
+                  <p className="text-sm text-muted-foreground">{t("pages.account.notificationPreferences.receiveTextMessageNotifications")}</p>
                 </div>
               </div>
               <Switch
@@ -222,8 +221,8 @@ export default function NotificationPreferences() {
                   <Smartphone className="h-5 w-5 text-foreground" />
                 </div>
                 <div>
-                  <p className="font-medium">Push Notifications</p>
-                  <p className="text-sm text-muted-foreground">Browser and mobile push alerts</p>
+                  <p className="font-medium">{t("pages.account.notificationPreferences.pushNotifications")}</p>
+                  <p className="text-sm text-muted-foreground">{t("pages.account.notificationPreferences.browserAndMobilePushAlerts")}</p>
                 </div>
               </div>
               <Switch
@@ -237,10 +236,8 @@ export default function NotificationPreferences() {
         {/* Notification Type Settings */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Class Notifications</CardTitle>
-            <CardDescription>
-              Notifications related to your class bookings and schedule
-            </CardDescription>
+            <CardTitle className="text-lg">{t("pages.account.classNotifications")}</CardTitle>
+            <CardDescription>{t("pages.account.notificationPreferences.notificationsRelatedToYourClassBookingsAndSchedu")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {classNotifications.map((type) => (
@@ -257,10 +254,8 @@ export default function NotificationPreferences() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Account Notifications</CardTitle>
-            <CardDescription>
-              Updates about your membership and account status
-            </CardDescription>
+            <CardTitle className="text-lg">{t("pages.account.notificationPreferences.accountNotifications")}</CardTitle>
+            <CardDescription>{t("pages.account.notificationPreferences.updatesAboutYourMembershipAndAccountStatus")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {accountNotifications.map((type) => (
@@ -277,10 +272,8 @@ export default function NotificationPreferences() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Promotions & Events</CardTitle>
-            <CardDescription>
-              Stay updated on new workshops, events, and special offers
-            </CardDescription>
+            <CardTitle className="text-lg">{t("pages.account.notificationPreferences.promotionsEvents")}</CardTitle>
+            <CardDescription>{t("pages.account.notificationPreferences.stayUpdatedOnNewWorkshopsEventsAndSpecial")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {promotionNotifications.map((type) => (
@@ -302,13 +295,11 @@ export default function NotificationPreferences() {
               <Clock className="h-5 w-5" />
               Reminder Timing
             </CardTitle>
-            <CardDescription>
-              Choose when you want to receive class reminders
-            </CardDescription>
+            <CardDescription>{t("pages.account.notificationPreferences.chooseWhenYouWantToReceiveClassReminders")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label>Remind me before class</Label>
+              <Label>{t("pages.account.notificationPreferences.remindMeBeforeClass")}</Label>
               <Select
                 value={preferences.reminderTiming}
                 onValueChange={(v) => setPreferences((p) => ({ ...p, reminderTiming: v }))}
@@ -317,11 +308,11 @@ export default function NotificationPreferences() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="0.5">30 minutes before</SelectItem>
-                  <SelectItem value="1">1 hour before</SelectItem>
-                  <SelectItem value="2">2 hours before</SelectItem>
-                  <SelectItem value="3">3 hours before</SelectItem>
-                  <SelectItem value="4">4 hours before</SelectItem>
+                  <SelectItem value="0.5">{t("pages.account.notificationPreferences.s30MinutesBefore")}</SelectItem>
+                  <SelectItem value="1">{t("pages.account.notificationPreferences.s1HourBefore")}</SelectItem>
+                  <SelectItem value="2">{t("pages.account.notificationPreferences.s2HoursBefore")}</SelectItem>
+                  <SelectItem value="3">{t("pages.account.notificationPreferences.s3HoursBefore")}</SelectItem>
+                  <SelectItem value="4">{t("pages.account.notificationPreferences.s4HoursBefore")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -337,9 +328,7 @@ export default function NotificationPreferences() {
                   <Moon className="h-5 w-5" />
                   Quiet Hours
                 </CardTitle>
-                <CardDescription>
-                  Pause notifications during specific hours
-                </CardDescription>
+                <CardDescription>{t("pages.account.notificationPreferences.pauseNotificationsDuringSpecificHours")}</CardDescription>
               </div>
               <Switch
                 checked={preferences.quietHoursEnabled}
@@ -351,7 +340,7 @@ export default function NotificationPreferences() {
             <CardContent>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Start time</Label>
+                  <Label>{t("pages.account.notificationPreferences.startTime")}</Label>
                   <Select
                     value={preferences.quietHoursStart}
                     onValueChange={(v) => setPreferences((p) => ({ ...p, quietHoursStart: v }))}
@@ -372,7 +361,7 @@ export default function NotificationPreferences() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label>End time</Label>
+                  <Label>{t("pages.account.notificationPreferences.endTime")}</Label>
                   <Select
                     value={preferences.quietHoursEnd}
                     onValueChange={(v) => setPreferences((p) => ({ ...p, quietHoursEnd: v }))}
@@ -393,9 +382,7 @@ export default function NotificationPreferences() {
                   </Select>
                 </div>
               </div>
-              <p className="text-xs text-muted-foreground mt-2">
-                Push and SMS notifications will be held during quiet hours. Urgent notifications (like class cancellations) will still be delivered.
-              </p>
+              <p className="text-xs text-muted-foreground mt-2">{t("pages.account.notificationPreferences.pushAndSmsNotificationsWillBeHeldDuring")}</p>
             </CardContent>
           )}
         </Card>
@@ -407,17 +394,13 @@ export default function NotificationPreferences() {
               <Megaphone className="h-5 w-5" />
               Marketing Preferences
             </CardTitle>
-            <CardDescription>
-              Control marketing and promotional communications
-            </CardDescription>
+            <CardDescription>{t("pages.account.notificationPreferences.controlMarketingAndPromotionalCommunications")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium">Newsletter</p>
-                <p className="text-sm text-muted-foreground">
-                  Weekly digest with studio news and wellness tips
-                </p>
+                <p className="font-medium">{t("pages.account.newsletter")}</p>
+                <p className="text-sm text-muted-foreground">{t("pages.account.notificationPreferences.weeklyDigestWithStudioNewsAndWellnessTips")}</p>
               </div>
               <Switch
                 checked={preferences.newsletterOptIn}
@@ -427,10 +410,8 @@ export default function NotificationPreferences() {
             <Separator />
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium">Promotional offers</p>
-                <p className="text-sm text-muted-foreground">
-                  Special discounts and promotional campaigns
-                </p>
+                <p className="font-medium">{t("pages.account.notificationPreferences.promotionalOffers")}</p>
+                <p className="text-sm text-muted-foreground">{t("pages.account.notificationPreferences.specialDiscountsAndPromotionalCampaigns")}</p>
               </div>
               <Switch
                 checked={preferences.marketingOptIn}
@@ -443,9 +424,7 @@ export default function NotificationPreferences() {
         {/* Save Button */}
         <div className="flex justify-end pb-6">
           <Button onClick={handleSave} size="lg">
-            <Save className="h-4 w-4 me-2" />
-            Save Preferences
-          </Button>
+            <Save className="h-4 w-4 me-2" />{t("pages.account.savePreferences")}</Button>
         </div>
       </div>
     </AppLayout>
@@ -464,6 +443,7 @@ function NotificationTypeRow({
   channels: { email: boolean; sms: boolean; push: boolean };
   onUpdate: (channel: "email" | "sms" | "push", enabled: boolean) => void;
 }) {
+  const { t } = useTranslation("common");
   const Icon = type.icon;
 
   return (
@@ -487,9 +467,7 @@ function NotificationTypeRow({
                 !channels.email && "opacity-50 cursor-not-allowed"
               )}
             >
-              <Mail className="h-3 w-3" />
-              Email
-            </button>
+              <Mail className="h-3 w-3" />{t("contact.email")}</button>
             <button
               onClick={() => onUpdate("sms", !settings.sms)}
               disabled={!channels.sms}
@@ -501,9 +479,7 @@ function NotificationTypeRow({
                 !channels.sms && "opacity-50 cursor-not-allowed"
               )}
             >
-              <MessageSquare className="h-3 w-3" />
-              SMS
-            </button>
+              <MessageSquare className="h-3 w-3" />{t("pages.account.notificationPreferences.sms")}</button>
             <button
               onClick={() => onUpdate("push", !settings.push)}
               disabled={!channels.push}

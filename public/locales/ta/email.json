@@ -16,6 +16,14 @@
     "whatToBringText": "பதிவுக்காக 10-15 நிமிடங்கள் முன்னதாக வரவும். தண்ணீர், துண்டு கொண்டு வந்து, வசதியான உடை அணியவும். பாய்கள் வழங்கப்படும், ஆனால் உங்களுடையதைக் கொண்டு வரலாம்.",
     "cancellationPolicy": "ரத்துக் கொள்கை:",
     "manageBooking": "உங்கள் பதிவை நிர்வகிக்கவும்",
-    "needChanges": "மாற்றங்கள் செய்ய வேண்டுமா?"
+    "needChanges": "மாற்றங்கள் செய்ய வேண்டுமா?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

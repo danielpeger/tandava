@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { useTranslation } from "react-i18next";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   Dialog,
@@ -111,6 +112,8 @@ const mockTeachers: Teacher[] = [
 ];
 
 export default function TeachersManage() {
+
+  const { t } = useTranslation("manage");
   const { isDemoMode } = useAuth();
   // Sample data is for the demo only; a real studio gets its real team.
   if (!isDemoMode) return <LiveTeam />;
@@ -118,6 +121,8 @@ export default function TeachersManage() {
 }
 
 function DemoTeachers() {
+
+  const { t } = useTranslation("manage");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTeacher, setSelectedTeacher] = useState<Teacher | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
@@ -141,7 +146,7 @@ function DemoTeachers() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Teachers</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{t("pages.demoDashboard.teachers")}</h1>
             <p className="text-sm text-muted-foreground mt-1">
               {mockTeachers.filter((t) => t.isActive).length} active teachers
             </p>
@@ -156,7 +161,7 @@ function DemoTeachers() {
         <div className="relative max-w-sm">
           <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search teachers or specialties..."
+            placeholder={t("pages.teachers.searchTeachersOrSpecialties")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="ps-9"
@@ -194,7 +199,7 @@ function DemoTeachers() {
                         </div>
                       </div>
                       {!teacher.isActive && (
-                        <Badge variant="secondary" className="text-xs">Inactive</Badge>
+                        <Badge variant="secondary" className="text-xs">{t("pages.offerings.inactive")}</Badge>
                       )}
                     </div>
 
@@ -210,15 +215,15 @@ function DemoTeachers() {
                     {/* Stats */}
                     <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-border">
                       <div>
-                        <p className="text-xs text-muted-foreground">Avg Students</p>
+                        <p className="text-xs text-muted-foreground">{t("pages.reports.avgStudents")}</p>
                         <p className="text-sm font-semibold">{teacher.avgStudentsPerClass}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-muted-foreground">Return Rate</p>
+                        <p className="text-xs text-muted-foreground">{t("pages.teachers.returnRate")}</p>
                         <p className="text-sm font-semibold text-accent-sage">{teacher.returnRate}%</p>
                       </div>
                       <div>
-                        <p className="text-xs text-muted-foreground">Classes/mo</p>
+                        <p className="text-xs text-muted-foreground">{t("pages.teachers.classesMo")}</p>
                         <p className="text-sm font-semibold">{teacher.classesThisMonth}</p>
                       </div>
                     </div>
@@ -270,7 +275,7 @@ function DemoTeachers() {
 
               {/* Certifications */}
               <div>
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">Certifications</p>
+                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">{t("pages.teachers.certifications")}</p>
                 <div className="flex flex-wrap gap-2">
                   {selectedTeacher.certifications.map((cert) => (
                     <Badge key={cert} className="bg-primary/10 text-primary text-xs">
@@ -287,17 +292,17 @@ function DemoTeachers() {
                   <p className="text-lg font-bold mt-1">
                     ${(selectedTeacher.earningsThisMonth / 100).toLocaleString()}
                   </p>
-                  <p className="text-xs text-muted-foreground">This Month</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.analyticsHub.thisMonth")}</p>
                 </div>
                 <div className="text-center p-3 rounded-xl bg-secondary/50">
                   <Calendar className="h-4 w-4 text-muted-foreground mx-auto" />
                   <p className="text-lg font-bold mt-1">{selectedTeacher.classesThisMonth}</p>
-                  <p className="text-xs text-muted-foreground">Classes</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.liveOfferings.classes")}</p>
                 </div>
                 <div className="text-center p-3 rounded-xl bg-secondary/50">
                   <Clock className="h-4 w-4 text-muted-foreground mx-auto" />
                   <p className="text-lg font-bold mt-1">{formatPay(selectedTeacher)}</p>
-                  <p className="text-xs text-muted-foreground">Rate</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.teachers.rate")}</p>
                 </div>
               </div>
 
@@ -313,27 +318,27 @@ function DemoTeachers() {
                   <div className="flex items-center justify-between p-2.5 rounded-lg bg-secondary/30">
                     <div className="flex items-center gap-2">
                       <Repeat2 className="h-4 w-4 text-accent-sage" />
-                      <span className="text-sm">Student Return Rate</span>
+                      <span className="text-sm">{t("pages.teachers.studentReturnRate")}</span>
                     </div>
                     <div className="text-end">
                       <span className="text-sm font-bold text-accent-sage">{selectedTeacher.returnRate}%</span>
-                      <p className="text-[10px] text-muted-foreground">of students return</p>
+                      <p className="text-[10px] text-muted-foreground">{t("pages.teachers.ofStudentsReturn")}</p>
                     </div>
                   </div>
                   <div className="flex items-center justify-between p-2.5 rounded-lg bg-secondary/30">
                     <div className="flex items-center gap-2">
                       <Users className="h-4 w-4 text-primary" />
-                      <span className="text-sm">Avg Students / Class</span>
+                      <span className="text-sm">{t("pages.teachers.avgStudentsClass")}</span>
                     </div>
                     <div className="text-end">
                       <span className="text-sm font-bold">{selectedTeacher.avgStudentsPerClass}</span>
-                      <p className="text-[10px] text-muted-foreground">per session</p>
+                      <p className="text-[10px] text-muted-foreground">{t("pages.teachers.perSession")}</p>
                     </div>
                   </div>
                   <div className="flex items-center justify-between p-2.5 rounded-lg bg-secondary/30">
                     <div className="flex items-center gap-2">
                       <Users className="h-4 w-4 text-muted-foreground" />
-                      <span className="text-sm">Total Students Taught</span>
+                      <span className="text-sm">{t("pages.teachers.totalStudentsTaught")}</span>
                     </div>
                     <span className="text-sm font-bold">{selectedTeacher.totalStudentsTaught.toLocaleString()}</span>
                   </div>
@@ -343,7 +348,7 @@ function DemoTeachers() {
               {/* Schedule */}
               <Card>
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm">Weekly Schedule</CardTitle>
+                  <CardTitle className="text-sm">{t("pages.teachers.weeklySchedule")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
                   {selectedTeacher.upcomingClasses.length > 0 ? (
@@ -357,14 +362,14 @@ function DemoTeachers() {
                       </div>
                     ))
                   ) : (
-                    <p className="text-sm text-muted-foreground text-center py-2">No scheduled classes</p>
+                    <p className="text-sm text-muted-foreground text-center py-2">{t("pages.teachers.noScheduledClasses")}</p>
                   )}
                 </CardContent>
               </Card>
 
               {/* Sub availability */}
               <div className="flex items-center justify-between p-3 rounded-xl bg-secondary/50">
-                <span className="text-sm">Available for subs</span>
+                <span className="text-sm">{t("pages.teachers.availableForSubs")}</span>
                 <Badge
                   variant={selectedTeacher.canSub ? "default" : "secondary"}
                   className={selectedTeacher.canSub ? "bg-accent-sage/20 text-accent-sage" : ""}

@@ -1,5 +1,6 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { helpFor, type HelpAudience } from "@/content/help";
+import { useTranslation } from "react-i18next";
 
 /**
  * FAQ list from the shared help content. Used on the pre-signup landing page
@@ -8,7 +9,7 @@ import { helpFor, type HelpAudience } from "@/content/help";
 export function FaqSection({
   audience,
   ids,
-  title = "Questions studio owners ask",
+  title,
   className,
   bare = false,
 }: {
@@ -19,13 +20,15 @@ export function FaqSection({
   /** No heading and no centering, for use inside a page section that has its own title. */
   bare?: boolean;
 }) {
+  const { t } = useTranslation("common");
+  const resolvedTitle = title ?? t("faq.defaultOwnerTitle");
   const entries = helpFor(audience, ids);
   if (!entries.length) return null;
   return (
-    <section className={className} aria-labelledby={bare ? undefined : "faq-title"} aria-label={bare ? title : undefined}>
+    <section className={className} aria-labelledby={bare ? undefined : "faq-title"} aria-label={bare ? resolvedTitle : undefined}>
       {!bare && (
         <h2 id="faq-title" className="text-2xl font-bold text-center mb-8">
-          {title}
+          {resolvedTitle}
         </h2>
       )}
       <Accordion type="single" collapsible className={bare ? "border-t border-ink/15" : "max-w-3xl mx-auto"}>
@@ -35,7 +38,7 @@ export function FaqSection({
               {e.question}
               {e.status === "planned" && (
                 <span className="ml-2 shrink-0 rounded-full border px-2 py-0.5 text-xs font-normal text-muted-foreground">
-                  planned
+                  {t("faq.plannedBadge")}
                 </span>
               )}
             </AccordionTrigger>

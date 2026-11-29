@@ -16,6 +16,14 @@
     "whatToBringText": "กรุณามาถึงก่อนเวลา 10-15 นาทีเพื่อเช็กอิน เตรียมน้ำดื่มและผ้าเช็ดตัวมาด้วย และสวมเสื้อผ้าที่เคลื่อนไหวสะดวก ทางสตูดิโอมีเสื่อให้ แต่คุณนำเสื่อส่วนตัวมาได้",
     "cancellationPolicy": "นโยบายการยกเลิก:",
     "manageBooking": "จัดการการจองของคุณ",
-    "needChanges": "ต้องการเปลี่ยนแปลงอะไรไหม?"
+    "needChanges": "ต้องการเปลี่ยนแปลงอะไรไหม?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

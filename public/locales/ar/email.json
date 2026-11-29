@@ -16,6 +16,14 @@
     "whatToBringText": "يرجى الوصول قبل 10-15 دقيقة لتسجيل الحضور. أحضر ماءً ومنشفة وارتدِ ملابس مريحة. السجادات متوفرة، ويمكنك إحضار سجادتك الخاصة.",
     "cancellationPolicy": "سياسة الإلغاء:",
     "manageBooking": "إدارة حجزك",
-    "needChanges": "هل تحتاج إلى إجراء تغييرات؟"
+    "needChanges": "هل تحتاج إلى إجراء تغييرات؟",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

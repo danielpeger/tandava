@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Search, SlidersHorizontal } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const mockInstructors = [
   {
@@ -76,6 +77,8 @@ const mockInstructors = [
 ];
 
 const Instructors = () => {
+
+  const { t } = useTranslation("common");
   const [searchQuery, setSearchQuery] = useState("");
   const [specialtyFilter, setSpecialtyFilter] = useState("all");
   const [studioFilter, setStudioFilter] = useState("all");
@@ -92,10 +95,8 @@ const Instructors = () => {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Instructors</h1>
-          <p className="text-muted-foreground mt-1">
-            Meet the teachers guiding your practice
-          </p>
+          <h1 className="text-3xl font-bold tracking-tight">{t("nav.instructors")}</h1>
+          <p className="text-muted-foreground mt-1">{t("pages.instructors.meetTheTeachersGuidingYourPractice")}</p>
         </div>
 
         {/* Search and Filters */}
@@ -103,7 +104,7 @@ const Instructors = () => {
           <div className="relative flex-1">
             <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search instructors..."
+              placeholder={t("pages.instructors.searchInstructors")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="ps-9"
@@ -113,27 +114,27 @@ const Instructors = () => {
           <div className="flex items-center gap-2">
             <Select value={specialtyFilter} onValueChange={setSpecialtyFilter}>
               <SelectTrigger className="w-[140px]">
-                <SelectValue placeholder="Specialty" />
+                <SelectValue placeholder={t("pages.instructors.specialty")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Specialties</SelectItem>
-                <SelectItem value="vinyasa">Vinyasa</SelectItem>
-                <SelectItem value="yin">Yin</SelectItem>
-                <SelectItem value="hot">Hot Yoga</SelectItem>
-                <SelectItem value="meditation">Meditation</SelectItem>
-                <SelectItem value="ashtanga">Ashtanga</SelectItem>
+                <SelectItem value="all">{t("pages.instructors.allSpecialties")}</SelectItem>
+                <SelectItem value="vinyasa">{t("pages.instructors.vinyasa")}</SelectItem>
+                <SelectItem value="yin">{t("pages.instructors.yin")}</SelectItem>
+                <SelectItem value="hot">{t("pages.instructors.hotYoga")}</SelectItem>
+                <SelectItem value="meditation">{t("pages.instructors.meditation")}</SelectItem>
+                <SelectItem value="ashtanga">{t("pages.instructors.ashtanga")}</SelectItem>
               </SelectContent>
             </Select>
 
             <Select value={studioFilter} onValueChange={setStudioFilter}>
               <SelectTrigger className="w-[160px]">
-                <SelectValue placeholder="Studio" />
+                <SelectValue placeholder={t("pages.instructors.studio")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Studios</SelectItem>
-                <SelectItem value="lotus">Oxatl Yoga</SelectItem>
-                <SelectItem value="hot">Hot Yoga Collective</SelectItem>
-                <SelectItem value="zen">Zen Garden Yoga</SelectItem>
+                <SelectItem value="all">{t("pages.instructors.allStudios")}</SelectItem>
+                <SelectItem value="lotus">{t("pages.instructors.oxatlYoga")}</SelectItem>
+                <SelectItem value="hot">{t("pages.instructors.hotYogaCollective")}</SelectItem>
+                <SelectItem value="zen">{t("pages.instructors.zenGardenYoga")}</SelectItem>
               </SelectContent>
             </Select>
 
@@ -150,7 +151,7 @@ const Instructors = () => {
           ))}
           {filteredInstructors.length === 0 && (
             <div className="col-span-2 text-center py-8 text-muted-foreground">
-              <p>No instructors match your filters.</p>
+              <p>{t("pages.instructors.noInstructorsMatchYourFilters")}</p>
             </div>
           )}
         </div>

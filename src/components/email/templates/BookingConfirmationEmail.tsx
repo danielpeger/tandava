@@ -5,6 +5,7 @@
  * Includes all details the member needs to attend.
  */
 
+import { useTranslation } from "react-i18next";
 import {
   EmailLayout,
   EmailHeading,
@@ -55,18 +56,15 @@ export function BookingConfirmationEmail({
   directionsLink,
   cancellationPolicy,
 }: BookingConfirmationEmailProps) {
-  const typeLabel = {
-    class: "Class",
-    workshop: "Workshop",
-    appointment: "Appointment",
-  }[bookingType];
+  const { t } = useTranslation("email");
+  const typeLabel = t(`bookingConfirmation.${bookingType}`);
 
   return (
     <EmailLayout
       studioName={studioName}
       studioLogo={studioLogo}
       studioAddress={studioAddress}
-      previewText={`You're booked for ${title} on ${dateTime}`}
+      previewText={t("bookingConfirmation.previewBooked", { title, dateTime })}
     >
       {/* Success indicator */}
       <table width="100%" cellPadding="0" cellSpacing="0">
@@ -91,11 +89,10 @@ export function BookingConfirmationEmail({
         </tr>
       </table>
 
-      <EmailHeading as="h1">You're booked!</EmailHeading>
+      <EmailHeading as="h1">{t("bookingConfirmation.youreBooked")}</EmailHeading>
 
       <EmailText>
-        Hi {memberName}, your {typeLabel.toLowerCase()} is confirmed. We look
-        forward to seeing you.
+        {t("bookingConfirmation.greeting", { name: memberName, type: typeLabel.toLowerCase() })}
       </EmailText>
 
       {/* Booking details card */}
@@ -129,47 +126,43 @@ export function BookingConfirmationEmail({
 
             <EmailHeading as="h2">{title}</EmailHeading>
 
-            <EmailInfoRow label="Instructor" value={instructor} />
-            <EmailInfoRow label="Date & Time" value={dateTime} />
-            <EmailInfoRow label="Duration" value={duration} />
-            <EmailInfoRow label="Location" value={location} />
+            <EmailInfoRow label={t("bookingConfirmation.instructor")} value={instructor} />
+            <EmailInfoRow label={t("bookingConfirmation.dateTime")} value={dateTime} />
+            <EmailInfoRow label={t("bookingConfirmation.duration")} value={duration} />
+            <EmailInfoRow label={t("bookingConfirmation.location")} value={location} />
             {spotNumber && (
-              <EmailInfoRow label="Spot Number" value={`#${spotNumber}`} />
+              <EmailInfoRow label={t("bookingConfirmation.spotNumber")} value={`#${spotNumber}`} />
             )}
           </td>
         </tr>
       </table>
 
       {/* Action buttons */}
-      <EmailButton href={calendarLink}>Add to Calendar</EmailButton>
+      <EmailButton href={calendarLink}>{t("bookingConfirmation.addToCalendar")}</EmailButton>
 
       {directionsLink && (
         <EmailButton href={directionsLink} variant="secondary">
-          Get Directions
+          {t("bookingConfirmation.getDirections")}
         </EmailButton>
       )}
 
       <EmailDivider />
 
       {/* What to bring section */}
-      <EmailHeading as="h3">What to Bring</EmailHeading>
-      <EmailText muted>
-        Please arrive 10-15 minutes early for check-in. Bring water, a towel,
-        and wear comfortable clothing. Mats are provided, but feel free to bring
-        your own.
-      </EmailText>
+      <EmailHeading as="h3">{t("bookingConfirmation.whatToBring")}</EmailHeading>
+      <EmailText muted>{t("bookingConfirmation.whatToBringText")}</EmailText>
 
       <EmailDivider />
 
       {/* Cancellation policy */}
       <EmailText small muted>
-        <strong>Cancellation Policy:</strong> {cancellationPolicy}
+        <strong>{t("bookingConfirmation.cancellationPolicy")}</strong> {cancellationPolicy}
       </EmailText>
 
       <EmailText small muted>
-        Need to make changes?{" "}
+        {t("bookingConfirmation.needChanges")}{" "}
         <a href={manageBookingLink} style={{ color: emailColors.primary }}>
-          Manage your booking
+          {t("bookingConfirmation.manageBooking")}
         </a>
       </EmailText>
     </EmailLayout>

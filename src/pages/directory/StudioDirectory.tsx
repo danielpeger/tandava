@@ -31,6 +31,7 @@ import {
   updateMailto,
 } from "@/lib/directory";
 import { DirectoryNotice } from "./DirectoryNotice";
+import { useTranslation } from "react-i18next";
 
 const STUDIOS = studiosData as DirectoryStudio[];
 const PAGE = 60;
@@ -38,6 +39,8 @@ const KEYS = ["q", "country", "region", "city", "style", "software", "show"] as 
 const INDEXABLE = import.meta.env.VITE_DIRECTORY_INDEXABLE === "true";
 
 export default function StudioDirectory() {
+
+  const { t } = useTranslation("common");
   const [params, setParams] = useSearchParams();
   const [limit, setLimit] = useState(PAGE);
   const f: DirectoryFilters = useMemo(() => {
@@ -82,7 +85,7 @@ export default function StudioDirectory() {
           <section className="mb-8">
             <Eyebrow>Studio directory</Eyebrow>
             <h1 className="mt-4 font-brand text-[2.5rem] font-extrabold leading-[0.95] tracking-[-0.045em] sm:text-[3.6rem]">
-              Find a <Band>yoga studio.</Band>
+              {t("pages.directory.studioDirectory.findA")} <Band>{t("pages.directory.studioDirectory.yogaStudio")}</Band>
             </h1>
             <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink/75">
               {meta.active} studios from public map data, each linking to the studio's own site. Book on their page, not ours.
@@ -97,8 +100,8 @@ export default function StudioDirectory() {
               <Input
                 value={f.q ?? ""}
                 onChange={(e) => set("q", e.target.value)}
-                placeholder="Search studio, neighborhood, style"
-                aria-label="Search studios"
+                placeholder={t("pages.directory.studioDirectory.searchStudioNeighborhoodStyle")}
+                aria-label={t("pages.directory.studioDirectory.searchStudios")}
                 className="ps-9"
               />
             </div>
@@ -130,7 +133,7 @@ export default function StudioDirectory() {
 
           {rows.length === 0 ? (
             <div className="border-y border-ink/15 py-10">
-              <p className="font-semibold">No studios match these filters.</p>
+              <p className="font-semibold">{t("pages.directory.studioDirectory.noStudiosMatchTheseFilters")}</p>
               <p className="mt-1 text-ink/70">
                 Try a wider area, or{" "}
                 <a className="underline underline-offset-4" href={updateMailto(display.update_email, undefined, "add")}>tell us about a studio we're missing</a>.
@@ -151,7 +154,7 @@ export default function StudioDirectory() {
 
           <p className="mt-10 text-xs text-ink/60">
             Directory data refreshed {formatRefreshed(meta.generated_on)}. {meta.attribution}{" "}
-            <Link to="/studios/about" className="underline underline-offset-4">About this directory</Link>
+            <Link to="/studios/about" className="underline underline-offset-4">{t("pages.directory.directoryNotice.aboutThisDirectory")}</Link>
           </p>
         </div>
       </div>
@@ -160,6 +163,8 @@ export default function StudioDirectory() {
 }
 
 function StudioRow({ s }: { s: DirectoryStudio }) {
+
+  const { t } = useTranslation("common");
   const tags = [...new Set(s.styles.map((id) => styleFacet(id)?.id).filter(Boolean) as string[])].slice(0, 4);
   const sw = softwareLine(s);
   return (
@@ -176,7 +181,7 @@ function StudioRow({ s }: { s: DirectoryStudio }) {
               {placeLine(s)}
             </span>
             {!s.is_active && <span className="rounded-full bg-ink/10 px-2 py-0.5 text-xs font-semibold">{STATUS_LABEL[s.status]}</span>}
-            {s.status === "temporarily_closed" && <span className="rounded-full bg-lime px-2 py-0.5 text-xs font-semibold">Temporarily closed</span>}
+            {s.status === "temporarily_closed" && <span className="rounded-full bg-lime px-2 py-0.5 text-xs font-semibold">{t("pages.directory.studioDirectory.temporarilyClosed")}</span>}
           </span>
           {(tags.length > 0 || sw) && (
             <span className="mt-1.5 block text-xs text-ink/60">
@@ -203,6 +208,7 @@ function Facet({
   options: { value: string; label: string; count: number }[];
   onChange: (v: string) => void;
 }) {
+  const { t } = useTranslation("common");
   const id = `facet-${label.toLowerCase().replace(/\W+/g, "-")}`;
   return (
     <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-wide text-ink/60">
@@ -213,7 +219,7 @@ function Facet({
         onChange={(e) => onChange(e.target.value)}
         className="mt-1 block h-10 w-full rounded-md border-2 border-ink/25 bg-white px-2 text-sm font-normal normal-case tracking-normal text-ink focus:border-ink focus:outline-none"
       >
-        <option value="">All</option>
+        <option value="">{t("pages.directory.studioDirectory.all")}</option>
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label} ({o.count})

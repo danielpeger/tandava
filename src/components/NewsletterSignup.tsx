@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Mail, CheckCircle2, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 interface NewsletterSignupProps {
   /** Where this signup appears — used for source tracking */
@@ -21,9 +22,12 @@ export function NewsletterSignup({
   source,
   variant = "inline",
   className,
-  heading = "Stay in the loop",
-  description = "Class updates, workshops, and community news. No spam.",
+  heading,
+  description,
 }: NewsletterSignupProps) {
+  const { t } = useTranslation("common");
+  const resolvedHeading = heading ?? t("newsletter.defaultHeading");
+  const resolvedDescription = description ?? t("newsletter.defaultDescription");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
 
@@ -50,21 +54,21 @@ export function NewsletterSignup({
             <Mail className="h-5 w-5 text-primary" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold">{heading}</h3>
-            <p className="text-xs text-muted-foreground mt-0.5">{description}</p>
+            <h3 className="text-sm font-semibold">{resolvedHeading}</h3>
+            <p className="text-xs text-muted-foreground mt-0.5">{resolvedDescription}</p>
           </div>
         </div>
 
         {status === "success" ? (
           <div className="flex items-center gap-2 p-3 rounded-xl bg-accent-sage/10 text-accent-sage">
             <CheckCircle2 className="h-4 w-4" />
-            <span className="text-sm font-medium">You're subscribed! Check your email to confirm.</span>
+            <span className="text-sm font-medium">{t("newsletter.subscribedConfirm")}</span>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex gap-2">
             <Input
               type="email"
-              placeholder="your@email.com"
+              placeholder={t("newsletter.emailPlaceholder")}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -75,7 +79,7 @@ export function NewsletterSignup({
               {status === "loading" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                "Subscribe"
+                t("newsletter.subscribe")
               )}
             </Button>
           </form>
@@ -90,14 +94,14 @@ export function NewsletterSignup({
       {status === "success" ? (
         <div className="flex items-center gap-2 text-accent-sage text-sm">
           <CheckCircle2 className="h-4 w-4" />
-          <span>Subscribed! Check your email.</span>
+          <span>{t("newsletter.subscribedShort")}</span>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="flex items-center gap-2">
           <Mail className="h-4 w-4 text-muted-foreground shrink-0" />
           <Input
             type="email"
-            placeholder="Email for updates"
+            placeholder={t("newsletter.emailPlaceholderShort")}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -105,7 +109,7 @@ export function NewsletterSignup({
             className="h-8 text-sm max-w-[200px]"
           />
           <Button type="submit" size="sm" variant="outline" disabled={status === "loading"} className="h-8 text-xs">
-            {status === "loading" ? <Loader2 className="h-3 w-3 animate-spin" /> : "Subscribe"}
+            {status === "loading" ? <Loader2 className="h-3 w-3 animate-spin" /> : t("newsletter.subscribe")}
           </Button>
         </form>
       )}

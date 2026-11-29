@@ -16,6 +16,14 @@
     "whatToBringText": "Vui lòng đến sớm 10-15 phút để làm thủ tục. Mang theo nước, khăn và mặc trang phục thoải mái. Studio có sẵn thảm, nhưng bạn có thể mang thảm riêng.",
     "cancellationPolicy": "Chính sách hủy:",
     "manageBooking": "Quản lý đặt chỗ của bạn",
-    "needChanges": "Cần thay đổi gì không?"
+    "needChanges": "Cần thay đổi gì không?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

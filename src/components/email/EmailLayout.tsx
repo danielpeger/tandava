@@ -14,6 +14,7 @@
  */
 
 import { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 interface EmailLayoutProps {
   children: ReactNode;
@@ -43,12 +44,14 @@ const colors = {
 export function EmailLayout({
   children,
   previewText = "",
-  studioName = "Your Studio",
+  studioName,
   studioLogo,
   studioAddress,
   unsubscribeUrl = "#",
   webViewUrl,
 }: EmailLayoutProps) {
+  const { t } = useTranslation("email");
+  const resolvedStudioName = studioName ?? t("layout.defaultStudioName");
   return (
     <html>
       <head>
@@ -56,7 +59,7 @@ export function EmailLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="color-scheme" content="light" />
         <meta name="supported-color-schemes" content="light" />
-        <title>{studioName}</title>
+        <title>{resolvedStudioName}</title>
         {/* Preview text - hidden but shows in email clients */}
         {previewText && (
           <span style={{ display: "none", maxHeight: 0, overflow: "hidden" }}>
@@ -121,7 +124,7 @@ export function EmailLayout({
                   href={webViewUrl}
                   style={{ fontSize: "12px", color: colors.muted, textDecoration: "underline" }}
                 >
-                  View in browser
+                  {t("layout.viewInBrowser")}
                 </a>
               </td>
             </tr>
@@ -159,7 +162,7 @@ export function EmailLayout({
                     {studioLogo ? (
                       <img
                         src={studioLogo}
-                        alt={studioName}
+                        alt={resolvedStudioName}
                         height="40"
                         style={{ height: "40px", width: "auto" }}
                       />
@@ -171,7 +174,7 @@ export function EmailLayout({
                           color: colors.text,
                         }}
                       >
-                        {studioName}
+                        {resolvedStudioName}
                       </span>
                     )}
                   </td>
@@ -208,7 +211,7 @@ export function EmailLayout({
                       fontSize: "12px",
                     }}
                   >
-                    <p style={{ margin: "0 0 8px" }}>{studioName}</p>
+                    <p style={{ margin: "0 0 8px" }}>{resolvedStudioName}</p>
                     {studioAddress && (
                       <p style={{ margin: "0 0 16px" }}>{studioAddress}</p>
                     )}
@@ -217,7 +220,7 @@ export function EmailLayout({
                         href={unsubscribeUrl}
                         style={{ color: colors.muted, textDecoration: "underline" }}
                       >
-                        Unsubscribe
+                        {t("layout.unsubscribe")}
                       </a>
                       {" • "}
                       <a

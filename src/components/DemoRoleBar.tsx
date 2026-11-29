@@ -9,7 +9,8 @@
  */
 
 import { useState } from "react";
-import { GuidedTour, ROLE_TOURS } from "@/components/tour/GuidedTour";
+import { GuidedTour } from "@/components/tour/GuidedTour";
+import { useRoleTours } from "@/components/tour/useRoleTours";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useDemo, DEMO_MODE_ENABLED } from "@/contexts/DemoContext";
 import type { UserRole } from "@/types/database";
@@ -74,8 +75,9 @@ function DemoRoleBarInner() {
   const location = useLocation();
   const { activePersona, switchPersona } = useDemo();
   const { t } = useTranslation('common');
+  const roleTours = useRoleTours();
   const [tourState, setTourState] = useState<{ role: string; step: number } | null>(null);
-  const tour = ROLE_TOURS[activePersona.role];
+  const tour = roleTours[activePersona.role];
 
   // Resolve role labels from i18n
   const roleLabelMap: Record<string, string> = {

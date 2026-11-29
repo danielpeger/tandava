@@ -5,27 +5,29 @@
  * not care how many students show up.
  */
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RTooltip } from "recharts";
 import type { StudioResults, CostGroup } from "@/lib/studioEcon";
 import { money, pct } from "@/lib/studioNarrative";
-import { COST_GROUP_COLOR, COST_GROUP_LABEL, CHART_HEIGHT } from "./theme";
+import { COST_GROUP_COLOR, CHART_HEIGHT } from "./theme";
 import { usePrefersReducedMotion } from "./useAnimatedNumber";
 
 const ORDER: CostGroup[] = ["occupancy", "labor", "opex", "variable"];
 
 export function CostDonut({ results }: { results: StudioResults }) {
+  const { t } = useTranslation("common");
   const reduced = usePrefersReducedMotion();
 
   const data = useMemo(
     () =>
       ORDER.map((group) => ({
         group,
-        name: COST_GROUP_LABEL[group],
+        name: t(`tools.studioCalc.costGroups.${group}`),
         value: results.costLines
           .filter((l) => l.group === group)
           .reduce((sum, l) => sum + l.amount, 0),
       })).filter((d) => d.value > 0),
-    [results.costLines],
+    [results.costLines, t],
   );
 
   const summary = data
@@ -34,14 +36,16 @@ export function CostDonut({ results }: { results: StudioResults }) {
 
   return (
     <section className="rounded-xl border border-border bg-card p-4">
-      <h3 className="text-sm font-medium text-foreground">Where the money goes</h3>
+      <h3 className="text-sm font-medium text-foreground">{t("tools.studioCalc.costDonut.title")}</h3>
       <p className="mt-0.5 text-[11px] text-muted-foreground">
-        {money(results.totalCost)} of cost a month
+        {t("tools.studioCalc.costDonut.subtitle", { cost: money(results.totalCost) })}
       </p>
 
       <p className="sr-only">
-        Monthly cost breakdown: {summary}. Fixed and step-fixed costs are{" "}
-        {pct(results.fixedCostShare, 0)} of the total.
+        {t("tools.studioCalc.costDonut.srOnly", {
+          summary,
+          share: pct(results.fixedCostShare, 0),
+        })}
       </p>
 
       <div style={{ height: CHART_HEIGHT }} className="relative mt-2">
@@ -80,7 +84,7 @@ export function CostDonut({ results }: { results: StudioResults }) {
             {pct(results.fixedCostShare, 0)}
           </span>
           <span className="mt-1 text-[10px] leading-tight text-muted-foreground">
-            the share of cost that does not care how many students show up
+            {t("tools.studioCalc.costDonut.fixedShareCaption")}
           </span>
         </div>
       </div>

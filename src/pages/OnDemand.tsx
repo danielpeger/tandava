@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useTranslation } from "react-i18next";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Dialog,
@@ -326,6 +327,8 @@ function getAccessCta(
 // ── Component ──────────────────────────────────────────────────────────
 
 const OnDemand = () => {
+
+  const { t } = useTranslation("common");
   const { toast } = useToast();
   const [selectedType, setSelectedType] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -377,8 +380,8 @@ const OnDemand = () => {
         // Scroll to pricing section
         document.getElementById("pricing-section")?.scrollIntoView({ behavior: "smooth" });
         toast({
-          title: "Choose a plan",
-          description: "Select a membership or pass to access this class.",
+          title: t("pages.onDemand.chooseAPlan"),
+          description: t("pages.onDemand.selectAMembershipOrPassToAccessThis"),
         });
         break;
     }
@@ -394,7 +397,7 @@ const OnDemand = () => {
         classPackRemaining: prev.classPackRemaining - 1,
       }));
       toast({
-        title: "Class pass used",
+        title: t("pages.onDemand.classPassUsed"),
         description: `1 class pass redeemed. ${entitlements.classPackRemaining - 1} remaining.`,
       });
     } else if (confirmAction === "confirm_purchase") {
@@ -403,7 +406,7 @@ const OnDemand = () => {
         purchasedVideoIds: [...prev.purchasedVideoIds, selectedClass.id],
       }));
       toast({
-        title: "Purchase complete",
+        title: t("pages.onDemand.purchaseComplete"),
         description: `"${selectedClass.title}" is now in your library.`,
       });
     }
@@ -418,19 +421,15 @@ const OnDemand = () => {
       <div className="space-y-10">
         {/* Hero Section */}
         <div className="text-center max-w-2xl mx-auto">
-          <Badge variant="lilac" className="mb-4">On-Demand</Badge>
-          <h1 className="text-4xl font-bold tracking-tight mb-4">
-            Practice Anytime, Anywhere
-          </h1>
-          <p className="text-lg text-muted-foreground">
-            Hundreds of classes from world-class teachers. Your progress syncs across all your devices.
-          </p>
+          <Badge variant="lilac" className="mb-4">{t("nav.onDemand")}</Badge>
+          <h1 className="text-4xl font-bold tracking-tight mb-4">{t("pages.onDemand.practiceAnytimeAnywhere")}</h1>
+          <p className="text-lg text-muted-foreground">{t("pages.onDemand.hundredsOfClassesFromWorldClassTeachersYour")}</p>
         </div>
 
         {/* Class Types Grid */}
         <section>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold">Explore by Style</h2>
+            <h2 className="text-2xl font-bold">{t("pages.onDemand.exploreByStyle")}</h2>
             {selectedType && (
               <Button
                 variant="ghost"
@@ -459,16 +458,16 @@ const OnDemand = () => {
         <Tabs defaultValue="browse" className="w-full">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
             <TabsList>
-              <TabsTrigger value="browse">Browse All</TabsTrigger>
-              <TabsTrigger value="continue">Continue Watching</TabsTrigger>
-              <TabsTrigger value="saved">My Library</TabsTrigger>
+              <TabsTrigger value="browse">{t("pages.onDemand.browseAll")}</TabsTrigger>
+              <TabsTrigger value="continue">{t("pages.onDemand.continueWatching")}</TabsTrigger>
+              <TabsTrigger value="saved">{t("pages.onDemand.myLibrary")}</TabsTrigger>
             </TabsList>
 
             {/* Search */}
             <div className="relative w-full sm:w-64">
               <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search classes..."
+                placeholder={t("pages.onDemand.searchClasses")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="ps-9"
@@ -502,7 +501,7 @@ const OnDemand = () => {
             </div>
             {publishedClasses.filter((c) => c.progress > 0 && !c.isCompleted).length === 0 && (
               <div className="text-center py-12">
-                <p className="text-muted-foreground">No classes in progress</p>
+                <p className="text-muted-foreground">{t("pages.onDemand.noClassesInProgress")}</p>
               </div>
             )}
           </TabsContent>
@@ -525,11 +524,9 @@ const OnDemand = () => {
         {/* Subscription Options */}
         <section id="pricing-section" className="py-10 border-t">
           <div className="text-center mb-8">
-            <Badge variant="mint" className="mb-4">Pricing</Badge>
-            <h2 className="text-3xl font-bold mb-3">Choose Your Access</h2>
-            <p className="text-muted-foreground max-w-lg mx-auto">
-              Buy a single class or get unlimited access.
-            </p>
+            <Badge variant="mint" className="mb-4">{t("pages.index.pricing")}</Badge>
+            <h2 className="text-3xl font-bold mb-3">{t("pages.onDemand.chooseYourAccess")}</h2>
+            <p className="text-muted-foreground max-w-lg mx-auto">{t("pages.onDemand.buyASingleClassOrGetUnlimitedAccess")}</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
@@ -537,7 +534,7 @@ const OnDemand = () => {
               <SubscriptionCard
                 key={option.type}
                 {...option}
-                onSelect={() => toast({ title: "Selected", description: `${option.title} selected. Redirecting to checkout...` })}
+                onSelect={() => toast({ title: t("pages.onDemand.selected"), description: `${option.title} selected. Redirecting to checkout...` })}
               />
             ))}
           </div>
@@ -624,8 +621,8 @@ const OnDemand = () => {
                     <>
                       <CheckCircle className="h-5 w-5 text-success flex-shrink-0" />
                       <div>
-                        <p className="text-sm font-medium">Free to watch</p>
-                        <p className="text-xs text-muted-foreground">No membership or purchase required.</p>
+                        <p className="text-sm font-medium">{t("pages.onDemand.freeToWatch")}</p>
+                        <p className="text-xs text-muted-foreground">{t("pages.onDemand.noMembershipOrPurchaseRequired")}</p>
                       </div>
                     </>
                   )}
@@ -633,8 +630,8 @@ const OnDemand = () => {
                     <>
                       <CheckCircle className="h-5 w-5 text-success flex-shrink-0" />
                       <div>
-                        <p className="text-sm font-medium">Included with your membership</p>
-                        <p className="text-xs text-muted-foreground">Watch as many times as you like.</p>
+                        <p className="text-sm font-medium">{t("pages.onDemand.includedWithYourMembership")}</p>
+                        <p className="text-xs text-muted-foreground">{t("pages.onDemand.watchAsManyTimesAsYouLike")}</p>
                       </div>
                     </>
                   )}
@@ -642,8 +639,8 @@ const OnDemand = () => {
                     <>
                       <Lock className="h-5 w-5 text-foreground flex-shrink-0" />
                       <div>
-                        <p className="text-sm font-medium">Members only</p>
-                        <p className="text-xs text-muted-foreground">Subscribe to a studio pass or unlimited plan to access.</p>
+                        <p className="text-sm font-medium">{t("pages.onDemand.membersOnly")}</p>
+                        <p className="text-xs text-muted-foreground">{t("pages.onDemand.subscribeToAStudioPassOrUnlimitedPlan")}</p>
                       </div>
                     </>
                   )}
@@ -651,7 +648,7 @@ const OnDemand = () => {
                     <>
                       <Ticket className="h-5 w-5 text-foreground flex-shrink-0" />
                       <div>
-                        <p className="text-sm font-medium">Use 1 class from your pack</p>
+                        <p className="text-sm font-medium">{t("pages.onDemand.use1ClassFromYourPack")}</p>
                         <p className="text-xs text-muted-foreground">
                           You have {entitlements.classPackRemaining} of {entitlements.classPackTotal} classes remaining.
                         </p>
@@ -662,8 +659,8 @@ const OnDemand = () => {
                     <>
                       <Ticket className="h-5 w-5 text-muted-foreground flex-shrink-0" />
                       <div>
-                        <p className="text-sm font-medium">Requires a class pack</p>
-                        <p className="text-xs text-muted-foreground">Purchase a class pack to access this video.</p>
+                        <p className="text-sm font-medium">{t("pages.onDemand.requiresAClassPack")}</p>
+                        <p className="text-xs text-muted-foreground">{t("pages.onDemand.purchaseAClassPackToAccessThisVideo")}</p>
                       </div>
                     </>
                   )}
@@ -672,7 +669,7 @@ const OnDemand = () => {
                       <CreditCard className="h-5 w-5 text-amber-600 flex-shrink-0" />
                       <div>
                         <p className="text-sm font-medium">One-time purchase: ${selectedClass.price ?? 12}</p>
-                        <p className="text-xs text-muted-foreground">Buy once and access forever. Download for offline viewing.</p>
+                        <p className="text-xs text-muted-foreground">{t("pages.onDemand.buyOnceAndAccessForeverDownloadForOffline")}</p>
                       </div>
                     </>
                   )}
@@ -681,7 +678,7 @@ const OnDemand = () => {
                       <CreditCard className="h-5 w-5 text-rose-600 flex-shrink-0" />
                       <div>
                         <p className="text-sm font-medium">Rent for ${selectedClass.price ?? 5}</p>
-                        <p className="text-xs text-muted-foreground">Access for 48 hours after purchase.</p>
+                        <p className="text-xs text-muted-foreground">{t("pages.onDemand.accessFor48HoursAfterPurchase")}</p>
                       </div>
                     </>
                   )}
@@ -727,14 +724,14 @@ const OnDemand = () => {
           {selectedClass && confirmAction === "confirm_pack" && (
             <div className="space-y-6">
               <DialogHeader>
-                <DialogTitle>Use a class pass?</DialogTitle>
+                <DialogTitle>{t("pages.onDemand.useAClassPass")}</DialogTitle>
               </DialogHeader>
               <div className="flex items-start gap-4 p-4 rounded-xl bg-accent/20 border border-foreground/10">
                 <Ticket className="h-6 w-6 text-foreground flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium text-sm">{selectedClass.title}</p>
                   <p className="text-sm text-muted-foreground mt-1">
-                    This will use <span className="font-semibold">1 class</span> from your {entitlements.classPackTotal}-class pack.
+                    This will use <span className="font-semibold">{t("pages.onDemand.s1Class")}</span> from your {entitlements.classPackTotal}-class pack.
                   </p>
                   <p className="text-sm text-muted-foreground mt-1">
                     Remaining after: <span className="font-semibold">{entitlements.classPackRemaining - 1} classes</span>
@@ -742,9 +739,7 @@ const OnDemand = () => {
                 </div>
               </div>
               <DialogFooter className="gap-2 sm:gap-0">
-                <Button variant="outline" onClick={() => setIsConfirmOpen(false)}>
-                  Cancel
-                </Button>
+                <Button variant="outline" onClick={() => setIsConfirmOpen(false)}>{t("actions.cancel")}</Button>
                 <Button onClick={handleConfirm}>
                   <Ticket className="h-4 w-4 me-2" />
                   Use Class Pass
@@ -769,18 +764,16 @@ const OnDemand = () => {
                   <div className="flex items-baseline gap-1 mt-3">
                     <span className="text-2xl font-bold">${selectedClass.price ?? 12}</span>
                     {selectedClass.accessType === "rental" && (
-                      <span className="text-sm text-muted-foreground">/ 48-hour rental</span>
+                      <span className="text-sm text-muted-foreground">{t("pages.onDemand.s48HourRental")}</span>
                     )}
                     {selectedClass.accessType === "purchase" && (
-                      <span className="text-sm text-muted-foreground">/ own forever</span>
+                      <span className="text-sm text-muted-foreground">{t("pages.onDemand.ownForever")}</span>
                     )}
                   </div>
                 </div>
               </div>
               <DialogFooter className="gap-2 sm:gap-0">
-                <Button variant="outline" onClick={() => setIsConfirmOpen(false)}>
-                  Cancel
-                </Button>
+                <Button variant="outline" onClick={() => setIsConfirmOpen(false)}>{t("actions.cancel")}</Button>
                 <Button onClick={handleConfirm}>
                   <CreditCard className="h-4 w-4 me-2" />
                   {selectedClass.accessType === "rental" ? "Rent Now" : "Buy Now"}

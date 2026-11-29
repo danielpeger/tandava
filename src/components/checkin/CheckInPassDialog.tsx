@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import QRCode from "qrcode";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { passFor } from "@/lib/checkin/pass";
@@ -7,6 +8,7 @@ import { passFor } from "@/lib/checkin/pass";
 export function CheckInPassDialog({ bookingId, title, when, onClose }: {
   bookingId: string | null; title: string; when: string; onClose: () => void;
 }) {
+  const { t } = useTranslation("common");
   const [src, setSrc] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -26,11 +28,24 @@ export function CheckInPassDialog({ bookingId, title, when, onClose }: {
           <DialogDescription>{title} · {when}. Show this at the front desk. Check-in opens 60 minutes before class.</DialogDescription>
         </DialogHeader>
         <div className="flex justify-center rounded-xl bg-white p-4">
-          {src ? <img src={src} alt={`Check-in QR code for ${title}`} className="h-64 w-64" data-testid="checkin-pass-qr" />
-            : failed ? <p role="alert" className="text-sm text-destructive">The pass could not be drawn. Your name on the roster still works.</p>
-            : <p role="status" className="text-sm text-muted-foreground">Drawing your pass…</p>}
+          {src ? (
+            <img
+              src={src}
+              alt={t("checkInPass.qrAlt", { title })}
+              className="h-64 w-64"
+              data-testid="checkin-pass-qr"
+            />
+          ) : failed ? (
+            <p role="alert" className="text-sm text-destructive">
+              {t("checkInPass.drawFailed")}
+            </p>
+          ) : (
+            <p role="status" className="text-sm text-muted-foreground">
+              {t("checkInPass.drawing")}
+            </p>
+          )}
         </div>
-        <p className="text-center text-xs text-muted-foreground">Turn your screen brightness up if the scan is slow.</p>
+        <p className="text-center text-xs text-muted-foreground">{t("checkInPass.brightnessTip")}</p>
       </DialogContent>
     </Dialog>
   );

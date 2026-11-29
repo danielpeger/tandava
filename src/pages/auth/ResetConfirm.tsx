@@ -27,6 +27,7 @@ import { Label } from "@/components/ui/label";
 import { AlertCircle, CheckCircle2, Loader2, Lock } from "lucide-react";
 
 import { STUDIO_APP, STUDIO_APP_LIVE } from "@/config/studioApp";
+import { useTranslation } from "react-i18next";
 
 // Store pages for the Tandava Studio app. The iPhone link shows only once that listing is live.
 const STUDIO_ANDROID_URL = "https://play.google.com/store/apps/details?id=com.tandava.studio";
@@ -35,6 +36,8 @@ const STUDIO_IOS_URL = STUDIO_APP_LIVE ? STUDIO_APP.appStoreUrl : "";
 const MIN_PASSWORD = 8;
 
 export default function ResetConfirm() {
+
+  const { t } = useTranslation("auth");
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { user, isLoading, isDemoMode, updatePassword } = useAuth();
@@ -55,7 +58,7 @@ export default function ResetConfirm() {
       <Shell title={title}>
         <div className="flex items-center justify-center py-16 text-muted-foreground">
           <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-          <span className="sr-only">Checking your link</span>
+          <span className="sr-only">{t("resetConfirm.checkingYourLink")}</span>
         </div>
       </Shell>
     );
@@ -67,7 +70,7 @@ export default function ResetConfirm() {
         <div className="flex items-start gap-3 text-sm">
           <AlertCircle className="h-5 w-5 shrink-0 text-destructive" aria-hidden="true" />
           <div className="space-y-2">
-            <p className="font-medium">This link has expired or was already used.</p>
+            <p className="font-medium">{t("resetConfirm.thisLinkHasExpiredOrWasAlreadyUsed")}</p>
             <p className="text-muted-foreground">
               {invite
                 ? "Invite links work once. Go to sign in, tap Forgot password and enter the email your studio invited. You will get a fresh link."
@@ -109,7 +112,7 @@ export default function ResetConfirm() {
 
   if (inviteDone) {
     return (
-      <Shell title="You're set">
+      <Shell title={t("resetConfirm.youReSet")}>
         <div className="space-y-4 text-sm">
           <p className="flex items-start gap-2">
             <CheckCircle2 className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
@@ -149,7 +152,7 @@ export default function ResetConfirm() {
       </p>
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         <div className="space-y-1.5">
-          <Label htmlFor="new-password">Password</Label>
+          <Label htmlFor="new-password">{t("password")}</Label>
           <Input
             id="new-password"
             type="password"
@@ -163,7 +166,7 @@ export default function ResetConfirm() {
           </p>
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="confirm-password">Confirm password</Label>
+          <Label htmlFor="confirm-password">{t("resetConfirm.confirmPassword")}</Label>
           <Input
             id="confirm-password"
             type="password"
@@ -188,6 +191,8 @@ export default function ResetConfirm() {
 }
 
 function Shell({ title, children }: { title: string; children: React.ReactNode }) {
+
+  const { t } = useTranslation("auth");
   return (
     <div className="min-h-screen bg-background">
       <SEOHead title={title} description="Set a password for your Tandava account." noindex />

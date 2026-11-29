@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { useTranslation } from "react-i18next";
 
 interface SEOHeadProps {
   /** Page title — will be appended with " | Tandava" */
@@ -27,16 +28,18 @@ const DEFAULTS = {
 
 export function SEOHead({
   title,
-  description = DEFAULTS.defaultDescription,
+  description,
   canonical,
   ogImage = DEFAULTS.defaultImage,
   ogType = "website",
   structuredData,
   noindex = false,
 }: SEOHeadProps) {
+  const { t } = useTranslation("common");
+  const resolvedDescription = description ?? t("seo.defaultDescription");
   const fullTitle = title
-    ? `${title} | ${DEFAULTS.siteName}`
-    : `${DEFAULTS.siteName} | Studio software for yoga and pilates studios`;
+    ? t("seo.titleSuffix", { title, siteName: DEFAULTS.siteName })
+    : t("seo.defaultTitle", { siteName: DEFAULTS.siteName });
 
   const fullCanonical = canonical
     ? `${DEFAULTS.siteUrl}${canonical}`
@@ -50,13 +53,13 @@ export function SEOHead({
     <Helmet>
       {/* Core */}
       <title>{fullTitle}</title>
-      <meta name="description" content={description} />
+      <meta name="description" content={resolvedDescription} />
       {fullCanonical && <link rel="canonical" href={fullCanonical} />}
       {noindex && <meta name="robots" content="noindex, nofollow" />}
 
       {/* Open Graph */}
       <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
+      <meta property="og:description" content={resolvedDescription} />
       <meta property="og:type" content={ogType} />
       <meta property="og:image" content={fullImage} />
       {fullCanonical && <meta property="og:url" content={fullCanonical} />}
@@ -65,7 +68,7 @@ export function SEOHead({
       {/* Twitter Card */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:description" content={resolvedDescription} />
       <meta name="twitter:image" content={fullImage} />
 
       {/* Structured Data */}

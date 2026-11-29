@@ -19,18 +19,21 @@ import {
   BLOG_PUBLISHED,
 } from "@/lib/blog";
 import { formatBlogDate } from "@/lib/blog-format";
+import { useTranslation } from "react-i18next";
 import { CalendarDays, Clock, ChevronRight, ArrowLeft } from "lucide-react";
 
 const BlogPost = () => {
+
+  const { t } = useTranslation("common");
   const { slug = "" } = useParams();
   const post = getPostBySlug(slug);
 
   if (!post) {
     return (
       <BlogLayout>
-        <SEOHead title="Post not found" canonical={`/blog/${slug}`} noindex />
+        <SEOHead title={t("pages.blog.blogPost.postNotFound")} canonical={`/blog/${slug}`} noindex />
         <div className="mx-auto max-w-md py-16 text-center">
-          <h1 className="font-display text-3xl font-bold">Post not found</h1>
+          <h1 className="font-display text-3xl font-bold">{t("pages.blog.blogPost.postNotFound")}</h1>
           <p className="mt-3 text-muted-foreground">
             This article may have moved or isn't published yet.
           </p>
@@ -85,12 +88,10 @@ const BlogPost = () => {
       <article className="mx-auto max-w-3xl">
         {/* Breadcrumb */}
         <nav
-          aria-label="Breadcrumb"
+          aria-label={t("pages.blog.blogCategory.breadcrumb")}
           className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground"
         >
-          <Link to="/blog" className="transition-colors hover:text-foreground">
-            Blog
-          </Link>
+          <Link to="/blog" className="transition-colors hover:text-foreground">{t("blog.breadcrumb")}</Link>
           {category && (
             <>
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -162,7 +163,7 @@ const BlogPost = () => {
         {/* Tags */}
         {post.tags.length > 0 && (
           <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-border pt-6">
-            <span className="text-sm text-muted-foreground">Tags:</span>
+            <span className="text-sm text-muted-foreground">{t("pages.blog.blogPost.tags")}</span>
             {post.tags.map((tag) => (
               <Badge key={tag} variant="outline" className="font-normal">
                 {tag}
@@ -175,9 +176,7 @@ const BlogPost = () => {
       {/* Related */}
       {related.length > 0 && (
         <section className="mx-auto mt-16 max-w-5xl" aria-labelledby="related-heading">
-          <h2 id="related-heading" className="font-display text-2xl font-semibold">
-            Keep reading
-          </h2>
+          <h2 id="related-heading" className="font-display text-2xl font-semibold">{t("pages.blog.blogPost.keepReading")}</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (
               <BlogCard key={p.slug} post={p} />

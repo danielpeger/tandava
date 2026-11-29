@@ -21,6 +21,7 @@ import {
   Clock,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 interface EarningsEntry {
   id: string;
@@ -200,6 +201,8 @@ const mockEarnings: EarningsEntry[] = [
 ];
 
 export default function TeachEarnings() {
+
+  const { t } = useTranslation("common");
   const [selectedPeriod, setSelectedPeriod] = useState("current");
   const { toast } = useToast();
 
@@ -230,8 +233,8 @@ export default function TeachEarnings() {
     window.URL.revokeObjectURL(url);
 
     toast({
-      title: "Export complete",
-      description: "Your earnings report has been downloaded.",
+      title: t("pages.teach.earnings.exportComplete"),
+      description: t("pages.teach.earnings.yourEarningsReportHasBeenDownloaded"),
     });
   };
 
@@ -251,9 +254,7 @@ export default function TeachEarnings() {
         );
       default:
         return (
-          <Badge variant="secondary" className="text-[10px]">
-            Pending
-          </Badge>
+          <Badge variant="secondary" className="text-[10px]">{t("status.pending")}</Badge>
         );
     }
   };
@@ -264,10 +265,8 @@ export default function TeachEarnings() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Earnings</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Track your teaching income and tips
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("demo.pages.teach_earnings.title")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.teach.earnings.trackYourTeachingIncomeAndTips")}</p>
           </div>
           <Button variant="outline" size="sm" onClick={handleExportCSV}>
             <Download className="h-4 w-4 me-2" />
@@ -280,7 +279,7 @@ export default function TeachEarnings() {
           <Calendar className="h-4 w-4 text-muted-foreground" />
           <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
             <SelectTrigger className="w-[240px]">
-              <SelectValue placeholder="Select period" />
+              <SelectValue placeholder={t("pages.teach.earnings.selectPeriod")} />
             </SelectTrigger>
             <SelectContent>
               {mockPayPeriods.map((period) => (
@@ -288,9 +287,7 @@ export default function TeachEarnings() {
                   <div className="flex items-center gap-2">
                     <span>{period.label}</span>
                     {period.status === "current" && (
-                      <span className="text-[10px] text-accent-gold">
-                        (Current)
-                      </span>
+                      <span className="text-[10px] text-accent-gold">{t("pages.teach.earnings.current")}</span>
                     )}
                   </div>
                 </SelectItem>
@@ -318,9 +315,7 @@ export default function TeachEarnings() {
               <div className="col-span-2 lg:col-span-1 p-4 rounded-xl bg-accent/25 border border-foreground/10">
                 <div className="flex items-center gap-2">
                   <DollarSign className="h-5 w-5 text-foreground" />
-                  <span className="text-sm font-medium text-muted-foreground">
-                    Total
-                  </span>
+                  <span className="text-sm font-medium text-muted-foreground">{t("pages.teach.dashboard.total")}</span>
                 </div>
                 <p className="text-3xl font-bold mt-2 text-foreground">
                   ${currentPeriod.totalEarnings.toLocaleString()}
@@ -331,9 +326,7 @@ export default function TeachEarnings() {
               <div className="p-4 rounded-xl bg-secondary/50">
                 <div className="flex items-center gap-2">
                   <Calendar className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-xs font-medium text-muted-foreground">
-                    Base Pay
-                  </span>
+                  <span className="text-xs font-medium text-muted-foreground">{t("pages.teach.dashboard.basePay")}</span>
                 </div>
                 <p className="text-xl font-bold mt-1">
                   ${currentPeriod.basePay.toLocaleString()}
@@ -349,9 +342,7 @@ export default function TeachEarnings() {
               <div className="p-4 rounded-xl bg-secondary/50">
                 <div className="flex items-center gap-2">
                   <Heart className="h-4 w-4 text-accent-coral" />
-                  <span className="text-xs font-medium text-muted-foreground">
-                    Tips
-                  </span>
+                  <span className="text-xs font-medium text-muted-foreground">{t("pages.teach.dashboard.tips")}</span>
                 </div>
                 <p className="text-xl font-bold mt-1">
                   ${currentPeriod.tips.toLocaleString()}
@@ -366,9 +357,7 @@ export default function TeachEarnings() {
               <div className="p-4 rounded-xl bg-secondary/50">
                 <div className="flex items-center gap-2">
                   <Repeat2 className="h-4 w-4 text-primary" />
-                  <span className="text-xs font-medium text-muted-foreground">
-                    Sub Classes
-                  </span>
+                  <span className="text-xs font-medium text-muted-foreground">{t("pages.teach.dashboard.subClasses")}</span>
                 </div>
                 <p className="text-xl font-bold mt-1">
                   ${currentPeriod.subs.toLocaleString()}
@@ -382,9 +371,7 @@ export default function TeachEarnings() {
               <div className="p-4 rounded-xl bg-secondary/50">
                 <div className="flex items-center gap-2">
                   <Users className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-xs font-medium text-muted-foreground">
-                    Classes
-                  </span>
+                  <span className="text-xs font-medium text-muted-foreground">{t("pages.demo.classes")}</span>
                 </div>
                 <p className="text-xl font-bold mt-1">
                   {currentPeriod.classCount}
@@ -403,17 +390,17 @@ export default function TeachEarnings() {
         {/* Individual Classes */}
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-lg">Class Breakdown</CardTitle>
+            <CardTitle className="text-lg">{t("pages.teach.earnings.classBreakdown")}</CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             {/* Table Header - Desktop */}
             <div className="hidden md:grid grid-cols-[1fr,100px,80px,80px,80px,100px] gap-4 px-4 py-3 border-b border-border text-xs font-medium text-muted-foreground uppercase tracking-wider">
-              <span>Class</span>
-              <span>Date/Time</span>
-              <span>Type</span>
-              <span>Base Pay</span>
-              <span>Tips</span>
-              <span className="text-end">Attendance</span>
+              <span>{t("type.class")}</span>
+              <span>{t("pages.teach.earnings.dateTime")}</span>
+              <span>{t("pages.teach.earnings.type")}</span>
+              <span>{t("pages.teach.dashboard.basePay")}</span>
+              <span>{t("pages.teach.dashboard.tips")}</span>
+              <span className="text-end">{t("pages.teach.earnings.attendance")}</span>
             </div>
 
             {/* Class Rows */}
@@ -479,7 +466,7 @@ export default function TeachEarnings() {
 
                 {/* Mobile Total */}
                 <div className="md:hidden col-span-full flex items-center justify-between pt-2 border-t border-border mt-2">
-                  <span className="text-xs text-muted-foreground">Total</span>
+                  <span className="text-xs text-muted-foreground">{t("pages.teach.dashboard.total")}</span>
                   <span className="text-sm font-semibold">
                     ${entry.basePay + entry.tips}
                   </span>
@@ -494,7 +481,7 @@ export default function TeachEarnings() {
           <CardHeader className="pb-3">
             <div className="flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-foreground" />
-              <CardTitle className="text-lg">Earnings Trend</CardTitle>
+              <CardTitle className="text-lg">{t("pages.teach.earnings.earningsTrend")}</CardTitle>
             </div>
           </CardHeader>
           <CardContent>

@@ -25,8 +25,11 @@ import {
   Repeat,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 export default function ReportsManage() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const [period, setPeriod] = useState("this_month");
 
@@ -36,8 +39,8 @@ export default function ReportsManage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Reports</h1>
-            <p className="text-sm text-muted-foreground mt-1">Studio performance and analytics</p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.reports")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.reports.studioPerformanceAndAnalytics")}</p>
           </div>
           <div className="flex items-center gap-2">
             <Select value={period} onValueChange={setPeriod}>
@@ -45,17 +48,15 @@ export default function ReportsManage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="this_week">This Week</SelectItem>
-                <SelectItem value="this_month">This Month</SelectItem>
-                <SelectItem value="last_month">Last Month</SelectItem>
-                <SelectItem value="this_quarter">This Quarter</SelectItem>
-                <SelectItem value="this_year">This Year</SelectItem>
+                <SelectItem value="this_week">{t("pages.analyticsHub.thisWeek")}</SelectItem>
+                <SelectItem value="this_month">{t("pages.analyticsHub.thisMonth")}</SelectItem>
+                <SelectItem value="last_month">{t("pages.analyticsHub.lastMonth")}</SelectItem>
+                <SelectItem value="this_quarter">{t("pages.analyticsHub.thisQuarter")}</SelectItem>
+                <SelectItem value="this_year">{t("pages.analyticsHub.thisYear")}</SelectItem>
               </SelectContent>
             </Select>
-            <Button variant="outline" size="sm" onClick={() => toast({ title: "Exported", description: "Report data exported to CSV." })}>
-              <Download className="h-4 w-4 me-2" />
-              Export
-            </Button>
+            <Button variant="outline" size="sm" onClick={() => toast({ title: t("pages.auditLogs.exported"), description: t("pages.reports.reportDataExportedToCsv") })}>
+              <Download className="h-4 w-4 me-2" />{t("shared.export")}</Button>
           </div>
         </div>
 
@@ -70,7 +71,7 @@ export default function ReportsManage() {
                 </Badge>
               </div>
               <p className="text-2xl font-bold mt-2">$18,420</p>
-              <p className="text-xs text-muted-foreground">Total Revenue</p>
+              <p className="text-xs text-muted-foreground">{t("pages.financialAnalytics.totalRevenue")}</p>
             </CardContent>
           </Card>
 
@@ -83,7 +84,7 @@ export default function ReportsManage() {
                 </Badge>
               </div>
               <p className="text-2xl font-bold mt-2">$14,100</p>
-              <p className="text-xs text-muted-foreground">Recurring Revenue</p>
+              <p className="text-xs text-muted-foreground">{t("pages.reports.recurringRevenue")}</p>
             </CardContent>
           </Card>
 
@@ -96,7 +97,7 @@ export default function ReportsManage() {
                 </Badge>
               </div>
               <p className="text-2xl font-bold mt-2">$3,200</p>
-              <p className="text-xs text-muted-foreground">Pack Sales</p>
+              <p className="text-xs text-muted-foreground">{t("pages.reports.packSales")}</p>
             </CardContent>
           </Card>
 
@@ -109,7 +110,7 @@ export default function ReportsManage() {
                 </Badge>
               </div>
               <p className="text-2xl font-bold mt-2">$1,120</p>
-              <p className="text-xs text-muted-foreground">Drop-in Revenue</p>
+              <p className="text-xs text-muted-foreground">{t("pages.reports.dropInRevenue")}</p>
             </CardContent>
           </Card>
         </div>
@@ -118,34 +119,34 @@ export default function ReportsManage() {
           {/* Attendance Metrics */}
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">Attendance</CardTitle>
+              <CardTitle className="text-lg">{t("pages.reports.attendance")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-secondary/50 text-center">
                   <Calendar className="h-5 w-5 text-primary mx-auto" />
                   <p className="text-2xl font-bold mt-2">142</p>
-                  <p className="text-xs text-muted-foreground">Total Classes</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.memberDetail.totalClasses")}</p>
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 text-center">
                   <Users className="h-5 w-5 text-primary mx-auto" />
-                  <p className="text-2xl font-bold mt-2">2,486</p>
-                  <p className="text-xs text-muted-foreground">Total Bookings</p>
+                  <p className="text-2xl font-bold mt-2">{t("pages.reports.s2486")}</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.demoDashboard.totalBookings")}</p>
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 text-center">
                   <UserCheck className="h-5 w-5 text-accent-sage mx-auto" />
                   <p className="text-2xl font-bold mt-2">87%</p>
-                  <p className="text-xs text-muted-foreground">Check-in Rate</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.demoDashboard.checkInRate")}</p>
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 text-center">
                   <UserMinus className="h-5 w-5 text-destructive mx-auto" />
                   <p className="text-2xl font-bold mt-2">3.2%</p>
-                  <p className="text-xs text-muted-foreground">No-show Rate</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.reports.noShowRate")}</p>
                 </div>
               </div>
 
               <div className="pt-2">
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">Top Classes by Attendance</p>
+                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">{t("pages.reports.topClassesByAttendance")}</p>
                 <div className="space-y-2">
                   {[
                     { name: "Morning Vinyasa", teacher: "Camila Reyes", avg: 22, capacity: 25 },
@@ -173,7 +174,7 @@ export default function ReportsManage() {
           {/* Teacher Performance */}
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">Teacher Performance</CardTitle>
+              <CardTitle className="text-lg">{t("pages.reports.teacherPerformance")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-3">
@@ -193,15 +194,15 @@ export default function ReportsManage() {
                     <div className="grid grid-cols-3 gap-2 text-center">
                       <div>
                         <p className="text-sm font-bold">{teacher.classes}</p>
-                        <p className="text-[10px] text-muted-foreground">Classes</p>
+                        <p className="text-[10px] text-muted-foreground">{t("pages.liveOfferings.classes")}</p>
                       </div>
                       <div>
                         <p className="text-sm font-bold">${teacher.revenue.toLocaleString()}</p>
-                        <p className="text-[10px] text-muted-foreground">Revenue</p>
+                        <p className="text-[10px] text-muted-foreground">{t("pages.demoDashboard.revenue")}</p>
                       </div>
                       <div>
                         <p className="text-sm font-bold">{teacher.avgAttendees}</p>
-                        <p className="text-[10px] text-muted-foreground">Avg Students</p>
+                        <p className="text-[10px] text-muted-foreground">{t("pages.reports.avgStudents")}</p>
                       </div>
                     </div>
                   </div>
@@ -213,7 +214,7 @@ export default function ReportsManage() {
           {/* Membership Breakdown */}
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">Membership Breakdown</CardTitle>
+              <CardTitle className="text-lg">{t("pages.reports.membershipBreakdown")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {[
@@ -242,7 +243,7 @@ export default function ReportsManage() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Payroll Summary</CardTitle>
+                <CardTitle className="text-lg">{t("pages.reports.payrollSummary")}</CardTitle>
                 <Button variant="ghost" size="sm" className="text-xs">
                   View Details <ArrowRight className="h-3 w-3 ms-1" />
                 </Button>
@@ -250,9 +251,9 @@ export default function ReportsManage() {
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="p-4 rounded-xl bg-secondary/50 text-center mb-4">
-                <p className="text-xs text-muted-foreground uppercase tracking-wider">Total Payroll This Month</p>
+                <p className="text-xs text-muted-foreground uppercase tracking-wider">{t("pages.reports.totalPayrollThisMonth")}</p>
                 <p className="text-3xl font-bold mt-1">$5,230</p>
-                <p className="text-xs text-muted-foreground mt-1">68 classes across 4 teachers</p>
+                <p className="text-xs text-muted-foreground mt-1">{t("pages.reports.s68ClassesAcross4Teachers")}</p>
               </div>
 
               {[

@@ -39,6 +39,7 @@ import {
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useTranslation } from "react-i18next";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   CheckSquare,
@@ -92,56 +93,64 @@ const mockCategories: TaskCategory[] = [
 ];
 
 // Mock locations
-const mockLocations = [
+function buildMockLocations(t: (key: string) => string) {
+  return [
   { id: "l1", name: "Main Studio" },
   { id: "l2", name: "Downtown Location" },
   { id: "l3", name: "Westside Studio" },
 ];
+}
 
 // Mock tasks
-const mockTasks: (StaffTask & { assignee?: Profile; category?: TaskCategory })[] = [
+function buildMockTasks(t: (key: string) => string): (StaffTask & { assignee?: Profile; category?: TaskCategory })[] {
+  return [
   {
-    id: "t1", studio_id: "1", title: "Restock yoga mats in Hot Room", description: "Check inventory and restock mats from storage. Replace any worn mats.", category_id: "c4", priority: "high", status: "pending", assigned_to: "s1", assigned_by: "s3", due_date: "2025-02-05", due_time: "09:00", started_at: null, completed_at: null, completed_by: null, location_id: "l1", room_id: null, is_recurring: false, recurrence_rule_id: null, parent_task_id: null, checklist: [{ id: "cl1", text: "Count current mat inventory", completed: true }, { id: "cl2", text: "Get mats from storage", completed: false }, { id: "cl3", text: "Replace worn mats", completed: false }], attachments_count: 0, notes: null, created_by: "s3", created_at: "2025-02-04T10:00:00", updated_at: "2025-02-04T10:00:00",
+    id: "t1", studio_id: "1", title: t("pages.tasks.restockYogaMatsInHotRoom"), description: t("pages.tasks.checkInventoryAndRestockMatsFromStorageReplace"), category_id: "c4", priority: "high", status: "pending", assigned_to: "s1", assigned_by: "s3", due_date: "2025-02-05", due_time: "09:00", started_at: null, completed_at: null, completed_by: null, location_id: "l1", room_id: null, is_recurring: false, recurrence_rule_id: null, parent_task_id: null, checklist: [{ id: "cl1", text: "Count current mat inventory", completed: true }, { id: "cl2", text: "Get mats from storage", completed: false }, { id: "cl3", text: "Replace worn mats", completed: false }], attachments_count: 0, notes: null, created_by: "s3", created_at: "2025-02-04T10:00:00", updated_at: "2025-02-04T10:00:00",
     assignee: mockStaff[0], category: mockCategories[3]
   },
   {
-    id: "t2", studio_id: "1", title: "Deep clean meditation room", description: "Weekly deep cleaning including floors, cushions, and props.", category_id: "c1", priority: "medium", status: "in_progress", assigned_to: "s2", assigned_by: "s3", due_date: "2025-02-05", due_time: "17:00", started_at: "2025-02-05T14:00:00", completed_at: null, completed_by: null, location_id: "l1", room_id: null, is_recurring: true, recurrence_rule_id: "r1", parent_task_id: null, checklist: [{ id: "cl4", text: "Vacuum floors", completed: true }, { id: "cl5", text: "Wipe down surfaces", completed: true }, { id: "cl6", text: "Clean cushions", completed: false }, { id: "cl7", text: "Organize props", completed: false }], attachments_count: 1, notes: "Use the eco-friendly cleaning solution.", created_by: "s3", created_at: "2025-02-04T08:00:00", updated_at: "2025-02-05T14:00:00",
+    id: "t2", studio_id: "1", title: t("pages.tasks.deepCleanMeditationRoom"), description: t("pages.tasks.weeklyDeepCleaningIncludingFloorsCushionsAndProp"), category_id: "c1", priority: "medium", status: "in_progress", assigned_to: "s2", assigned_by: "s3", due_date: "2025-02-05", due_time: "17:00", started_at: "2025-02-05T14:00:00", completed_at: null, completed_by: null, location_id: "l1", room_id: null, is_recurring: true, recurrence_rule_id: "r1", parent_task_id: null, checklist: [{ id: "cl4", text: "Vacuum floors", completed: true }, { id: "cl5", text: "Wipe down surfaces", completed: true }, { id: "cl6", text: "Clean cushions", completed: false }, { id: "cl7", text: "Organize props", completed: false }], attachments_count: 1, notes: "Use the eco-friendly cleaning solution.", created_by: "s3", created_at: "2025-02-04T08:00:00", updated_at: "2025-02-05T14:00:00",
     assignee: mockStaff[1], category: mockCategories[0]
   },
   {
-    id: "t3", studio_id: "1", title: "Fix wobbly ceiling fan in main studio", description: "The ceiling fan near the front desk has been making noise. Check and tighten as needed.", category_id: "c2", priority: "urgent", status: "pending", assigned_to: "s4", assigned_by: "s3", due_date: "2025-02-04", due_time: "12:00", started_at: null, completed_at: null, completed_by: null, location_id: "l1", room_id: null, is_recurring: false, recurrence_rule_id: null, parent_task_id: null, checklist: [], attachments_count: 0, notes: null, created_by: "s3", created_at: "2025-02-03T16:00:00", updated_at: "2025-02-03T16:00:00",
+    id: "t3", studio_id: "1", title: t("pages.tasks.fixWobblyCeilingFanInMainStudio"), description: t("pages.tasks.theCeilingFanNearTheFrontDeskHas"), category_id: "c2", priority: "urgent", status: "pending", assigned_to: "s4", assigned_by: "s3", due_date: "2025-02-04", due_time: "12:00", started_at: null, completed_at: null, completed_by: null, location_id: "l1", room_id: null, is_recurring: false, recurrence_rule_id: null, parent_task_id: null, checklist: [], attachments_count: 0, notes: null, created_by: "s3", created_at: "2025-02-03T16:00:00", updated_at: "2025-02-03T16:00:00",
     assignee: mockStaff[3], category: mockCategories[1]
   },
   {
-    id: "t4", studio_id: "1", title: "Update class schedule on website", description: "Add new Saturday morning classes to the public schedule.", category_id: "c3", priority: "low", status: "completed", assigned_to: "s3", assigned_by: "s3", due_date: "2025-02-03", due_time: "18:00", started_at: "2025-02-03T14:00:00", completed_at: "2025-02-03T15:30:00", completed_by: "s3", location_id: null, room_id: null, is_recurring: false, recurrence_rule_id: null, parent_task_id: null, checklist: [{ id: "cl8", text: "Update schedule", completed: true }, { id: "cl9", text: "Test booking flow", completed: true }], attachments_count: 0, notes: null, created_by: "s3", created_at: "2025-02-02T10:00:00", updated_at: "2025-02-03T15:30:00",
+    id: "t4", studio_id: "1", title: t("pages.tasks.updateClassScheduleOnWebsite"), description: t("pages.tasks.addNewSaturdayMorningClassesToThePublic"), category_id: "c3", priority: "low", status: "completed", assigned_to: "s3", assigned_by: "s3", due_date: "2025-02-03", due_time: "18:00", started_at: "2025-02-03T14:00:00", completed_at: "2025-02-03T15:30:00", completed_by: "s3", location_id: null, room_id: null, is_recurring: false, recurrence_rule_id: null, parent_task_id: null, checklist: [{ id: "cl8", text: "Update schedule", completed: true }, { id: "cl9", text: "Test booking flow", completed: true }], attachments_count: 0, notes: null, created_by: "s3", created_at: "2025-02-02T10:00:00", updated_at: "2025-02-03T15:30:00",
     assignee: mockStaff[2], category: mockCategories[2]
   },
   {
-    id: "t5", studio_id: "1", title: "Respond to member inquiry about private sessions", description: "Wren Sorensen asked about private yoga sessions. Follow up with pricing and availability.", category_id: "c5", priority: "high", status: "pending", assigned_to: "s3", assigned_by: null, due_date: "2025-02-05", due_time: "12:00", started_at: null, completed_at: null, completed_by: null, location_id: null, room_id: null, is_recurring: false, recurrence_rule_id: null, parent_task_id: null, checklist: [], attachments_count: 2, notes: null, created_by: "s3", created_at: "2025-02-04T11:00:00", updated_at: "2025-02-04T11:00:00",
+    id: "t5", studio_id: "1", title: t("pages.tasks.respondToMemberInquiryAboutPrivateSessions"), description: t("pages.tasks.wrenSorensenAskedAboutPrivateYogaSessionsFollow"), category_id: "c5", priority: "high", status: "pending", assigned_to: "s3", assigned_by: null, due_date: "2025-02-05", due_time: "12:00", started_at: null, completed_at: null, completed_by: null, location_id: null, room_id: null, is_recurring: false, recurrence_rule_id: null, parent_task_id: null, checklist: [], attachments_count: 2, notes: null, created_by: "s3", created_at: "2025-02-04T11:00:00", updated_at: "2025-02-04T11:00:00",
     assignee: mockStaff[2], category: mockCategories[4]
   },
   {
-    id: "t6", studio_id: "1", title: "Order new bolsters", description: "We need 10 new bolsters for the restorative classes.", category_id: "c4", priority: "medium", status: "pending", assigned_to: null, assigned_by: "s3", due_date: "2025-02-07", due_time: null, started_at: null, completed_at: null, completed_by: null, location_id: "l1", room_id: null, is_recurring: false, recurrence_rule_id: null, parent_task_id: null, checklist: [{ id: "cl10", text: "Research vendors", completed: false }, { id: "cl11", text: "Get approval for budget", completed: false }, { id: "cl12", text: "Place order", completed: false }], attachments_count: 0, notes: null, created_by: "s3", created_at: "2025-02-04T09:00:00", updated_at: "2025-02-04T09:00:00",
+    id: "t6", studio_id: "1", title: t("pages.tasks.orderNewBolsters"), description: t("pages.tasks.weNeed10NewBolstersForTheRestorative"), category_id: "c4", priority: "medium", status: "pending", assigned_to: null, assigned_by: "s3", due_date: "2025-02-07", due_time: null, started_at: null, completed_at: null, completed_by: null, location_id: "l1", room_id: null, is_recurring: false, recurrence_rule_id: null, parent_task_id: null, checklist: [{ id: "cl10", text: "Research vendors", completed: false }, { id: "cl11", text: "Get approval for budget", completed: false }, { id: "cl12", text: "Place order", completed: false }], attachments_count: 0, notes: null, created_by: "s3", created_at: "2025-02-04T09:00:00", updated_at: "2025-02-04T09:00:00",
     category: mockCategories[3]
   },
   {
-    id: "t7", studio_id: "1", title: "Morning studio opening checklist", description: "Daily opening tasks for the studio.", category_id: "c1", priority: "medium", status: "completed", assigned_to: "s1", assigned_by: null, due_date: "2025-02-05", due_time: "06:00", started_at: "2025-02-05T05:45:00", completed_at: "2025-02-05T06:15:00", completed_by: "s1", location_id: "l1", room_id: null, is_recurring: true, recurrence_rule_id: "r2", parent_task_id: null, checklist: [{ id: "cl13", text: "Unlock doors", completed: true }, { id: "cl14", text: "Turn on lights and HVAC", completed: true }, { id: "cl15", text: "Check restrooms", completed: true }, { id: "cl16", text: "Set up front desk", completed: true }], attachments_count: 0, notes: null, created_by: "s3", created_at: "2025-02-04T20:00:00", updated_at: "2025-02-05T06:15:00",
-    assignee: mockStaff[0], category: mockCategories[0]
+    id: "t7", studio_id: "1", title: t("pages.tasks.morningStudioOpeningChecklist"), description: t("pages.tasks.dailyOpeningTasksForTheStudio"), category_id: "c1", priority: "medium", status: "completed", assigned_to: "s1", assigned_by: null, due_date: "2025-02-05", due_time: "06:00", started_at: "2025-02-05T05:45:00", completed_at: "2025-02-05T06:15:00", completed_by: "s1", location_id: "l1", room_id: null, is_recurring: true, recurrence_rule_id: "r2", parent_task_id: null, checklist: [{ id: "cl13", text: "Unlock doors", completed: true }, { id: "cl14", text: "Turn on lights and HVAC", completed: true }, { id: "cl15", text: "Check restrooms", completed: true }, { id: "cl16", text: "Set up front desk", completed: true }], attachments_count: 0, notes: null, created_by: "s3", created_at: "2025-02-04T20:00:00", updated_at: "2025-02-05T06:15:00",
+    assignee: mockStaff[0],     category: mockCategories[0]
   },
 ];
+}
 
 // Mock activity log
-const mockActivityLog = [
+function buildMockActivityLog(t: (key: string) => string) {
+  return [
   { id: "a1", task_id: "t1", actor: "Mariana Ochoa", action: "created", timestamp: "2025-02-04T10:00:00" },
   { id: "a2", task_id: "t1", actor: "Mariana Ochoa", action: "assigned to Cassia Moreno", timestamp: "2025-02-04T10:01:00" },
   { id: "a3", task_id: "t1", actor: "Cassia Moreno", action: "completed checklist item", timestamp: "2025-02-04T14:30:00" },
 ];
+}
 
 // Mock comments
-const mockComments = [
+function buildMockComments(t: (key: string) => string) {
+  return [
   { id: "cm1", task_id: "t1", author: mockStaff[0], content: "I'll get to this after the morning classes.", timestamp: "2025-02-04T11:00:00" },
   { id: "cm2", task_id: "t1", author: mockStaff[2], content: "Thanks Cassia! Let me know if you need help finding the mats in storage.", timestamp: "2025-02-04T11:15:00" },
 ];
+}
 
 // Priority config
 const priorityConfig: Record<TaskPriority, { label: string; color: string; bgColor: string; icon: typeof AlertCircle }> = {
@@ -225,6 +234,12 @@ const emptyFormData: TaskFormData = {
 };
 
 export default function TasksManage() {
+
+  const { t } = useTranslation("manage");
+  const mockTasks = buildMockTasks(t);
+  const mockLocations = buildMockLocations(t);
+  const mockActivityLog = buildMockActivityLog(t);
+  const mockComments = buildMockComments(t);
   const [tasks, setTasks] = useState(mockTasks);
   const [viewMode, setViewMode] = useState<"board" | "list">("board");
   const [searchQuery, setSearchQuery] = useState("");
@@ -493,7 +508,7 @@ export default function TasksManage() {
                 )}
 
                 {task.is_recurring && (
-                  <RefreshCw className="h-3 w-3 text-muted-foreground" aria-label="Recurring" />
+                  <RefreshCw className="h-3 w-3 text-muted-foreground" aria-label={t("pages.tasks.recurring")} />
                 )}
 
                 {checklistProgress !== null && (
@@ -514,8 +529,7 @@ export default function TasksManage() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-40">
                   <DropdownMenuItem onClick={(e) => { e.stopPropagation(); handleOpenEditDialog(task); }}>
-                    <Edit className="h-3.5 w-3.5 me-2" /> Edit
-                  </DropdownMenuItem>
+                    <Edit className="h-3.5 w-3.5 me-2" />{t("shared.edit")}</DropdownMenuItem>
                   <DropdownMenuSeparator />
                   {task.status !== "completed" && (
                     <DropdownMenuItem onClick={(e) => { e.stopPropagation(); handleChangeStatus(task.id, "completed"); }}>
@@ -527,8 +541,7 @@ export default function TasksManage() {
                     className="text-destructive focus:text-destructive"
                     onClick={(e) => { e.stopPropagation(); handleDeleteTask(task.id); }}
                   >
-                    <Trash2 className="h-3.5 w-3.5 me-2" /> Delete
-                  </DropdownMenuItem>
+                    <Trash2 className="h-3.5 w-3.5 me-2" />{t("shared.delete")}</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
@@ -557,10 +570,8 @@ export default function TasksManage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Tasks</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Manage and track staff tasks across your studio
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.tasks")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.tasks.manageAndTrackStaffTasksAcrossYourStudio")}</p>
           </div>
           <Button onClick={handleOpenCreateDialog}>
             <Plus className="h-4 w-4 me-2" />
@@ -574,7 +585,7 @@ export default function TasksManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Total Tasks</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.tasks.totalTasks")}</p>
                   <p className="text-xl font-bold">{stats.total}</p>
                 </div>
                 <CheckSquare className="h-5 w-5 text-muted-foreground" />
@@ -585,7 +596,7 @@ export default function TasksManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Overdue</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.tasks.overdue")}</p>
                   <p className={`text-xl font-bold ${stats.overdue > 0 ? "text-red-500" : ""}`}>{stats.overdue}</p>
                 </div>
                 <AlertCircle className={`h-5 w-5 ${stats.overdue > 0 ? "text-red-500" : "text-muted-foreground"}`} />
@@ -596,7 +607,7 @@ export default function TasksManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Completed Today</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.tasks.completedToday")}</p>
                   <p className="text-xl font-bold text-success">{stats.completedToday}</p>
                 </div>
                 <CheckCircle2 className="h-5 w-5 text-success" />
@@ -607,7 +618,7 @@ export default function TasksManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">My Tasks</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.tasks.myTasks")}</p>
                   <p className="text-xl font-bold">{stats.myTasks}</p>
                 </div>
                 <User className="h-5 w-5 text-muted-foreground" />
@@ -622,7 +633,7 @@ export default function TasksManage() {
             <div className="relative">
               <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search tasks..."
+                placeholder={t("pages.tasks.searchTasks")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="ps-9 w-48"
@@ -631,10 +642,10 @@ export default function TasksManage() {
             <Select value={filterAssignee} onValueChange={setFilterAssignee}>
               <SelectTrigger className="w-36">
                 <User className="h-3.5 w-3.5 me-1.5 text-muted-foreground" />
-                <SelectValue placeholder="Assignee" />
+                <SelectValue placeholder={t("pages.tasks.assignee")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Staff</SelectItem>
+                <SelectItem value="all">{t("pages.tasks.allStaff")}</SelectItem>
                 {mockStaff.map((staff) => (
                   <SelectItem key={staff.id} value={staff.id}>
                     {getFullName(staff)}
@@ -645,23 +656,23 @@ export default function TasksManage() {
             <Select value={filterPriority} onValueChange={setFilterPriority}>
               <SelectTrigger className="w-32">
                 <AlertCircle className="h-3.5 w-3.5 me-1.5 text-muted-foreground" />
-                <SelectValue placeholder="Priority" />
+                <SelectValue placeholder={t("pages.tasks.priority")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Priorities</SelectItem>
-                <SelectItem value="urgent">Urgent</SelectItem>
-                <SelectItem value="high">High</SelectItem>
-                <SelectItem value="medium">Medium</SelectItem>
-                <SelectItem value="low">Low</SelectItem>
+                <SelectItem value="all">{t("pages.tasks.allPriorities")}</SelectItem>
+                <SelectItem value="urgent">{t("pages.tasks.urgent")}</SelectItem>
+                <SelectItem value="high">{t("pages.tasks.high")}</SelectItem>
+                <SelectItem value="medium">{t("pages.tasks.medium")}</SelectItem>
+                <SelectItem value="low">{t("pages.tasks.low")}</SelectItem>
               </SelectContent>
             </Select>
             <Select value={filterCategory} onValueChange={setFilterCategory}>
               <SelectTrigger className="w-36">
                 <Filter className="h-3.5 w-3.5 me-1.5 text-muted-foreground" />
-                <SelectValue placeholder="Category" />
+                <SelectValue placeholder={t("pages.products.category")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Categories</SelectItem>
+                <SelectItem value="all">{t("pages.auditLogs.allCategories")}</SelectItem>
                 {mockCategories.map((cat) => (
                   <SelectItem key={cat.id} value={cat.id}>
                     <div className="flex items-center gap-2">
@@ -678,9 +689,7 @@ export default function TasksManage() {
               onClick={() => setShowOverdueOnly(!showOverdueOnly)}
               className={showOverdueOnly ? "bg-red-500 hover:bg-red-600" : ""}
             >
-              <AlertCircle className="h-3.5 w-3.5 me-1.5" />
-              Overdue
-            </Button>
+              <AlertCircle className="h-3.5 w-3.5 me-1.5" />{t("pages.tasks.overdue")}</Button>
           </div>
 
           <div className="flex items-center gap-1 bg-muted p-1 rounded-lg">
@@ -731,7 +740,7 @@ export default function TasksManage() {
                   {tasksByStatus[status].length === 0 && (
                     <div className="flex flex-col items-center justify-center h-24 text-muted-foreground">
                       <CheckSquare className="h-8 w-8 mb-2 opacity-30" />
-                      <p className="text-xs">No tasks</p>
+                      <p className="text-xs">{t("pages.tasks.noTasks")}</p>
                     </div>
                   )}
                 </div>
@@ -746,12 +755,12 @@ export default function TasksManage() {
             <CardContent className="p-0">
               {/* Table Header */}
               <div className="hidden md:grid grid-cols-[2fr,1fr,1fr,1fr,1fr,1fr,auto] gap-4 px-4 py-3 border-b border-border text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                <span>Task</span>
-                <span>Assignee</span>
-                <span>Due Date</span>
-                <span>Priority</span>
-                <span>Status</span>
-                <span>Category</span>
+                <span>{t("pages.tasks.task")}</span>
+                <span>{t("pages.tasks.assignee")}</span>
+                <span>{t("pages.tasks.dueDate")}</span>
+                <span>{t("pages.tasks.priority")}</span>
+                <span>{t("pages.financials.status")}</span>
+                <span>{t("pages.products.category")}</span>
                 <span></span>
               </div>
 
@@ -800,7 +809,7 @@ export default function TasksManage() {
                           <span className="text-sm truncate">{getFullName(task.assignee)}</span>
                         </>
                       ) : (
-                        <span className="text-sm text-muted-foreground">Unassigned</span>
+                        <span className="text-sm text-muted-foreground">{t("pages.tasks.unassigned")}</span>
                       )}
                     </div>
 
@@ -812,7 +821,7 @@ export default function TasksManage() {
                           {task.due_time && <span className="text-muted-foreground ms-1">{task.due_time}</span>}
                         </span>
                       ) : (
-                        <span className="text-sm text-muted-foreground">No due date</span>
+                        <span className="text-sm text-muted-foreground">{t("pages.tasks.noDueDate")}</span>
                       )}
                     </div>
 
@@ -834,10 +843,10 @@ export default function TasksManage() {
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="pending">To Do</SelectItem>
-                          <SelectItem value="in_progress">In Progress</SelectItem>
-                          <SelectItem value="completed">Completed</SelectItem>
-                          <SelectItem value="cancelled">Cancelled</SelectItem>
+                          <SelectItem value="pending">{t("pages.tasks.toDo")}</SelectItem>
+                          <SelectItem value="in_progress">{t("pages.tasks.inProgress")}</SelectItem>
+                          <SelectItem value="completed">{t("pages.campaigns.completed")}</SelectItem>
+                          <SelectItem value="cancelled">{t("pages.purchaseOrders.cancelled")}</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -867,15 +876,13 @@ export default function TasksManage() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-40">
                           <DropdownMenuItem onClick={() => handleOpenEditDialog(task)}>
-                            <Edit className="h-3.5 w-3.5 me-2" /> Edit
-                          </DropdownMenuItem>
+                            <Edit className="h-3.5 w-3.5 me-2" />{t("shared.edit")}</DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             className="text-destructive focus:text-destructive"
                             onClick={() => handleDeleteTask(task.id)}
                           >
-                            <Trash2 className="h-3.5 w-3.5 me-2" /> Delete
-                          </DropdownMenuItem>
+                            <Trash2 className="h-3.5 w-3.5 me-2" />{t("shared.delete")}</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>
@@ -886,8 +893,8 @@ export default function TasksManage() {
               {filteredTasks.length === 0 && (
                 <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
                   <CheckSquare className="h-12 w-12 mb-4 opacity-30" />
-                  <p className="text-sm">No tasks found</p>
-                  <p className="text-xs mt-1">Try adjusting your filters or create a new task</p>
+                  <p className="text-sm">{t("pages.tasks.noTasksFound")}</p>
+                  <p className="text-xs mt-1">{t("pages.tasks.tryAdjustingYourFiltersOrCreateANew")}</p>
                 </div>
               )}
             </CardContent>
@@ -906,38 +913,38 @@ export default function TasksManage() {
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div className="space-y-2">
-              <Label htmlFor="title">Title *</Label>
+              <Label htmlFor="title">{t("pages.tasks.title")}</Label>
               <Input
                 id="title"
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                placeholder="Enter task title"
+                placeholder={t("pages.tasks.enterTaskTitle")}
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="description">Description</Label>
+              <Label htmlFor="description">{t("pages.audienceSegments.description")}</Label>
               <Textarea
                 id="description"
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                placeholder="Add task details..."
+                placeholder={t("pages.tasks.addTaskDetails")}
                 rows={3}
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Assignee</Label>
+                <Label>{t("pages.tasks.assignee")}</Label>
                 <Select
                   value={formData.assignee}
                   onValueChange={(value) => setFormData({ ...formData, assignee: value })}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Select assignee" />
+                    <SelectValue placeholder={t("pages.tasks.selectAssignee")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">Unassigned</SelectItem>
+                    <SelectItem value="">{t("pages.tasks.unassigned")}</SelectItem>
                     {mockStaff.map((staff) => (
                       <SelectItem key={staff.id} value={staff.id}>
                         {getFullName(staff)}
@@ -948,7 +955,7 @@ export default function TasksManage() {
               </div>
 
               <div className="space-y-2">
-                <Label>Priority</Label>
+                <Label>{t("pages.tasks.priority")}</Label>
                 <Select
                   value={formData.priority}
                   onValueChange={(value) => setFormData({ ...formData, priority: value as TaskPriority })}
@@ -959,23 +966,19 @@ export default function TasksManage() {
                   <SelectContent>
                     <SelectItem value="low">
                       <div className="flex items-center gap-2">
-                        <Circle className="h-3 w-3 text-gray-500" /> Low
-                      </div>
+                        <Circle className="h-3 w-3 text-gray-500" />{t("pages.tasks.low")}</div>
                     </SelectItem>
                     <SelectItem value="medium">
                       <div className="flex items-center gap-2">
-                        <Clock className="h-3 w-3 text-blue-500" /> Medium
-                      </div>
+                        <Clock className="h-3 w-3 text-blue-500" />{t("pages.tasks.medium")}</div>
                     </SelectItem>
                     <SelectItem value="high">
                       <div className="flex items-center gap-2">
-                        <AlertTriangle className="h-3 w-3 text-orange-500" /> High
-                      </div>
+                        <AlertTriangle className="h-3 w-3 text-orange-500" />{t("pages.tasks.high")}</div>
                     </SelectItem>
                     <SelectItem value="urgent">
                       <div className="flex items-center gap-2">
-                        <AlertCircle className="h-3 w-3 text-red-500" /> Urgent
-                      </div>
+                        <AlertCircle className="h-3 w-3 text-red-500" />{t("pages.tasks.urgent")}</div>
                     </SelectItem>
                   </SelectContent>
                 </Select>
@@ -984,7 +987,7 @@ export default function TasksManage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="dueDate">Due Date</Label>
+                <Label htmlFor="dueDate">{t("pages.tasks.dueDate")}</Label>
                 <Input
                   id="dueDate"
                   type="date"
@@ -994,7 +997,7 @@ export default function TasksManage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="dueTime">Due Time</Label>
+                <Label htmlFor="dueTime">{t("pages.tasks.dueTime")}</Label>
                 <Input
                   id="dueTime"
                   type="time"
@@ -1006,16 +1009,16 @@ export default function TasksManage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Category</Label>
+                <Label>{t("pages.products.category")}</Label>
                 <Select
                   value={formData.categoryId}
                   onValueChange={(value) => setFormData({ ...formData, categoryId: value })}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Select category" />
+                    <SelectValue placeholder={t("pages.tasks.selectCategory")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">None</SelectItem>
+                    <SelectItem value="">{t("pages.tasks.none")}</SelectItem>
                     {mockCategories.map((cat) => (
                       <SelectItem key={cat.id} value={cat.id}>
                         <div className="flex items-center gap-2">
@@ -1029,16 +1032,16 @@ export default function TasksManage() {
               </div>
 
               <div className="space-y-2">
-                <Label>Location</Label>
+                <Label>{t("pages.inventory.location")}</Label>
                 <Select
                   value={formData.locationId}
                   onValueChange={(value) => setFormData({ ...formData, locationId: value })}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Select location" />
+                    <SelectValue placeholder={t("pages.tasks.selectLocation")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">None</SelectItem>
+                    <SelectItem value="">{t("pages.tasks.none")}</SelectItem>
                     {mockLocations.map((loc) => (
                       <SelectItem key={loc.id} value={loc.id}>
                         {loc.name}
@@ -1051,7 +1054,7 @@ export default function TasksManage() {
 
             {/* Checklist */}
             <div className="space-y-2">
-              <Label>Checklist</Label>
+              <Label>{t("pages.tasks.checklist")}</Label>
               <div className="space-y-2">
                 {formData.checklist.map((item) => (
                   <div key={item.id} className="flex items-center gap-2 p-2 rounded-lg bg-secondary/50">
@@ -1071,7 +1074,7 @@ export default function TasksManage() {
                   <Input
                     value={newChecklistItem}
                     onChange={(e) => setNewChecklistItem(e.target.value)}
-                    placeholder="Add checklist item..."
+                    placeholder={t("pages.tasks.addChecklistItem")}
                     onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddChecklistItem())}
                   />
                   <Button variant="outline" size="icon" onClick={handleAddChecklistItem}>
@@ -1084,8 +1087,8 @@ export default function TasksManage() {
             {/* Recurrence */}
             <div className="flex items-center justify-between p-3 rounded-lg bg-secondary/50">
               <div>
-                <p className="text-sm font-medium">Recurring Task</p>
-                <p className="text-xs text-muted-foreground">Automatically create new instances</p>
+                <p className="text-sm font-medium">{t("pages.tasks.recurringTask")}</p>
+                <p className="text-xs text-muted-foreground">{t("pages.tasks.automaticallyCreateNewInstances")}</p>
               </div>
               <Switch
                 checked={formData.isRecurring}
@@ -1095,7 +1098,7 @@ export default function TasksManage() {
 
             {formData.isRecurring && (
               <div className="space-y-2">
-                <Label>Recurrence</Label>
+                <Label>{t("pages.tasks.recurrence")}</Label>
                 <Select
                   value={formData.recurrenceFrequency}
                   onValueChange={(value) =>
@@ -1106,18 +1109,16 @@ export default function TasksManage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="daily">Daily</SelectItem>
-                    <SelectItem value="weekly">Weekly</SelectItem>
-                    <SelectItem value="monthly">Monthly</SelectItem>
+                    <SelectItem value="daily">{t("pages.tasks.daily")}</SelectItem>
+                    <SelectItem value="weekly">{t("pages.tasks.weekly")}</SelectItem>
+                    <SelectItem value="monthly">{t("pages.tasks.monthly")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
             )}
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setCreateDialogOpen(false)}>
-              Cancel
-            </Button>
+            <Button variant="outline" onClick={() => setCreateDialogOpen(false)}>{t("shared.cancel")}</Button>
             <Button onClick={handleSaveTask} disabled={!formData.title.trim()}>
               {editingTask ? "Save Changes" : "Create Task"}
             </Button>
@@ -1151,7 +1152,7 @@ export default function TasksManage() {
                 {/* Status & Priority */}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-xs text-muted-foreground mb-1.5">Status</p>
+                    <p className="text-xs text-muted-foreground mb-1.5">{t("pages.financials.status")}</p>
                     <Select
                       value={selectedTask.status}
                       onValueChange={(value) => {
@@ -1163,15 +1164,15 @@ export default function TasksManage() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="pending">To Do</SelectItem>
-                        <SelectItem value="in_progress">In Progress</SelectItem>
-                        <SelectItem value="completed">Completed</SelectItem>
-                        <SelectItem value="cancelled">Cancelled</SelectItem>
+                        <SelectItem value="pending">{t("pages.tasks.toDo")}</SelectItem>
+                        <SelectItem value="in_progress">{t("pages.tasks.inProgress")}</SelectItem>
+                        <SelectItem value="completed">{t("pages.campaigns.completed")}</SelectItem>
+                        <SelectItem value="cancelled">{t("pages.purchaseOrders.cancelled")}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground mb-1.5">Priority</p>
+                    <p className="text-xs text-muted-foreground mb-1.5">{t("pages.tasks.priority")}</p>
                     <Badge className={`${priorityConfig[selectedTask.priority].bgColor} ${priorityConfig[selectedTask.priority].color} border-0`}>
                       {priorityConfig[selectedTask.priority].label}
                     </Badge>
@@ -1181,7 +1182,7 @@ export default function TasksManage() {
                 {/* Assignment & Due Date */}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-xs text-muted-foreground mb-1.5">Assignee</p>
+                    <p className="text-xs text-muted-foreground mb-1.5">{t("pages.tasks.assignee")}</p>
                     <div className="flex items-center gap-2">
                       <Avatar className="h-6 w-6">
                         <AvatarFallback className="text-[9px] bg-primary/10">
@@ -1192,7 +1193,7 @@ export default function TasksManage() {
                     </div>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground mb-1.5">Due Date</p>
+                    <p className="text-xs text-muted-foreground mb-1.5">{t("pages.tasks.dueDate")}</p>
                     <div className="flex items-center gap-1.5">
                       <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
                       <span className={`text-sm ${isOverdue(selectedTask) ? "text-red-500 font-medium" : ""}`}>
@@ -1206,7 +1207,7 @@ export default function TasksManage() {
                 {/* Location */}
                 {selectedTask.location_id && (
                   <div>
-                    <p className="text-xs text-muted-foreground mb-1.5">Location</p>
+                    <p className="text-xs text-muted-foreground mb-1.5">{t("pages.inventory.location")}</p>
                     <div className="flex items-center gap-1.5">
                       <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
                       <span className="text-sm">
@@ -1220,7 +1221,7 @@ export default function TasksManage() {
                 {selectedTask.checklist.length > 0 && (
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <p className="text-xs text-muted-foreground">Checklist</p>
+                      <p className="text-xs text-muted-foreground">{t("pages.tasks.checklist")}</p>
                       <span className="text-xs text-muted-foreground">
                         {selectedTask.checklist.filter((c) => c.completed).length}/{selectedTask.checklist.length}
                       </span>
@@ -1244,7 +1245,7 @@ export default function TasksManage() {
 
                 {/* Activity Log */}
                 <div>
-                  <p className="text-xs text-muted-foreground mb-2">Activity</p>
+                  <p className="text-xs text-muted-foreground mb-2">{t("pages.tasks.activity")}</p>
                   <div className="space-y-3">
                     {mockActivityLog
                       .filter((a) => a.task_id === selectedTask.id)
@@ -1262,7 +1263,7 @@ export default function TasksManage() {
                       <div className="flex items-start gap-2 text-xs">
                         <div className="w-1.5 h-1.5 rounded-full bg-success mt-1.5 shrink-0" />
                         <div>
-                          <span className="font-medium">Task completed</span>
+                          <span className="font-medium">{t("pages.tasks.taskCompleted")}</span>
                           <p className="text-muted-foreground">{formatDateTime(selectedTask.completed_at)}</p>
                         </div>
                       </div>
@@ -1272,7 +1273,7 @@ export default function TasksManage() {
 
                 {/* Comments */}
                 <div>
-                  <p className="text-xs text-muted-foreground mb-2">Comments</p>
+                  <p className="text-xs text-muted-foreground mb-2">{t("pages.tasks.comments")}</p>
                   <div className="space-y-3 mb-3">
                     {mockComments
                       .filter((c) => c.task_id === selectedTask.id)
@@ -1299,7 +1300,7 @@ export default function TasksManage() {
                     <Input
                       value={newComment}
                       onChange={(e) => setNewComment(e.target.value)}
-                      placeholder="Add a comment..."
+                      placeholder={t("pages.tasks.addAComment")}
                       className="flex-1"
                     />
                     <Button variant="outline" size="icon" disabled={!newComment.trim()}>
@@ -1310,7 +1311,7 @@ export default function TasksManage() {
 
                 {/* Attachments */}
                 <div>
-                  <p className="text-xs text-muted-foreground mb-2">Attachments</p>
+                  <p className="text-xs text-muted-foreground mb-2">{t("pages.tasks.attachments")}</p>
                   {selectedTask.attachments_count > 0 ? (
                     <div className="flex items-center gap-2 p-3 rounded-lg bg-secondary/50">
                       <Paperclip className="h-4 w-4 text-muted-foreground" />
@@ -1334,9 +1335,7 @@ export default function TasksManage() {
                       setDetailPanelOpen(false);
                     }}
                   >
-                    <Edit className="h-3.5 w-3.5 me-1.5" />
-                    Edit
-                  </Button>
+                    <Edit className="h-3.5 w-3.5 me-1.5" />{t("shared.edit")}</Button>
                   <Button
                     variant="outline"
                     className="text-destructive hover:text-destructive"

@@ -69,7 +69,7 @@ export function AppLayout({ children }: AppLayoutProps) {
       await signOut();
       navigate("/auth/login");
     } catch (error) {
-      toast({ title: "Could not sign out", description: error instanceof Error ? error.message : "Please try again.", variant: "destructive" });
+      toast({ title: t("errors.signOutFailed"), description: error instanceof Error ? error.message : t("errors.tryAgain"), variant: "destructive" });
     } finally { setSigningOut(false); }
   };
 
@@ -100,7 +100,7 @@ export function AppLayout({ children }: AppLayoutProps) {
         href="#main-content"
         className="sr-only absolute start-4 top-4 z-[70] rounded-md bg-background px-3 py-2 text-sm font-medium shadow-md focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
       >
-        Skip to main content
+        {t("skipToContent")}
       </a>
 
       {/* Desktop Header */}

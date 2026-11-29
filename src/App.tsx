@@ -20,6 +20,7 @@ import { SEOHead } from "@/components/seo/SEOHead";
 // DemoPanel removed — role selection now happens on landing page + DemoRoleBar
 import { DemoRoleBar } from "@/components/DemoRoleBar";
 import { Component, lazy, Suspense, type ComponentType, type ErrorInfo, type ReactNode } from "react";
+import i18n from "@/i18n";
 
 // ---------------------------------------------------------------------------
 // Error Boundary — shows the crash instead of a black screen
@@ -43,15 +44,15 @@ class AppErrorBoundary extends Component<
       return (
         <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#FFF8EE", color: "#0E0A12", fontFamily: "Lato, system-ui, sans-serif", padding: "2rem" }}>
           <div style={{ maxWidth: "32rem", textAlign: "center" }}>
-            <h1 style={{ fontWeight: 800, letterSpacing: "-0.04em", fontSize: "2rem", marginBottom: "1rem" }}>Something went wrong</h1>
-            <p style={{ opacity: 0.7, marginBottom: "1.5rem" }}>Tandava encountered an error during startup.</p>
+            <h1 style={{ fontWeight: 800, letterSpacing: "-0.04em", fontSize: "2rem", marginBottom: "1rem" }}>{i18n.t("errors.appCrashTitle", { ns: "common" })}</h1>
+            <p style={{ opacity: 0.7, marginBottom: "1.5rem" }}>{i18n.t("errors.appCrashDesc", { ns: "common" })}</p>
             <pre style={{ textAlign: "left", background: "#FFFFFF", border: "1px solid rgba(14, 10, 18, 0.1)", padding: "1rem", borderRadius: "0.5rem", fontSize: "0.75rem", overflow: "auto", maxHeight: "12rem", whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
               {this.state.error.message}
               {"\n\n"}
               {this.state.error.stack}
             </pre>
             <button onClick={() => window.location.reload()} style={{ marginTop: "1.5rem", padding: "0.5rem 1.5rem", background: "#0E0A12", color: "#FFF8EE", border: "none", borderRadius: "9999px", cursor: "pointer", fontWeight: 600 }}>
-              Reload
+              {i18n.t("errors.reload", { ns: "common" })}
             </button>
           </div>
         </div>

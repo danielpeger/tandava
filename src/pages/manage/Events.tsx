@@ -42,6 +42,7 @@ import {
   Video,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 interface EventRow {
   id: string;
@@ -68,9 +69,10 @@ interface EventRow {
   totalRevenue: number;
 }
 
-const mockEvents: EventRow[] = [
+function buildMockEvents(t: (key: string) => string): EventRow[] {
+  return [
   {
-    id: "e1", title: "Arm Balance & Inversion Workshop", type: "workshop",
+    id: "e1", title: t("pages.events.armBalanceInversionWorkshop"), type: "workshop",
     status: "published", coverUrl: null,
     startsAt: "2025-02-15T10:00:00", endsAt: "2025-02-15T13:00:00",
     isMultiSession: false, sessionCount: 1, capacity: 25, registeredCount: 19, waitlistCount: 2,
@@ -79,7 +81,7 @@ const mockEvents: EventRow[] = [
     isVirtual: false, featured: true, totalRevenue: 133500,
   },
   {
-    id: "e2", title: "200-Hour Yoga Teacher Training", type: "training",
+    id: "e2", title: t("pages.events.s200HourYogaTeacherTraining"), type: "training",
     status: "published", coverUrl: null,
     startsAt: "2025-03-01T08:00:00", endsAt: "2025-05-31T17:00:00",
     isMultiSession: true, sessionCount: 12, capacity: 15, registeredCount: 11, waitlistCount: 0,
@@ -88,7 +90,7 @@ const mockEvents: EventRow[] = [
     isVirtual: false, featured: true, totalRevenue: 3649000,
   },
   {
-    id: "e3", title: "Sound Bath & Meditation Evening", type: "event",
+    id: "e3", title: t("pages.events.soundBathMeditationEvening"), type: "event",
     status: "published", coverUrl: null,
     startsAt: "2025-02-22T19:00:00", endsAt: "2025-02-22T21:00:00",
     isMultiSession: false, sessionCount: 1, capacity: 40, registeredCount: 34, waitlistCount: 5,
@@ -97,7 +99,7 @@ const mockEvents: EventRow[] = [
     isVirtual: false, featured: false, totalRevenue: 147000,
   },
   {
-    id: "e4", title: "Yin Yoga Deep Dive Series", type: "series",
+    id: "e4", title: t("pages.events.yinYogaDeepDiveSeries"), type: "series",
     status: "published", coverUrl: null,
     startsAt: "2025-02-04T18:00:00", endsAt: "2025-02-25T19:30:00",
     isMultiSession: true, sessionCount: 4, capacity: 20, registeredCount: 16, waitlistCount: 0,
@@ -106,7 +108,7 @@ const mockEvents: EventRow[] = [
     isVirtual: false, featured: false, totalRevenue: 176000,
   },
   {
-    id: "e5", title: "Virtual Meditation Retreat", type: "retreat",
+    id: "e5", title: t("pages.events.virtualMeditationRetreat"), type: "retreat",
     status: "draft", coverUrl: null,
     startsAt: "2025-04-11T09:00:00", endsAt: "2025-04-13T16:00:00",
     isMultiSession: true, sessionCount: 6, capacity: 50, registeredCount: 0, waitlistCount: 0,
@@ -115,6 +117,7 @@ const mockEvents: EventRow[] = [
     isVirtual: true, featured: false, totalRevenue: 0,
   },
 ];
+}
 
 const typeIcons: Record<string, typeof Calendar> = {
   workshop: Sparkles,
@@ -146,6 +149,9 @@ function formatTime(iso: string): string {
 }
 
 export default function EventsManage() {
+
+  const { t } = useTranslation("manage");
+  const mockEvents = buildMockEvents(t);
   const { toast } = useToast();
   const [events] = useState(mockEvents);
   const [searchQuery, setSearchQuery] = useState("");
@@ -168,10 +174,8 @@ export default function EventsManage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Workshops & Events</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Manage workshops, trainings, retreats, series, and special events
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("pages.events.workshopsEvents")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.events.manageWorkshopsTrainingsRetreatsSeriesAndSpecial")}</p>
           </div>
           <Button onClick={() => setCreateOpen(true)}>
             <Plus className="h-4 w-4 me-2" />
@@ -208,7 +212,7 @@ export default function EventsManage() {
               <TrendingUp className="h-4 w-4 text-accent-sage" />
               Historical Trends
             </CardTitle>
-            <CardDescription>Performance by event type over recent quarters</CardDescription>
+            <CardDescription>{t("pages.events.performanceByEventTypeOverRecentQuarters")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
@@ -228,18 +232,18 @@ export default function EventsManage() {
                       <span className="text-xs font-medium">{item.type}</span>
                     </div>
                     <p className="text-lg font-bold">{item.events}</p>
-                    <p className="text-[10px] text-muted-foreground">events this year</p>
+                    <p className="text-[10px] text-muted-foreground">{t("pages.events.eventsThisYear")}</p>
                     <div className="mt-2 pt-2 border-t border-border/50 space-y-1">
                       <div className="flex items-center justify-between text-[10px]">
-                        <span className="text-muted-foreground">Avg fill</span>
+                        <span className="text-muted-foreground">{t("pages.events.avgFill")}</span>
                         <span className="font-medium">{item.avgFill}%</span>
                       </div>
                       <div className="flex items-center justify-between text-[10px]">
-                        <span className="text-muted-foreground">Revenue</span>
+                        <span className="text-muted-foreground">{t("pages.demoDashboard.revenue")}</span>
                         <span className="font-medium">{formatPrice(item.revenue)}</span>
                       </div>
                       <div className="flex items-center justify-between text-[10px]">
-                        <span className="text-muted-foreground">vs last year</span>
+                        <span className="text-muted-foreground">{t("pages.events.vsLastYear")}</span>
                         <span className={`font-medium ${isPositive ? "text-accent-sage" : "text-accent-coral"}`}>
                           {item.trend}
                         </span>
@@ -257,7 +261,7 @@ export default function EventsManage() {
           <div className="relative flex-1 max-w-sm">
             <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search events..."
+              placeholder={t("pages.events.searchEvents")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="ps-10"
@@ -265,15 +269,15 @@ export default function EventsManage() {
           </div>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
             <SelectTrigger className="w-40">
-              <SelectValue placeholder="All types" />
+              <SelectValue placeholder={t("pages.events.allTypes")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Types</SelectItem>
-              <SelectItem value="workshop">Workshops</SelectItem>
-              <SelectItem value="training">Trainings</SelectItem>
-              <SelectItem value="event">Events</SelectItem>
-              <SelectItem value="retreat">Retreats</SelectItem>
-              <SelectItem value="series">Series</SelectItem>
+              <SelectItem value="all">{t("pages.campaigns.allTypes")}</SelectItem>
+              <SelectItem value="workshop">{t("pages.events.workshops")}</SelectItem>
+              <SelectItem value="training">{t("pages.events.trainings")}</SelectItem>
+              <SelectItem value="event">{t("nav.events")}</SelectItem>
+              <SelectItem value="retreat">{t("pages.events.retreats")}</SelectItem>
+              <SelectItem value="series">{t("pages.events.series")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -337,13 +341,13 @@ export default function EventsManage() {
                         </div>
 
                         <div className="flex items-center gap-1 shrink-0">
-                          <Button variant="ghost" size="icon" className="h-8 w-8" title="Preview" onClick={() => toast({ title: "Preview", description: "Event preview opened in new tab." })}>
+                          <Button variant="ghost" size="icon" className="h-8 w-8" title={t("pages.events.preview")} onClick={() => toast({ title: t("pages.events.preview"), description: t("pages.events.eventPreviewOpenedInNewTab") })}>
                             <Eye className="h-3.5 w-3.5" />
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-8 w-8" title="Edit" onClick={() => toast({ title: "Edit mode", description: "Event editor opened." })}>
+                          <Button variant="ghost" size="icon" className="h-8 w-8" title={t("shared.edit")} onClick={() => toast({ title: t("pages.campaigns.editMode"), description: t("pages.events.eventEditorOpened") })}>
                             <Edit className="h-3.5 w-3.5" />
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-8 w-8" title="Duplicate" onClick={() => toast({ title: "Duplicated", description: "Event duplicated as draft." })}>
+                          <Button variant="ghost" size="icon" className="h-8 w-8" title={t("pages.events.duplicate")} onClick={() => toast({ title: t("pages.events.duplicated"), description: t("pages.events.eventDuplicatedAsDraft") })}>
                             <Copy className="h-3.5 w-3.5" />
                           </Button>
                         </div>
@@ -406,30 +410,30 @@ export default function EventsManage() {
             </DialogHeader>
             <div className="space-y-4 py-2">
               <div className="space-y-2">
-                <Label>Event Type</Label>
+                <Label>{t("pages.events.eventType")}</Label>
                 <Select defaultValue="workshop">
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="workshop">Workshop (single session, 1-4 hours)</SelectItem>
-                    <SelectItem value="series">Series (multi-week, same time each week)</SelectItem>
-                    <SelectItem value="training">Training / Teacher Training (multi-day certification)</SelectItem>
-                    <SelectItem value="retreat">Retreat (multi-day immersive)</SelectItem>
-                    <SelectItem value="event">Special Event (sound bath, social, etc.)</SelectItem>
-                    <SelectItem value="immersion">Immersion (weekend deep-dive)</SelectItem>
+                    <SelectItem value="workshop">{t("pages.events.workshopSingleSession14Hours")}</SelectItem>
+                    <SelectItem value="series">{t("pages.events.seriesMultiWeekSameTimeEachWeek")}</SelectItem>
+                    <SelectItem value="training">{t("pages.events.trainingTeacherTrainingMultiDayCertification")}</SelectItem>
+                    <SelectItem value="retreat">{t("pages.events.retreatMultiDayImmersive")}</SelectItem>
+                    <SelectItem value="event">{t("pages.events.specialEventSoundBathSocialEtc")}</SelectItem>
+                    <SelectItem value="immersion">{t("pages.events.immersionWeekendDeepDive")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="eventTitle">Title</Label>
-                <Input id="eventTitle" placeholder="e.g. Arm Balance Workshop with Brooke" />
+                <Label htmlFor="eventTitle">{t("pages.events.title")}</Label>
+                <Input id="eventTitle" placeholder={t("pages.events.eGArmBalanceWorkshopWithBrooke")} />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="eventDate">Start Date & Time</Label>
+                  <Label htmlFor="eventDate">{t("pages.events.startDateTime")}</Label>
                   <Input id="eventDate" type="datetime-local" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="eventEnd">End Date & Time</Label>
+                  <Label htmlFor="eventEnd">{t("pages.events.endDateTime")}</Label>
                   <Input id="eventEnd" type="datetime-local" />
                 </div>
               </div>
@@ -439,21 +443,21 @@ export default function EventsManage() {
                   <Input id="eventPrice" type="number" placeholder="75" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="eventCapacity">Capacity</Label>
+                  <Label htmlFor="eventCapacity">{t("pages.events.capacity")}</Label>
                   <Input id="eventCapacity" type="number" placeholder="25" />
                 </div>
               </div>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium">Virtual / Hybrid</p>
-                  <p className="text-xs text-muted-foreground">Include a virtual attendance option</p>
+                  <p className="text-sm font-medium">{t("pages.events.virtualHybrid")}</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.events.includeAVirtualAttendanceOption")}</p>
                 </div>
                 <Switch />
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setCreateOpen(false)}>Cancel</Button>
-              <Button onClick={() => { setCreateOpen(false); toast({ title: "Event created", description: "Continue editing to add details, pricing tiers, and publish." }); }}>
+              <Button variant="outline" onClick={() => setCreateOpen(false)}>{t("shared.cancel")}</Button>
+              <Button onClick={() => { setCreateOpen(false); toast({ title: t("pages.events.eventCreated"), description: t("pages.events.continueEditingToAddDetailsPricingTiersAnd") }); }}>
                 Create & Edit
               </Button>
             </DialogFooter>

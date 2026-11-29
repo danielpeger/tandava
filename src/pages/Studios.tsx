@@ -4,6 +4,7 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Select,
@@ -193,6 +194,7 @@ const mockEvents: StudioEvent[] = [
 
 // ── Component ──────────────────────────────────────────────────────
 const Events = () => {
+  const { t } = useTranslation("common");
   const [searchQuery, setSearchQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
 
@@ -215,10 +217,8 @@ const Events = () => {
       <div className="space-y-8">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-display font-bold tracking-tight">Events & Workshops</h1>
-          <p className="text-muted-foreground mt-1">
-            Workshops, trainings, retreats, and special events at Oxatl Yoga
-          </p>
+          <h1 className="text-3xl font-display font-bold tracking-tight">{t("demo.pages.manage_events.title")}</h1>
+          <p className="text-muted-foreground mt-1">{t("pages.studios.workshopsTrainingsRetreatsAndSpecialEventsAtOxat")}</p>
         </div>
 
         {/* Search and Filters */}
@@ -226,7 +226,7 @@ const Events = () => {
           <div className="relative flex-1">
             <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search events, teachers, topics..."
+              placeholder={t("pages.studios.searchEventsTeachersTopics")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="ps-9"
@@ -234,15 +234,15 @@ const Events = () => {
           </div>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
             <SelectTrigger className="w-[160px]">
-              <SelectValue placeholder="All Types" />
+              <SelectValue placeholder={t("pages.studios.allTypes")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Types</SelectItem>
-              <SelectItem value="workshop">Workshops</SelectItem>
-              <SelectItem value="training">Trainings</SelectItem>
-              <SelectItem value="event">Special Events</SelectItem>
-              <SelectItem value="retreat">Retreats</SelectItem>
-              <SelectItem value="series">Series</SelectItem>
+              <SelectItem value="all">{t("pages.studios.allTypes")}</SelectItem>
+              <SelectItem value="workshop">{t("pages.studios.workshops")}</SelectItem>
+              <SelectItem value="training">{t("pages.studios.trainings")}</SelectItem>
+              <SelectItem value="event">{t("pages.studios.specialEvents")}</SelectItem>
+              <SelectItem value="retreat">{t("pages.studios.retreats")}</SelectItem>
+              <SelectItem value="series">{t("pages.studios.series")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -285,12 +285,12 @@ const Events = () => {
         {/* Upcoming events */}
         <div className="space-y-4">
           {featured.length > 0 && upcoming.length > 0 && (
-            <h2 className="text-lg font-semibold">Upcoming</h2>
+            <h2 className="text-lg font-semibold">{t("pages.studios.upcoming")}</h2>
           )}
           {filtered.length === 0 ? (
             <div className="text-center py-16 text-muted-foreground">
               <Sparkles className="h-10 w-10 mx-auto mb-3 opacity-40" />
-              <p>No events found matching your search.</p>
+              <p>{t("pages.studios.noEventsFoundMatchingYourSearch")}</p>
               <Button variant="link" onClick={() => { setSearchQuery(""); setTypeFilter("all"); }}>
                 Clear filters
               </Button>
@@ -310,6 +310,7 @@ const Events = () => {
 
 // ── Event Card ─────────────────────────────────────────────────────
 function EventCard({ event, featured }: { event: StudioEvent; featured?: boolean }) {
+  const { t } = useTranslation("common");
   const cfg = typeConfig[event.type] ?? typeConfig.event;
   const TypeIcon = cfg.icon;
   const spotsLow = event.spotsLeft <= 5;

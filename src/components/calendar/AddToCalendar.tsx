@@ -9,6 +9,7 @@ import {
   outlookCalendarUrl,
   type ClassEventInput,
 } from "@/lib/calendar/classEvent";
+import { useTranslation } from "react-i18next";
 
 /**
  * Add-to-calendar buttons for a booked class.
@@ -21,6 +22,7 @@ import {
  *   everything else      → Google, Apple/.ics, Outlook
  */
 export function AddToCalendar({ event }: { event: ClassEventInput }) {
+  const { t } = useTranslation("common");
   const platform = useMemo(
     () => calendarPlatform(typeof navigator === "undefined" ? "" : navigator.userAgent),
     [],
@@ -41,26 +43,26 @@ export function AddToCalendar({ event }: { event: ClassEventInput }) {
 
   const apple = (
     <Button key="apple" variant="outline" size="sm" onClick={downloadIcs}>
-      Apple Calendar
+      {t("calendar.apple")}
     </Button>
   );
   const google = (
     <Button key="google" asChild variant="outline" size="sm">
       <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer">
-        Google Calendar
+        {t("calendar.google")}
       </a>
     </Button>
   );
   const outlook = (
     <Button key="outlook" asChild variant="ghost" size="sm">
       <a href={outlookCalendarUrl(event)} target="_blank" rel="noopener noreferrer">
-        Outlook
+        {t("calendar.outlook")}
       </a>
     </Button>
   );
   const ics = (
     <Button key="ics" variant="ghost" size="sm" onClick={downloadIcs}>
-      Other (.ics)
+      {t("calendar.otherIcs")}
     </Button>
   );
 
@@ -75,7 +77,7 @@ export function AddToCalendar({ event }: { event: ClassEventInput }) {
     <div className="space-y-2">
       <p className="flex items-center gap-2 text-sm font-medium">
         <CalendarPlus className="h-4 w-4" aria-hidden="true" />
-        Add to calendar
+        {t("calendar.title")}
       </p>
       <div className="flex flex-wrap gap-2">{ordered}</div>
     </div>

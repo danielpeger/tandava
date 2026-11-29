@@ -41,6 +41,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { EngagementNudge } from "@/components/EngagementNudge";
+import { useTranslation } from "react-i18next";
 
 const mockMembershipTypes = [
   { id: "1", name: "Unlimited Monthly", price: 14900, billing: "monthly", activeCount: 89, isActive: true },
@@ -135,6 +136,8 @@ function downloadFile(content: string, filename: string) {
 // ============================================================================
 
 export default function FinancialsManage() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const [exportOpen, setExportOpen] = useState(false);
   const [exportFormat, setExportFormat] = useState<ExportFormat>("csv");
@@ -148,7 +151,7 @@ export default function FinancialsManage() {
     downloadFile(csv, `${prefixes[exportFormat]}-${new Date().toISOString().split("T")[0]}.${extensions[exportFormat]}`);
     setExportOpen(false);
     toast({
-      title: "Export downloaded",
+      title: t("pages.financials.exportDownloaded"),
       description: `${mockRecentTransactions.length} transactions exported as ${exportFormat === "quickbooks" ? "QuickBooks IIF" : exportFormat === "xero" ? "Xero CSV" : "CSV"}.`,
     });
   };
@@ -159,7 +162,7 @@ export default function FinancialsManage() {
         {/* Nudge */}
         <EngagementNudge
           type="pack_running_low"
-          title="2 failed membership renewals"
+          title={t("pages.financials.s2FailedMembershipRenewals")}
           message="Mateo Esposito and 1 other member have failed payment attempts. Follow up to prevent churn."
           actionLabel="View Failed Payments"
           context="$268 at risk"
@@ -168,13 +171,11 @@ export default function FinancialsManage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Financials</h1>
-            <p className="text-sm text-muted-foreground mt-1">Memberships, class packs, and transactions</p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.financials")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.financials.membershipsClassPacksAndTransactions")}</p>
           </div>
           <Button variant="outline" size="sm" onClick={() => setExportOpen(true)}>
-            <Download className="h-4 w-4 me-2" />
-            Export
-          </Button>
+            <Download className="h-4 w-4 me-2" />{t("shared.export")}</Button>
         </div>
 
         {/* Export Dialog */}
@@ -188,7 +189,7 @@ export default function FinancialsManage() {
             </DialogHeader>
             <div className="space-y-4 py-2">
               <div className="space-y-2">
-                <Label>Export Format</Label>
+                <Label>{t("pages.financials.exportFormat")}</Label>
                 <Select value={exportFormat} onValueChange={(v) => setExportFormat(v as ExportFormat)}>
                   <SelectTrigger>
                     <SelectValue />
@@ -202,9 +203,7 @@ export default function FinancialsManage() {
                     </SelectItem>
                     <SelectItem value="quickbooks">
                       <div className="flex items-center gap-2">
-                        <Calculator className="h-4 w-4" />
-                        QuickBooks IIF
-                      </div>
+                        <Calculator className="h-4 w-4" />{t("pages.dataConnectors.quickbooksIif")}</div>
                     </SelectItem>
                     <SelectItem value="xero">
                       <div className="flex items-center gap-2">
@@ -217,11 +216,11 @@ export default function FinancialsManage() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
-                  <Label>From</Label>
+                  <Label>{t("pages.financials.from")}</Label>
                   <Input type="date" value={exportDateFrom} onChange={(e) => setExportDateFrom(e.target.value)} />
                 </div>
                 <div className="space-y-2">
-                  <Label>To</Label>
+                  <Label>{t("pages.financials.to")}</Label>
                   <Input type="date" value={exportDateTo} onChange={(e) => setExportDateTo(e.target.value)} />
                 </div>
               </div>
@@ -233,7 +232,7 @@ export default function FinancialsManage() {
                   : "Standard CSV with all transaction fields."}
               </p>
               <div className="flex justify-end gap-2 pt-2">
-                <Button variant="outline" size="sm" onClick={() => setExportOpen(false)}>Cancel</Button>
+                <Button variant="outline" size="sm" onClick={() => setExportOpen(false)}>{t("shared.cancel")}</Button>
                 <Button size="sm" onClick={handleExport}>
                   <Download className="h-4 w-4 me-1.5" />
                   Download {mockRecentTransactions.length} Transactions
@@ -245,10 +244,10 @@ export default function FinancialsManage() {
 
         <Tabs defaultValue="overview" className="space-y-6">
           <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="memberships">Memberships</TabsTrigger>
-            <TabsTrigger value="packs">Class Packs</TabsTrigger>
-            <TabsTrigger value="transactions">Transactions</TabsTrigger>
+            <TabsTrigger value="overview">{t("pages.dataConnectors.overview")}</TabsTrigger>
+            <TabsTrigger value="memberships">{t("pages.financials.memberships")}</TabsTrigger>
+            <TabsTrigger value="packs">{t("pages.financials.classPacks")}</TabsTrigger>
+            <TabsTrigger value="transactions">{t("pages.dataConnectors.transactions")}</TabsTrigger>
           </TabsList>
 
           {/* Overview */}
@@ -258,28 +257,28 @@ export default function FinancialsManage() {
                 <CardContent className="pt-5 pb-4 px-4">
                   <DollarSign className="h-5 w-5 text-accent-gold" />
                   <p className="text-2xl font-bold mt-2">$18,420</p>
-                  <p className="text-xs text-muted-foreground">Revenue (MTD)</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.demoDashboard.revenueMtd")}</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="pt-5 pb-4 px-4">
                   <Users className="h-5 w-5 text-primary" />
                   <p className="text-2xl font-bold mt-2">163</p>
-                  <p className="text-xs text-muted-foreground">Active Members</p>
+                  <p className="text-xs text-muted-foreground">{t("dashboard.activeMembers")}</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="pt-5 pb-4 px-4">
                   <Package className="h-5 w-5 text-accent-coral" />
                   <p className="text-2xl font-bold mt-2">286</p>
-                  <p className="text-xs text-muted-foreground">Active Packs</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.financials.activePacks")}</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="pt-5 pb-4 px-4">
                   <TrendingUp className="h-5 w-5 text-accent-sage" />
                   <p className="text-2xl font-bold mt-2">$113</p>
-                  <p className="text-xs text-muted-foreground">Avg Revenue/Student</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.financials.avgRevenueStudent")}</p>
                 </CardContent>
               </Card>
             </div>
@@ -287,7 +286,7 @@ export default function FinancialsManage() {
             {/* Recent Transactions */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Recent Transactions</CardTitle>
+                <CardTitle className="text-lg">{t("pages.financials.recentTransactions")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
                 {mockRecentTransactions.slice(0, 5).map((tx) => (
@@ -317,7 +316,7 @@ export default function FinancialsManage() {
           {/* Memberships */}
           <TabsContent value="memberships" className="space-y-6">
             <div className="flex justify-end">
-              <Button size="sm" onClick={() => toast({ title: "Coming soon", description: "Membership creation will be available with backend integration." })}>
+              <Button size="sm" onClick={() => toast({ title: t("pages.financials.comingSoon"), description: t("pages.financials.membershipCreationWillBeAvailableWithBackendInte") })}>
                 <Plus className="h-4 w-4 me-2" />
                 New Membership Type
               </Button>
@@ -341,7 +340,7 @@ export default function FinancialsManage() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-40 rounded-xl">
-                          <DropdownMenuItem className="rounded-lg cursor-pointer">Edit</DropdownMenuItem>
+                          <DropdownMenuItem className="rounded-lg cursor-pointer">{t("shared.edit")}</DropdownMenuItem>
                           <DropdownMenuItem className="rounded-lg cursor-pointer">View Members</DropdownMenuItem>
                           <DropdownMenuItem className="rounded-lg cursor-pointer text-destructive">Deactivate</DropdownMenuItem>
                         </DropdownMenuContent>
@@ -368,7 +367,7 @@ export default function FinancialsManage() {
           {/* Class Packs */}
           <TabsContent value="packs" className="space-y-6">
             <div className="flex justify-end">
-              <Button size="sm" onClick={() => toast({ title: "Coming soon", description: "Pack creation will be available with backend integration." })}>
+              <Button size="sm" onClick={() => toast({ title: t("pages.financials.comingSoon"), description: t("pages.financials.packCreationWillBeAvailableWithBackendIntegratio") })}>
                 <Plus className="h-4 w-4 me-2" />
                 New Pack Type
               </Button>
@@ -394,7 +393,7 @@ export default function FinancialsManage() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-40 rounded-xl">
-                          <DropdownMenuItem className="rounded-lg cursor-pointer">Edit</DropdownMenuItem>
+                          <DropdownMenuItem className="rounded-lg cursor-pointer">{t("shared.edit")}</DropdownMenuItem>
                           <DropdownMenuItem className="rounded-lg cursor-pointer text-destructive">Deactivate</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -417,11 +416,11 @@ export default function FinancialsManage() {
               <CardContent className="p-0">
                 {/* Table Header */}
                 <div className="hidden md:grid grid-cols-[2fr,1fr,1fr,1fr,auto] gap-4 px-4 py-3 border-b border-border text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  <span>Student</span>
-                  <span>Type</span>
-                  <span>Amount</span>
-                  <span>Date</span>
-                  <span>Status</span>
+                  <span>{t("pages.financials.student")}</span>
+                  <span>{t("pages.campaigns.type")}</span>
+                  <span>{t("pages.financials.amount")}</span>
+                  <span>{t("pages.campaigns.date")}</span>
+                  <span>{t("pages.financials.status")}</span>
                 </div>
                 {mockRecentTransactions.map((tx) => (
                   <div key={tx.id} className="grid md:grid-cols-[2fr,1fr,1fr,1fr,auto] gap-4 px-4 py-3 border-b border-border last:border-0 items-center">

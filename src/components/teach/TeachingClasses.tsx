@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { data } from "@/lib/backend";
 import { useAuth } from "@/contexts/AuthContext";
@@ -20,6 +21,7 @@ function classTime(value: string, timeZone: string) {
 }
 
 export function TeachingClasses({ title }: { title: string }) {
+  const { t } = useTranslation("common");
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -51,7 +53,8 @@ export function TeachingClasses({ title }: { title: string }) {
     try {
       const result = await data.checkInTeachingBooking(bookingId);
       if (result.error) throw new Error(result.error.message);
-      if (!result.data || result.data.id !== bookingId || result.data.status !== "checked_in") throw new Error("Attendance was not confirmed. Refresh the roster and try again.");
+      if (!result.data || result.data.id !== bookingId || result.data.status !== "checked_in")
+        throw new Error(t("teach.attendanceError"));
       trackCheckin();
       // Show only attendance acknowledged by the server, even if the refresh then fails.
       queryClient.setQueryData<typeof roster.data>(["teaching-roster", user?.id, selected.occurrence_id],
@@ -60,13 +63,13 @@ export function TeachingClasses({ title }: { title: string }) {
         queryClient.invalidateQueries({ queryKey: ["teaching-roster", user?.id, selected.occurrence_id] }),
         queryClient.invalidateQueries({ queryKey: ["teaching-classes", user?.id] }),
       ]);
-      toast({ title: "Attendance recorded" });
+      toast({ title: t("teach.attendanceRecorded") });
     } catch (error) {
       const refreshed = await roster.refetch();
       if (!refreshed.error && refreshed.data?.some(row => row.booking_id === bookingId && row.status === "checked_in")) {
         trackCheckin();
         await queryClient.invalidateQueries({ queryKey: ["teaching-classes", user?.id] });
-        toast({ title: "Attendance confirmed from roster" });
+        toast({ title: t("teach.attendanceConfirmed") });
       } else {
         toast({ title: "Could not confirm check-in", description: error instanceof Error ? error.message : "Refresh the roster before retrying.", variant: "destructive" });
       }

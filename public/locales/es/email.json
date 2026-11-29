@@ -16,6 +16,14 @@
     "whatToBringText": "Llega 10-15 minutos antes para registrarte. Trae agua y una toalla, y ponte ropa cómoda. Hay esterillas disponibles, pero puedes traer la tuya.",
     "cancellationPolicy": "Política de cancelación:",
     "manageBooking": "Gestiona tu reserva",
-    "needChanges": "¿Necesitas hacer cambios?"
+    "needChanges": "¿Necesitas hacer cambios?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

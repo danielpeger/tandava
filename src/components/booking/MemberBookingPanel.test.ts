@@ -26,6 +26,16 @@ vi.mock('@/hooks/useBooking', () => ({
 vi.mock('@/lib/native/checkout', () => ({ openCheckoutUrl: vi.fn().mockResolvedValue({}) }));
 vi.mock('@/lib/backend', () => ({ data: { bookFreeClass: state.free }, api: { invoke: state.invoke } }));
 vi.mock('@/lib/analytics/session', () => ({ captureSettled: state.capture, currentSessionId: () => undefined, checkoutAttribution: () => ({}) }));
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (key: string, opts?: Record<string, unknown>) => {
+      if (key === 'memberPanel.bookFree') return 'Book this free class';
+      if (key === 'memberPanel.bookWith' && opts?.name) return `Book with ${opts.name}`;
+      return key;
+    },
+    i18n: { language: 'en' },
+  }),
+}));
 
 import { MemberBookingPanel } from './MemberBookingPanel';
 

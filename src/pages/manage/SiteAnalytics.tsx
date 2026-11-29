@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useTranslation } from "react-i18next";
 import {
   Table,
   TableBody,
@@ -52,6 +53,8 @@ import {
 // ---------------------------------------------------------------------------
 
 function InfoTip({ text }: { text: string }) {
+
+  const { t } = useTranslation("manage");
   const [open, setOpen] = useState(false);
   return (
     <span className="relative inline-flex items-center">
@@ -59,7 +62,7 @@ function InfoTip({ text }: { text: string }) {
         type="button"
         onClick={() => setOpen(!open)}
         className="ms-1 text-muted-foreground hover:text-foreground transition-colors"
-        aria-label="More info"
+        aria-label={t("pages.analyticsHub.moreInfo")}
       >
         <HelpCircle className="h-3.5 w-3.5" />
       </button>
@@ -185,9 +188,10 @@ const referrerDomains = [
 // Mock data -- Landing Pages tab
 // ---------------------------------------------------------------------------
 
-const landingPages = [
+function buildLandingPages(t: (key: string) => string) {
+  return [
   {
-    title: "New Student Special",
+    title: t("pages.landingPages.newStudentSpecial"),
     slug: "/welcome",
     status: "published",
     views: 560,
@@ -197,7 +201,7 @@ const landingPages = [
     seoScore: 68,
   },
   {
-    title: "Beginner Yoga Guide",
+    title: t("pages.siteAnalytics.beginnerYogaGuide"),
     slug: "/yoga-for-beginners",
     status: "published",
     views: 420,
@@ -207,7 +211,7 @@ const landingPages = [
     seoScore: 85,
   },
   {
-    title: "Hot Yoga Benefits",
+    title: t("pages.siteAnalytics.hotYogaBenefits"),
     slug: "/hot-yoga",
     status: "published",
     views: 310,
@@ -217,7 +221,7 @@ const landingPages = [
     seoScore: 72,
   },
   {
-    title: "Teacher Training 2024",
+    title: t("pages.siteAnalytics.teacherTraining2024"),
     slug: "/teacher-training",
     status: "published",
     views: 180,
@@ -227,7 +231,7 @@ const landingPages = [
     seoScore: 91,
   },
   {
-    title: "Prenatal Yoga",
+    title: t("pages.siteAnalytics.prenatalYoga"),
     slug: "/prenatal",
     status: "draft",
     views: 0,
@@ -237,11 +241,7 @@ const landingPages = [
     seoScore: 45,
   },
 ];
-
-const topConvertingPages = landingPages
-  .filter((p) => p.status === "published" && p.conversions > 0)
-  .sort((a, b) => parseFloat(b.convRate) - parseFloat(a.convRate))
-  .slice(0, 3);
+}
 
 const seoIssues = [
   "Missing meta description on 2 pages",
@@ -332,6 +332,13 @@ function seoScoreBg(score: number) {
 // ---------------------------------------------------------------------------
 
 export default function SiteAnalytics() {
+
+  const { t } = useTranslation("manage");
+  const landingPages = buildLandingPages(t);
+  const topConvertingPages = landingPages
+    .filter((p) => p.status === "published" && p.conversions > 0)
+    .sort((a, b) => parseFloat(b.convRate) - parseFloat(a.convRate))
+    .slice(0, 3);
   const [period, setPeriod] = useState("this_month");
   const [activeTab, setActiveTab] = useState("traffic");
 
@@ -347,22 +354,20 @@ export default function SiteAnalytics() {
             <BreadcrumbList>
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link to="/manage/analytics">Analytics</Link>
+                  <Link to="/manage/analytics">{t("pages.analyticsHub.analytics")}</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbPage>Site & App Metrics</BreadcrumbPage>
+                <BreadcrumbPage>{t("pages.analyticsHub.siteAppMetrics")}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">Site & App Metrics</h1>
-              <p className="text-sm text-muted-foreground mt-1">
-                Traffic, attribution, landing pages, and newsletter performance
-              </p>
+              <h1 className="text-2xl font-bold tracking-tight">{t("pages.analyticsHub.siteAppMetrics")}</h1>
+              <p className="text-sm text-muted-foreground mt-1">{t("pages.siteAnalytics.trafficAttributionLandingPagesAndNewsletterPerfo")}</p>
             </div>
             <div className="flex items-center gap-2">
               <Select value={period} onValueChange={setPeriod}>
@@ -370,17 +375,15 @@ export default function SiteAnalytics() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="this_week">This Week</SelectItem>
-                  <SelectItem value="this_month">This Month</SelectItem>
-                  <SelectItem value="last_month">Last Month</SelectItem>
-                  <SelectItem value="this_quarter">This Quarter</SelectItem>
-                  <SelectItem value="this_year">This Year</SelectItem>
+                  <SelectItem value="this_week">{t("pages.analyticsHub.thisWeek")}</SelectItem>
+                  <SelectItem value="this_month">{t("pages.analyticsHub.thisMonth")}</SelectItem>
+                  <SelectItem value="last_month">{t("pages.analyticsHub.lastMonth")}</SelectItem>
+                  <SelectItem value="this_quarter">{t("pages.analyticsHub.thisQuarter")}</SelectItem>
+                  <SelectItem value="this_year">{t("pages.analyticsHub.thisYear")}</SelectItem>
                 </SelectContent>
               </Select>
               <Button variant="outline" size="sm">
-                <Download className="h-4 w-4 me-2" />
-                Export
-              </Button>
+                <Download className="h-4 w-4 me-2" />{t("shared.export")}</Button>
             </div>
           </div>
         </div>
@@ -388,10 +391,10 @@ export default function SiteAnalytics() {
         {/* ---- Tabs ---- */}
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="w-full sm:w-auto">
-            <TabsTrigger value="traffic">Traffic</TabsTrigger>
-            <TabsTrigger value="attribution">Attribution</TabsTrigger>
-            <TabsTrigger value="landing-pages">Landing Pages</TabsTrigger>
-            <TabsTrigger value="newsletter">Newsletter</TabsTrigger>
+            <TabsTrigger value="traffic">{t("pages.siteAnalytics.traffic")}</TabsTrigger>
+            <TabsTrigger value="attribution">{t("pages.siteAnalytics.attribution")}</TabsTrigger>
+            <TabsTrigger value="landing-pages">{t("nav.landingPages")}</TabsTrigger>
+            <TabsTrigger value="newsletter">{t("pages.siteAnalytics.newsletter")}</TabsTrigger>
           </TabsList>
 
           {/* ==================================================================
@@ -494,7 +497,7 @@ export default function SiteAnalytics() {
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
                         <span className="text-lg font-bold">{visitorSplit.returning}%</span>
-                        <span className="text-[10px] text-muted-foreground">returning</span>
+                        <span className="text-[10px] text-muted-foreground">{t("pages.siteAnalytics.returning")}</span>
                       </div>
                     </div>
                     <div className="space-y-3">
@@ -525,14 +528,14 @@ export default function SiteAnalytics() {
             {/* Top Pages */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Top Pages</CardTitle>
+                <CardTitle className="text-lg">{t("pages.siteAnalytics.topPages")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Page</TableHead>
-                      <TableHead className="text-end">Views</TableHead>
+                      <TableHead>{t("pages.salesAnalytics.page")}</TableHead>
+                      <TableHead className="text-end">{t("pages.salesAnalytics.views")}</TableHead>
                       <TableHead className="text-end hidden sm:table-cell">Unique Views</TableHead>
                       <TableHead className="text-end hidden md:table-cell">Avg Time</TableHead>
                       <TableHead className="text-end">Bounce Rate</TableHead>
@@ -584,9 +587,7 @@ export default function SiteAnalytics() {
                     );
                   })}
                 </div>
-                <p className="text-xs text-muted-foreground mt-3">
-                  Peak traffic on Monday and Tuesday -- visitors tend to plan their week early. Saturday sees the lowest traffic.
-                </p>
+                <p className="text-xs text-muted-foreground mt-3">{t("pages.siteAnalytics.peakTrafficOnMondayAndTuesdayVisitorsTend")}</p>
               </CardContent>
             </Card>
           </TabsContent>
@@ -607,10 +608,10 @@ export default function SiteAnalytics() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Source</TableHead>
+                      <TableHead>{t("pages.salesAnalytics.source")}</TableHead>
                       <TableHead className="text-end">Sessions</TableHead>
-                      <TableHead className="text-end hidden sm:table-cell">% of Total</TableHead>
-                      <TableHead className="text-end hidden md:table-cell">Signups</TableHead>
+                      <TableHead className="text-end hidden sm:table-cell">{t("pages.salesAnalytics.ofTotal")}</TableHead>
+                      <TableHead className="text-end hidden md:table-cell">{t("pages.salesAnalytics.signups")}</TableHead>
                       <TableHead className="text-end">Conv Rate</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -654,8 +655,8 @@ export default function SiteAnalytics() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>Campaign Name</TableHead>
-                      <TableHead className="hidden sm:table-cell">Source</TableHead>
-                      <TableHead className="hidden md:table-cell">Medium</TableHead>
+                      <TableHead className="hidden sm:table-cell">{t("pages.salesAnalytics.source")}</TableHead>
+                      <TableHead className="hidden md:table-cell">{t("pages.tasks.medium")}</TableHead>
                       <TableHead className="text-end">Sessions</TableHead>
                       <TableHead className="text-end hidden sm:table-cell">Conversions</TableHead>
                       <TableHead className="text-end">Conv Rate</TableHead>
@@ -708,7 +709,7 @@ export default function SiteAnalytics() {
             <div className="flex items-start gap-3 p-4 rounded-xl border border-border bg-secondary/30">
               <Info className="h-5 w-5 text-primary shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-medium">Understanding attribution</p>
+                <p className="text-sm font-medium">{t("pages.siteAnalytics.understandingAttribution")}</p>
                 <p className="text-xs text-muted-foreground mt-1">
                   Attribution helps you understand where students find you. Use UTM parameters on
                   links you share to track campaigns. For example, add{" "}
@@ -727,7 +728,7 @@ export default function SiteAnalytics() {
             <Card>
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">Landing Page Performance</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.siteAnalytics.landingPagePerformance")}</CardTitle>
                   <Link to="/manage/landing-pages">
                     <Button variant="ghost" size="sm" className="text-xs">
                       Manage Landing Pages <ArrowRight className="h-3 w-3 ms-1" />
@@ -741,8 +742,8 @@ export default function SiteAnalytics() {
                     <TableRow>
                       <TableHead>Page Title</TableHead>
                       <TableHead className="hidden sm:table-cell">Slug</TableHead>
-                      <TableHead className="hidden md:table-cell">Status</TableHead>
-                      <TableHead className="text-end">Views</TableHead>
+                      <TableHead className="hidden md:table-cell">{t("pages.financials.status")}</TableHead>
+                      <TableHead className="text-end">{t("pages.salesAnalytics.views")}</TableHead>
                       <TableHead className="text-end hidden sm:table-cell">Unique</TableHead>
                       <TableHead className="text-end hidden md:table-cell">Conv</TableHead>
                       <TableHead className="text-end">Conv Rate</TableHead>
@@ -790,7 +791,7 @@ export default function SiteAnalytics() {
               {/* Top Converting Pages */}
               <Card>
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-lg">Top Converting Pages</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.siteAnalytics.topConvertingPages")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {topConvertingPages.map((page, i) => (
@@ -826,18 +827,16 @@ export default function SiteAnalytics() {
                   <div className="grid grid-cols-2 gap-3">
                     <div className="p-3 rounded-xl bg-secondary/50 text-center">
                       <p className="text-2xl font-bold text-accent-gold">2</p>
-                      <p className="text-xs text-muted-foreground">Pages need attention</p>
+                      <p className="text-xs text-muted-foreground">{t("pages.siteAnalytics.pagesNeedAttention")}</p>
                     </div>
                     <div className="p-3 rounded-xl bg-secondary/50 text-center">
                       <p className="text-2xl font-bold text-primary">3</p>
-                      <p className="text-xs text-muted-foreground">Recommendations open</p>
+                      <p className="text-xs text-muted-foreground">{t("pages.siteAnalytics.recommendationsOpen")}</p>
                     </div>
                   </div>
 
                   <div>
-                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">
-                      Top Issues
-                    </p>
+                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">{t("pages.siteAnalytics.topIssues")}</p>
                     <div className="space-y-2">
                       {seoIssues.map((issue, i) => (
                         <div
@@ -853,9 +852,7 @@ export default function SiteAnalytics() {
 
                   {/* SEO score bars for all pages */}
                   <div>
-                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">
-                      Page SEO Scores
-                    </p>
+                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">{t("pages.siteAnalytics.pageSeoScores")}</p>
                     <div className="space-y-2">
                       {landingPages.map((page) => (
                         <div key={page.slug} className="space-y-1">
@@ -934,7 +931,7 @@ export default function SiteAnalytics() {
               {/* Subscriber Status Breakdown */}
               <Card>
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-lg">Subscriber Status</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.siteAnalytics.subscriberStatus")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {subscriberStatus.map((status) => {
@@ -965,15 +962,15 @@ export default function SiteAnalytics() {
             {/* Signup Sources */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Signup Sources</CardTitle>
+                <CardTitle className="text-lg">{t("pages.siteAnalytics.signupSources")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Source</TableHead>
+                      <TableHead>{t("pages.salesAnalytics.source")}</TableHead>
                       <TableHead className="text-end">Subscribers</TableHead>
-                      <TableHead className="text-end">% of Total</TableHead>
+                      <TableHead className="text-end">{t("pages.salesAnalytics.ofTotal")}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -993,7 +990,7 @@ export default function SiteAnalytics() {
             <div className="flex items-start gap-3 p-4 rounded-xl border border-border bg-secondary/30">
               <Info className="h-5 w-5 text-accent-gold shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-medium">Insight: Booking-sourced subscribers perform better</p>
+                <p className="text-sm font-medium">{t("pages.siteAnalytics.insightBookingSourcedSubscribersPerformBetter")}</p>
                 <p className="text-xs text-muted-foreground mt-1">
                   Newsletter subscribers who came through class bookings have 2.3x higher open rates
                   than other sources. Consider adding a newsletter opt-in to your booking confirmation

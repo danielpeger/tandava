@@ -52,6 +52,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 import { LandingPageWizard, type LandingPageData } from "@/components/landing-pages/LandingPageWizard";
 
 type PageStatus = "draft" | "published" | "expired" | "archived";
@@ -74,16 +75,17 @@ interface LandingPageRow {
   targetKeywords?: string[];
 }
 
-const mockPages: LandingPageRow[] = [
+function buildMockPages(t: (key: string) => string): LandingPageRow[] {
+  return [
   {
-    id: "lp1", title: "Yoga for Beginners", slug: "yoga-for-beginners",
+    id: "lp1", title: t("pages.landingPages.yogaForBeginners"), slug: "yoga-for-beginners",
     template: "class_style", status: "published",
     totalViews: 1247, totalConversions: 89, conversionRate: 7.1,
     publishedAt: "2025-01-10", updatedAt: "2025-01-28",
     seoScore: 85, targetKeywords: ["beginner yoga", "yoga for beginners sf"],
   },
   {
-    id: "lp2", title: "Teacher Training Spring 2026", slug: "teacher-training-spring-2026",
+    id: "lp2", title: t("pages.landingPages.teacherTrainingSpring2026"), slug: "teacher-training-spring-2026",
     template: "teacher_training", status: "published",
     totalViews: 834, totalConversions: 11, conversionRate: 1.3,
     publishedAt: "2025-01-15", updatedAt: "2025-02-01",
@@ -91,21 +93,21 @@ const mockPages: LandingPageRow[] = [
     expirationDate: "2026-04-01", expiredBehavior: "show_alternatives",
   },
   {
-    id: "lp3", title: "Hot Yoga SOMA", slug: "hot-yoga-soma",
+    id: "lp3", title: t("pages.landingPages.hotYogaSoma"), slug: "hot-yoga-soma",
     template: "class_style", status: "published",
     totalViews: 2103, totalConversions: 156, conversionRate: 7.4,
     publishedAt: "2024-11-05", updatedAt: "2025-01-20",
     seoScore: 92, targetKeywords: ["hot yoga soma", "heated yoga sf"],
   },
   {
-    id: "lp4", title: "New Student Special", slug: "welcome",
+    id: "lp4", title: t("pages.landingPages.newStudentSpecial"), slug: "welcome",
     template: "new_student", status: "published",
     totalViews: 3891, totalConversions: 423, conversionRate: 10.9,
     publishedAt: "2024-10-01", updatedAt: "2025-01-30",
     seoScore: 88, targetKeywords: ["yoga trial", "first yoga class free"],
   },
   {
-    id: "lp5", title: "Valentine's Partner Yoga", slug: "valentines-partner-yoga",
+    id: "lp5", title: t("pages.landingPages.valentineSPartnerYoga"), slug: "valentines-partner-yoga",
     template: "workshop", status: "draft",
     totalViews: 0, totalConversions: 0, conversionRate: 0,
     publishedAt: null, updatedAt: "2025-02-02",
@@ -113,7 +115,7 @@ const mockPages: LandingPageRow[] = [
     expirationDate: "2026-02-15", expiredBehavior: "show_alternatives",
   },
   {
-    id: "lp6", title: "New Year Resolution Special", slug: "new-year-2025",
+    id: "lp6", title: t("pages.landingPages.newYearResolutionSpecial"), slug: "new-year-2025",
     template: "seasonal_promo", status: "expired",
     totalViews: 1567, totalConversions: 89, conversionRate: 5.7,
     publishedAt: "2024-12-20", updatedAt: "2025-01-31",
@@ -121,37 +123,40 @@ const mockPages: LandingPageRow[] = [
     expirationDate: "2025-01-31", expiredBehavior: "show_alternatives",
   },
   {
-    id: "lp7", title: "Summer Solstice Retreat 2024", slug: "solstice-retreat-2024",
+    id: "lp7", title: t("pages.landingPages.summerSolsticeRetreat2024"), slug: "solstice-retreat-2024",
     template: "retreat", status: "archived",
     totalViews: 2341, totalConversions: 28, conversionRate: 1.2,
     publishedAt: "2024-03-01", updatedAt: "2024-07-01",
     seoScore: 80,
   },
 ];
+}
 
-const mockRecommendations = [
+function buildMockRecommendations(t: (key: string) => string) {
+  return [
   {
     id: "r1", type: "landing_page", priority: "high",
-    title: "Create a 'Prenatal Yoga' landing page",
-    description: "You offer prenatal classes but have no dedicated landing page. 'Prenatal yoga [your city]' has ~320 monthly searches. A targeted page could capture 15-30 new students/month.",
+    title: t("pages.landingPages.createAPrenatalYogaLandingPage"),
+    description: t("pages.landingPages.youOfferPrenatalClassesButHaveNoDedicated"),
     suggestedTemplate: "class_style", suggestedSlug: "prenatal-yoga",
     targetKeywords: ["prenatal yoga sf", "yoga for pregnancy san francisco"],
   },
   {
     id: "r2", type: "landing_page", priority: "high",
-    title: "Create a 'Corporate Yoga' page",
-    description: "Corporate wellness is a growing segment. A page targeting 'corporate yoga' and 'office yoga' in your area could attract B2B inquiries. Include pricing for private groups.",
+    title: t("pages.landingPages.createACorporateYogaPage"),
+    description: t("pages.landingPages.corporateWellnessIsAGrowingSegmentAPage"),
     suggestedTemplate: "custom", suggestedSlug: "corporate-yoga",
     targetKeywords: ["corporate yoga program", "office yoga san francisco"],
   },
   {
     id: "r3", type: "meta_tag", priority: "medium",
-    title: "Optimize your 'New Student' page title",
-    description: "Your best-performing page ('New Student Special') could rank higher with a title like 'First Yoga Class Free | <your studio name>' instead of the current generic title.",
+    title: t("pages.landingPages.optimizeYourNewStudentPageTitle"),
+    description: t("pages.landingPages.yourBestPerformingPageNewStudentSpecialCould"),
     suggestedTemplate: null, suggestedSlug: null,
     targetKeywords: ["first yoga class free", "yoga trial class"],
   },
 ];
+}
 
 const templateDescriptions: Record<string, string> = {
   new_student: "Optimized for converting first-time visitors. Hero, intro offer, schedule preview, testimonials.",
@@ -176,6 +181,10 @@ const isPageStatus = (value: string): value is PageStatus => {
 };
 
 export default function LandingPagesManage() {
+
+  const { t } = useTranslation("manage");
+  const mockPages = buildMockPages(t);
+  const mockRecommendations = buildMockRecommendations(t);
   const { toast } = useToast();
   const [pages, setPages] = useState(mockPages);
   const [wizardOpen, setWizardOpen] = useState(false);
@@ -208,7 +217,7 @@ export default function LandingPagesManage() {
     };
     setPages([newPage, ...pages]);
     toast({
-      title: "Landing page created",
+      title: t("pages.landingPages.landingPageCreated"),
       description: `"${data.title}" is ready to edit. Publish when ready.`,
     });
   };
@@ -224,7 +233,7 @@ export default function LandingPagesManage() {
         : p
     ));
     toast({
-      title: "Status updated",
+      title: t("pages.landingPages.statusUpdated"),
       description: `Page is now ${newStatus}.`,
     });
   };
@@ -244,7 +253,7 @@ export default function LandingPagesManage() {
     };
     setPages([newPage, ...pages]);
     toast({
-      title: "Page duplicated",
+      title: t("pages.landingPages.pageDuplicated"),
       description: `"${newPage.title}" created as draft.`,
     });
   };
@@ -271,15 +280,11 @@ export default function LandingPagesManage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Landing Pages</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              SEO-optimized pages that help new students discover your studio
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.landingPages")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.landingPages.seoOptimizedPagesThatHelpNewStudentsDiscover")}</p>
           </div>
           <Button onClick={() => setWizardOpen(true)}>
-            <Plus className="h-4 w-4 me-2" />
-            Create Page
-          </Button>
+            <Plus className="h-4 w-4 me-2" />{t("pages.landingPages.createPage")}</Button>
         </div>
 
         {/* Stats */}
@@ -312,9 +317,7 @@ export default function LandingPagesManage() {
               <Lightbulb className="h-4 w-4 text-accent-gold" />
               SEO Recommendations
             </CardTitle>
-            <CardDescription>
-              Pages we think would help your studio rank higher and attract new students
-            </CardDescription>
+            <CardDescription>{t("pages.landingPages.pagesWeThinkWouldHelpYourStudioRank")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             {mockRecommendations.map((rec) => (
@@ -336,9 +339,7 @@ export default function LandingPagesManage() {
                     </div>
                   )}
                 </div>
-                <Button size="sm" variant="outline" className="shrink-0 ms-3">
-                  Create Page
-                </Button>
+                <Button size="sm" variant="outline" className="shrink-0 ms-3">{t("pages.landingPages.createPage")}</Button>
               </div>
             ))}
           </CardContent>
@@ -447,10 +448,10 @@ export default function LandingPagesManage() {
                           </div>
                         )}
                         <div className="flex items-center gap-1">
-                          <Button variant="ghost" size="icon" className="h-8 w-8" title="Preview">
+                          <Button variant="ghost" size="icon" className="h-8 w-8" title={t("pages.events.preview")}>
                             <Eye className="h-3.5 w-3.5" />
                           </Button>
-                          <Button variant="ghost" size="icon" className="h-8 w-8" title="Edit">
+                          <Button variant="ghost" size="icon" className="h-8 w-8" title={t("shared.edit")}>
                             <Edit className="h-3.5 w-3.5" />
                           </Button>
 
@@ -462,9 +463,7 @@ export default function LandingPagesManage() {
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" className="w-48">
                               <DropdownMenuItem onClick={() => handleDuplicate(page)}>
-                                <Copy className="h-3.5 w-3.5 me-2" />
-                                Duplicate
-                              </DropdownMenuItem>
+                                <Copy className="h-3.5 w-3.5 me-2" />{t("pages.events.duplicate")}</DropdownMenuItem>
                               <DropdownMenuSeparator />
                               {page.status === "draft" && (
                                 <DropdownMenuItem onClick={() => handleStatusChange(page.id, "published")}>
@@ -516,7 +515,7 @@ export default function LandingPagesManage() {
               <Card>
                 <CardContent className="p-8 text-center">
                   <FileText className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
-                  <p className="text-sm font-medium">No pages in this category</p>
+                  <p className="text-sm font-medium">{t("pages.landingPages.noPagesInThisCategory")}</p>
                   <p className="text-xs text-muted-foreground mt-1">
                     {activeTab === "all"
                       ? "Create your first landing page to start attracting new students."
@@ -524,9 +523,7 @@ export default function LandingPagesManage() {
                   </p>
                   {activeTab === "all" && (
                     <Button className="mt-4" onClick={() => setWizardOpen(true)}>
-                      <Plus className="h-4 w-4 me-2" />
-                      Create Page
-                    </Button>
+                      <Plus className="h-4 w-4 me-2" />{t("pages.landingPages.createPage")}</Button>
                   )}
                 </CardContent>
               </Card>

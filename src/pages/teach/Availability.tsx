@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 import { Clock, Save, Calendar } from "lucide-react";
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -27,6 +28,8 @@ const defaultAvailability: Record<string, TimeSlot> = {
 };
 
 export default function TeachAvailability() {
+
+  const { t } = useTranslation("common");
   const { toast } = useToast();
   const [availability, setAvailability] = useState(defaultAvailability);
   const [subAvailable, setSubAvailable] = useState(true);
@@ -48,25 +51,23 @@ export default function TeachAvailability() {
 
   const handleSave = () => {
     toast({
-      title: "Availability saved",
-      description: "Your weekly availability has been updated.",
+      title: t("pages.teach.availability.availabilitySaved"),
+      description: t("pages.teach.availability.yourWeeklyAvailabilityHasBeenUpdated"),
     });
   };
 
   return (
     <TeachLayout>
-      <SEOHead title="Availability" noindex />
+      <SEOHead title={t("demo.pages.teach_availability.title")} noindex />
 
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Availability</h1>
-            <p className="text-muted-foreground">Set your weekly teaching availability</p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("demo.pages.teach_availability.title")}</h1>
+            <p className="text-muted-foreground">{t("pages.teach.availability.setYourWeeklyTeachingAvailability")}</p>
           </div>
           <Button onClick={handleSave}>
-            <Save className="h-4 w-4 me-2" />
-            Save Changes
-          </Button>
+            <Save className="h-4 w-4 me-2" />{t("pages.account.saveChanges")}</Button>
         </div>
 
         {/* Weekly Schedule */}
@@ -92,7 +93,7 @@ export default function TeachAvailability() {
                         onChange={(e) => updateTime(day, "start", e.target.value)}
                         className="px-3 py-1.5 rounded-md border bg-background text-sm"
                       />
-                      <span className="text-muted-foreground">to</span>
+                      <span className="text-muted-foreground">{t("pages.teach.availability.to")}</span>
                       <input
                         type="time"
                         value={slot.end}
@@ -101,7 +102,7 @@ export default function TeachAvailability() {
                       />
                     </div>
                   ) : (
-                    <span className="text-sm text-muted-foreground">Unavailable</span>
+                    <span className="text-sm text-muted-foreground">{t("pages.teach.availability.unavailable")}</span>
                   )}
                 </div>
               );
@@ -120,17 +121,15 @@ export default function TeachAvailability() {
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium">Available for subs</p>
-                <p className="text-sm text-muted-foreground">
-                  Other teachers can see you as available for sub requests
-                </p>
+                <p className="font-medium">{t("pages.teach.availability.availableForSubs")}</p>
+                <p className="text-sm text-muted-foreground">{t("pages.teach.availability.otherTeachersCanSeeYouAsAvailableFor")}</p>
               </div>
               <Switch checked={subAvailable} onCheckedChange={setSubAvailable} />
             </div>
 
             {subAvailable && (
               <div className="space-y-2">
-                <p className="text-sm font-medium">Sub radius</p>
+                <p className="text-sm font-medium">{t("pages.teach.availability.subRadius")}</p>
                 <div className="flex gap-2">
                   {["any", "same-studio", "same-style"].map((option) => (
                     <Badge

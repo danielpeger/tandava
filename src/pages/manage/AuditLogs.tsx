@@ -6,6 +6,7 @@
  */
 
 import { useState, useMemo } from 'react';
+import { useTranslation } from "react-i18next";
 import { useToast } from '@/hooks/use-toast';
 import {
   type AuditLogEntry,
@@ -326,6 +327,8 @@ function formatFullTimestamp(date: Date): string {
 // ============================================================================
 
 function SeverityBadge({ severity }: { severity: AuditSeverity }) {
+
+  const { t } = useTranslation("manage");
   const config = SEVERITY_CONFIG[severity];
   return (
     <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${config.color}`}>
@@ -340,6 +343,8 @@ function SeverityBadge({ severity }: { severity: AuditSeverity }) {
 // ============================================================================
 
 function CategoryBadge({ category }: { category: AuditCategory }) {
+
+  const { t } = useTranslation("manage");
   return (
     <span className={`inline-flex px-2 py-0.5 rounded text-xs font-medium ${CATEGORY_COLORS[category]}`}>
       {CATEGORY_LABELS[category]}
@@ -361,6 +366,8 @@ interface FilterPanelProps {
 }
 
 function FilterPanel({ filters, onFilterChange }: FilterPanelProps) {
+
+  const { t } = useTranslation("manage");
   return (
     <div className="flex items-center gap-4 flex-wrap">
       <select
@@ -368,7 +375,7 @@ function FilterPanel({ filters, onFilterChange }: FilterPanelProps) {
         onChange={(e) => onFilterChange({ ...filters, category: e.target.value as AuditCategory | '' })}
         className="px-3 py-2 bg-card border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring"
       >
-        <option value="">All Categories</option>
+        <option value="">{t("pages.auditLogs.allCategories")}</option>
         {Object.entries(CATEGORY_LABELS).map(([value, label]) => (
           <option key={value} value={value}>{label}</option>
         ))}
@@ -379,7 +386,7 @@ function FilterPanel({ filters, onFilterChange }: FilterPanelProps) {
         onChange={(e) => onFilterChange({ ...filters, severity: e.target.value as AuditSeverity | '' })}
         className="px-3 py-2 bg-card border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring"
       >
-        <option value="">All Severities</option>
+        <option value="">{t("pages.auditLogs.allSeverities")}</option>
         {Object.entries(SEVERITY_CONFIG).map(([value, config]) => (
           <option key={value} value={value}>{config.label}</option>
         ))}
@@ -390,11 +397,11 @@ function FilterPanel({ filters, onFilterChange }: FilterPanelProps) {
         onChange={(e) => onFilterChange({ ...filters, dateRange: e.target.value })}
         className="px-3 py-2 bg-card border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ring"
       >
-        <option value="24h">Last 24 hours</option>
-        <option value="7d">Last 7 days</option>
-        <option value="30d">Last 30 days</option>
-        <option value="90d">Last 90 days</option>
-        <option value="all">All time</option>
+        <option value="24h">{t("pages.auditLogs.last24Hours")}</option>
+        <option value="7d">{t("pages.auditLogs.last7Days")}</option>
+        <option value="30d">{t("pages.auditLogs.last30Days")}</option>
+        <option value="90d">{t("pages.auditLogs.last90Days")}</option>
+        <option value="all">{t("pages.auditLogs.allTime")}</option>
       </select>
     </div>
   );
@@ -411,6 +418,8 @@ interface LogEntryRowProps {
 }
 
 function LogEntryRow({ entry, onSelect, isSelected }: LogEntryRowProps) {
+
+  const { t } = useTranslation("manage");
   const severityConfig = SEVERITY_CONFIG[entry.severity];
 
   return (
@@ -468,6 +477,8 @@ function LogEntryRow({ entry, onSelect, isSelected }: LogEntryRowProps) {
 // ============================================================================
 
 function ChangeDiff({ changes }: { changes: AuditChange[] }) {
+
+  const { t } = useTranslation("manage");
   return (
     <div className="space-y-2">
       {changes.map((change, index) => (
@@ -482,7 +493,7 @@ function ChangeDiff({ changes }: { changes: AuditChange[] }) {
               </span>
             )}
             {change.changeType === 'modified' && (
-              <span className="text-muted-foreground">&rarr;</span>
+              <span className="text-muted-foreground">{t("pages.auditLogs.rarr")}</span>
             )}
             {change.changeType !== 'removed' && (
               <span className="bg-green-100 text-green-700 px-2 py-0.5 rounded">
@@ -506,11 +517,13 @@ interface DetailPanelProps {
 }
 
 function DetailPanel({ entry, onClose }: DetailPanelProps) {
+
+  const { t } = useTranslation("manage");
   return (
     <div className="bg-card border-s border-border w-96 h-full overflow-y-auto">
       {/* Header */}
       <div className="sticky top-0 bg-card border-b border-border px-4 py-3 flex items-center justify-between">
-        <h3 className="font-semibold text-foreground">Event Details</h3>
+        <h3 className="font-semibold text-foreground">{t("pages.auditLogs.eventDetails")}</h3>
         <button
           onClick={onClose}
           className="p-1 hover:bg-muted rounded transition-colors"
@@ -555,16 +568,14 @@ function DetailPanel({ entry, onClose }: DetailPanelProps) {
             )}
           </div>
           {entry.impersonatorId && (
-            <p className="text-xs text-amber-600 mt-1">
-              Impersonating user
-            </p>
+            <p className="text-xs text-amber-600 mt-1">{t("pages.auditLogs.impersonatingUser")}</p>
           )}
         </div>
 
         {/* Target */}
         {(entry.targetType || entry.targetDescription) && (
           <div>
-            <p className="text-xs font-medium text-muted-foreground mb-1">Target</p>
+            <p className="text-xs font-medium text-muted-foreground mb-1">{t("pages.auditLogs.target")}</p>
             <p className="text-sm text-foreground">
               {entry.targetDescription || entry.targetId}
             </p>
@@ -579,7 +590,7 @@ function DetailPanel({ entry, onClose }: DetailPanelProps) {
         {/* Changes */}
         {entry.changes && entry.changes.length > 0 && (
           <div>
-            <p className="text-xs font-medium text-muted-foreground mb-2">Changes</p>
+            <p className="text-xs font-medium text-muted-foreground mb-2">{t("pages.auditLogs.changes")}</p>
             <ChangeDiff changes={entry.changes} />
           </div>
         )}
@@ -588,9 +599,7 @@ function DetailPanel({ entry, onClose }: DetailPanelProps) {
         {(entry.ipAddress || entry.geoLocation) && (
           <div>
             <p className="text-xs font-medium text-muted-foreground mb-1 flex items-center gap-1">
-              <GlobeIcon className="w-3 h-3" />
-              Location
-            </p>
+              <GlobeIcon className="w-3 h-3" />{t("pages.inventory.location")}</p>
             {entry.ipAddress && (
               <p className="text-sm text-foreground font-mono">{entry.ipAddress}</p>
             )}
@@ -607,7 +616,7 @@ function DetailPanel({ entry, onClose }: DetailPanelProps) {
         {/* Metadata */}
         {entry.metadata && Object.keys(entry.metadata).length > 0 && (
           <div>
-            <p className="text-xs font-medium text-muted-foreground mb-2">Additional Data</p>
+            <p className="text-xs font-medium text-muted-foreground mb-2">{t("pages.auditLogs.additionalData")}</p>
             <pre className="text-xs bg-muted/50 rounded-lg p-3 overflow-x-auto">
               {JSON.stringify(entry.metadata, null, 2)}
             </pre>
@@ -639,6 +648,8 @@ interface StatsCardsProps {
 }
 
 function StatsCards({ logs }: StatsCardsProps) {
+
+  const { t } = useTranslation("manage");
   const stats = useMemo(() => {
     const last24h = logs.filter(l => Date.now() - l.timestampMs < 86400000);
     const critical = logs.filter(l => l.severity === 'critical').length;
@@ -670,6 +681,8 @@ function StatsCards({ logs }: StatsCardsProps) {
 // ============================================================================
 
 export default function AuditLogs() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = useState<{
@@ -725,7 +738,7 @@ export default function AuditLogs() {
   }, [searchQuery, filters]);
 
   const handleExport = () => {
-    toast({ title: "Exported", description: "Audit log data exported to CSV." });
+    toast({ title: t("pages.auditLogs.exported"), description: t("pages.auditLogs.auditLogDataExportedToCsv") });
   };
 
   return (
@@ -739,7 +752,7 @@ export default function AuditLogs() {
                 <div className="w-10 h-10 rounded-lg bg-accent text-accent-foreground flex items-center justify-center">
                   <ShieldIcon className="w-5 h-5" />
                 </div>
-                <h1 className="text-3xl font-bold tracking-tight">Audit Logs</h1>
+                <h1 className="text-3xl font-bold tracking-tight">{t("pages.auditLogs.auditLogs")}</h1>
               </div>
               <p className="text-muted-foreground max-w-xl">
                 Track all activity across your studio. Monitor changes, access attempts,
@@ -751,9 +764,7 @@ export default function AuditLogs() {
               onClick={handleExport}
               className="px-4 py-2 border border-border bg-card hover:bg-secondary text-foreground font-medium rounded-lg transition-colors flex items-center gap-2"
             >
-              <DownloadIcon className="w-4 h-4" />
-              Export
-            </button>
+              <DownloadIcon className="w-4 h-4" />{t("shared.export")}</button>
           </div>
         </div>
       </div>
@@ -775,7 +786,7 @@ export default function AuditLogs() {
                 <SearchIcon className="absolute start-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <input
                   type="text"
-                  placeholder="Search logs..."
+                  placeholder={t("pages.auditLogs.searchLogs")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full ps-10 pe-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
@@ -791,8 +802,8 @@ export default function AuditLogs() {
               {filteredLogs.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
                   <FilterIcon className="w-12 h-12 mb-3 text-muted-foreground/60" />
-                  <p className="font-medium">No matching logs</p>
-                  <p className="text-sm">Try adjusting your filters</p>
+                  <p className="font-medium">{t("pages.auditLogs.noMatchingLogs")}</p>
+                  <p className="text-sm">{t("pages.auditLogs.tryAdjustingYourFilters")}</p>
                 </div>
               ) : (
                 filteredLogs.map(entry => (

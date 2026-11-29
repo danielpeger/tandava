@@ -31,6 +31,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import type { DeliveryMode } from "@/types/database";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 // Mock data for instructor dashboard
@@ -206,6 +207,8 @@ const earningsSummary = {
 const TIPS_ENABLED = false;
 
 function DemoTeachDashboard() {
+
+  const { t } = useTranslation("common");
   const { toast } = useToast();
   const [checkInClassId, setCheckInClassId] = useState<string | null>(null);
   const [students, setStudents] = useState<Record<string, BookedStudent[]>>(mockStudents);
@@ -234,7 +237,7 @@ function DemoTeachDashboard() {
       ...prev,
       [checkInClassId]: (prev[checkInClassId] ?? []).map((s) => ({ ...s, checkedIn: true })),
     }));
-    toast({ title: "All students checked in" });
+    toast({ title: t("pages.teach.dashboard.allStudentsCheckedIn") });
   };
 
   return (
@@ -243,7 +246,7 @@ function DemoTeachDashboard() {
         {/* Page Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{t("teachNav.dashboard")}</h1>
             <p className="text-sm text-muted-foreground mt-1">
               {new Date().toLocaleDateString("en-US", {
                 weekday: "long",
@@ -300,8 +303,7 @@ function DemoTeachDashboard() {
                       )}
                       {cls.deliveryMode === 'virtual' && (
                         <span className="flex items-center gap-1 text-info">
-                          <Video className="h-3 w-3" /> Virtual
-                        </span>
+                          <Video className="h-3 w-3" />{t("deliveryMode.virtual")}</span>
                       )}
                     </div>
                     <div className="flex gap-2 mt-3">
@@ -317,7 +319,7 @@ function DemoTeachDashboard() {
                         Check-in Students ({clsCheckedIn}/{cls.booked})
                       </Button>
                       {(cls.deliveryMode === 'virtual' || cls.deliveryMode === 'hybrid') && (
-                        <Button size="sm" variant="outline" onClick={() => toast({ title: "Stream starting", description: "Virtual class stream is being prepared..." })}>
+                        <Button size="sm" variant="outline" onClick={() => toast({ title: t("pages.teach.dashboard.streamStarting"), description: t("pages.teach.dashboard.virtualClassStreamIsBeingPrepared") })}>
                           <Video className="h-4 w-4 me-2" />
                           Start Stream
                         </Button>
@@ -347,16 +349,14 @@ function DemoTeachDashboard() {
               <div className="relative flex-1">
                 <Search className="absolute start-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Search students..."
+                  placeholder={t("pages.teach.dashboard.searchStudents")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="ps-9 h-9"
                 />
               </div>
               <Button variant="outline" size="sm" onClick={checkInAll}>
-                <UserCheck className="h-4 w-4 me-1" />
-                All
-              </Button>
+                <UserCheck className="h-4 w-4 me-1" />{t("pages.directory.studioDirectory.all")}</Button>
             </div>
 
             <div className="flex-1 overflow-y-auto mt-3 space-y-1 min-h-0">
@@ -391,9 +391,7 @@ function DemoTeachDashboard() {
                 </button>
               ))}
               {filteredStudents.length === 0 && (
-                <p className="text-sm text-muted-foreground text-center py-4">
-                  No students match your search.
-                </p>
+                <p className="text-sm text-muted-foreground text-center py-4">{t("pages.teach.dashboard.noStudentsMatchYourSearch")}</p>
               )}
             </div>
           </DialogContent>
@@ -428,21 +426,21 @@ function DemoTeachDashboard() {
             className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-primary/10 hover:bg-primary/20 transition-colors"
           >
             <Calendar className="h-5 w-5 text-primary" />
-            <span className="text-[10px] font-medium">Schedule</span>
+            <span className="text-[10px] font-medium">{t("nav.schedule")}</span>
           </Link>
           <Link
             to="/teach/subs"
             className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-accent-gold/10 hover:bg-accent-gold/20 transition-colors"
           >
             <Repeat2 className="h-5 w-5 text-accent-gold" />
-            <span className="text-[10px] font-medium">Subs</span>
+            <span className="text-[10px] font-medium">{t("teachNav.subs")}</span>
           </Link>
           <Link
             to="/teach/earnings"
             className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-accent-mint/15 hover:bg-accent-mint/30 transition-colors"
           >
             <DollarSign className="h-5 w-5 text-foreground" />
-            <span className="text-[10px] font-medium">Earnings</span>
+            <span className="text-[10px] font-medium">{t("demo.pages.teach_earnings.title")}</span>
           </Link>
         </div>
 
@@ -452,9 +450,7 @@ function DemoTeachDashboard() {
             <CardContent className="pt-5 pb-4 px-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Classes This Week
-                  </p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("pages.teach.dashboard.classesThisWeek")}</p>
                   <p className="text-2xl font-bold mt-1">5</p>
                 </div>
                 <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -471,9 +467,7 @@ function DemoTeachDashboard() {
             <CardContent className="pt-5 pb-4 px-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Period Earnings
-                  </p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("pages.teach.dashboard.periodEarnings")}</p>
                   <p className="text-2xl font-bold mt-1">
                     ${earningsSummary.total.toLocaleString()}
                   </p>
@@ -492,9 +486,7 @@ function DemoTeachDashboard() {
             <CardContent className="pt-5 pb-4 px-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    Open Sub Opps
-                  </p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("pages.teach.dashboard.openSubOpps")}</p>
                   <p className="text-2xl font-bold mt-1">
                     {openSubOpportunities.length}
                   </p>
@@ -503,7 +495,7 @@ function DemoTeachDashboard() {
                   <Repeat2 className="h-5 w-5 text-accent-gold" />
                 </div>
               </div>
-              <p className="text-xs text-accent-gold mt-2">Available to claim</p>
+              <p className="text-xs text-accent-gold mt-2">{t("pages.teach.dashboard.availableToClaim")}</p>
             </CardContent>
           </Card>
 
@@ -512,9 +504,7 @@ function DemoTeachDashboard() {
               <CardContent className="pt-5 pb-4 px-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                      Tips This Period
-                    </p>
+                    <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("pages.teach.dashboard.tipsThisPeriod")}</p>
                     <p className="text-2xl font-bold mt-1">
                       ${earningsSummary.tips}
                     </p>
@@ -523,9 +513,7 @@ function DemoTeachDashboard() {
                     <Heart className="h-5 w-5 text-accent-coral" />
                   </div>
                 </div>
-                <p className="text-xs text-muted-foreground mt-2">
-                  3 tips received
-                </p>
+                <p className="text-xs text-muted-foreground mt-2">{t("pages.teach.dashboard.s3TipsReceived")}</p>
               </CardContent>
             </Card>
           )}
@@ -537,7 +525,7 @@ function DemoTeachDashboard() {
             <Card>
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">Upcoming Classes</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.instructorDetail.upcomingClasses")}</CardTitle>
                   <Button variant="ghost" size="sm" asChild>
                     <Link to="/teach/schedule" className="text-xs">
                       View Full Schedule <ArrowRight className="h-3 w-3 ms-1" />
@@ -640,9 +628,7 @@ function DemoTeachDashboard() {
                         <Badge
                           variant="outline"
                           className="text-[10px] border-accent-gold/50 text-accent-gold"
-                        >
-                          Pending
-                        </Badge>
+                        >{t("status.pending")}</Badge>
                       </div>
                       <p className="text-xs text-muted-foreground mt-1">
                         {req.date} at {req.time}
@@ -710,35 +696,35 @@ function DemoTeachDashboard() {
             {/* Earnings Summary */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Current Period</CardTitle>
+                <CardTitle className="text-lg">{t("pages.teach.dashboard.currentPeriod")}</CardTitle>
                 <p className="text-xs text-muted-foreground">
                   {earningsSummary.periodStart} - {earningsSummary.periodEnd}
                 </p>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground">Base Pay</span>
+                  <span className="text-sm text-muted-foreground">{t("pages.teach.dashboard.basePay")}</span>
                   <span className="text-sm font-medium">
                     ${earningsSummary.basePay.toLocaleString()}
                   </span>
                 </div>
                 {TIPS_ENABLED && (
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">Tips</span>
+                    <span className="text-sm text-muted-foreground">{t("pages.teach.dashboard.tips")}</span>
                     <span className="text-sm font-medium">
                       ${earningsSummary.tips}
                     </span>
                   </div>
                 )}
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground">Sub Classes</span>
+                  <span className="text-sm text-muted-foreground">{t("pages.teach.dashboard.subClasses")}</span>
                   <span className="text-sm font-medium">
                     ${earningsSummary.subs}
                   </span>
                 </div>
                 <div className="pt-3 border-t border-border">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold">Total</span>
+                    <span className="text-sm font-semibold">{t("pages.teach.dashboard.total")}</span>
                     <span className="text-lg font-bold">
                       ${(TIPS_ENABLED ? earningsSummary.total : earningsSummary.total - earningsSummary.tips).toLocaleString()}
                     </span>
@@ -764,6 +750,8 @@ function DemoTeachDashboard() {
 }
 
 export default function TeachDashboard() {
+
+  const { t } = useTranslation("common");
   const { isDemoMode } = useAuth();
-  return isDemoMode ? <DemoTeachDashboard /> : <TeachingClasses title="Teaching dashboard" />;
+  return isDemoMode ? <DemoTeachDashboard /> : <TeachingClasses title={t("pages.teach.dashboard.teachingDashboard")} />;
 }

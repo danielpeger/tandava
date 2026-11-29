@@ -12,8 +12,11 @@ import { SEOHead } from "@/components/seo/SEOHead";
 import { breadcrumbSchema, blogSchema } from "@/lib/structured-data";
 import { getPostsByCategory, getCategoryDef, BLOG_PUBLISHED } from "@/lib/blog";
 import { ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const BlogCategory = () => {
+
+  const { t } = useTranslation("common");
   const { category = "" } = useParams();
   const def = getCategoryDef(category);
 
@@ -50,12 +53,10 @@ const BlogCategory = () => {
 
       {/* Breadcrumb */}
       <nav
-        aria-label="Breadcrumb"
+        aria-label={t("pages.blog.blogCategory.breadcrumb")}
         className="flex items-center gap-1 text-sm text-muted-foreground"
       >
-        <Link to="/blog" className="transition-colors hover:text-foreground">
-          Blog
-        </Link>
+        <Link to="/blog" className="transition-colors hover:text-foreground">{t("blog.breadcrumb")}</Link>
         <ChevronRight className="h-4 w-4" aria-hidden="true" />
         <span className="text-foreground">{def.name}</span>
       </nav>

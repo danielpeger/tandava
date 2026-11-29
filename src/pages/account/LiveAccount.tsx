@@ -22,6 +22,7 @@ import { AccountDeletion } from "./AccountDeletion";
 import { Loader2, Package, Users } from "lucide-react";
 import { nativeApp } from "@/lib/native/platform";
 import { hasPermission } from "@/types/roles";
+import { useTranslation } from "react-i18next";
 
 const FIELDS: { key: keyof MyProfileForm; label: string; type?: string; placeholder?: string }[] = [
   { key: "firstName", label: "First name" },
@@ -35,6 +36,8 @@ const FIELDS: { key: keyof MyProfileForm; label: string; type?: string; placehol
 ];
 
 export default function LiveAccount() {
+
+  const { t } = useTranslation("common");
   const { user, profile, permissions, refreshProfile } = useAuth();
   // In the Studio app, a signed-in person with no team role has nothing to do yet:
   // not added, added under a different email, or turned off by the owner.
@@ -65,35 +68,35 @@ export default function LiveAccount() {
     if (!user) return;
     const { patch, errors } = formToPatch(form);
     if (errors) {
-      toast({ title: "Check your details", description: errors.join(" "), variant: "destructive" });
+      toast({ title: t("pages.account.liveAccount.checkYourDetails"), description: errors.join(" "), variant: "destructive" });
       return;
     }
     setSaving(true);
     const { error } = await backendData.updateMyProfile(user.id, patch!);
     setSaving(false);
     if (error) {
-      toast({ title: "Not saved", description: error.message, variant: "destructive" });
+      toast({ title: t("pages.account.liveAccount.notSaved"), description: error.message, variant: "destructive" });
       return;
     }
     await refreshProfile();
     await queryClient.invalidateQueries({ queryKey: ["my-entitlements"] });
-    toast({ title: "Profile saved" });
+    toast({ title: t("pages.account.liveAccount.profileSaved") });
   };
 
   const manageBilling = async (studioId: string, membershipId: string) => {
     setPortalFor(membershipId);
     const { error } = await openCustomerPortal(studioId, membershipId);
     setPortalFor(null);
-    if (error) toast({ title: "Billing page unavailable", description: error, variant: "destructive" });
+    if (error) toast({ title: t("pages.account.liveAccount.billingPageUnavailable"), description: error, variant: "destructive" });
   };
 
   return (
     <AppLayout>
-      <SEOHead title="Account" noindex />
+      <SEOHead title={t("userMenu.account")} noindex />
       <div className="space-y-6 max-w-3xl">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Account</h1>
-          <p className="text-muted-foreground mt-1">Your profile, memberships and class packs</p>
+          <h1 className="text-3xl font-bold tracking-tight">{t("userMenu.account")}</h1>
+          <p className="text-muted-foreground mt-1">{t("pages.account.liveAccount.yourProfileMembershipsAndClassPacks")}</p>
         </div>
 
         {noTeamYet && (
@@ -103,20 +106,20 @@ export default function LiveAccount() {
               <CardDescription>Signed in as {user?.email}. This app is for a studio's teachers, front desk and owner.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-2 text-sm text-muted-foreground">
-              <p><span className="font-medium text-foreground">Teachers and front desk:</span> ask your studio owner to add this exact email. If they added a different one, sign out and use that email. If you used to have access, the owner has turned it off.</p>
-              <p><span className="font-medium text-foreground">Studio owners:</span> set up your studio and add your team on the web at tandavastudio.com. Open Manage, then Team, then Add team member.</p>
+              <p><span className="font-medium text-foreground">{t("pages.account.liveAccount.teachersAndFrontDesk")}</span> ask your studio owner to add this exact email. If they added a different one, sign out and use that email. If you used to have access, the owner has turned it off.</p>
+              <p><span className="font-medium text-foreground">{t("pages.account.liveAccount.studioOwners")}</span> set up your studio and add your team on the web at tandavastudio.com. Open Manage, then Team, then Add team member.</p>
             </CardContent>
           </Card>
         )}
 
         <Card>
           <CardHeader>
-            <CardTitle>Profile</CardTitle>
-            <CardDescription>Studios you book with see these details.</CardDescription>
+            <CardTitle>{t("teachNav.profile")}</CardTitle>
+            <CardDescription>{t("pages.account.liveAccount.studiosYouBookWithSeeTheseDetails")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="acct-email">Email</Label>
+              <Label htmlFor="acct-email">{t("contact.email")}</Label>
               <Input id="acct-email" value={profile?.email ?? user?.email ?? ""} disabled />
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -144,18 +147,18 @@ export default function LiveAccount() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Memberships and class packs</CardTitle>
-            <CardDescription>Across every studio you book with.</CardDescription>
+            <CardTitle>{t("pages.account.liveAccount.membershipsAndClassPacks")}</CardTitle>
+            <CardDescription>{t("pages.account.liveAccount.acrossEveryStudioYouBookWith")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             {isLoading ? (
-              <p className="text-sm text-muted-foreground">Loading…</p>
+              <p className="text-sm text-muted-foreground">{t("pages.account.liveAccount.loading")}</p>
             ) : isError ? (
-              <p className="text-sm text-muted-foreground">These could not be loaded. Refresh to try again.</p>
+              <p className="text-sm text-muted-foreground">{t("pages.account.liveAccount.theseCouldNotBeLoadedRefreshToTry")}</p>
             ) : views.length === 0 ? (
               <div className="text-center py-6">
                 <Package className="h-10 w-10 mx-auto mb-3 text-muted-foreground/50" />
-                <p className="text-sm text-muted-foreground mb-4">No memberships or class packs yet.</p>
+                <p className="text-sm text-muted-foreground mb-4">{t("pages.account.liveAccount.noMembershipsOrClassPacksYet")}</p>
                 <Button asChild variant="outline"><a href="/discover">Find a class</a></Button>
               </div>
             ) : (

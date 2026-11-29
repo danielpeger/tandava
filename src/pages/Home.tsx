@@ -5,6 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { hasPermission } from "@/types/roles";
 import { resolveStudioSlug } from "@/lib/studio-host";
 import { parseHomeMode, resolveHomeTarget, workspacePath } from "@/lib/homeMode";
+import { useTranslation } from "react-i18next";
 
 const Demo = lazy(() => import("./Demo"));
 const ForStudios = lazy(() => import("./ForStudios"));
@@ -25,6 +26,7 @@ const Discover = lazy(() => import("./Discover"));
  */
 export default function Home() {
   const { isDemoMode, isLoading, profile, permissions } = useAuth();
+  const { t } = useTranslation('common');
 
   // Per-studio subdomain (e.g. oxatl.tandavastudio.com) → that studio's public
   // storefront. Off unless VITE_ROOT_DOMAIN is configured, so this never fires
@@ -55,7 +57,7 @@ export default function Home() {
       return <Demo />;
     case "loading":
       return (
-        <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="min-h-screen flex items-center justify-center bg-background" role="status" aria-label={t('actions.loading')}>
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
         </div>
       );

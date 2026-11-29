@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Clock, MapPin } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export interface AppointmentCardProps {
   id: string;
@@ -31,6 +32,7 @@ export function AppointmentCard({
   isBooked,
   onBook,
 }: AppointmentCardProps) {
+  const { t } = useTranslation("schedule");
   return (
     <div className="group flex rounded-2xl border border-border bg-card overflow-hidden shadow-card">
       {/* Left color bar - Mint for appointments */}
@@ -42,7 +44,7 @@ export function AppointmentCard({
           <div className="flex-1 min-w-0">
             {/* Badges row */}
             <div className="flex items-center gap-2 mb-3">
-              <Badge variant="appointment">Appointment</Badge>
+              <Badge variant="appointment">{t("appointmentDetail")}</Badge>
             </div>
 
             {/* Type and description */}
@@ -66,7 +68,7 @@ export function AppointmentCard({
                 <Clock className="h-4 w-4" />
                 <span>{startTime}</span>
                 <span className="text-muted-foreground/50">•</span>
-                <span>{duration} min</span>
+                <span>{t("common:units.min", { count: duration })}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <MapPin className="h-4 w-4" />
@@ -90,7 +92,7 @@ export function AppointmentCard({
               disabled={isBooked}
               className="min-w-[120px]"
             >
-              {isBooked ? "Booked" : "Book"}
+              {isBooked ? t("booked") : t("booking:book")}
             </Button>
           </div>
         </div>

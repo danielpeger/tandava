@@ -56,14 +56,16 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
 // Mock segments data
-const mockSegments = [
+function buildMockSegments(t: (key: string) => string) {
+  return [
   {
     id: "1",
     name: "Active Members",
-    description: "Members with active unlimited or class pack membership",
+    description: t("pages.audienceSegments.membersWithActiveUnlimitedOrClassPackMembership"),
     filters: { membership_status: ["active"] },
     member_count: 847,
     is_dynamic: true,
@@ -73,7 +75,7 @@ const mockSegments = [
   {
     id: "2",
     name: "At-Risk Members",
-    description: "Haven't visited in 14+ days with active membership",
+    description: t("pages.audienceSegments.havenTVisitedIn14DaysWithActive"),
     filters: { membership_status: ["active"], last_visit: { operator: "more_than", days: 14 } },
     member_count: 123,
     is_dynamic: true,
@@ -93,7 +95,7 @@ const mockSegments = [
   {
     id: "4",
     name: "New This Month",
-    description: "Members who joined in the last 30 days",
+    description: t("pages.audienceSegments.membersWhoJoinedInTheLast30Days"),
     filters: { joined: { operator: "within", days: 30 } },
     member_count: 42,
     is_dynamic: true,
@@ -103,7 +105,7 @@ const mockSegments = [
   {
     id: "5",
     name: "Yoga Enthusiasts",
-    description: "Members tagged with yoga-related interests",
+    description: t("pages.audienceSegments.membersTaggedWithYogaRelatedInterests"),
     filters: { tags: ["yoga", "yoga-lover", "vinyasa"] },
     member_count: 312,
     is_dynamic: true,
@@ -113,7 +115,7 @@ const mockSegments = [
   {
     id: "6",
     name: "Expired - Winback",
-    description: "Members whose membership expired in last 90 days",
+    description: t("pages.audienceSegments.membersWhoseMembershipExpiredInLast90Days"),
     filters: { membership_status: ["expired"], expired_within_days: 90 },
     member_count: 89,
     is_dynamic: true,
@@ -121,6 +123,7 @@ const mockSegments = [
     created_at: "2024-11-01T00:00:00Z",
   },
 ];
+}
 
 const filterTypes = [
   { id: "membership_status", label: "Membership Status", icon: Tag },
@@ -133,6 +136,9 @@ const filterTypes = [
 ];
 
 export default function AudienceSegments() {
+
+  const { t } = useTranslation("manage");
+  const mockSegments = buildMockSegments(t);
   const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -154,21 +160,21 @@ export default function AudienceSegments() {
 
   const handleRefreshCount = (segmentId: string) => {
     toast({
-      title: "Refreshing segment",
-      description: "Member count is being recalculated...",
+      title: t("pages.audienceSegments.refreshingSegment"),
+      description: t("pages.audienceSegments.memberCountIsBeingRecalculated"),
     });
   };
 
   const handleDuplicate = (segment: typeof mockSegments[0]) => {
     toast({
-      title: "Segment duplicated",
+      title: t("pages.audienceSegments.segmentDuplicated"),
       description: `"${segment.name} (Copy)" has been created.`,
     });
   };
 
   const handleDelete = (segment: typeof mockSegments[0]) => {
     toast({
-      title: "Segment deleted",
+      title: t("pages.audienceSegments.segmentDeleted"),
       description: `"${segment.name}" has been removed.`,
       variant: "destructive",
     });
@@ -190,7 +196,7 @@ export default function AudienceSegments() {
 
   const handleCreateSegment = () => {
     toast({
-      title: "Segment created",
+      title: t("pages.audienceSegments.segmentCreated"),
       description: `"${newSegment.name}" has been created with ${newSegment.filters.length} filter(s).`,
     });
     setIsCreateOpen(false);
@@ -220,17 +226,13 @@ export default function AudienceSegments() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Audience Segments</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Create and manage member segments for targeted campaigns
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("pages.audienceSegments.audienceSegments")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.audienceSegments.createAndManageMemberSegmentsForTargetedCampaign")}</p>
           </div>
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger asChild>
               <Button>
-                <Plus className="h-4 w-4 me-2" />
-                Create Segment
-              </Button>
+                <Plus className="h-4 w-4 me-2" />{t("pages.audienceSegments.createSegment")}</Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[600px]">
               <DialogHeader>
@@ -241,19 +243,19 @@ export default function AudienceSegments() {
               </DialogHeader>
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name">Segment Name</Label>
+                  <Label htmlFor="name">{t("pages.audienceSegments.segmentName")}</Label>
                   <Input
                     id="name"
-                    placeholder="e.g., VIP Members, At-Risk, New This Month"
+                    placeholder={t("pages.audienceSegments.eGVipMembersAtRiskNewThis")}
                     value={newSegment.name}
                     onChange={(e) => setNewSegment((p) => ({ ...p, name: e.target.value }))}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="description">Description</Label>
+                  <Label htmlFor="description">{t("pages.audienceSegments.description")}</Label>
                   <Input
                     id="description"
-                    placeholder="Brief description of this segment"
+                    placeholder={t("pages.audienceSegments.briefDescriptionOfThisSegment")}
                     value={newSegment.description}
                     onChange={(e) => setNewSegment((p) => ({ ...p, description: e.target.value }))}
                   />
@@ -261,10 +263,8 @@ export default function AudienceSegments() {
 
                 <div className="flex items-center justify-between p-3 rounded-lg bg-secondary/50">
                   <div>
-                    <p className="font-medium text-sm">Dynamic Segment</p>
-                    <p className="text-xs text-muted-foreground">
-                      Automatically updates as members match filters
-                    </p>
+                    <p className="font-medium text-sm">{t("pages.audienceSegments.dynamicSegment")}</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.audienceSegments.automaticallyUpdatesAsMembersMatchFilters")}</p>
                   </div>
                   <Switch
                     checked={newSegment.is_dynamic}
@@ -275,7 +275,7 @@ export default function AudienceSegments() {
                 {/* Filters */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <Label>Filters</Label>
+                    <Label>{t("pages.audienceSegments.filters")}</Label>
                     <Button variant="outline" size="sm" onClick={addFilter}>
                       <Plus className="h-3 w-3 me-1" />
                       Add Filter
@@ -285,8 +285,8 @@ export default function AudienceSegments() {
                   {newSegment.filters.length === 0 ? (
                     <div className="text-center py-6 text-muted-foreground border border-dashed rounded-lg">
                       <Filter className="h-8 w-8 mx-auto mb-2 opacity-50" />
-                      <p className="text-sm">No filters added yet</p>
-                      <p className="text-xs">Click "Add Filter" to define segment criteria</p>
+                      <p className="text-sm">{t("pages.audienceSegments.noFiltersAddedYet")}</p>
+                      <p className="text-xs">{t("pages.audienceSegments.clickAddFilterToDefineSegmentCriteria")}</p>
                     </div>
                   ) : (
                     <div className="space-y-2">
@@ -304,7 +304,7 @@ export default function AudienceSegments() {
                             }}
                           >
                             <SelectTrigger className="w-[160px]">
-                              <SelectValue placeholder="Filter type" />
+                              <SelectValue placeholder={t("pages.audienceSegments.filterType")} />
                             </SelectTrigger>
                             <SelectContent>
                               {filterTypes.map((ft) => (
@@ -324,21 +324,21 @@ export default function AudienceSegments() {
                             }}
                           >
                             <SelectTrigger className="w-[120px]">
-                              <SelectValue placeholder="Operator" />
+                              <SelectValue placeholder={t("pages.audienceSegments.operator")} />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="equals">equals</SelectItem>
-                              <SelectItem value="not_equals">not equals</SelectItem>
-                              <SelectItem value="greater_than">greater than</SelectItem>
-                              <SelectItem value="less_than">less than</SelectItem>
-                              <SelectItem value="contains">contains</SelectItem>
-                              <SelectItem value="within">within</SelectItem>
+                              <SelectItem value="equals">{t("pages.audienceSegments.equals")}</SelectItem>
+                              <SelectItem value="not_equals">{t("pages.audienceSegments.notEquals")}</SelectItem>
+                              <SelectItem value="greater_than">{t("pages.audienceSegments.greaterThan")}</SelectItem>
+                              <SelectItem value="less_than">{t("pages.audienceSegments.lessThan")}</SelectItem>
+                              <SelectItem value="contains">{t("pages.audienceSegments.contains")}</SelectItem>
+                              <SelectItem value="within">{t("pages.audienceSegments.within")}</SelectItem>
                             </SelectContent>
                           </Select>
 
                           <Input
                             className="flex-1"
-                            placeholder="Value"
+                            placeholder={t("pages.audienceSegments.value")}
                             value={filter.value}
                             onChange={(e) => {
                               const updated = [...newSegment.filters];
@@ -361,12 +361,8 @@ export default function AudienceSegments() {
                 </div>
               </div>
               <DialogFooter>
-                <Button variant="outline" onClick={() => setIsCreateOpen(false)}>
-                  Cancel
-                </Button>
-                <Button onClick={handleCreateSegment} disabled={!newSegment.name}>
-                  Create Segment
-                </Button>
+                <Button variant="outline" onClick={() => setIsCreateOpen(false)}>{t("shared.cancel")}</Button>
+                <Button onClick={handleCreateSegment} disabled={!newSegment.name}>{t("pages.audienceSegments.createSegment")}</Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
@@ -382,7 +378,7 @@ export default function AudienceSegments() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{mockSegments.length}</p>
-                  <p className="text-xs text-muted-foreground">Total Segments</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.audienceSegments.totalSegments")}</p>
                 </div>
               </div>
             </CardContent>
@@ -397,7 +393,7 @@ export default function AudienceSegments() {
                   <p className="text-2xl font-bold">
                     {mockSegments.filter((s) => s.is_dynamic).length}
                   </p>
-                  <p className="text-xs text-muted-foreground">Dynamic</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.audienceSegments.dynamic")}</p>
                 </div>
               </div>
             </CardContent>
@@ -412,7 +408,7 @@ export default function AudienceSegments() {
                   <p className="text-2xl font-bold">
                     {mockSegments.reduce((sum, s) => sum + s.member_count, 0).toLocaleString()}
                   </p>
-                  <p className="text-xs text-muted-foreground">Total Reach</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.audienceSegments.totalReach")}</p>
                 </div>
               </div>
             </CardContent>
@@ -425,7 +421,7 @@ export default function AudienceSegments() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">847</p>
-                  <p className="text-xs text-muted-foreground">Largest Segment</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.audienceSegments.largestSegment")}</p>
                 </div>
               </div>
             </CardContent>
@@ -437,7 +433,7 @@ export default function AudienceSegments() {
           <div className="relative flex-1 max-w-sm">
             <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search segments..."
+              placeholder={t("pages.audienceSegments.searchSegments")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="ps-9"
@@ -452,9 +448,9 @@ export default function AudienceSegments() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Segment</TableHead>
-                  <TableHead>Filters</TableHead>
-                  <TableHead className="text-end">Members</TableHead>
-                  <TableHead>Type</TableHead>
+                  <TableHead>{t("pages.audienceSegments.filters")}</TableHead>
+                  <TableHead className="text-end">{t("members.title")}</TableHead>
+                  <TableHead>{t("pages.campaigns.type")}</TableHead>
                   <TableHead>Last Updated</TableHead>
                   <TableHead className="w-[50px]"></TableHead>
                 </TableRow>
@@ -495,25 +491,19 @@ export default function AudienceSegments() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem onClick={() => setSelectedSegment(segment)}>
-                            <Pencil className="h-4 w-4 me-2" />
-                            Edit
-                          </DropdownMenuItem>
+                            <Pencil className="h-4 w-4 me-2" />{t("shared.edit")}</DropdownMenuItem>
                           <DropdownMenuItem onClick={() => handleRefreshCount(segment.id)}>
                             <RefreshCw className="h-4 w-4 me-2" />
                             Refresh Count
                           </DropdownMenuItem>
                           <DropdownMenuItem onClick={() => handleDuplicate(segment)}>
-                            <Copy className="h-4 w-4 me-2" />
-                            Duplicate
-                          </DropdownMenuItem>
+                            <Copy className="h-4 w-4 me-2" />{t("pages.events.duplicate")}</DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             className="text-destructive"
                             onClick={() => handleDelete(segment)}
                           >
-                            <Trash2 className="h-4 w-4 me-2" />
-                            Delete
-                          </DropdownMenuItem>
+                            <Trash2 className="h-4 w-4 me-2" />{t("shared.delete")}</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>
@@ -527,7 +517,7 @@ export default function AudienceSegments() {
         {/* Tips Card */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Segmentation Best Practices</CardTitle>
+            <CardTitle className="text-base">{t("pages.audienceSegments.segmentationBestPractices")}</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="space-y-2 text-sm text-muted-foreground">

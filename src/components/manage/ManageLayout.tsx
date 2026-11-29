@@ -84,6 +84,7 @@ export function ManageLayout({ children }: ManageLayoutProps) {
   const { profile, signOut, permissions } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation('manage');
+  const { t: tc } = useTranslation('common');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -94,8 +95,8 @@ export function ManageLayout({ children }: ManageLayoutProps) {
       navigate("/auth/login", { replace: true });
     } catch (error) {
       toast({
-        title: "Couldn't sign out",
-        description: error instanceof Error ? error.message : "Please try again.",
+        title: tc("errors.signOutFailed"),
+        description: error instanceof Error ? error.message : tc("errors.tryAgain"),
         variant: "destructive",
       });
     } finally {
@@ -198,7 +199,7 @@ export function ManageLayout({ children }: ManageLayoutProps) {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem disabled={signingOut} onClick={handleSignOut} className="rounded-lg cursor-pointer text-destructive">
                   <LogOut className="h-4 w-4 me-2" />
-                  {signingOut ? "Signing out…" : t('signOut')}
+                  {signingOut ? t("signingOut") : t("signOut")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -214,7 +215,7 @@ export function ManageLayout({ children }: ManageLayoutProps) {
 
         <SheetContent side="left" className="flex w-72 flex-col gap-0 p-0 [&>button]:flex [&>button]:h-11 [&>button]:w-11 [&>button]:items-center [&>button]:justify-center [&>button]:end-2 [&>button]:top-2" aria-describedby={undefined}>
           <SheetHeader className="shrink-0 px-6 pt-6 pb-3 text-start">
-            <SheetTitle>Studio navigation</SheetTitle>
+            <SheetTitle>{t("studioNavigation")}</SheetTitle>
           </SheetHeader>
           {navigation}
         </SheetContent>

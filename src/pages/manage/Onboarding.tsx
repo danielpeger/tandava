@@ -16,6 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { TimeZoneSelect } from "@/components/time/TimeZoneSelect";
 import { localTimeZone } from "@/lib/time/timeZones";
 import { STUDIO_CURRENCIES, currencyMark } from "@/lib/currency";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import {
   Building2, MapPin, Palette, Tag, CalendarClock, DollarSign, Users,
@@ -76,6 +77,7 @@ interface StepResult {
 
 // Hoisted so inputs keep identity (and focus) across parent re-renders.
 function StepCard({ title, desc, children }: { title: string; desc: string; children: React.ReactNode }) {
+  const { t } = useTranslation("manage");
   return (
     <Card>
       <CardHeader>
@@ -119,6 +121,8 @@ function Sel({ label, value, onChange, options, placeholder, disabled }: {
 }
 
 export default function Onboarding() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -288,7 +292,7 @@ export default function Onboarding() {
       if (data?.connected) {
         setStripeConnected(true);
         setDone((prev) => new Set([...prev, STEPS.findIndex((s) => s.key === "stripe")]));
-        toast({ title: "Payments set up", description: "Your studio can now take payments." });
+        toast({ title: t("pages.onboarding.paymentsSetUp"), description: t("pages.onboarding.yourStudioCanNowTakePayments") });
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -316,14 +320,14 @@ export default function Onboarding() {
       });
       setSaving(false);
       if (error) {
-        toast({ title: "Couldn't save", description: error.message, variant: "destructive" });
+        toast({ title: t("pages.automations.couldnTSave"), description: error.message, variant: "destructive" });
         return;
       }
       if (data?.studioId) setStudioId(data.studioId);
       invited = data?.invited;
       if (data?.staffErrors?.length) {
         toast({
-          title: "Some invites failed",
+          title: t("pages.onboarding.someInvitesFailed"),
           description: data.staffErrors.map((e) => `${e.email}: ${e.message}`).join("; "),
           variant: "destructive",
         });
@@ -355,14 +359,14 @@ export default function Onboarding() {
 
   const handleConnectStripe = async () => {
     if (!isBackendConfigured()) {
-      toast({ title: "Demo mode", description: "Payout setup is available once a backend is configured." });
+      toast({ title: t("pages.onboarding.demoMode"), description: t("pages.onboarding.payoutSetupIsAvailableOnceABackendIs") });
       return;
     }
     setStripeBusy(true);
     const { data, error } = await api.invoke<{ url?: string }>("stripe-connect", { action: "start" });
     setStripeBusy(false);
     if (error || !data?.url) {
-      toast({ title: "Couldn't start payout setup", description: error?.message ?? "No URL returned", variant: "destructive" });
+      toast({ title: t("pages.onboarding.couldnTStartPayoutSetup"), description: error?.message ?? "No URL returned", variant: "destructive" });
       return;
     }
     window.location.href = data.url;
@@ -374,13 +378,13 @@ export default function Onboarding() {
       const { error } = await api.invoke("onboarding", { step: "launch", data: stepPayload() });
       if (error) {
         setLaunching(false);
-        toast({ title: "Couldn't launch", description: error.message, variant: "destructive" });
+        toast({ title: t("pages.onboarding.couldnTLaunch"), description: error.message, variant: "destructive" });
         return;
       }
     }
     setLaunching(false);
     try { localStorage.removeItem(DRAFT_KEY); } catch { /* best-effort */ }
-    toast({ title: "Studio launched!", description: "Your studio is now live. Welcome to Tandava!" });
+    toast({ title: t("pages.onboarding.studioLaunched"), description: t("pages.onboarding.yourStudioIsNowLiveWelcomeToTandava") });
     if (isBackendConfigured()) navigate("/manage");
   };
 
@@ -402,31 +406,31 @@ export default function Onboarding() {
   const renderStep = () => {
     switch (step) {
       case 0: return (
-        <StepCard title="Studio Information" desc="Tell us about your studio to get started">
-          <Field label="Studio Name" id="studioName" placeholder="e.g. Oxatl Yoga" value={f.studioName ?? ""} onChange={set("studioName")} />
+        <StepCard title={t("pages.manageSettings.studioInformation")} desc="Tell us about your studio to get started">
+          <Field label="Studio Name" id="studioName" placeholder={t("pages.onboarding.eGOxatlYoga")} value={f.studioName ?? ""} onChange={set("studioName")} />
           <div className="space-y-2">
-            <Label htmlFor="studioDesc">Description</Label>
-            <Textarea id="studioDesc" placeholder="A brief description of your studio..." value={f.studioDesc ?? ""} onChange={set("studioDesc")} rows={3} />
+            <Label htmlFor="studioDesc">{t("pages.audienceSegments.description")}</Label>
+            <Textarea id="studioDesc" placeholder={t("pages.onboarding.aBriefDescriptionOfYourStudio")} value={f.studioDesc ?? ""} onChange={set("studioDesc")} rows={3} />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="min-w-0 space-y-2">
-              <Label htmlFor="studio-timezone">Timezone</Label>
+              <Label htmlFor="studio-timezone">{t("pages.onboarding.timezone")}</Label>
               <TimeZoneSelect id="studio-timezone" value={f.timezone ?? "UTC"} onChange={sel("timezone")} />
-              <p className="text-xs text-muted-foreground">Choose your studio's local time. This is how class times appear to members.</p>
+              <p className="text-xs text-muted-foreground">{t("pages.onboarding.chooseYourStudioSLocalTimeThisIs")}</p>
             </div>
             <Sel label="Currency" value={f.currency ?? ""} onChange={sel("currency")} options={STUDIO_CURRENCIES} />
           </div>
         </StepCard>
       );
       case 1: return (
-        <StepCard title="Location" desc="Where is your studio located?">
-          <Field label="Street Address" id="address" placeholder="123 Main St, Austin, TX 78704" value={f.address ?? ""} onChange={set("address")} />
-          <Field label="Rooms (comma-separated)" id="rooms" placeholder="Main Studio, Hot Room" value={f.rooms ?? ""} onChange={set("rooms")} />
-          <Field label="Amenities" id="amenities" placeholder="Showers, Mat Rentals, Changing Rooms, Lockers" value={f.amenities ?? ""} onChange={set("amenities")} />
+        <StepCard title={t("pages.inventory.location")} desc="Where is your studio located?">
+          <Field label="Street Address" id="address" placeholder={t("pages.onboarding.s123MainStAustinTx78704")} value={f.address ?? ""} onChange={set("address")} />
+          <Field label="Rooms (comma-separated)" id="rooms" placeholder={t("pages.onboarding.mainStudioHotRoom")} value={f.rooms ?? ""} onChange={set("rooms")} />
+          <Field label="Amenities" id="amenities" placeholder={t("pages.onboarding.showersMatRentalsChangingRoomsLockers")} value={f.amenities ?? ""} onChange={set("amenities")} />
         </StepCard>
       );
       case 2: return (
-        <StepCard title="Branding" desc="Customize how your studio looks to students">
+        <StepCard title={t("pages.onboarding.branding")} desc="Customize how your studio looks to students">
           <div className="grid grid-cols-2 gap-4">
             {(["primaryColor", "secondaryColor"] as const).map((key) => (
               <div key={key} className="space-y-2">
@@ -441,8 +445,8 @@ export default function Onboarding() {
         </StepCard>
       );
       case 3: return (
-        <StepCard title="Create a Class Offering" desc="Define the types of classes you teach">
-          <Field label="Class Name" id="className" placeholder="e.g. Morning Vinyasa" value={f.className ?? ""} onChange={set("className")} />
+        <StepCard title={t("pages.onboarding.createAClassOffering")} desc="Define the types of classes you teach">
+          <Field label="Class Name" id="className" placeholder={t("pages.onboarding.eGMorningVinyasa")} value={f.className ?? ""} onChange={set("className")} />
           <div className="grid grid-cols-2 gap-4">
             <Sel label="Style" value={f.classStyle ?? ""} onChange={sel("classStyle")} options={[["vinyasa","Vinyasa"],["hatha","Hatha"],["yin","Yin"],["power","Power"],["restorative","Restorative"]]} />
             <Sel label="Level" value={f.classLevel ?? ""} onChange={sel("classLevel")} options={[["all","All Levels"],["beginner","Beginner"],["intermediate","Intermediate"],["advanced","Advanced"]]} />
@@ -455,46 +459,46 @@ export default function Onboarding() {
         </StepCard>
       );
       case 4: return (
-        <StepCard title="Set Up a Recurring Class" desc="Add your first class to the weekly schedule">
+        <StepCard title={t("pages.onboarding.setUpARecurringClass")} desc="Add your first class to the weekly schedule">
           {production && offeringOptions.length === 0 && (
-            <p className="text-sm text-muted-foreground">Complete the Offerings step first to schedule a class, or skip for now.</p>
+            <p className="text-sm text-muted-foreground">{t("pages.onboarding.completeTheOfferingsStepFirstToScheduleA")}</p>
           )}
           <div className="grid grid-cols-2 gap-4">
-            <Sel label="Offering" value={f.schedOffering ?? ""} onChange={sel("schedOffering")} placeholder="Select a class" options={offeringOptions} disabled={production && offeringOptions.length === 0} />
-            <Sel label="Teacher (optional)" value={f.schedTeacher ?? ""} onChange={sel("schedTeacher")} placeholder="Select a teacher" options={teacherOptions} disabled={production && teacherOptions.length === 0} />
+            <Sel label="Offering" value={f.schedOffering ?? ""} onChange={sel("schedOffering")} placeholder={t("pages.onboarding.selectAClass")} options={offeringOptions} disabled={production && offeringOptions.length === 0} />
+            <Sel label="Teacher (optional)" value={f.schedTeacher ?? ""} onChange={sel("schedTeacher")} placeholder={t("pages.onboarding.selectATeacher")} options={teacherOptions} disabled={production && teacherOptions.length === 0} />
           </div>
           <div className="grid grid-cols-3 gap-4">
             <Sel label="Day" value={f.schedDay ?? ""} onChange={sel("schedDay")} options={DAYS.map((d) => [d.toLowerCase(), d])} />
             <Field label="Time" id="schedTime" type="time" value={f.schedTime ?? ""} onChange={set("schedTime")} />
-            <Sel label="Room" value={f.schedRoom ?? ""} onChange={sel("schedRoom")} placeholder="Select room" options={roomOptions} disabled={production && roomOptions.length === 0} />
+            <Sel label="Room" value={f.schedRoom ?? ""} onChange={sel("schedRoom")} placeholder={t("pages.onboarding.selectRoom")} options={roomOptions} disabled={production && roomOptions.length === 0} />
           </div>
         </StepCard>
       );
       case 5: return (
-        <StepCard title="Pricing Plans" desc="Create membership types and class packs">
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Membership</p>
+        <StepCard title={t("pages.onboarding.pricingPlans")} desc="Create membership types and class packs">
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{t("pages.memberDetail.membership")}</p>
           <div className="grid grid-cols-2 gap-4">
-            <Field label="Membership Name" id="memberName" placeholder="e.g. Unlimited Monthly" value={f.memberName ?? ""} onChange={set("memberName")} />
+            <Field label="Membership Name" id="memberName" placeholder={t("pages.onboarding.eGUnlimitedMonthly")} value={f.memberName ?? ""} onChange={set("memberName")} />
             <Sel label="Billing Cycle" value={f.memberCycle ?? ""} onChange={sel("memberCycle")} options={[["monthly","Monthly"],["quarterly","Quarterly"],["annual","Annual"]]} />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <Field label={`Price (${priceMark})`} id="memberPrice" type="number" placeholder="149" value={f.memberPrice ?? ""} onChange={set("memberPrice")} />
             <div className="flex items-center gap-3 pt-6">
               <Switch checked={memberUnlimited} onCheckedChange={setMemberUnlimited} />
-              <Label>Unlimited classes</Label>
+              <Label>{t("pages.onboarding.unlimitedClasses")}</Label>
             </div>
           </div>
           <Separator />
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Class Pack</p>
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{t("pages.onboarding.classPack")}</p>
           <div className="grid grid-cols-3 gap-4">
-            <Field label="Pack Name" id="packName" placeholder="e.g. 10-Class Pack" value={f.packName ?? ""} onChange={set("packName")} />
+            <Field label="Pack Name" id="packName" placeholder={t("pages.onboarding.eG10ClassPack")} value={f.packName ?? ""} onChange={set("packName")} />
             <Field label="Classes" id="packClasses" type="number" value={f.packClasses ?? ""} onChange={set("packClasses")} />
             <Field label={`Price (${priceMark})`} id="packPrice" type="number" placeholder="200" value={f.packPrice ?? ""} onChange={set("packPrice")} />
           </div>
         </StepCard>
       );
       case 6: return (
-        <StepCard title="Add Your Team" desc="Invite teachers and front desk. Each person gets an email, chooses a password, then signs in to the Tandava Studio app with that email. You can skip this and add people any time under Team.">
+        <StepCard title={t("pages.onboarding.addYourTeam")} desc="Invite teachers and front desk. Each person gets an email, chooses a password, then signs in to the Tandava Studio app with that email. You can skip this and add people any time under Team.">
           <div className="space-y-4">
             {staffList.map((member, i) => (
               <div key={i} className="rounded-xl border border-border p-4 space-y-4">
@@ -507,8 +511,8 @@ export default function Onboarding() {
                   )}
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <Field label="Full Name" id={`staffName-${i}`} placeholder="Camila Reyes" value={member.name} onChange={(e) => updateStaff(i, "name", e.target.value)} />
-                  <Field label="Email" id={`staffEmail-${i}`} placeholder="maya@yourstudio.com" value={member.email} onChange={(e) => updateStaff(i, "email", e.target.value)} />
+                  <Field label="Full Name" id={`staffName-${i}`} placeholder={t("pages.onboarding.camilaReyes")} value={member.name} onChange={(e) => updateStaff(i, "name", e.target.value)} />
+                  <Field label="Email" id={`staffEmail-${i}`} placeholder={t("pages.onboarding.mayaYourstudioCom")} value={member.email} onChange={(e) => updateStaff(i, "email", e.target.value)} />
                 </div>
                 <div className="grid grid-cols-3 gap-4">
                   <Sel label="Role" value={member.role} onChange={(v) => updateStaff(i, "role", v)} options={[["teacher","Teacher"],["sub","Substitute"],["admin","Admin"],["front_desk","Front Desk"]]} />
@@ -524,17 +528,17 @@ export default function Onboarding() {
         </StepCard>
       );
       case 7: return (
-        <StepCard title="Liability Waiver" desc="Create a waiver that students must sign before their first class">
+        <StepCard title={t("pages.onboarding.liabilityWaiver")} desc="Create a waiver that students must sign before their first class">
           <Field label="Waiver Name" id="waiverName" value={f.waiverName ?? ""} onChange={set("waiverName")} />
           <div className="space-y-2">
-            <Label htmlFor="waiverContent">Waiver Content</Label>
-            <Textarea id="waiverContent" rows={8} placeholder="I acknowledge that yoga involves physical activity and that I participate at my own risk..." value={f.waiverContent ?? ""} onChange={set("waiverContent")} />
-            <p className="text-xs text-muted-foreground">Students will be required to agree to this waiver before booking.</p>
+            <Label htmlFor="waiverContent">{t("pages.onboarding.waiverContent")}</Label>
+            <Textarea id="waiverContent" rows={8} placeholder={t("pages.onboarding.iAcknowledgeThatYogaInvolvesPhysicalActivityAnd")} value={f.waiverContent ?? ""} onChange={set("waiverContent")} />
+            <p className="text-xs text-muted-foreground">{t("pages.onboarding.studentsWillBeRequiredToAgreeToThis")}</p>
           </div>
         </StepCard>
       );
       case 8: return (
-        <StepCard title="Import Existing Data" desc="Migrate students, schedules, and memberships from another platform">
+        <StepCard title={t("pages.onboarding.importExistingData")} desc="Migrate students, schedules, and memberships from another platform">
           <p className="text-sm text-muted-foreground">If you have existing data from Mindbody, Momoyoga, or another platform, you can import it now or come back later. Completing an import checks this step off automatically.</p>
           <Button variant="outline" asChild>
             <Link to="/manage/import"><ExternalLink className="h-4 w-4 me-2" />Go to Import Tool</Link>
@@ -542,17 +546,17 @@ export default function Onboarding() {
         </StepCard>
       );
       case 9: return (
-        <StepCard title="Set up payments" desc="So students can pay you online and you get paid out">
+        <StepCard title={t("pages.onboarding.setUpPayments")} desc="So students can pay you online and you get paid out">
           {stripeConnected ? (
             <div className="p-6 rounded-xl border-2 border-primary/30 bg-primary/5 text-center">
               <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
-              <h3 className="text-sm font-semibold mt-3">Payments are set up</h3>
-              <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">Your studio can accept memberships, class packs, and drop-in payments.</p>
+              <h3 className="text-sm font-semibold mt-3">{t("pages.onboarding.paymentsAreSetUp")}</h3>
+              <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">{t("pages.onboarding.yourStudioCanAcceptMembershipsClassPacksAnd")}</p>
             </div>
           ) : (
             <div className="p-6 rounded-xl border-2 border-dashed border-border text-center">
               <CreditCard className="h-10 w-10 text-muted-foreground mx-auto" />
-              <h3 className="text-sm font-semibold mt-3">Set up your payouts</h3>
+              <h3 className="text-sm font-semibold mt-3">{t("pages.onboarding.setUpYourPayouts")}</h3>
               <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">Students pay by card when they book, and the money is paid out to your bank. Payments are processed by Stripe: you'll fill in a short form on their site (bank details and identity check), then come back here.</p>
               <Button className="mt-4" onClick={handleConnectStripe} disabled={stripeBusy}>
                 {stripeBusy ? <Loader2 className="h-4 w-4 me-2 animate-spin" /> : null}
@@ -565,7 +569,7 @@ export default function Onboarding() {
       case 10: {
         const checklist = STEPS.slice(0, -1).map((s, i) => ({ label: s.label, ok: done.has(i) }));
         return (
-          <StepCard title="Ready to Launch" desc="Review your setup and go live when you are ready">
+          <StepCard title={t("pages.onboarding.readyToLaunch")} desc="Review your setup and go live when you are ready">
             <div className="space-y-2">
               {checklist.map((item, i) => (
                 <div key={i} className="flex items-center gap-3 p-2 rounded-lg">
@@ -578,20 +582,20 @@ export default function Onboarding() {
             <Separator />
             <div className="flex items-center gap-3">
               <Switch
-                aria-label="Publish my booking page"
+                aria-label={t("pages.onboarding.publishMyBookingPage")}
                 checked={pageLive || discoverable}
                 onCheckedChange={(v) => { setPageLive(v); if (!v) setDiscoverable(false); }}
               />
               <div>
-                <Label>Publish my booking page</Label>
-                <p className="text-xs text-muted-foreground">Students can book and buy on your own page. You can turn it off any time in Settings.</p>
+                <Label>{t("pages.onboarding.publishMyBookingPage")}</Label>
+                <p className="text-xs text-muted-foreground">{t("pages.onboarding.studentsCanBookAndBuyOnYourOwn")}</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Switch aria-label="List my studio on Tandava Discover" checked={discoverable} onCheckedChange={(v) => { setDiscoverable(v); if (v) setPageLive(true); }} />
+              <Switch aria-label={t("pages.onboarding.listMyStudioOnTandavaDiscover")} checked={discoverable} onCheckedChange={(v) => { setDiscoverable(v); if (v) setPageLive(true); }} />
               <div>
-                <Label>List my studio on Tandava Discover</Label>
-                <p className="text-xs text-muted-foreground">Students searching Tandava Discover can find and book your classes.</p>
+                <Label>{t("pages.onboarding.listMyStudioOnTandavaDiscover")}</Label>
+                <p className="text-xs text-muted-foreground">{t("pages.onboarding.studentsSearchingTandavaDiscoverCanFindAndBook")}</p>
               </div>
             </div>
             <Separator />
@@ -613,8 +617,8 @@ export default function Onboarding() {
     <ManageLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Studio Setup</h1>
-          <p className="text-sm text-muted-foreground mt-1">Complete these steps to get your studio up and running. Every step can be skipped and finished later. Your progress is saved as you go.</p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("pages.onboarding.studioSetup")}</h1>
+          <p className="text-sm text-muted-foreground mt-1">{t("pages.onboarding.completeTheseStepsToGetYourStudioUp")}</p>
         </div>
         {restoring ? (
           <div className="flex items-center gap-3 text-sm text-muted-foreground py-12 justify-center">
@@ -626,7 +630,7 @@ export default function Onboarding() {
           <div className="lg:w-64 shrink-0">
             <Card>
               <CardContent className="p-3">
-                <nav aria-label="Studio setup steps" className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-x-visible pb-1 lg:pb-0">
+                <nav aria-label={t("pages.onboarding.studioSetupSteps")} className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-x-visible pb-1 lg:pb-0">
                   {STEPS.map((s, i) => {
                     const isCurrent = i === step;
                     const isDone = done.has(i);
@@ -652,7 +656,7 @@ export default function Onboarding() {
           <div className="flex-1 min-w-0 space-y-4">
             <div className="flex items-center gap-2">
               <Badge variant="outline" className="text-xs">Step {step + 1} of {STEPS.length}</Badge>
-              {done.has(step) && <Badge className="text-xs bg-primary/10 text-primary border-primary/20">Completed</Badge>}
+              {done.has(step) && <Badge className="text-xs bg-primary/10 text-primary border-primary/20">{t("pages.campaigns.completed")}</Badge>}
             </div>
             {renderStep()}
             {step < STEPS.length - 1 && (

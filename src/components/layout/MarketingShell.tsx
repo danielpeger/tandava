@@ -12,17 +12,18 @@
  * only (index.css `.mkt`). Discover passes `classic` and keeps the app theme
  * until it gets its own pass.
  */
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, NavLink } from "react-router-dom";
 import { LEGAL_LINKS } from "@/content/legal";
 import { STUDIO_SIGNUP_HREF } from "@/lib/audience";
 
-const NAV = [
-  { to: "/", label: "For studios", end: true },
-  { to: "/studio-app", label: "Studio app" },
-  { to: "/discover", label: "Find a class" },
-  { to: "/open-source", label: "Open source" },
-];
+const NAV_ROUTES = [
+  { to: "/", key: "forStudios", end: true },
+  { to: "/studio-app", key: "studioApp" },
+  { to: "/discover", key: "findClass" },
+  { to: "/open-source", key: "openSource" },
+] as const;
 
 function Logo({ dark = false }: { dark?: boolean }) {
   return (
@@ -49,6 +50,15 @@ export function MarketingShell({
   maxWidth?: string;
   classic?: boolean;
 }) {
+  const { t } = useTranslation("common");
+  const nav = useMemo(
+    () =>
+      NAV_ROUTES.map((item) => ({
+        ...item,
+        label: t(`marketingShell.nav.${item.key}`),
+      })),
+    [t],
+  );
   useEffect(() => {
     const root = document.documentElement;
     if (classic) {
@@ -71,20 +81,20 @@ export function MarketingShell({
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[70] focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:shadow-md"
       >
-        Skip to main content
+        {t("marketingShell.skipToMain")}
       </a>
       <header className={classic ? "border-b border-border" : "border-b border-ink/10"}>
         <div className={`${maxWidth} mx-auto flex items-center justify-between gap-4 px-6 py-4`}>
           <Link to="/">
             <Logo />
-            <span className="sr-only"> home</span>
+            <span className="sr-only"> {t("marketingShell.homeSrOnly")}</span>
           </Link>
-          <nav className="flex items-center gap-1" aria-label="Primary">
-            {NAV.map((n) => (
+          <nav className="flex items-center gap-1" aria-label={t("marketingShell.primaryNavAria")}>
+            {nav.map((n) => (
               <NavLink
                 key={n.to}
                 to={n.to}
-                end={n.end}
+                end={"end" in n ? n.end : undefined}
                 className={({ isActive }) =>
                   `hidden md:inline-flex h-9 items-center rounded-full px-3 text-sm font-semibold transition-colors hover:bg-foreground/5 ${
                     isActive ? "bg-ink/[0.06] text-foreground" : "text-muted-foreground"
@@ -98,14 +108,15 @@ export function MarketingShell({
               to="/auth/login"
               className="inline-flex h-9 items-center rounded-full px-3 text-sm font-semibold text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
             >
-              Sign in
+              {t("marketingShell.signIn")}
             </Link>
             {!classic && (
               <Link
                 to={STUDIO_SIGNUP_HREF}
                 className="ms-1 inline-flex h-9 items-center rounded-full bg-ink px-4 text-sm font-bold text-paper hover:bg-plum"
               >
-                Set up<span className="hidden sm:inline">&nbsp;your studio</span>
+                {t("marketingShell.setUp")}
+                <span className="hidden sm:inline">&nbsp;{t("marketingShell.setUpYourStudio")}</span>
               </Link>
             )}
           </nav>
@@ -116,16 +127,16 @@ export function MarketingShell({
         <div className={`${maxWidth} mx-auto px-6 py-10`}>
           <Logo dark />
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-paper/70">
-            {NAV.map((n) => (
+            {nav.map((n) => (
               <Link key={n.to} to={n.to} className="hover:text-paper">{n.label}</Link>
             ))}
-            <Link to="/blog" className="hover:text-paper">Blog</Link>
+            <Link to="/blog" className="hover:text-paper">{t("marketingShell.blog")}</Link>
             {LEGAL_LINKS.map((l) => (
               <Link key={l.to} to={l.to} className="hover:text-paper">{l.label}</Link>
             ))}
           </div>
           <p className="mt-6 font-brand-mono text-xs uppercase tracking-[0.2em] text-paper/60">
-            Purafield Studio, Austin, Texas
+            {t("marketingShell.footerLocation")}
           </p>
         </div>
       </footer>

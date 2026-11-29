@@ -8,7 +8,8 @@
  */
 import { useState } from "react";
 import { Info } from "lucide-react";
-import { InfoTip, GLOSSARY } from "./InfoTip";
+import { InfoTip, useStudioCalcGlossary } from "./InfoTip";
+import { useTranslation } from "react-i18next";
 import { RENT_HEURISTIC, type StudioResults } from "@/lib/studioEcon";
 import { money, pct, count } from "@/lib/studioNarrative";
 import { useAnimatedNumber, usePrefersReducedMotion } from "./useAnimatedNumber";
@@ -20,6 +21,8 @@ interface Props {
 }
 
 export function HeadlineStrip({ results, members }: Props) {
+  useTranslation("common");
+  const glossary = useStudioCalcGlossary();
   const ebitda = useAnimatedNumber(results.ebitda);
   const margin = useAnimatedNumber(results.ebitdaMargin);
   const breakEven = useAnimatedNumber(
@@ -41,7 +44,7 @@ export function HeadlineStrip({ results, members }: Props) {
       <div className="rounded-xl border border-border bg-card p-4">
         <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
           EBITDA per month
-          <InfoTip label="EBITDA">{GLOSSARY.ebitda}</InfoTip>
+          <InfoTip label="EBITDA">{glossary.ebitda}</InfoTip>
         </p>
         <p
           className="mt-1 font-display text-3xl tabular-nums leading-none"
@@ -59,7 +62,7 @@ export function HeadlineStrip({ results, members }: Props) {
       <div className="rounded-xl border border-border bg-card p-4">
         <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
           Break-even members
-          <InfoTip label="break-even members">{GLOSSARY.breakEvenMembers}</InfoTip>
+          <InfoTip label="break-even members">{glossary.breakEvenMembers}</InfoTip>
         </p>
         <p className="mt-1 font-display text-3xl tabular-nums leading-none text-foreground" data-testid="stat-breakeven">
           {Number.isFinite(results.breakEvenMembers) ? count(breakEven) : "not reachable"}
@@ -86,7 +89,7 @@ export function HeadlineStrip({ results, members }: Props) {
         </div>
         <p className="mt-1.5 flex items-center gap-1 text-xs tabular-nums text-muted-foreground">
           at {count(members)} members, {pct(results.marginOfSafety, 1)} margin of safety
-          <InfoTip label="margin of safety">{GLOSSARY.marginOfSafety}</InfoTip>
+          <InfoTip label="margin of safety">{glossary.marginOfSafety}</InfoTip>
         </p>
       </div>
 
@@ -94,7 +97,7 @@ export function HeadlineStrip({ results, members }: Props) {
       <div className="rounded-xl border border-border bg-card p-4">
         <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
           Rent, share of revenue
-          <InfoTip label="rent as a share of revenue">{GLOSSARY.rentPct}</InfoTip>
+          <InfoTip label="rent as a share of revenue">{glossary.rentPct}</InfoTip>
         </p>
         <button
           type="button"

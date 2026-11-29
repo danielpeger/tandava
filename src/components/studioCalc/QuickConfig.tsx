@@ -34,7 +34,8 @@ import {
 import { money, pct, count } from "@/lib/studioNarrative";
 import { TierSelect } from "./TierSelect";
 import { SoftwareSelect } from "./SoftwareSelect";
-import { InfoTip, GLOSSARY } from "./InfoTip";
+import { InfoTip, useStudioCalcGlossary } from "./InfoTip";
+import { useTranslation } from "react-i18next";
 
 interface Props {
   inputs: StudioInputs;
@@ -64,6 +65,8 @@ export function QuickConfig({
   onPatchAssumptions,
   onClearAssumptions,
 }: Props) {
+  const { t } = useTranslation("common");
+  const glossary = useStudioCalcGlossary();
   const model = BUSINESS_MODELS[inputs.businessModel];
   const tier = CITY_TIERS[inputs.cityTier];
   const priceHigh = inputs.membershipPrice > tier.typicalMembership * PRICE_WARNING_RATIO;
@@ -136,7 +139,7 @@ export function QuickConfig({
                 <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
               )}
               Rent, all-in $/sf/yr
-              <InfoTip label="all-in rent per square foot">{GLOSSARY.rentPerSf}</InfoTip>
+              <InfoTip label="all-in rent per square foot">{glossary.rentPerSf}</InfoTip>
             </Label>
             <div className="relative mt-1">
               <span className="pointer-events-none absolute start-2.5 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
@@ -162,7 +165,7 @@ export function QuickConfig({
               className="flex items-center gap-1 text-[11px] text-muted-foreground"
             >
               Utilities, base $/mo
-              <InfoTip label="base utilities">{GLOSSARY.utilities}</InfoTip>
+              <InfoTip label="base utilities">{glossary.utilities}</InfoTip>
             </Label>
             <div className="relative mt-1">
               <span className="pointer-events-none absolute start-2.5 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
@@ -244,7 +247,7 @@ export function QuickConfig({
               <div>
                 <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
                   Heated
-                  <InfoTip label="heated room">{GLOSSARY.heated}</InfoTip>
+                  <InfoTip label="heated room">{glossary.heated}</InfoTip>
                 </span>
                 {/* A toggle, not an action. It stays visible in both states so
                     it never reads as having disappeared when switched off. */}
@@ -332,7 +335,7 @@ export function QuickConfig({
           />
           <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
             at {inputs.memberVisitsPerMonth.toFixed(1)} visits a month
-            <InfoTip label="visit frequency">{GLOSSARY.visitFreq}</InfoTip>
+            <InfoTip label="visit frequency">{glossary.visitFreq}</InfoTip>
           </p>
         </div>
       </div>
@@ -387,7 +390,7 @@ export function QuickConfig({
             className="flex items-center gap-1.5 text-sm font-medium text-foreground"
           >
             Accept aggregator visits
-            <InfoTip label="aggregator visits">{GLOSSARY.aggregator}</InfoTip>
+            <InfoTip label="aggregator visits">{glossary.aggregator}</InfoTip>
           </Label>
           <Switch
             id="classpass"

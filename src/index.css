@@ -4,7 +4,7 @@
 @import "@fontsource/lato/700.css";
 @import "@fontsource/lato/900.css";
 
-/* Edensor. h1 and h2 use the semibold cut. Bold is available at weight 700. */
+/* Edensor. h1 uses the semibold cut. Bold is available at weight 700. */
 @font-face {
   font-family: "Edensor";
   src: url("./fonts/edensor-regular.otf") format("opentype");
@@ -74,7 +74,7 @@
     --glow-teal: none;
     --glow-coral: none;
 
-    /* shadcn font roles. --font-sans is the page face, --font-heading is h1 and h2. */
+    /* shadcn font roles. --font-sans is the page face, --font-heading is h1. */
     --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
     --font-heading: "Edensor", ui-serif, Georgia, serif;
     --font-display: var(--font-heading);
@@ -295,12 +295,12 @@
     overflow-x: clip;
   }
 
-  h1,
-  h2 {
+  h1 {
     @apply font-heading font-semibold tracking-tight;
     letter-spacing: -0.01em;
   }
 
+  h2,
   h3,
   h4,
   h5,
@@ -311,10 +311,14 @@
 }
 
 /* font-bold and font-extrabold live in the utilities layer, so they would
-   select Edensor Bold. Keep every h1 and h2 on the semibold file. */
-h1,
-h2 {
+   select Edensor Bold. Keep every h1 on the semibold file. font-brand on an
+   h2 would otherwise keep Edensor, so h2 stays on the body face. */
+h1 {
   font-weight: 600;
+}
+
+h2 {
+  font-family: var(--font-body);
 }
 
 @layer components {

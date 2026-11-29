@@ -10,8 +10,9 @@
  * (src/lib/analytics/storeLinks.ts). Clicks are counted as store_click.
  */
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Smartphone } from "lucide-react";
-import { STUDIO_APP_APPLE_ID, STUDIO_APP, STUDIO_APP_LIVE, studioAppAvailability } from "@/config/studioApp";
+import { STUDIO_APP_APPLE_ID, STUDIO_APP, STUDIO_APP_LIVE } from "@/config/studioApp";
 import { WEB_ANALYTICS } from "@/config/analytics";
 import { readFirstTouch } from "@/lib/analytics/appContext";
 import { appStoreUrl, siteCampaign } from "@/lib/analytics/storeLinks";
@@ -21,6 +22,7 @@ export function StudioAppBadge({
   className = "",
   placement = "app_badge",
 }: { live?: boolean; className?: string; placement?: string }) {
+  const { t } = useTranslation("common");
   const href = useMemo(
     () =>
       appStoreUrl({
@@ -50,7 +52,7 @@ export function StudioAppBadge({
       data-testid="studio-app-badge-soon"
     >
       <Smartphone className="h-4 w-4" aria-hidden />
-      {studioAppAvailability(false)}
+      {t("studioApp.availabilitySoon")}
     </span>
   );
 }

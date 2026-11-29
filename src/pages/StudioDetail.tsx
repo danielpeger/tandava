@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { useTranslation } from "react-i18next";
 import {
   EventRegistrationPanel,
   type EventPricingTierLite,
@@ -194,6 +195,7 @@ const fallbackEvent: EventDetail = eventsData.ev1;
 
 // ── Component ──────────────────────────────────────────────────────
 const EventDetailPage = () => {
+  const { t } = useTranslation("common");
   const { id } = useParams();
   const { toast } = useToast();
   const [isFavorite, setIsFavorite] = useState(false);
@@ -220,7 +222,7 @@ const EventDetailPage = () => {
     sessionNumbers: number[];
   }) => {
     if (sel.isWaitlist) {
-      toast({ title: "Added to waitlist", description: "We'll notify you if a spot opens up." });
+      toast({ title: t("pages.studioDetail.addedToWaitlist"), description: t("pages.studioDetail.weLlNotifyYouIfASpotOpens") });
       return;
     }
     const sessionNote = sel.sessionNumbers.length && sel.sessionNumbers.length < panelSessions.length
@@ -228,7 +230,7 @@ const EventDetailPage = () => {
       : "";
     const depositNote = sel.paymentOption === "deposit" ? " deposit" : "";
     toast({
-      title: "Registration started",
+      title: t("pages.studioDetail.registrationStarted"),
       description: `Opening checkout for ${formatPrice(sel.dueNowCents)}${depositNote}${sessionNote}…`,
     });
   };
@@ -268,7 +270,7 @@ const EventDetailPage = () => {
               variant="secondary"
               size="icon"
               className="bg-background/80 backdrop-blur-sm"
-              onClick={() => toast({ title: "Link copied", description: "Event link copied to clipboard." })}
+              onClick={() => toast({ title: t("pages.instructorDetail.linkCopied"), description: t("pages.studioDetail.eventLinkCopiedToClipboard") })}
             >
               <Share2 className="h-4 w-4" />
             </Button>
@@ -336,7 +338,7 @@ const EventDetailPage = () => {
 
             {/* Teacher */}
             <div>
-              <h2 className="text-lg font-semibold mb-3">Instructor</h2>
+              <h2 className="text-lg font-semibold mb-3">{t("roles.teacher")}</h2>
               <div className="flex items-start gap-4 p-4 rounded-xl bg-secondary/30 border border-border">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-lilac/20 text-accent-lilac shrink-0">
                   <User className="h-6 w-6" />
@@ -353,7 +355,7 @@ const EventDetailPage = () => {
             {/* What to bring */}
             {event.whatToBring.length > 0 && (
               <div>
-                <h2 className="text-lg font-semibold mb-3">What to Bring</h2>
+                <h2 className="text-lg font-semibold mb-3">{t("pages.studioDetail.whatToBring")}</h2>
                 <ul className="space-y-2">
                   {event.whatToBring.map((item, i) => (
                     <li key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -368,7 +370,7 @@ const EventDetailPage = () => {
             {/* Requirements */}
             {event.requirements.length > 0 && (
               <div>
-                <h2 className="text-lg font-semibold mb-3">Requirements</h2>
+                <h2 className="text-lg font-semibold mb-3">{t("pages.studioDetail.requirements")}</h2>
                 <ul className="space-y-2">
                   {event.requirements.map((req, i) => (
                     <li key={i} className="flex items-center gap-2 text-sm text-muted-foreground">

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { formatBlogDate } from "@/lib/blog-format";
 import type { BlogPost } from "@/lib/blog-parse";
+import { useTranslation } from "react-i18next";
 
 interface BlogCardProps {
   post: BlogPost;
@@ -17,6 +18,7 @@ interface BlogCardProps {
 }
 
 export function BlogCard({ post, featured = false, className }: BlogCardProps) {
+  const { t } = useTranslation("common");
   return (
     <article className={cn("group h-full", className)}>
       <Link
@@ -74,7 +76,7 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
             </span>
             <span className="inline-flex items-center gap-1">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              {post.readingTimeMinutes} min read
+              {t("blog.minRead", { count: post.readingTimeMinutes })}
             </span>
           </div>
         </div>

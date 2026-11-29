@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { X, Flame, Trophy, Sparkles, Heart, Clock, Gift, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -141,6 +142,7 @@ export function MilestoneCelebration({
   onDismiss?: () => void;
   className?: string;
 }) {
+  const { t } = useTranslation("common");
   const [dismissed, setDismissed] = useState(false);
 
   if (dismissed) return null;
@@ -170,11 +172,11 @@ export function MilestoneCelebration({
         <div className="flex justify-center gap-2 mt-4">
           {onShare && (
             <Button size="sm" variant="outline" onClick={onShare}>
-              Share
+              {t("engagementNudge.share")}
             </Button>
           )}
           <Button size="sm" onClick={() => { setDismissed(true); onDismiss?.(); }}>
-            Continue
+            {t("engagementNudge.continue")}
           </Button>
         </div>
       </div>

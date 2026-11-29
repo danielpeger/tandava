@@ -12,10 +12,13 @@ import { SEOHead } from "@/components/seo/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 type Result = { ok: boolean; studioName?: string | null; error?: string };
 
 export default function EmailUpdatesConfirm() {
+
+  const { t } = useTranslation("common");
   const [params] = useSearchParams();
   const token = params.get("c") ?? "";
   const [studioName, setStudioName] = useState<string | null>(null);
@@ -45,11 +48,11 @@ export default function EmailUpdatesConfirm() {
 
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead title="Confirm email updates" description="Confirm email updates from a studio." noindex />
+      <SEOHead title={t("pages.emailUpdatesConfirm.confirmEmailUpdates")} description="Confirm email updates from a studio." noindex />
       <main className="mx-auto max-w-md px-4 py-12">
         <Card>
           <CardContent className="pt-6 space-y-3">
-            {state === "loading" && <Loader2 className="h-5 w-5 animate-spin" aria-label="Loading" />}
+            {state === "loading" && <Loader2 className="h-5 w-5 animate-spin" aria-label={t("pages.emailUpdatesConfirm.loading")} />}
             {state === "invalid" && (
               <>
                 <h1 className="text-xl font-semibold">This link doesn't work</h1>
@@ -61,7 +64,7 @@ export default function EmailUpdatesConfirm() {
             )}
             {state === "superseded" && (
               <>
-                <h1 className="text-xl font-semibold">You unsubscribed after this email</h1>
+                <h1 className="text-xl font-semibold">{t("pages.emailUpdatesConfirm.youUnsubscribedAfterThisEmail")}</h1>
                 <p className="text-sm text-muted-foreground">
                   We kept your unsubscribe, so this older link no longer turns updates on. Tick the email box next time you
                   book if you want them again.
@@ -70,7 +73,7 @@ export default function EmailUpdatesConfirm() {
             )}
             {(state === "ready" || state === "saving" || state === "error") && (
               <>
-                <h1 className="text-xl font-semibold">Email updates</h1>
+                <h1 className="text-xl font-semibold">{t("pages.emailUpdatesConfirm.emailUpdates")}</h1>
                 <p className="text-sm text-muted-foreground">
                   Get occasional emails from {from} about classes and offers? You can unsubscribe from any of them in one
                   tap.

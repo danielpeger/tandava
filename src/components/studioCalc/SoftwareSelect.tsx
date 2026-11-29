@@ -7,6 +7,7 @@
  * and negotiation, and naming a product beside a number would imply a precision
  * this model does not have.
  */
+import { useTranslation } from "react-i18next";
 import { Info } from "lucide-react";
 import {
   Select,
@@ -35,19 +36,20 @@ interface Props {
 }
 
 export function SoftwareSelect({ value, cost, fiveYear, onChangeChoice, onChangeCost }: Props) {
+  const { t } = useTranslation("common");
   const spec = softwareSpec(value);
 
   return (
     <div>
       <div className="flex items-center gap-1.5">
         <label htmlFor="software-select" className="text-sm font-medium text-foreground">
-          Studio software
+          {t("tools.studioCalc.softwareSelect.label")}
         </label>
         <Tooltip>
           <TooltipTrigger asChild>
             <button
               type="button"
-              aria-label="How these software costs were estimated"
+              aria-label={t("tools.studioCalc.softwareSelect.estimateAria")}
               className="rounded-full text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Info className="h-3.5 w-3.5" aria-hidden />
@@ -83,7 +85,7 @@ export function SoftwareSelect({ value, cost, fiveYear, onChangeChoice, onChange
             step={5}
             value={Math.round(cost)}
             onChange={(e) => onChangeCost(Math.max(0, Number(e.target.value) || 0))}
-            aria-label="Monthly software cost in dollars"
+            aria-label={t("tools.studioCalc.softwareSelect.monthlyCostAria")}
             className="ps-6 tabular-nums"
             data-testid="software-cost"
           />
@@ -95,10 +97,13 @@ export function SoftwareSelect({ value, cost, fiveYear, onChangeChoice, onChange
       )}
 
       <p className="mt-2 text-xs tabular-nums text-muted-foreground" data-testid="software-five-year">
-        Software over 5 years: {money(fiveYear.chosen)}.{" "}
+        {t("tools.studioCalc.softwareSelect.fiveYear", { chosen: money(fiveYear.chosen) })}{" "}
         {fiveYear.difference > 0
-          ? `Self-hosted at ${money(fiveYear.baseline)} would be ${money(fiveYear.difference)} less.`
-          : "That is already the lowest tier on this list."}
+          ? t("tools.studioCalc.softwareSelect.selfHostedLess", {
+              baseline: money(fiveYear.baseline),
+              difference: money(fiveYear.difference),
+            })
+          : t("tools.studioCalc.softwareSelect.lowestTier")}
       </p>
     </div>
   );

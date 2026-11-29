@@ -53,6 +53,7 @@ import {
   X,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 interface Vendor {
   id: string;
@@ -231,6 +232,8 @@ function formatDate(iso: string): string {
 }
 
 export default function PurchaseOrdersManage() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const [purchaseOrders, setPurchaseOrders] = useState(mockPurchaseOrders);
   const [searchQuery, setSearchQuery] = useState("");
@@ -410,7 +413,7 @@ export default function PurchaseOrdersManage() {
     );
 
     toast({
-      title: "Inventory received",
+      title: t("pages.purchaseOrders.inventoryReceived"),
       description: `${totalReceiving} items received for ${selectedPO.poNumber}`,
     });
     setReceiveOpen(false);
@@ -428,16 +431,14 @@ export default function PurchaseOrdersManage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Purchase Orders</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.purchaseOrders")}</h1>
             <p className="text-sm text-muted-foreground mt-1">
               {pendingCount} pending orders, {formatPrice(totalPendingValue)} total value
             </p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" size="sm">
-              <Download className="h-4 w-4 me-2" />
-              Export
-            </Button>
+              <Download className="h-4 w-4 me-2" />{t("shared.export")}</Button>
             <Button size="sm" onClick={() => setCreateOpen(true)}>
               <Plus className="h-4 w-4 me-2" />
               New Purchase Order
@@ -451,7 +452,7 @@ export default function PurchaseOrdersManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Pending Orders</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.purchaseOrders.pendingOrders")}</p>
                   <p className="text-xl font-bold mt-0.5">{pendingCount}</p>
                 </div>
                 <Clock className="h-5 w-5 text-accent-gold" />
@@ -462,7 +463,7 @@ export default function PurchaseOrdersManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Shipped</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.purchaseOrders.shipped")}</p>
                   <p className="text-xl font-bold mt-0.5">
                     {purchaseOrders.filter((po) => po.status === "shipped").length}
                   </p>
@@ -475,7 +476,7 @@ export default function PurchaseOrdersManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Received (30d)</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.purchaseOrders.received30d")}</p>
                   <p className="text-xl font-bold mt-0.5">
                     {purchaseOrders.filter((po) => po.status === "received").length}
                   </p>
@@ -488,7 +489,7 @@ export default function PurchaseOrdersManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Total Pending Value</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.purchaseOrders.totalPendingValue")}</p>
                   <p className="text-xl font-bold mt-0.5">{formatPrice(totalPendingValue)}</p>
                 </div>
                 <DollarSign className="h-5 w-5 text-muted-foreground" />
@@ -502,7 +503,7 @@ export default function PurchaseOrdersManage() {
           <div className="relative flex-1 max-w-md">
             <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search by PO number or vendor..."
+              placeholder={t("pages.purchaseOrders.searchByPoNumberOrVendor")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="ps-10"
@@ -511,26 +512,26 @@ export default function PurchaseOrdersManage() {
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="w-40">
               <Filter className="h-4 w-4 me-2 text-muted-foreground" />
-              <SelectValue placeholder="Status" />
+              <SelectValue placeholder={t("pages.financials.status")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Status</SelectItem>
-              <SelectItem value="draft">Draft</SelectItem>
-              <SelectItem value="submitted">Submitted</SelectItem>
-              <SelectItem value="confirmed">Confirmed</SelectItem>
-              <SelectItem value="shipped">Shipped</SelectItem>
-              <SelectItem value="partial">Partial</SelectItem>
-              <SelectItem value="received">Received</SelectItem>
-              <SelectItem value="cancelled">Cancelled</SelectItem>
+              <SelectItem value="all">{t("pages.onDemand.allStatus")}</SelectItem>
+              <SelectItem value="draft">{t("pages.purchaseOrders.draft")}</SelectItem>
+              <SelectItem value="submitted">{t("pages.purchaseOrders.submitted")}</SelectItem>
+              <SelectItem value="confirmed">{t("pages.purchaseOrders.confirmed")}</SelectItem>
+              <SelectItem value="shipped">{t("pages.purchaseOrders.shipped")}</SelectItem>
+              <SelectItem value="partial">{t("pages.purchaseOrders.partial")}</SelectItem>
+              <SelectItem value="received">{t("pages.purchaseOrders.received")}</SelectItem>
+              <SelectItem value="cancelled">{t("pages.purchaseOrders.cancelled")}</SelectItem>
             </SelectContent>
           </Select>
           <Select value={vendorFilter} onValueChange={setVendorFilter}>
             <SelectTrigger className="w-48">
               <Building2 className="h-4 w-4 me-2 text-muted-foreground" />
-              <SelectValue placeholder="Vendor" />
+              <SelectValue placeholder={t("pages.purchaseOrders.vendor")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Vendors</SelectItem>
+              <SelectItem value="all">{t("pages.purchaseOrders.allVendors")}</SelectItem>
               {vendors.map((vendor) => (
                 <SelectItem key={vendor.id} value={vendor.id}>
                   {vendor.name}
@@ -605,7 +606,7 @@ export default function PurchaseOrdersManage() {
                     <div className="flex items-center gap-3">
                       <div className="text-end">
                         <p className="text-sm font-semibold">{formatPrice(po.total)}</p>
-                        <p className="text-xs text-muted-foreground">Total</p>
+                        <p className="text-xs text-muted-foreground">{t("pages.import.total")}</p>
                       </div>
                       <div onClick={(e) => e.stopPropagation()}>
                         <DropdownMenu>
@@ -676,10 +677,10 @@ export default function PurchaseOrdersManage() {
             <div className="space-y-6 py-4">
               {/* Vendor Selection */}
               <div className="space-y-2">
-                <Label>Vendor</Label>
+                <Label>{t("pages.purchaseOrders.vendor")}</Label>
                 <Select value={newPOVendor} onValueChange={setNewPOVendor}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select a vendor..." />
+                    <SelectValue placeholder={t("pages.purchaseOrders.selectAVendor")} />
                   </SelectTrigger>
                   <SelectContent>
                     {vendors.map((vendor) => (
@@ -699,13 +700,13 @@ export default function PurchaseOrdersManage() {
 
               {/* Line Items */}
               <div className="space-y-3">
-                <Label>Line Items</Label>
+                <Label>{t("pages.purchaseOrders.lineItems")}</Label>
 
                 {/* Product Search */}
                 <div className="relative">
                   <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
-                    placeholder="Search products to add..."
+                    placeholder={t("pages.purchaseOrders.searchProductsToAdd")}
                     value={productSearch}
                     onChange={(e) => setProductSearch(e.target.value)}
                     className="ps-10"
@@ -790,8 +791,8 @@ export default function PurchaseOrdersManage() {
                 ) : (
                   <div className="text-center py-8 text-muted-foreground border border-dashed border-border rounded-xl">
                     <Package className="h-8 w-8 mx-auto mb-2 opacity-50" />
-                    <p className="text-sm">No items added yet</p>
-                    <p className="text-xs">Search for products above to add them</p>
+                    <p className="text-sm">{t("pages.purchaseOrders.noItemsAddedYet")}</p>
+                    <p className="text-xs">{t("pages.purchaseOrders.searchForProductsAboveToAddThem")}</p>
                   </div>
                 )}
               </div>
@@ -814,12 +815,12 @@ export default function PurchaseOrdersManage() {
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="notes">Notes (optional)</Label>
+                  <Label htmlFor="notes">{t("pages.purchaseOrders.notesOptional")}</Label>
                   <Input
                     id="notes"
                     value={newPONotes}
                     onChange={(e) => setNewPONotes(e.target.value)}
-                    placeholder="Internal notes..."
+                    placeholder={t("pages.purchaseOrders.internalNotes")}
                   />
                 </div>
               </div>
@@ -828,25 +829,23 @@ export default function PurchaseOrdersManage() {
               <Card className="bg-secondary/30">
                 <CardContent className="p-4 space-y-2">
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Subtotal</span>
+                    <span className="text-muted-foreground">{t("pages.purchaseOrders.subtotal")}</span>
                     <span>{formatPrice(newPOSubtotal)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Shipping</span>
+                    <span className="text-muted-foreground">{t("pages.purchaseOrders.shipping")}</span>
                     <span>{formatPrice(newPOShipping * 100)}</span>
                   </div>
                   <Separator />
                   <div className="flex justify-between text-base font-semibold">
-                    <span>Total</span>
+                    <span>{t("pages.import.total")}</span>
                     <span>{formatPrice(newPOTotal)}</span>
                   </div>
                 </CardContent>
               </Card>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setCreateOpen(false)}>
-                Cancel
-              </Button>
+              <Button variant="outline" onClick={() => setCreateOpen(false)}>{t("shared.cancel")}</Button>
               <Button
                 variant="outline"
                 onClick={() => handleCreatePO(true)}
@@ -885,11 +884,11 @@ export default function PurchaseOrdersManage() {
               <div className="space-y-6 py-4">
                 {/* Status Timeline */}
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="text-muted-foreground">Created</span>
+                  <span className="text-muted-foreground">{t("pages.purchaseOrders.created")}</span>
                   <ChevronRight className="h-3 w-3 text-muted-foreground" />
                   {selectedPO.submittedAt && (
                     <>
-                      <span className="text-muted-foreground">Submitted</span>
+                      <span className="text-muted-foreground">{t("pages.purchaseOrders.submitted")}</span>
                       <ChevronRight className="h-3 w-3 text-muted-foreground" />
                     </>
                   )}
@@ -899,7 +898,7 @@ export default function PurchaseOrdersManage() {
                     </span>
                   )}
                   {selectedPO.status === "cancelled" && (
-                    <span className="text-destructive font-medium">Cancelled</span>
+                    <span className="text-destructive font-medium">{t("pages.purchaseOrders.cancelled")}</span>
                   )}
                   {["shipped", "partial", "confirmed", "submitted"].includes(selectedPO.status) &&
                     selectedPO.expectedDate && (
@@ -911,15 +910,15 @@ export default function PurchaseOrdersManage() {
 
                 {/* Line Items */}
                 <div className="space-y-2">
-                  <h4 className="text-sm font-semibold">Line Items</h4>
+                  <h4 className="text-sm font-semibold">{t("pages.purchaseOrders.lineItems")}</h4>
                   <Card>
                     <CardContent className="p-0">
                       <div className="grid grid-cols-[2fr,1fr,1fr,1fr,1fr] gap-2 px-4 py-2 border-b border-border text-xs font-medium text-muted-foreground uppercase">
-                        <span>Product</span>
-                        <span className="text-end">Qty</span>
-                        <span className="text-end">Received</span>
-                        <span className="text-end">Unit Cost</span>
-                        <span className="text-end">Total</span>
+                        <span>{t("pages.inventory.product")}</span>
+                        <span className="text-end">{t("pages.purchaseOrders.qty")}</span>
+                        <span className="text-end">{t("pages.purchaseOrders.received")}</span>
+                        <span className="text-end">{t("pages.purchaseOrders.unitCost")}</span>
+                        <span className="text-end">{t("pages.import.total")}</span>
                       </div>
                       {selectedPO.lineItems.map((item) => (
                         <div
@@ -955,22 +954,22 @@ export default function PurchaseOrdersManage() {
                   <Card className="w-64">
                     <CardContent className="p-4 space-y-2">
                       <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">Subtotal</span>
+                        <span className="text-muted-foreground">{t("pages.purchaseOrders.subtotal")}</span>
                         <span>{formatPrice(selectedPO.subtotal)}</span>
                       </div>
                       <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">Shipping</span>
+                        <span className="text-muted-foreground">{t("pages.purchaseOrders.shipping")}</span>
                         <span>{formatPrice(selectedPO.shipping)}</span>
                       </div>
                       {selectedPO.tax > 0 && (
                         <div className="flex justify-between text-sm">
-                          <span className="text-muted-foreground">Tax</span>
+                          <span className="text-muted-foreground">{t("pages.purchaseOrders.tax")}</span>
                           <span>{formatPrice(selectedPO.tax)}</span>
                         </div>
                       )}
                       <Separator />
                       <div className="flex justify-between font-semibold">
-                        <span>Total</span>
+                        <span>{t("pages.import.total")}</span>
                         <span>{formatPrice(selectedPO.total)}</span>
                       </div>
                     </CardContent>
@@ -980,16 +979,14 @@ export default function PurchaseOrdersManage() {
                 {/* Notes */}
                 {selectedPO.notes && (
                   <div className="space-y-1">
-                    <h4 className="text-sm font-semibold">Notes</h4>
+                    <h4 className="text-sm font-semibold">{t("pages.memberDetail.notes")}</h4>
                     <p className="text-sm text-muted-foreground">{selectedPO.notes}</p>
                   </div>
                 )}
               </div>
             )}
             <DialogFooter>
-              <Button variant="outline" onClick={() => setDetailOpen(false)}>
-                Close
-              </Button>
+              <Button variant="outline" onClick={() => setDetailOpen(false)}>{t("shared.close")}</Button>
               {selectedPO &&
                 ["shipped", "partial", "confirmed"].includes(selectedPO.status) && (
                   <Button
@@ -1089,16 +1086,14 @@ export default function PurchaseOrdersManage() {
                                 [item.id]: remaining,
                               }))
                             }
-                          >
-                            All
-                          </Button>
+                          >{t("pages.campaigns.all")}</Button>
                         )}
                       </div>
                     </div>
                   );
                 })}
                 <div className="flex items-center justify-between pt-2 border-t border-border">
-                  <span className="text-sm font-medium">Total Receiving</span>
+                  <span className="text-sm font-medium">{t("pages.purchaseOrders.totalReceiving")}</span>
                   <span className="text-lg font-bold">
                     {Object.values(receiveQuantities).reduce((sum, q) => sum + q, 0)} units
                   </span>
@@ -1106,9 +1101,7 @@ export default function PurchaseOrdersManage() {
               </div>
             )}
             <DialogFooter>
-              <Button variant="outline" onClick={() => setReceiveOpen(false)}>
-                Cancel
-              </Button>
+              <Button variant="outline" onClick={() => setReceiveOpen(false)}>{t("shared.cancel")}</Button>
               <Button
                 onClick={handleConfirmReceive}
                 disabled={

@@ -19,11 +19,51 @@ import { api } from "@/lib/backend";
 import { Link } from "react-router-dom";
 import { CalendarClock, History, Loader2, Mail, UserPlus } from "lucide-react";
 
-import { TEAM_ROLES, TEAM_STEPS, assignmentNote, offboardingSummary, statusOf, type TeamEvent, type TeamMember } from "@/lib/team";
+import {
+  TEAM_ROLE_IDS, TEAM_STEP_KEYS,
+  assignmentNoteKey, offboardingLines, teamStatusKey,
+  type AssignmentNoteKey, type OffboardingLineKey, type TeamEvent, type TeamMember,
+} from "@/lib/team";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 
-const ROLE_LABEL: Record<string, string> = { owner: "Owner", teacher: "Teacher", front_desk: "Front desk", admin: "Admin" };
+const SELECTABLE_ROLES = TEAM_ROLE_IDS.filter((r) => r !== "sub");
+
+function roleLabel(role: string, t: TFunction<"manage">) {
+  const key = `pages.liveTeam.roles.${role}.label` as const;
+  if (role === "owner" || TEAM_ROLE_IDS.includes(role as (typeof TEAM_ROLE_IDS)[number])) {
+    return t(key);
+  }
+  return role;
+}
+
+function roleDescription(role: string, t: TFunction<"manage">) {
+  return t(`pages.liveTeam.roles.${role}.description`);
+}
+
+function formatAssignmentNote(note: AssignmentNoteKey, t: TFunction<"manage">) {
+  if (note.key === "upcoming") return t("pages.liveTeam.assignment.upcoming", { count: note.count });
+  if (note.key === "noneYetPending") return t("pages.liveTeam.assignment.noneYetPending");
+  return t("pages.liveTeam.assignment.noneYet");
+}
+
+function formatOffboardingLine(line: OffboardingLineKey, t: TFunction<"manage">) {
+  switch (line.key) {
+    case "loseAccess":
+      return t("pages.liveTeam.offboarding.loseAccess", { who: line.who });
+    case "handoverClasses":
+      return t("pages.liveTeam.offboarding.handoverClasses", { count: line.count });
+    case "noUpcomingClasses":
+      return t("pages.liveTeam.offboarding.noUpcomingClasses");
+    case "recordsStay":
+      return t("pages.liveTeam.offboarding.recordsStay");
+    case "historyRecorded":
+      return t("pages.liveTeam.offboarding.historyRecorded");
+  }
+}
 
 export default function LiveTeam() {
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const [team, setTeam] = useState<TeamMember[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -47,7 +87,7 @@ export default function LiveTeam() {
     setBusyId(member.id);
     const { error } = await api.invoke("onboarding", { step, data: { staffId: member.id, ...data } });
     setBusyId(null);
-    if (error) { toast({ title: "That didn't work", description: error.message, variant: "destructive" }); return; }
+    if (error) { toast({ title: t("pages.liveTeam.thatDidnTWork"), description: error.message, variant: "destructive" }); return; }
     toast({ title: done });
     void load();
   };
@@ -57,74 +97,100 @@ export default function LiveTeam() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Team</h1>
-            <p className="text-sm text-muted-foreground mt-1">Teachers and front desk who sign in to the Tandava Studio app.</p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.teachers")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.liveTeam.teachersAndFrontDeskWhoSignInTo")}</p>
           </div>
           <Button size="sm" onClick={() => setOpen(true)}>
             <UserPlus className="h-4 w-4 me-2" />
-            Add team member
+            {t("pages.liveTeam.addTeamMember")}
           </Button>
         </div>
 
         <Card>
           <CardContent className="pt-6">
-            <p className="text-sm font-medium mb-2">How your team gets in</p>
+            <p className="text-sm font-medium mb-2">{t("pages.liveTeam.howYourTeamGetsIn")}</p>
             <ol className="list-decimal ps-5 space-y-1 text-sm text-muted-foreground">
-              {TEAM_STEPS.map((step) => <li key={step}>{step}</li>)}
+              {TEAM_STEP_KEYS.map((step) => <li key={step}>{t(`pages.liveTeam.steps.${step}`)}</li>)}
             </ol>
-            <p className="text-xs text-muted-foreground mt-3">
-              No email? Ask them to check spam, or tap Resend invite. The app has no sign-up screen: only people you add here can sign in.
-            </p>
+            <p className="text-xs text-muted-foreground mt-3">{t("pages.liveTeam.noEmailAskThemToCheckSpamOr")}</p>
           </CardContent>
         </Card>
 
         {team === null ? (
-          <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> Loading your team</div>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Loader2 className="h-4 w-4 animate-spin" />{t("pages.liveTeam.loadingTeam")}
+          </div>
         ) : loadError ? (
-          <p role="alert" className="text-sm text-destructive">Couldn't load your team: {loadError}</p>
+          <p role="alert" className="text-sm text-destructive">
+            {t("pages.liveTeam.loadTeamError")}: {loadError}
+          </p>
         ) : (
           <div className="space-y-3">
             {team.map((member) => {
-              const status = statusOf(member);
+              const statusKey = teamStatusKey(member);
               const isOwner = member.role === "owner";
+              const note = assignmentNoteKey(member);
               return (
                 <Card key={member.id} data-testid="team-member">
                   <CardContent className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-medium truncate">{member.name || member.email}</p>
                       <p className="text-sm text-muted-foreground truncate">{member.email}</p>
-                      {assignmentNote(member) && (
+                      {note && (
                         <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
                           <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
-                          {assignmentNote(member)}
-                          {member.upcomingClasses === 0 && <Link to="/manage/schedule" className="text-primary hover:underline">Assign in Schedule</Link>}
+                          {formatAssignmentNote(note, t)}
+                          {member.upcomingClasses === 0 && (
+                            <Link to="/manage/schedule" className="text-primary hover:underline">
+                              {t("pages.liveTeam.assignInSchedule")}
+                            </Link>
+                          )}
                         </p>
                       )}
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       {isOwner || !member.isActive ? (
-                        <Badge variant="secondary">{ROLE_LABEL[member.role] ?? member.role}</Badge>
+                        <Badge variant="secondary">{roleLabel(member.role, t)}</Badge>
                       ) : (
                         <Select value={member.role} onValueChange={(role) => role !== member.role && setRoleChange({ member, role })}>
-                          <SelectTrigger className="h-8 w-[8.5rem]" aria-label={`Role for ${member.name || member.email}`}><SelectValue /></SelectTrigger>
+                          <SelectTrigger
+                            className="h-8 w-[8.5rem]"
+                            aria-label={t("pages.liveTeam.roleFor", { who: member.name || member.email })}
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
                           <SelectContent>
-                            {TEAM_ROLES.filter(([value]) => value !== "sub").map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
+                            {SELECTABLE_ROLES.map((value) => (
+                              <SelectItem key={value} value={value}>{roleLabel(value, t)}</SelectItem>
+                            ))}
                           </SelectContent>
                         </Select>
                       )}
-                      <Badge variant={status === "Active" ? "default" : "outline"}>{status}</Badge>
-                      {!isOwner && status === "Invite sent" && (
+                      <Badge variant={statusKey === "active" ? "default" : "outline"}>
+                        {t(`pages.liveTeam.status.${statusKey}`)}
+                      </Badge>
+                      {!isOwner && statusKey === "inviteSent" && (
                         <Button variant="outline" size="sm" disabled={busyId === member.id}
-                          onClick={() => act(member, "staff_resend", {}, `Invite sent again to ${member.email}`)}>
-                          <Mail className="h-4 w-4 me-1.5" />Resend invite
+                          onClick={() => act(
+                            member,
+                            "staff_resend",
+                            {},
+                            t("pages.liveTeam.toastInviteResent", { email: member.email }),
+                          )}>
+                          <Mail className="h-4 w-4 me-1.5" />{t("pages.liveTeam.resendInvite")}
                         </Button>
                       )}
                       {!isOwner && (
                         <Button variant="ghost" size="sm" disabled={busyId === member.id}
                           onClick={() => member.isActive
                             ? setTurningOff(member)
-                            : act(member, "staff_set_active", { active: true }, `${member.name || member.email} is back on the team`)}>
-                          {member.isActive ? "Turn off" : "Turn on"}
+                            : act(
+                              member,
+                              "staff_set_active",
+                              { active: true },
+                              t("pages.liveTeam.toastBackOnTeam", { who: member.name || member.email }),
+                            )}>
+                          {member.isActive ? t("pages.liveTeam.turnOff") : t("pages.liveTeam.turnOn")}
                         </Button>
                       )}
                     </div>
@@ -133,7 +199,7 @@ export default function LiveTeam() {
               );
             })}
             {team.length <= 1 && (
-              <p className="text-sm text-muted-foreground">It's just you so far. Add your first teacher or front desk person above.</p>
+              <p className="text-sm text-muted-foreground">{t("pages.liveTeam.itSJustYouSoFarAddYour")}</p>
             )}
           </div>
         )}
@@ -141,16 +207,21 @@ export default function LiveTeam() {
       {history.length > 0 && (
         <Card className="mt-6">
           <CardContent className="pt-6">
-            <p className="text-sm font-medium mb-3 flex items-center gap-2"><History className="h-4 w-4" aria-hidden="true" />Team history</p>
+            <p className="text-sm font-medium mb-3 flex items-center gap-2">
+              <History className="h-4 w-4" aria-hidden="true" />{t("pages.liveTeam.teamHistory")}
+            </p>
             <ul className="space-y-2" data-testid="team-history">
               {history.map((event) => (
                 <li key={event.id} className="text-sm">
                   <span>{event.description}</span>
-                  <span className="block text-xs text-muted-foreground">{new Date(event.at).toLocaleString()} · by {event.by || "the owner"}</span>
+                  <span className="block text-xs text-muted-foreground">
+                    {new Date(event.at).toLocaleString()} · {t("pages.liveTeam.historyByPrefix")}{" "}
+                    {event.by || t("pages.liveTeam.historyTheOwner")}
+                  </span>
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-muted-foreground mt-3">Every add, role change and removal is recorded here and cannot be edited.</p>
+            <p className="text-xs text-muted-foreground mt-3">{t("pages.liveTeam.everyAddRoleChangeAndRemovalIsRecorded")}</p>
           </CardContent>
         </Card>
       )}
@@ -158,19 +229,28 @@ export default function LiveTeam() {
       <Dialog open={turningOff !== null} onOpenChange={(next) => !next && setTurningOff(null)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Turn off {turningOff?.name || turningOff?.email}?</DialogTitle>
-            <DialogDescription>Use this when someone leaves. You can turn them back on later.</DialogDescription>
+            <DialogTitle>
+              {t("pages.liveTeam.turnOffTitle", { who: turningOff?.name || turningOff?.email })}
+            </DialogTitle>
+            <DialogDescription>{t("pages.liveTeam.turnOffDescription")}</DialogDescription>
           </DialogHeader>
           <ul className="list-disc ps-5 space-y-1.5 text-sm text-muted-foreground">
-            {turningOff && offboardingSummary(turningOff).map((line) => <li key={line}>{line}</li>)}
+            {turningOff && offboardingLines(turningOff).map((line) => (
+              <li key={line.key}>{formatOffboardingLine(line, t)}</li>
+            ))}
           </ul>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setTurningOff(null)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setTurningOff(null)}>{t("shared.cancel")}</Button>
             <Button variant="destructive" onClick={() => {
               const member = turningOff!;
               setTurningOff(null);
-              void act(member, "staff_set_active", { active: false }, `${member.name || member.email} no longer has access to your studio`);
-            }}>Turn off access</Button>
+              void act(
+                member,
+                "staff_set_active",
+                { active: false },
+                t("pages.liveTeam.toastNoAccess", { who: member.name || member.email }),
+              );
+            }}>{t("pages.liveTeam.turnOffAccess")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -178,18 +258,31 @@ export default function LiveTeam() {
       <Dialog open={roleChange !== null} onOpenChange={(next) => !next && setRoleChange(null)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Change role to {TEAM_ROLES.find(([value]) => value === roleChange?.role)?.[1]}?</DialogTitle>
+            <DialogTitle>
+              {t("pages.liveTeam.changeRoleTitle", { role: roleChange ? roleLabel(roleChange.role, t) : "" })}
+            </DialogTitle>
             <DialogDescription>
-              {roleChange?.member.name || roleChange?.member.email} will be able to: {TEAM_ROLES.find(([value]) => value === roleChange?.role)?.[2]} The new access applies right away and is recorded in your team history.
+              {roleChange && t("pages.liveTeam.changeRoleDescription", {
+                who: roleChange.member.name || roleChange.member.email,
+                ability: roleDescription(roleChange.role, t),
+              })}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setRoleChange(null)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setRoleChange(null)}>{t("shared.cancel")}</Button>
             <Button onClick={() => {
               const change = roleChange!;
               setRoleChange(null);
-              void act(change.member, "staff_set_role", { role: change.role }, `${change.member.name || change.member.email} is now ${TEAM_ROLES.find(([value]) => value === change.role)?.[1]}`);
-            }}>Change role</Button>
+              void act(
+                change.member,
+                "staff_set_role",
+                { role: change.role },
+                t("pages.liveTeam.toastNowRole", {
+                  who: change.member.name || change.member.email,
+                  role: roleLabel(change.role, t),
+                }),
+              );
+            }}>{t("pages.liveTeam.changeRole")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -200,6 +293,7 @@ export default function LiveTeam() {
 }
 
 function AddDialog({ open, onOpenChange, onAdded }: { open: boolean; onOpenChange: (open: boolean) => void; onAdded: () => void }) {
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const nameId = useId(); const emailId = useId(); const roleId = useId();
   const [name, setName] = useState("");
@@ -211,7 +305,10 @@ function AddDialog({ open, onOpenChange, onAdded }: { open: boolean; onOpenChang
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError(null);
-    if (!name.trim() || !/^\S+@\S+\.\S+$/.test(email.trim())) { setError("Enter a name and a valid email."); return; }
+    if (!name.trim() || !/^\S+@\S+\.\S+$/.test(email.trim())) {
+      setError(t("pages.liveTeam.invalidNameEmail"));
+      return;
+    }
     setSaving(true);
     const { data, error: apiError } = await api.invoke<{ emailed?: number }>("onboarding", {
       step: "staff_add", data: { staff: [{ name: name.trim(), email: email.trim(), role }] },
@@ -219,10 +316,10 @@ function AddDialog({ open, onOpenChange, onAdded }: { open: boolean; onOpenChang
     setSaving(false);
     if (apiError) { setError(apiError.message); return; }
     toast({
-      title: `${name.trim()} added`,
+      title: t("pages.liveTeam.toastAdded", { name: name.trim() }),
       description: data?.emailed
-        ? `We emailed an invite to ${email.trim()}.`
-        : `${email.trim()} already has a Tandava account, so no invite was needed. They sign in with their usual password.`,
+        ? t("pages.liveTeam.toastInviteEmailed", { email: email.trim() })
+        : t("pages.liveTeam.toastExistingAccount", { email: email.trim() }),
     });
     setName(""); setEmail(""); setRole("teacher");
     onOpenChange(false);
@@ -233,33 +330,35 @@ function AddDialog({ open, onOpenChange, onAdded }: { open: boolean; onOpenChang
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Add team member</DialogTitle>
-          <DialogDescription>We email them an invite. They choose a password and sign in to the Tandava Studio app.</DialogDescription>
+          <DialogTitle>{t("pages.liveTeam.addTeamMember")}</DialogTitle>
+          <DialogDescription>{t("pages.liveTeam.addDialogDescription")}</DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-4" noValidate>
           <div className="space-y-1.5">
-            <Label htmlFor={nameId}>Full name</Label>
+            <Label htmlFor={nameId}>{t("pages.liveTeam.fullName")}</Label>
             <Input id={nameId} value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor={emailId}>Email</Label>
+            <Label htmlFor={emailId}>{t("pages.campaigns.email")}</Label>
             <Input id={emailId} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="off" />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor={roleId}>Role</Label>
+            <Label htmlFor={roleId}>{t("pages.liveTeam.role")}</Label>
             <Select value={role} onValueChange={setRole}>
               <SelectTrigger id={roleId}><SelectValue /></SelectTrigger>
               <SelectContent>
-                {TEAM_ROLES.map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
+                {TEAM_ROLE_IDS.map((value) => (
+                  <SelectItem key={value} value={value}>{roleLabel(value, t)}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
-            <p className="text-xs text-muted-foreground">{TEAM_ROLES.find(([value]) => value === role)?.[2]}</p>
+            <p className="text-xs text-muted-foreground">{roleDescription(role, t)}</p>
           </div>
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>{t("shared.cancel")}</Button>
             <Button type="submit" disabled={saving}>
-              {saving && <Loader2 className="h-4 w-4 animate-spin me-2" />}Send invite
+              {saving && <Loader2 className="h-4 w-4 animate-spin me-2" />}{t("pages.liveTeam.sendInvite")}
             </Button>
           </DialogFooter>
         </form>

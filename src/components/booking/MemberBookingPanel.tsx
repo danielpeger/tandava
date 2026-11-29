@@ -15,6 +15,7 @@ import { openCheckoutUrl } from "@/lib/native/checkout";
 
 import { CheckoutTermsNote } from "@/components/legal/CheckoutTermsNote";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { captureSettled, checkoutAttribution, currentSessionId } from "@/lib/analytics/session";
@@ -43,6 +44,7 @@ export function MemberBookingPanel({
   priceLabel: string | null;
   calendarEvent: ClassEventInput;
 }) {
+  const { t } = useTranslation("booking");
   const { user, profile, signOut } = useAuth();
   const studioId = row.studio_id ?? undefined;
   const { data: entitlements, isLoading, isError: entitlementsFailed, isFetching, refetch } = useMemberEntitlements(user?.id, studioId);
@@ -71,11 +73,11 @@ export function MemberBookingPanel({
 
   const covering = sources.filter((s) => s.covers && s.type !== "DROP_IN");
   const dropIn = sources.find((s) => s.type === "DROP_IN") ?? null;
-  const name = profile?.first_name || user?.email || "you";
+  const name = profile?.first_name || user?.email || t("memberPanel.defaultName");
 
   const acceptBooking = (booking: Booking | null) => {
     if (!booking?.id || !["confirmed", "waitlisted"].includes(booking.status)) {
-      throw new Error("We could not verify your booking. Check My Schedule before trying again.");
+      throw new Error(t("memberPanel.verifyError"));
     }
     setState(booking.status === "waitlisted" ? "waitlisted" : "booked");
     for (const key of ["my-bookings", "entitlements", "upcoming-classes", "public-schedule", "public-occurrence"]) {
@@ -95,7 +97,7 @@ export function MemberBookingPanel({
     } catch (err) {
       if (!isCurrent()) return;
       setState("error");
-      setError(err instanceof Error ? err.message : "Could not book this class. Check My Schedule before trying again.");
+      setError(err instanceof Error ? err.message : t("memberPanel.bookError"));
     } finally {
       actionPending.current = false;
     }
@@ -139,7 +141,7 @@ export function MemberBookingPanel({
       },
     );
     if (!isCurrent()) return;
-    if (!data?.url) throw new Error(data?.error ?? invokeError?.message ?? "Could not start payment.");
+    if (!data?.url) throw new Error(data?.error ?? invokeError?.message ?? t("memberPanel.paymentError"));
     const opened = await openCheckoutUrl(data.url);
     if (opened.error) throw new Error(opened.error);
   });
@@ -150,14 +152,16 @@ export function MemberBookingPanel({
         <CardContent className="pt-6 flex items-start gap-3">
           <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
           <div>
-            <h2 className="font-semibold leading-tight">{state === "waitlisted" ? "You're on the waitlist" : "You're booked"}</h2>
+            <h2 className="font-semibold leading-tight">
+              {state === "waitlisted" ? t("memberPanel.waitlistedTitle") : t("memberPanel.bookedTitle")}
+            </h2>
             <p className="text-sm text-muted-foreground mt-1">
               {state === "waitlisted"
-                ? `You don't have a confirmed spot in ${row.offering_name} yet. Check My Schedule for your booking status.`
-                : `Your spot in ${row.offering_name} is confirmed. It's in My Schedule.`}
+                ? t("memberPanel.waitlistBody", { className: row.offering_name })
+                : t("memberPanel.bookedBody", { className: row.offering_name })}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <Button asChild variant="outline"><Link to="/my-schedule">View My Schedule</Link></Button>
+              <Button asChild variant="outline"><Link to="/my-schedule">{t("memberPanel.viewSchedule")}</Link></Button>
               {state === "booked" && <AddToCalendar event={{ ...calendarEvent, manageUrl: `${window.location.origin}/my-schedule` }} />}
             </div>
           </div>
@@ -172,22 +176,22 @@ export function MemberBookingPanel({
     <Card>
       <CardContent className="pt-6 space-y-4">
         <div>
-          <h2 className="text-lg font-semibold">Book as {name}</h2>
+          <h2 className="text-lg font-semibold">{t("memberPanel.bookAs", { name })}</h2>
           <p className="text-sm text-muted-foreground mt-1">
-            You're signed in, so your membership or class pack at {row.studio_name} applies.
+            {t("memberPanel.signedInHint", { studioName: row.studio_name })}
           </p>
         </div>
 
         {isLoading || !studioId ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             {isLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-            {isLoading ? "Checking your passes" : "This studio's booking details aren't available yet."}
+            {isLoading ? t("memberPanel.checkingPasses") : t("memberPanel.unavailable")}
           </div>
         ) : entitlementsFailed ? (
           <div className="space-y-2">
-            <p role="alert" className="text-sm text-destructive">We couldn't check your passes. Try again before booking.</p>
+            <p role="alert" className="text-sm text-destructive">{t("memberPanel.passesError")}</p>
             <Button variant="outline" disabled={isFetching} onClick={() => void refetch()}>
-              {isFetching ? "Checking passes…" : "Try again"}
+              {isFetching ? t("memberPanel.checking") : t("memberPanel.tryAgain")}
             </Button>
           </div>
         ) : (
@@ -200,9 +204,9 @@ export function MemberBookingPanel({
                 disabled={busy}
                 onClick={() => void bookWith(source.id, source.type as "MEMBERSHIP" | "CLASS_PACK")}
               >
-                <span>Book with {source.name}</span>
+                <span>{t("memberPanel.bookWith", { name: source.name })}</span>
                 {typeof source.remaining === "number" && (
-                  <span className="text-xs opacity-80">{source.remaining} left</span>
+                  <span className="text-xs opacity-80">{t("memberPanel.left", { count: source.remaining })}</span>
                 )}
               </Button>
             ))}
@@ -214,7 +218,7 @@ export function MemberBookingPanel({
                 disabled={busy}
                 onClick={() => void bookFree()}
               >
-                Book this free class
+                {t("memberPanel.bookFree")}
               </Button>
             )}
             {dropIn && !isFree && priceLabel && (
@@ -225,14 +229,13 @@ export function MemberBookingPanel({
                 disabled={busy}
                 onClick={() => void payDropIn()}
               >
-                Pay {priceLabel} drop-in
+                {t("memberPanel.payDropIn", { price: priceLabel })}
               </Button>
             )}
             {dropIn && !isFree && priceLabel && <CheckoutTermsNote />}
             {!covering.length && !dropIn && (
               <p className="text-sm text-muted-foreground">
-                None of your passes cover this class and it has no drop-in price. Contact{" "}
-                {row.studio_name} to book.
+                {t("memberPanel.noPassCover", { studioName: row.studio_name })}
               </p>
             )}
           </div>
@@ -241,16 +244,21 @@ export function MemberBookingPanel({
         {error && (
           <p role="alert" className="flex items-start gap-2 text-sm text-destructive">
             <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" aria-hidden="true" />
-            <span>{error} <Link className="underline" to="/my-schedule">View My Schedule</Link></span>
+            <span>{error} <Link className="underline" to="/my-schedule">{t("memberPanel.viewSchedule")}</Link></span>
           </p>
         )}
 
         <p className="text-xs text-muted-foreground">
-          Not {name}?{" "}
-          <button type="button" className="underline" disabled={busy} onClick={() => void signOut().catch(() => setError("Could not sign out. Try again."))}>
-            Sign out
+          {t("memberPanel.notYou", { name })}{" "}
+          <button
+            type="button"
+            className="underline"
+            disabled={busy}
+            onClick={() => void signOut().catch(() => setError(t("memberPanel.signOutError")))}
+          >
+            {t("memberPanel.signOut")}
           </button>{" "}
-          to book as a guest.
+          {t("memberPanel.bookAsGuest")}
         </p>
       </CardContent>
     </Card>

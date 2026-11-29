@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
 import { Search, CheckCircle2, Clock, Users } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const todaysClasses = [
   { id: "1", name: "Morning Vinyasa", time: "7:00 AM", teacher: "Camila R.", capacity: 20, checkedIn: 14, status: "in_progress" as const },
@@ -25,6 +26,8 @@ const waitingMembers = [
 ];
 
 export default function StaffCheckin() {
+
+  const { t } = useTranslation("common");
   const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
   const [checkedInIds, setCheckedInIds] = useState<Record<string, string[]>>({});
@@ -41,25 +44,25 @@ export default function StaffCheckin() {
       ...prev,
       [selectedClass.id]: [...new Set([...(prev[selectedClass.id] ?? []), memberId])],
     }));
-    toast({ title: "Checked in", description: `${memberName} has been checked in.` });
+    toast({ title: t("pages.staff.staffCheckin.checkedIn"), description: `${memberName} has been checked in.` });
   };
 
   return (
     <StaffLayout>
-      <SEOHead title="Check-in" noindex />
+      <SEOHead title={t("staffNav.checkIn")} noindex />
 
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Class Check-in</h1>
-          <p className="text-muted-foreground">Search the sample roster by name to simulate check-in.</p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("pages.staff.staffCheckin.classCheckIn")}</h1>
+          <p className="text-muted-foreground">{t("pages.staff.staffCheckin.searchTheSampleRosterByNameToSimulate")}</p>
         </div>
 
         {/* Search */}
         <div className="relative max-w-md">
           <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
-            aria-label="Search members by name"
-            placeholder="Search by name..."
+            aria-label={t("pages.staff.staffCheckin.searchMembersByName")}
+            placeholder={t("pages.staff.staffCheckin.searchByName")}
             className="ps-10 h-12"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}

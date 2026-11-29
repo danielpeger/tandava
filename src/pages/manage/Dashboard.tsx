@@ -22,6 +22,7 @@ import {
 import { Link } from "react-router-dom";
 import type { DeliveryMode } from "@/types/database";
 import { EngagementNudge } from "@/components/EngagementNudge";
+import { useTranslation } from "react-i18next";
 
 // Mock data for the dashboard
 const todayClasses: {
@@ -59,6 +60,8 @@ const recentActivity = [
 ];
 
 export default function ManageDashboard() {
+
+  const { t } = useTranslation("manage");
   const { isDemoMode } = useAuth();
   if (!isDemoMode) return <LiveDashboard />;
   return (
@@ -68,7 +71,7 @@ export default function ManageDashboard() {
         <div className="space-y-2">
           <EngagementNudge
             type="pack_running_low"
-            title="12 class packs expiring this week"
+            title={t("pages.demoDashboard.s12ClassPacksExpiringThisWeek")}
             message="Send a reminder email to encourage renewal before they lose remaining classes."
             actionLabel="View Expiring Packs"
             actionUrl="/manage/financials"
@@ -76,7 +79,7 @@ export default function ManageDashboard() {
           />
           <EngagementNudge
             type="milestone_approaching"
-            title="Attendance up 18% this month"
+            title={t("pages.demoDashboard.attendanceUp18ThisMonth")}
             message="Your 6 PM classes are consistently filling to capacity. Consider adding a second evening session."
             actionLabel="View Schedule"
             actionUrl="/manage/schedule"
@@ -86,7 +89,7 @@ export default function ManageDashboard() {
         {/* Page Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.dashboard")}</h1>
             <p className="text-sm text-muted-foreground mt-1">
               {new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
             </p>
@@ -100,9 +103,7 @@ export default function ManageDashboard() {
             </Button>
             <Button size="sm" asChild>
               <Link to="/manage/schedule">
-                <CalendarPlus className="h-4 w-4 me-2" />
-                Add Class
-              </Link>
+                <CalendarPlus className="h-4 w-4 me-2" />{t("schedule.addClass")}</Link>
             </Button>
           </div>
         </div>
@@ -114,28 +115,28 @@ export default function ManageDashboard() {
             className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-primary/10 hover:bg-primary/20 transition-colors"
           >
             <Calendar className="h-5 w-5 text-primary" />
-            <span className="text-[10px] font-medium text-center">Schedule</span>
+            <span className="text-[10px] font-medium text-center">{t("nav.schedule")}</span>
           </Link>
           <Link
             to="/manage/students"
             className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-accent-sage/10 hover:bg-accent-sage/20 transition-colors"
           >
             <Users className="h-5 w-5 text-accent-sage" />
-            <span className="text-[10px] font-medium text-center">Students</span>
+            <span className="text-[10px] font-medium text-center">{t("nav.students")}</span>
           </Link>
           <Link
             to="/manage/financials"
             className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-accent-gold/10 hover:bg-accent-gold/20 transition-colors"
           >
             <DollarSign className="h-5 w-5 text-accent-gold" />
-            <span className="text-[10px] font-medium text-center">Payments</span>
+            <span className="text-[10px] font-medium text-center">{t("payouts.title")}</span>
           </Link>
           <Link
             to="/manage/teachers"
             className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-accent-lilac/10 hover:bg-accent-lilac/20 transition-colors"
           >
             <UserCheck className="h-5 w-5 text-accent-lilac" />
-            <span className="text-[10px] font-medium text-center">Teachers</span>
+            <span className="text-[10px] font-medium text-center">{t("pages.demoDashboard.teachers")}</span>
           </Link>
         </div>
 
@@ -145,7 +146,7 @@ export default function ManageDashboard() {
             <CardContent className="pt-5 pb-4 px-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Today's Classes</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("pages.demoDashboard.todaySClasses")}</p>
                   <p className="text-2xl font-bold mt-1">{todayClasses.length}</p>
                 </div>
                 <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -162,7 +163,7 @@ export default function ManageDashboard() {
             <CardContent className="pt-5 pb-4 px-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Active Students</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("pages.demoDashboard.activeStudents")}</p>
                   <p className="text-2xl font-bold mt-1">347</p>
                 </div>
                 <div className="h-10 w-10 rounded-xl bg-accent-sage/20 flex items-center justify-center">
@@ -179,7 +180,7 @@ export default function ManageDashboard() {
             <CardContent className="pt-5 pb-4 px-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Revenue (MTD)</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("pages.demoDashboard.revenueMtd")}</p>
                   <p className="text-2xl font-bold mt-1">$18,420</p>
                 </div>
                 <div className="h-10 w-10 rounded-xl bg-accent-gold/20 flex items-center justify-center">
@@ -196,14 +197,14 @@ export default function ManageDashboard() {
             <CardContent className="pt-5 pb-4 px-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Check-in Rate</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{t("pages.demoDashboard.checkInRate")}</p>
                   <p className="text-2xl font-bold mt-1">87%</p>
                 </div>
                 <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
                   <UserCheck className="h-5 w-5 text-primary" />
                 </div>
               </div>
-              <p className="text-xs text-muted-foreground mt-2">3% no-show rate</p>
+              <p className="text-xs text-muted-foreground mt-2">{t("pages.demoDashboard.s3NoShowRate")}</p>
             </CardContent>
           </Card>
         </div>
@@ -214,7 +215,7 @@ export default function ManageDashboard() {
             <Card>
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">Today's Schedule</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.demoDashboard.todaySSchedule")}</CardTitle>
                   <Button variant="ghost" size="sm" asChild>
                     <Link to="/manage/schedule" className="text-xs">
                       View Full Schedule <ArrowRight className="h-3 w-3 ms-1" />
@@ -237,9 +238,7 @@ export default function ManageDashboard() {
                           <p className="text-sm font-medium truncate">{cls.name}</p>
                           {cls.isLive && (
                             <span className="flex items-center gap-1 text-[10px] font-medium text-red-600 bg-red-100 px-1.5 py-0.5 rounded animate-pulse">
-                              <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
-                              LIVE
-                            </span>
+                              <span className="w-1.5 h-1.5 rounded-full bg-red-500" />{t("pages.demoDashboard.live")}</span>
                           )}
                         </div>
                         <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -284,7 +283,7 @@ export default function ManageDashboard() {
             {/* Recent Activity */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Recent Activity</CardTitle>
+                <CardTitle className="text-lg">{t("pages.demoDashboard.recentActivity")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 {recentActivity.map((activity, i) => (
@@ -336,34 +335,34 @@ export default function ManageDashboard() {
             {/* Quick Stats */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">This Week</CardTitle>
+                <CardTitle className="text-lg">{t("pages.analyticsHub.thisWeek")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Clock className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm">Classes Taught</span>
+                    <span className="text-sm">{t("pages.demoDashboard.classesTaught")}</span>
                   </div>
                   <span className="text-sm font-semibold">34</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Users className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm">Total Bookings</span>
+                    <span className="text-sm">{t("pages.demoDashboard.totalBookings")}</span>
                   </div>
                   <span className="text-sm font-semibold">612</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <UserCheck className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm">New Students</span>
+                    <span className="text-sm">{t("pages.demoDashboard.newStudents")}</span>
                   </div>
                   <span className="text-sm font-semibold">12</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <DollarSign className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm">Revenue</span>
+                    <span className="text-sm">{t("pages.demoDashboard.revenue")}</span>
                   </div>
                   <span className="text-sm font-semibold">$4,850</span>
                 </div>

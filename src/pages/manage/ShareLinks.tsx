@@ -31,6 +31,7 @@ import { useToast } from "@/hooks/use-toast";
 import { nativeApp, publicWebOrigin } from "@/lib/native/platform";
 import { useMyStudio, usePublicSchedule } from "@/hooks/useBooking";
 import { isBackendConfigured } from "@/lib/backend";
+import { useTranslation } from "react-i18next";
 import { DEMO_STUDIO } from "@/contexts/DemoContext";
 import {
   CHANNEL_PRESETS,
@@ -100,13 +101,14 @@ function useQrDataUrl(value: string, size = 1024): string | null {
 // ---------------------------------------------------------------------------
 
 function CopyRow({ url, label, onCopied }: { url: string; label: string; onCopied: () => void }) {
+  const { t } = useTranslation("manage");
   const [copied, setCopied] = useState(false);
 
   // Reset the tick so the button does not sit in a "done" state forever.
   useEffect(() => {
     if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
   }, [copied]);
 
   const copy = async () => {
@@ -135,8 +137,7 @@ function CopyRow({ url, label, onCopied }: { url: string; label: string; onCopie
         <Button onClick={copy} className="shrink-0" variant={copied ? "secondary" : "default"}>
           {copied ? (
             <>
-              <Check className="h-4 w-4 mr-1.5" aria-hidden="true" /> Copied
-            </>
+              <Check className="h-4 w-4 mr-1.5" aria-hidden="true" />{t("pages.embedSettings.copied")}</>
           ) : (
             <>
               <Copy className="h-4 w-4 mr-1.5" aria-hidden="true" /> Copy
@@ -153,6 +154,8 @@ function CopyRow({ url, label, onCopied }: { url: string; label: string; onCopie
 // ---------------------------------------------------------------------------
 
 export default function ShareLinks() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const live = isBackendConfigured();
   const { data: myStudio, isLoading } = useMyStudio();
@@ -200,7 +203,7 @@ export default function ShareLinks() {
   const upcoming = (schedule ?? []).slice(0, 8);
 
   const notify = () =>
-    toast({ title: "Copied", description: "Paste it wherever you share your classes." });
+    toast({ title: t("pages.embedSettings.copied"), description: t("pages.shareLinks.pasteItWhereverYouShareYourClasses") });
 
   const downloadQr = () => {
     if (!qrDataUrl) return;
@@ -258,7 +261,7 @@ export default function ShareLinks() {
             <CardContent className="flex items-start gap-3 py-4">
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
               <div className="space-y-1 text-sm">
-                <p className="font-medium">Your page isn't public yet</p>
+                <p className="font-medium">{t("pages.shareLinks.yourPageIsnTPublicYet")}</p>
                 <p className="text-muted-foreground">
                   These links won't work for anyone else until your booking page is live.
                   Turn on Booking page live in Settings, then come back.
@@ -271,7 +274,7 @@ export default function ShareLinks() {
         {/* --- The main link ------------------------------------------- */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Your studio page</CardTitle>
+            <CardTitle className="text-base">{t("pages.shareLinks.yourStudioPage")}</CardTitle>
             <CardDescription>
               Shows your schedule, prices and teachers, in your branding. This is the link for your
               Instagram bio, Linktree or Google listing.
@@ -280,7 +283,7 @@ export default function ShareLinks() {
           <CardContent className="space-y-5">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="channel">Where are you putting it?</Label>
+                <Label htmlFor="channel">{t("pages.shareLinks.whereAreYouPuttingIt")}</Label>
                 <Select value={channel} onValueChange={(v) => setChannel(v as ShareChannel)}>
                   <SelectTrigger id="channel">
                     <SelectValue />
@@ -297,16 +300,14 @@ export default function ShareLinks() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="campaign">Name this push (optional)</Label>
+                <Label htmlFor="campaign">{t("pages.shareLinks.nameThisPushOptional")}</Label>
                 <Input
                   id="campaign"
                   value={campaign}
                   onChange={(e) => setCampaign(e.target.value)}
-                  placeholder="spring challenge"
+                  placeholder={t("pages.shareLinks.springChallenge")}
                 />
-                <p className="text-xs text-muted-foreground">
-                  Lets you tell two pushes apart in your reports later.
-                </p>
+                <p className="text-xs text-muted-foreground">{t("pages.shareLinks.letsYouTellTwoPushesApartInYour")}</p>
               </div>
             </div>
 
@@ -350,8 +351,7 @@ export default function ShareLinks() {
                 QR, so you can tell whether the front desk card is earning its space.
               </p>
               <Button onClick={downloadQr} disabled={!qrDataUrl} variant="outline" size="sm">
-                <Download className="mr-1.5 h-4 w-4" aria-hidden="true" /> Download PNG
-              </Button>
+                <Download className="mr-1.5 h-4 w-4" aria-hidden="true" />{t("pages.utmBuilder.downloadPng")}</Button>
             </div>
           </CardContent>
         </Card>
@@ -470,7 +470,7 @@ export default function ShareLinks() {
         {studio && !studio.express_booking_enabled && live && (
           <Card className="border-border bg-muted/40">
             <CardContent className="py-4 text-sm">
-              <p className="font-medium">Want them to book without making an account?</p>
+              <p className="font-medium">{t("pages.shareLinks.wantThemToBookWithoutMakingAnAccount")}</p>
               <p className="mt-1 text-muted-foreground">
                 Instant booking is off for your studio, so visitors following these links are asked
                 to create an account first. You can turn it on in Settings.

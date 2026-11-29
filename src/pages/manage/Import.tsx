@@ -34,6 +34,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { api, isBackendConfigured } from "@/lib/backend";
 import type { ImportSource } from "@/types/database";
+import { useTranslation } from "react-i18next";
 import {
   CONNECTOR_PROVIDERS,
   CONNECTOR_LEGAL_NOTICE,
@@ -64,9 +65,11 @@ const sourceOptions = Object.entries(CONNECTOR_PROVIDERS).map(([id, info]) => ({
   exportInstructions: info.exportInstructions,
 }));
 
-const importTypes = [
-  { value: "clients", label: "Clients / Students", icon: Users, description: "Names, emails, phone numbers, emergency contacts" },
-];
+function buildImportTypes(t: (key: string) => string) {
+  return [
+    { value: "clients", label: "Clients / Students", icon: Users, description: t("pages.import.namesEmailsPhoneNumbersEmergencyContacts") },
+  ];
+}
 
 // Target fields for a client/student import, with header aliases used for
 // auto-matching against real-world Mindbody/Momence/Arketa export columns.
@@ -89,6 +92,9 @@ const targetFieldOptions = [
 ];
 
 export default function ImportManage() {
+
+  const { t } = useTranslation("manage");
+  const importTypes = buildImportTypes(t);
   const { isDemoMode } = useAuth();
   const live = !isDemoMode;
   const { data: studio } = useMyAdminStudio();
@@ -109,7 +115,7 @@ export default function ImportManage() {
     if (!file) return;
 
     if (!file.name.endsWith(".csv")) {
-      toast({ title: "Invalid file", description: "Please upload a CSV file.", variant: "destructive" });
+      toast({ title: t("pages.import.invalidFile"), description: t("pages.import.pleaseUploadACsvFile"), variant: "destructive" });
       return;
     }
 
@@ -119,7 +125,7 @@ export default function ImportManage() {
     try {
       const result = await parseCsvFile(file);
       if (result.headers.length === 0 || result.rows.length === 0) {
-        toast({ title: "Empty file", description: "That CSV has no data rows.", variant: "destructive" });
+        toast({ title: t("pages.import.emptyFile"), description: t("pages.import.thatCsvHasNoDataRows"), variant: "destructive" });
         return;
       }
 
@@ -127,7 +133,7 @@ export default function ImportManage() {
       const detected = detectProviderFormat(result.headers);
       if (detected && detected.providerId !== selectedSource) {
         toast({
-          title: "Format detected",
+          title: t("pages.import.formatDetected"),
           description: `Looks like a ${getProviderDisplayName(detected.providerId)} export.`,
         });
       }
@@ -137,7 +143,7 @@ export default function ImportManage() {
       setStep("mapping");
     } catch (err) {
       toast({
-        title: "Could not read file",
+        title: t("pages.import.couldNotReadFile"),
         description: err instanceof Error ? err.message : "Unknown error parsing CSV.",
         variant: "destructive",
       });
@@ -152,7 +158,7 @@ export default function ImportManage() {
 
   const handleStartImport = async () => {
     if (live && (!isBackendConfigured() || !studio)) {
-      toast({ title: "Import unavailable", description: "Load your studio before importing members.", variant: "destructive" });
+      toast({ title: t("pages.import.importUnavailable"), description: t("pages.import.loadYourStudioBeforeImportingMembers"), variant: "destructive" });
       return;
     }
     setStep("processing");
@@ -190,7 +196,7 @@ export default function ImportManage() {
         skipped = result.duplicates + (data?.skipped ?? 0);
       } catch (err) {
         toast({
-          title: "Import failed",
+          title: t("pages.import.importFailed"),
           description: err instanceof Error ? err.message : "Could not reach the import service.",
           variant: "destructive",
         });
@@ -223,10 +229,8 @@ export default function ImportManage() {
       <div className="space-y-6 max-w-3xl">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Import Data</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Import members from another platform or a CSV export
-          </p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("nav.importData")}</h1>
+          <p className="text-sm text-muted-foreground mt-1">{t("pages.import.importMembersFromAnotherPlatformOrACsv")}</p>
         </div>
 
         {/* Progress Steps */}
@@ -272,7 +276,7 @@ export default function ImportManage() {
                 <div className="flex items-start gap-3">
                   <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
                   <div className="text-sm text-amber-800 space-y-2">
-                    <p className="font-semibold">Data Import Disclaimer</p>
+                    <p className="font-semibold">{t("pages.import.dataImportDisclaimer")}</p>
                     <p className="text-xs leading-relaxed whitespace-pre-line">{CONNECTOR_LEGAL_NOTICE}</p>
                   </div>
                 </div>
@@ -281,8 +285,8 @@ export default function ImportManage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Select Source Platform</CardTitle>
-                <CardDescription>Where is your data coming from? Tandava is not affiliated with any of these providers.</CardDescription>
+                <CardTitle>{t("pages.import.selectSourcePlatform")}</CardTitle>
+                <CardDescription>{t("pages.import.whereIsYourDataComingFromTandavaIs")}</CardDescription>
               </CardHeader>
               <CardContent className="grid sm:grid-cols-2 gap-3">
                 {sourceOptions.map((source) => (
@@ -298,9 +302,7 @@ export default function ImportManage() {
                     <p className="text-sm font-semibold">{source.label}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">{source.description}</p>
                     {source.value !== "generic_csv" && (
-                      <p className="text-[10px] text-muted-foreground/70 mt-2 italic">
-                        Not affiliated with this provider
-                      </p>
+                      <p className="text-[10px] text-muted-foreground/70 mt-2 italic">{t("pages.import.notAffiliatedWithThisProvider")}</p>
                     )}
                   </button>
                 ))}
@@ -310,8 +312,8 @@ export default function ImportManage() {
             {selectedSource && (
               <Card>
                 <CardHeader>
-                  <CardTitle>What are you importing?</CardTitle>
-                  <CardDescription>Select the type of data to import</CardDescription>
+                  <CardTitle>{t("pages.import.whatAreYouImporting")}</CardTitle>
+                  <CardDescription>{t("pages.import.selectTheTypeOfDataToImport")}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {importTypes.map((type) => (
@@ -339,8 +341,7 @@ export default function ImportManage() {
 
             {selectedSource && selectedImportType && (
               <div className="flex justify-end">
-                <Button onClick={() => setStep("upload")}>
-                  Continue <ArrowRight className="h-4 w-4 ms-2" />
+                <Button onClick={() => setStep("upload")}>{t("pages.onDemand.continue")}<ArrowRight className="h-4 w-4 ms-2" />
                 </Button>
               </div>
             )}
@@ -372,7 +373,7 @@ export default function ImportManage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Upload CSV File</CardTitle>
+                <CardTitle>{t("pages.import.uploadCsvFile")}</CardTitle>
                 <CardDescription>
                   {selectedSource === "generic_csv"
                     ? "Upload any CSV file with your studio data"
@@ -383,8 +384,8 @@ export default function ImportManage() {
               <CardContent>
                 <label className="block border-2 border-dashed border-border rounded-xl p-12 text-center cursor-pointer hover:border-primary/30 transition-colors">
                   <Upload className="h-10 w-10 text-muted-foreground mx-auto" />
-                  <p className="text-sm font-medium mt-3">Drop your CSV file here or click to browse</p>
-                  <p className="text-xs text-muted-foreground mt-1">Maximum file size: 50MB</p>
+                  <p className="text-sm font-medium mt-3">{t("pages.import.dropYourCsvFileHereOrClickTo")}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{t("pages.import.maximumFileSize50mb")}</p>
                   <input
                     type="file"
                     accept=".csv"
@@ -420,7 +421,7 @@ export default function ImportManage() {
               <CardHeader>
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <CardTitle>Map Columns</CardTitle>
+                    <CardTitle>{t("pages.import.mapColumns")}</CardTitle>
                     <CardDescription>
                       We auto-detected {columnMappings.filter((m) => m.autoMatched).length} of {columnMappings.length} columns. Review and adjust mappings below.
                     </CardDescription>
@@ -436,10 +437,10 @@ export default function ImportManage() {
                 <div className="space-y-3">
                   {/* Header */}
                   <div className="hidden sm:grid sm:grid-cols-[1fr,auto,1fr,1fr] gap-3 px-3 py-2 text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    <span>CSV Column</span>
+                    <span>{t("pages.import.csvColumn")}</span>
                     <span></span>
-                    <span>Maps To</span>
-                    <span>Sample Values</span>
+                    <span>{t("pages.import.mapsTo")}</span>
+                    <span>{t("pages.import.sampleValues")}</span>
                   </div>
 
                   {columnMappings.map((mapping, index) => (
@@ -464,7 +465,7 @@ export default function ImportManage() {
                         onValueChange={(val) => handleMappingChange(index, val === "__skip__" ? "" : val)}
                       >
                         <SelectTrigger aria-label={`Map ${mapping.sourceColumn}`} className="h-11 text-sm">
-                          <SelectValue placeholder="Skip" />
+                          <SelectValue placeholder={t("pages.import.skip")} />
                         </SelectTrigger>
                         <SelectContent>
                           {targetFieldOptions.map((opt) => (
@@ -476,7 +477,7 @@ export default function ImportManage() {
                       </Select>
 
                       <div className="text-xs text-muted-foreground truncate">
-                        <span className="sm:hidden">Sample: </span>{mapping.sampleValues.filter(Boolean).slice(0, 2).join(", ")}
+                        <span className="sm:hidden">{t("pages.import.sample")}</span>{mapping.sampleValues.filter(Boolean).slice(0, 2).join(", ")}
                       </div>
                     </div>
                   ))}
@@ -500,18 +501,18 @@ export default function ImportManage() {
           <div className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Import Preview</CardTitle>
-                <CardDescription>Review what will be imported before confirming</CardDescription>
+                <CardTitle>{t("pages.import.importPreview")}</CardTitle>
+                <CardDescription>{t("pages.import.reviewWhatWillBeImportedBeforeConfirming")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-4 rounded-xl bg-secondary/50 text-center">
                     <p className="text-2xl font-bold">{(parsed?.rows.length ?? 0).toLocaleString()}</p>
-                    <p className="text-xs text-muted-foreground">Total Records</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.import.totalRecords")}</p>
                   </div>
                   <div className="p-4 rounded-xl bg-secondary/50 text-center">
                     <p className="text-2xl font-bold">{columnMappings.filter((m) => m.targetField).length}</p>
-                    <p className="text-xs text-muted-foreground">Mapped Fields</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.import.mappedFields")}</p>
                   </div>
                 </div>
 
@@ -519,7 +520,7 @@ export default function ImportManage() {
                   <div className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-accent-sage mt-0.5" />
                     <div>
-                      <p className="text-sm font-medium">Ready to import</p>
+                      <p className="text-sm font-medium">{t("pages.import.readyToImport")}</p>
                       <p className="text-xs text-muted-foreground mt-0.5">
                         {(parsed?.rows.length ?? 0).toLocaleString()} {selectedImportType} records from {sourceOptions.find(s => s.value === selectedSource)?.label} will be validated and imported.
                         Duplicates (matched by email) will be skipped.
@@ -530,7 +531,7 @@ export default function ImportManage() {
 
                 {/* Sample Preview Table — real first 3 rows of the uploaded file */}
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">First 3 rows</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">{t("pages.import.first3Rows")}</p>
                   <div className="overflow-x-auto rounded-xl border border-border">
                     <table className="w-full text-sm">
                       <thead>
@@ -576,8 +577,8 @@ export default function ImportManage() {
             <CardContent className="py-16 text-center space-y-6">
               <Loader2 className="h-12 w-12 text-primary mx-auto animate-spin" />
               <div>
-                <h3 className="text-lg font-semibold">Importing your data...</h3>
-                <p className="text-sm text-muted-foreground mt-1">This may take a moment</p>
+                <h3 className="text-lg font-semibold">{t("pages.import.importingYourData")}</h3>
+                <p className="text-sm text-muted-foreground mt-1">{t("pages.import.thisMayTakeAMoment")}</p>
               </div>
               <div className="max-w-sm mx-auto space-y-2">
                 <Progress value={progress} className="h-2" />
@@ -601,7 +602,7 @@ export default function ImportManage() {
                 <div className="grid grid-cols-4 gap-4 max-w-md mx-auto pt-4">
                   <div className="text-center">
                     <p className="text-2xl font-bold">{importResults.total}</p>
-                    <p className="text-xs text-muted-foreground">Total</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.import.total")}</p>
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold text-accent-sage">{importResults.success}</p>
@@ -609,11 +610,11 @@ export default function ImportManage() {
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold text-destructive">{importResults.errors}</p>
-                    <p className="text-xs text-muted-foreground">Errors</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.import.errors")}</p>
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold text-accent-gold">{importResults.skipped}</p>
-                    <p className="text-xs text-muted-foreground">Skipped</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.import.skipped")}</p>
                   </div>
                 </div>
               </CardContent>
@@ -642,12 +643,9 @@ export default function ImportManage() {
             )}
 
             <div className="flex justify-between">
-              <Button variant="outline" onClick={handleReset}>
-                Import More Data
-              </Button>
+              <Button variant="outline" onClick={handleReset}>{t("pages.import.importMoreData")}</Button>
               <Button asChild>
-                <Link to="/manage">
-                  Back to dashboard <ArrowRight className="h-4 w-4 ms-2" />
+                <Link to="/manage">{t("studioFeatureBoundary.backToDashboard")}<ArrowRight className="h-4 w-4 ms-2" />
                 </Link>
               </Button>
             </div>
@@ -658,7 +656,7 @@ export default function ImportManage() {
         {isDemoMode && step === "source" && (
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Import History</CardTitle>
+              <CardTitle className="text-lg">{t("pages.dataConnectors.importHistory")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {[

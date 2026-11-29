@@ -39,6 +39,7 @@ import {
   Play,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 interface PromoCodeRow {
   id: string;
@@ -109,6 +110,8 @@ const statusColor: Record<string, string> = {
 };
 
 export default function PromoCodesManage() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const [promos] = useState(mockPromos);
   const [searchQuery, setSearchQuery] = useState("");
@@ -133,7 +136,7 @@ export default function PromoCodesManage() {
   const activeCount = promos.filter((p) => p.status === "active").length;
 
   const handleCreate = () => {
-    toast({ title: "Promo code created", description: `${newCode} is now active.` });
+    toast({ title: t("pages.promoCodes.promoCodeCreated"), description: `${newCode} is now active.` });
     setCreateOpen(false);
     setNewCode("");
     setNewName("");
@@ -144,7 +147,7 @@ export default function PromoCodesManage() {
 
   const handleCopyCode = (code: string) => {
     navigator.clipboard?.writeText(code);
-    toast({ title: "Copied", description: `${code} copied to clipboard.` });
+    toast({ title: t("pages.embedSettings.copied"), description: `${code} copied to clipboard.` });
   };
 
   return (
@@ -153,10 +156,8 @@ export default function PromoCodesManage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Promo Codes</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Manage discounts, intro offers, and promotional campaigns
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.promoCodes")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.promoCodes.manageDiscountsIntroOffersAndPromotionalCampaign")}</p>
           </div>
           <Button onClick={() => setCreateOpen(true)}>
             <Plus className="h-4 w-4 me-2" />
@@ -190,7 +191,7 @@ export default function PromoCodesManage() {
         <div className="relative max-w-sm">
           <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search promo codes..."
+            placeholder={t("pages.promoCodes.searchPromoCodes")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="ps-10"
@@ -216,7 +217,7 @@ export default function PromoCodesManage() {
                           {promo.status}
                         </Badge>
                         {promo.newStudentsOnly && (
-                          <Badge variant="outline" className="text-[10px]">New students only</Badge>
+                          <Badge variant="outline" className="text-[10px]">{t("pages.promoCodes.newStudentsOnly")}</Badge>
                         )}
                       </div>
                       <div className="flex items-center gap-2 mt-1">
@@ -242,15 +243,15 @@ export default function PromoCodesManage() {
 
                   <div className="flex items-center gap-1">
                     {promo.status === "active" ? (
-                      <Button variant="ghost" size="icon" className="h-8 w-8" title="Disable">
+                      <Button variant="ghost" size="icon" className="h-8 w-8" title={t("pages.promoCodes.disable")}>
                         <Pause className="h-3.5 w-3.5" />
                       </Button>
                     ) : promo.status === "disabled" ? (
-                      <Button variant="ghost" size="icon" className="h-8 w-8" title="Enable">
+                      <Button variant="ghost" size="icon" className="h-8 w-8" title={t("pages.promoCodes.enable")}>
                         <Play className="h-3.5 w-3.5" />
                       </Button>
                     ) : null}
-                    <Button variant="ghost" size="icon" className="h-8 w-8" title="Delete">
+                    <Button variant="ghost" size="icon" className="h-8 w-8" title={t("shared.delete")}>
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
                     <Button variant="ghost" size="icon" className="h-8 w-8">
@@ -267,7 +268,7 @@ export default function PromoCodesManage() {
         <Dialog open={createOpen} onOpenChange={setCreateOpen}>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
-              <DialogTitle>Create Promo Code</DialogTitle>
+              <DialogTitle>{t("pages.promoCodes.createPromoCode")}</DialogTitle>
               <DialogDescription>
                 Create a discount code students can apply at checkout
               </DialogDescription>
@@ -276,20 +277,20 @@ export default function PromoCodesManage() {
             <div className="space-y-4 py-2">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="promoCode">Code</Label>
+                  <Label htmlFor="promoCode">{t("pages.promoCodes.code")}</Label>
                   <Input
                     id="promoCode"
-                    placeholder="e.g. WELCOME20"
+                    placeholder={t("pages.promoCodes.eGWelcome20")}
                     value={newCode}
                     onChange={(e) => setNewCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))}
                     className="font-mono uppercase"
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="promoName">Display Name</Label>
+                  <Label htmlFor="promoName">{t("pages.promoCodes.displayName")}</Label>
                   <Input
                     id="promoName"
-                    placeholder="e.g. New Student Welcome"
+                    placeholder={t("pages.promoCodes.eGNewStudentWelcome")}
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
                   />
@@ -298,15 +299,15 @@ export default function PromoCodesManage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Discount Type</Label>
+                  <Label>{t("pages.promoCodes.discountType")}</Label>
                   <Select value={newDiscountType} onValueChange={setNewDiscountType}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="percentage">Percentage Off</SelectItem>
-                      <SelectItem value="fixed_amount">Fixed Amount Off</SelectItem>
-                      <SelectItem value="free_classes">Free Classes</SelectItem>
+                      <SelectItem value="percentage">{t("pages.promoCodes.percentageOff")}</SelectItem>
+                      <SelectItem value="fixed_amount">{t("pages.promoCodes.fixedAmountOff")}</SelectItem>
+                      <SelectItem value="free_classes">{t("pages.promoCodes.freeClasses")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -327,17 +328,17 @@ export default function PromoCodesManage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="maxUses">Max Total Uses</Label>
+                  <Label htmlFor="maxUses">{t("pages.promoCodes.maxTotalUses")}</Label>
                   <Input
                     id="maxUses"
                     type="number"
-                    placeholder="Unlimited"
+                    placeholder={t("pages.promoCodes.unlimited")}
                     value={newMaxUses}
                     onChange={(e) => setNewMaxUses(e.target.value)}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="expiresAt">Expires</Label>
+                  <Label htmlFor="expiresAt">{t("pages.promoCodes.expires")}</Label>
                   <Input
                     id="expiresAt"
                     type="date"
@@ -351,18 +352,16 @@ export default function PromoCodesManage() {
 
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium">New students only</p>
-                  <p className="text-xs text-muted-foreground">Only students who haven't booked before</p>
+                  <p className="text-sm font-medium">{t("pages.promoCodes.newStudentsOnly")}</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.promoCodes.onlyStudentsWhoHavenTBookedBefore")}</p>
                 </div>
                 <Switch checked={newStudentsOnly} onCheckedChange={setNewStudentsOnly} />
               </div>
             </div>
 
             <DialogFooter>
-              <Button variant="outline" onClick={() => setCreateOpen(false)}>Cancel</Button>
-              <Button onClick={handleCreate} disabled={!newCode || !newName || !newDiscountValue}>
-                Create Promo Code
-              </Button>
+              <Button variant="outline" onClick={() => setCreateOpen(false)}>{t("shared.cancel")}</Button>
+              <Button onClick={handleCreate} disabled={!newCode || !newName || !newDiscountValue}>{t("pages.promoCodes.createPromoCode")}</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>

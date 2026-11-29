@@ -15,6 +15,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 // ---------------------------------------------------------------------------
 // Glossary Terms
@@ -307,6 +308,8 @@ const glossaryTerms: GlossaryTerm[] = [
 // ---------------------------------------------------------------------------
 
 export default function Definitions() {
+
+  const { t } = useTranslation("manage");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
@@ -354,9 +357,7 @@ export default function Definitions() {
               <BookOpen className="h-6 w-6" />
               Glossary
             </h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Studio management terms and industry definitions
-            </p>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.definitions.studioManagementTermsAndIndustryDefinitions")}</p>
           </div>
           <Link to="/manage/data-dictionary">
             <Button variant="outline" size="sm">
@@ -370,7 +371,7 @@ export default function Definitions() {
         <div className="relative">
           <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search definitions..."
+            placeholder={t("pages.definitions.searchDefinitions")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="ps-10"
@@ -383,9 +384,7 @@ export default function Definitions() {
             variant={activeCategory === null ? "default" : "outline"}
             size="sm"
             onClick={() => setActiveCategory(null)}
-          >
-            All
-          </Button>
+          >{t("pages.campaigns.all")}</Button>
           {categories.map((cat) => (
             <Button
               key={cat.id}
@@ -449,9 +448,7 @@ export default function Definitions() {
                         </p>
                         {item.seeAlso && item.seeAlso.length > 0 && (
                           <div className="flex flex-wrap items-center gap-2 mt-3">
-                            <span className="text-xs text-muted-foreground">
-                              See also:
-                            </span>
+                            <span className="text-xs text-muted-foreground">{t("pages.definitions.seeAlso")}</span>
                             {item.seeAlso.map((related) => (
                               <Badge
                                 key={related}

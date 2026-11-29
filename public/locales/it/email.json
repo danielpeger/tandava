@@ -16,6 +16,14 @@
     "whatToBringText": "Arriva 10-15 minuti prima per il check-in. Porta acqua e un asciugamano e indossa abbigliamento comodo. I tappetini sono a disposizione, ma puoi portare il tuo.",
     "cancellationPolicy": "Politica di cancellazione:",
     "manageBooking": "Gestisci la tua prenotazione",
-    "needChanges": "Devi modificare qualcosa?"
+    "needChanges": "Devi modificare qualcosa?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

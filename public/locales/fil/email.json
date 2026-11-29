@@ -16,6 +16,14 @@
     "whatToBringText": "Dumating nang 10-15 minutong mas maaga para sa check-in. Magdala ng tubig at tuwalya, at magsuot ng komportableng damit. May mga mat na nakalaan, pero puwede kang magdala ng sarili mo.",
     "cancellationPolicy": "Patakaran sa Kanselasyon:",
     "manageBooking": "Pamahalaan ang iyong booking",
-    "needChanges": "Kailangan ng pagbabago?"
+    "needChanges": "Kailangan ng pagbabago?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

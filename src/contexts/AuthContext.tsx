@@ -59,6 +59,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   /** The signed-in user the listener last saw, to spot a sign-out from elsewhere. */
   const lastUserId = useRef<string | null>(null);
+  /** Person already on screen. A repeat announcement must not blank the page. */
+  const shownUserId = useRef<string | null>(null);
   const [state, setState] = useState<AuthState>({
     user: null,
     profile: isDemoMode ? { ...demo.activeProfile, role: demo.activePersona.role } : null,
@@ -120,16 +122,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let active = true;
     const applyUser = async (user: AuthUser | null) => {
       if (!active) return;
+      // Token refresh and the embed preview both announce the person already
+      // shown. Clearing the profile for that unmounts the preview iframe, which
+      // boots and announces again.
+      if (user && user.id === shownUserId.current) return;
       const transition = boundary.transition(user?.id ?? null);
       setCacheEpoch(transition.epoch);
       // Remove the previous profile immediately while the next read is pending.
       setState({ user, profile: null, permissions: [], isLoading: !!user, isDemoMode: false });
       if (lastUserId.current && lastUserId.current !== user?.id) forgetVisitor();
       lastUserId.current = user?.id ?? null;
+      if (!user) shownUserId.current = null;
       resolveVisitorIdentity(user?.id ?? null);
       if (user) void linkVisitorOnce(user.id);
       const profile = user ? await fetchProfile(user.id) : null;
       if (!active || !boundary.isCurrent(transition.revision)) return;
+      shownUserId.current = user && profile ? user.id : null;
       setState({
         user, profile,
         permissions: profile ? getPermissionsForUserRole(profile.role) : [],
@@ -210,6 +218,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (lastUserId.current === signingOutUser) {
       setCacheEpoch(boundary.transition(null).epoch);
       lastUserId.current = null;
+      shownUserId.current = null;
       setState({ user: null, profile: null, permissions: [], isLoading: false, isDemoMode: false });
       forgetVisitor();
     }

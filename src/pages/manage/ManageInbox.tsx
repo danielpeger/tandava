@@ -1,31 +1,34 @@
 import { ManageLayout } from "@/components/layout/ManageLayout";
 import { SEOHead } from "@/components/seo/SEOHead";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useTranslation } from "react-i18next";
 
 export default function ManageInbox() {
+  const { t } = useTranslation("manage");
+
   return (
     <ManageLayout>
-      <SEOHead title="Studio Inbox" noindex />
+      <SEOHead title={t("inbox.seoTitle")} noindex />
 
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Inbox</h1>
-          <p className="text-muted-foreground">Messages from members and visitor inquiries.</p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("inbox.title")}</h1>
+          <p className="text-muted-foreground">{t("inbox.subtitle")}</p>
         </div>
 
         <Tabs defaultValue="inquiries">
           <TabsList>
-            <TabsTrigger value="inquiries">Inquiries</TabsTrigger>
-            <TabsTrigger value="member-messages">Member Messages</TabsTrigger>
-            <TabsTrigger value="class-feedback">Class Feedback</TabsTrigger>
+            <TabsTrigger value="inquiries">{t("inbox.tabInquiries")}</TabsTrigger>
+            <TabsTrigger value="member-messages">{t("inbox.tabMemberMessages")}</TabsTrigger>
+            <TabsTrigger value="class-feedback">{t("inbox.tabClassFeedback")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="inquiries">
             <Card>
               <CardContent className="py-12">
                 <div className="text-center text-muted-foreground">
-                  <p>No inquiries yet. Visitors can submit questions from your studio's public page.</p>
+                  <p>{t("inbox.emptyInquiries")}</p>
                 </div>
               </CardContent>
             </Card>
@@ -35,7 +38,7 @@ export default function ManageInbox() {
             <Card>
               <CardContent className="py-12">
                 <div className="text-center text-muted-foreground">
-                  <p>No member messages yet.</p>
+                  <p>{t("inbox.emptyMemberMessages")}</p>
                 </div>
               </CardContent>
             </Card>
@@ -45,7 +48,7 @@ export default function ManageInbox() {
             <Card>
               <CardContent className="py-12">
                 <div className="text-center text-muted-foreground">
-                  <p>Class feedback will appear here after members attend classes.</p>
+                  <p>{t("inbox.emptyClassFeedback")}</p>
                 </div>
               </CardContent>
             </Card>

@@ -22,6 +22,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 interface OfferingItem {
   id: string;
@@ -50,6 +51,8 @@ const mockOfferings: OfferingItem[] = [
 ];
 
 function DemoOfferingsManage() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -68,22 +71,20 @@ function DemoOfferingsManage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Offerings</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.offerings")}</h1>
             <p className="text-sm text-muted-foreground mt-1">
               Class types and their settings. {mockOfferings.filter(o => o.isActive).length} active
             </p>
           </div>
-          <Button size="sm" onClick={() => toast({ title: "New offering", description: "Offering creation form opened." })}>
-            <Plus className="h-4 w-4 me-2" />
-            New Offering
-          </Button>
+          <Button size="sm" onClick={() => toast({ title: t("pages.offerings.newOffering"), description: t("pages.offerings.offeringCreationFormOpened") })}>
+            <Plus className="h-4 w-4 me-2" />{t("offerings.newOffering")}</Button>
         </div>
 
         {/* Search */}
         <div className="relative max-w-sm">
           <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search offerings..."
+            placeholder={t("offerings.searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="ps-9"
@@ -92,7 +93,7 @@ function DemoOfferingsManage() {
 
         {/* Active Offerings */}
         <div className="space-y-3">
-          <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Active Offerings</h2>
+          <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">{t("offerings.activeOfferings")}</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {activeOfferings.map((offering) => (
               <Card key={offering.id} className="hover:border-primary/30 transition-colors">
@@ -117,9 +118,9 @@ function DemoOfferingsManage() {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-40 rounded-xl">
-                        <DropdownMenuItem className="rounded-lg cursor-pointer" onClick={() => toast({ title: "Edit mode", description: "Editing offering details." })}>Edit</DropdownMenuItem>
-                        <DropdownMenuItem className="rounded-lg cursor-pointer" onClick={() => toast({ title: "Duplicated", description: "Offering duplicated as draft." })}>Duplicate</DropdownMenuItem>
-                        <DropdownMenuItem className="rounded-lg cursor-pointer text-destructive" onClick={() => toast({ title: "Deactivated", description: "Offering has been deactivated." })}>Deactivate</DropdownMenuItem>
+                        <DropdownMenuItem className="rounded-lg cursor-pointer" onClick={() => toast({ title: t("pages.campaigns.editMode"), description: t("pages.offerings.editingOfferingDetails") })}>{t("shared.edit")}</DropdownMenuItem>
+                        <DropdownMenuItem className="rounded-lg cursor-pointer" onClick={() => toast({ title: t("pages.events.duplicated"), description: t("pages.offerings.offeringDuplicatedAsDraft") })}>{t("pages.events.duplicate")}</DropdownMenuItem>
+                        <DropdownMenuItem className="rounded-lg cursor-pointer text-destructive" onClick={() => toast({ title: t("pages.offerings.deactivated"), description: t("pages.offerings.offeringHasBeenDeactivated") })}>Deactivate</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </div>
@@ -144,7 +145,7 @@ function DemoOfferingsManage() {
 
                   <div className="mt-3 pt-3 border-t border-border">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-muted-foreground">Avg attendance</span>
+                      <span className="text-xs text-muted-foreground">{t("pages.offerings.avgAttendance")}</span>
                       <span className="text-xs font-semibold">
                         {offering.avgAttendance}/{offering.capacity}
                         <span className="text-muted-foreground ms-1">
@@ -168,7 +169,7 @@ function DemoOfferingsManage() {
         {/* Inactive Offerings */}
         {inactiveOfferings.length > 0 && (
           <div className="space-y-3">
-            <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Inactive</h2>
+            <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">{t("pages.offerings.inactive")}</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {inactiveOfferings.map((offering) => (
                 <Card key={offering.id} className="opacity-60">
@@ -178,10 +179,10 @@ function DemoOfferingsManage() {
                         <h3 className="text-sm font-semibold">{offering.name}</h3>
                         <div className="flex items-center gap-2 mt-1">
                           <Badge variant="outline" className="text-[10px] px-1.5 py-0">{offering.style}</Badge>
-                          <Badge variant="secondary" className="text-[10px] px-1.5 py-0">Inactive</Badge>
+                          <Badge variant="secondary" className="text-[10px] px-1.5 py-0">{t("pages.offerings.inactive")}</Badge>
                         </div>
                       </div>
-                      <Button variant="outline" size="sm" className="text-xs" onClick={() => toast({ title: "Reactivated", description: "Offering has been reactivated." })}>Reactivate</Button>
+                      <Button variant="outline" size="sm" className="text-xs" onClick={() => toast({ title: t("pages.offerings.reactivated"), description: t("pages.offerings.offeringHasBeenReactivated") })}>Reactivate</Button>
                     </div>
                   </CardContent>
                 </Card>
@@ -196,6 +197,7 @@ function DemoOfferingsManage() {
 
 /** Sample data in demo mode; the studio's real classes and prices when live (LP-5). */
 export default function OfferingsManage() {
+  const { t } = useTranslation("manage");
   const { isDemoMode } = useAuth();
   return isDemoMode ? <DemoOfferingsManage /> : <LiveOfferings />;
 }

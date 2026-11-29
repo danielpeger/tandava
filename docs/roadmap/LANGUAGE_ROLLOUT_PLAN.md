@@ -68,6 +68,7 @@ Languages shipped in dependency order — each wave reused the freshest prior wo
 | Tamil | `ta` | 100% | 100% | pending |
 | Vietnamese | `vi` | 100% | 100% | pending |
 | Arabic | `ar` | 100% | 100% | pending |
+| Hungarian | `hu` | 100% | 98% | pending |
 
 `text` below 100% is normal: brand names, loanwords and units that a language
 keeps verbatim in English count as untranslated by the string comparison.

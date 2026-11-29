@@ -5,12 +5,14 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { timeZoneLabel, timeZoneOptions } from "@/lib/time/timeZones";
 import { zoneName } from "@/lib/time/classTime";
+import { useTranslation } from "react-i18next";
 
 export function TimeZoneSelect({ id, value, onChange }: {
   id: string;
   value: string;
   onChange: (zone: string) => void;
 }) {
+  const { t } = useTranslation("common");
   const [open, setOpen] = useState(false);
   const zones = useMemo(() => timeZoneOptions(value), [value]);
 
@@ -24,9 +26,9 @@ export function TimeZoneSelect({ id, value, onChange }: {
       </PopoverTrigger>
       <PopoverContent align="start" className="w-80 max-w-[calc(100vw-2rem)] p-0">
         <Command>
-          <CommandInput placeholder="Search by city or region…" aria-label="Search time zones" />
+          <CommandInput placeholder={t("timeZone.searchPlaceholder")} aria-label={t("timeZone.searchAria")} />
           <CommandList>
-            <CommandEmpty>No matching time zone. Try a nearby city.</CommandEmpty>
+            <CommandEmpty>{t("timeZone.empty")}</CommandEmpty>
             <CommandGroup>
               {zones.map(zone => (
                 <CommandItem key={zone} value={`${zone} ${timeZoneLabel(zone)}`} keywords={[zoneName(zone)]} onSelect={() => { onChange(zone); setOpen(false); }} className="min-h-11">

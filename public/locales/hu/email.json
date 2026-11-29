@@ -1,0 +1,29 @@
+{
+  "bookingConfirmation": {
+    "youreBooked": "Lefoglaltad!",
+    "greeting": "Szia {{name}}, a(z) {{type}} megerősítve. Várunk!",
+    "class": "Óra",
+    "workshop": "Workshop",
+    "appointment": "Időpont",
+    "instructor": "Oktató",
+    "dateTime": "Dátum és idő",
+    "duration": "Időtartam",
+    "location": "Helyszín",
+    "spotNumber": "Helyszám",
+    "addToCalendar": "Hozzáadás a naptárhoz",
+    "getDirections": "Útvonalterv",
+    "whatToBring": "Mit hozz magaddal",
+    "whatToBringText": "Kérjük, érkezz 10–15 perccel korábban a bejelentkezéshez. Hozz vizet, törülközőt, és viselj kényelmes ruhát. Szőnyegek rendelkezésre állnak, de hozhatod a sajátodat is.",
+    "cancellationPolicy": "Lemondási szabályzat:",
+    "manageBooking": "Foglalás kezelése",
+    "needChanges": "Módosítanál valamit?",
+    "previewBooked": "Lefoglalva: {{title}}, {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "A stúdiód",
+    "viewInBrowser": "Megnyitás böngészőben",
+    "unsubscribe": "Leiratkozás",
+    "needHelp": "Segítségre van szükséged?",
+    "contactStudio": "Kapcsolat: {{studioName}}"
+  }
+}

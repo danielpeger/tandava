@@ -26,21 +26,23 @@ import {
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
+import { useTranslation } from "react-i18next";
 
 interface TeachLayoutProps {
   children: ReactNode;
 }
 
 const teachNavigation = [
-  { name: "Dashboard", href: "/teach", icon: LayoutDashboard },
-  { name: "My Schedule", href: "/teach/schedule", icon: Calendar },
-  { name: "Availability", href: "/teach/availability", icon: Clock },
-  { name: "Subs", href: "/teach/subs", icon: Repeat2 },
-  { name: "Earnings", href: "/teach/earnings", icon: DollarSign },
-  { name: "Profile", href: "/teach/profile", icon: User },
-];
+  { nameKey: "dashboard", href: "/teach", icon: LayoutDashboard },
+  { nameKey: "mySchedule", href: "/teach/schedule", icon: Calendar },
+  { nameKey: "availability", href: "/teach/availability", icon: Clock },
+  { nameKey: "subs", href: "/teach/subs", icon: Repeat2 },
+  { nameKey: "earnings", href: "/teach/earnings", icon: DollarSign },
+  { nameKey: "profile", href: "/teach/profile", icon: User },
+] as const;
 
 export function TeachLayout({ children }: TeachLayoutProps) {
+  const { t } = useTranslation("common");
   const location = useLocation();
   const { profile, isDemoMode, signOut } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -54,7 +56,7 @@ export function TeachLayout({ children }: TeachLayoutProps) {
       await signOut();
       navigate("/auth/login", { replace: true });
     } catch (error) {
-      toast({ title: "Couldn't sign out", description: error instanceof Error ? error.message : "Please try again.", variant: "destructive" });
+      toast({ title: t("errors.signOutFailed"), description: error instanceof Error ? error.message : t("errors.tryAgain"), variant: "destructive" });
     } finally { setSigningOut(false); }
   };
 
@@ -65,7 +67,7 @@ export function TeachLayout({ children }: TeachLayoutProps) {
 
   const profileName = profile?.display_name
     || [profile?.first_name, profile?.last_name].filter(Boolean).join(" ")
-    || "Instructor";
+    || t("teachNav.instructor");
 
   const initials = profileName
     .split(" ")
@@ -154,7 +156,7 @@ export function TeachLayout({ children }: TeachLayoutProps) {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem disabled={signingOut} onSelect={() => void handleSignOut()} className="rounded-lg text-destructive">
                   <LogOut className="h-4 w-4 me-2" />
-                  {signingOut ? "Signing out…" : "Sign out"}
+                  {signingOut ? t("actions.processing") : t("userMenu.signOut")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -182,14 +184,14 @@ export function TeachLayout({ children }: TeachLayoutProps) {
                 </Avatar>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold truncate">{profileName}</p>
-                  <p className="text-xs text-muted-foreground">{isDemoMode ? "E-RYT 500" : "Instructor"}</p>
+                  <p className="text-xs text-muted-foreground">{isDemoMode ? "E-RYT 500" : t("teachNav.instructor")}</p>
                 </div>
               </div>
             </div>
 
             {teachNavigation.filter(item => isDemoMode || ["/teach", "/teach/schedule"].includes(item.href)).map((item) => (
               <Link
-                key={item.name}
+                key={item.nameKey}
                 to={item.href}
                 onClick={() => setSidebarOpen(false)}
                 className={cn(
@@ -200,7 +202,7 @@ export function TeachLayout({ children }: TeachLayoutProps) {
                 )}
               >
                 <item.icon className="h-4 w-4 shrink-0" />
-                {item.name}
+                {t(`teachNav.${item.nameKey}`)}
               </Link>
             ))}
           </nav>

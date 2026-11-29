@@ -1,0 +1,7337 @@
+[
+  {
+    "f": "booking.json",
+    "key": "pages.expressBooking.rowOfferingDescription",
+    "en": "row.offering_description"
+  },
+  {
+    "f": "booking.json",
+    "key": "pages.expressBooking.toneicon",
+    "en": "toneIcon"
+  },
+  {
+    "f": "booking.json",
+    "key": "pages.kiosk.xClassnameW6H6",
+    "en": "<X className=\"w-6 h-6\" />"
+  },
+  {
+    "f": "booking.json",
+    "key": "pages.kiosk.selectedclassSpotsbooked",
+    "en": "selectedClass.spotsBooked"
+  },
+  {
+    "f": "booking.json",
+    "key": "pages.kiosk.selectedclassCheckedin",
+    "en": "selectedClass.checkedIn"
+  },
+  {
+    "f": "booking.json",
+    "key": "pages.kiosk.selectedclassSpotstotalSelectedclassSpotsbooked",
+    "en": "selectedClass.spotsTotal - selectedClass.spotsBooked"
+  },
+  {
+    "f": "booking.json",
+    "key": "pages.kiosk.checkedinclassClassname",
+    "en": "checkedInClass.className"
+  },
+  {
+    "f": "booking.json",
+    "key": "pages.kiosk.checkedinclassRoom",
+    "en": "checkedInClass.room"
+  },
+  {
+    "f": "booking.json",
+    "key": "pages.kiosk.mockstudioName",
+    "en": "mockStudio.name"
+  },
+  {
+    "f": "common.json",
+    "key": "roles.admin",
+    "en": "Admin"
+  },
+  {
+    "f": "common.json",
+    "key": "demo.pages.root.title",
+    "en": "Demo Landing"
+  },
+  {
+    "f": "common.json",
+    "key": "demo.pages.manage_analytics.title",
+    "en": "Analytics Hub"
+  },
+  {
+    "f": "common.json",
+    "key": "demo.pages.manage_utm-builder.title",
+    "en": "UTM Builder"
+  },
+  {
+    "f": "common.json",
+    "key": "demo.pages.admin.title",
+    "en": "Platform Admin"
+  },
+  {
+    "f": "common.json",
+    "key": "demo.panel.brandTitle",
+    "en": "Tandava Demo"
+  },
+  {
+    "f": "common.json",
+    "key": "embed.poweredBy",
+    "en": "Powered by Tandava"
+  },
+  {
+    "f": "common.json",
+    "key": "blog.breadcrumb",
+    "en": "Blog"
+  },
+  {
+    "f": "common.json",
+    "key": "tools.blog",
+    "en": "Blog"
+  },
+  {
+    "f": "common.json",
+    "key": "tools.github",
+    "en": "GitHub"
+  },
+  {
+    "f": "common.json",
+    "key": "calendar.outlook",
+    "en": "Outlook"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.account.formdataEmail",
+    "en": "formData.email"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.account.liveAccount.vStudionameVPricelabelVRemaininglabelVDatelabel",
+    "en": "[v.studioName, v.priceLabel, v.remainingLabel, v.dateLabel].filter(Boolean).join(\" · \")"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.demo.tagSRole",
+    "en": "TAG[s.role]"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.forStudios.cFineprint",
+    "en": "c.finePrint"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.forStudios.cPilotHeading",
+    "en": "c.pilot.heading"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.forStudios.cPilotBody",
+    "en": "c.pilot.body"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.forStudios.cOpensourceBody",
+    "en": "c.openSource.body"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.index.oxatlStudioName",
+    "en": "OXATL_STUDIO.name"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.index.formattimeClsTime",
+    "en": "formatTime(cls.time)"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.instructorDetail.powerVinyasaFlow",
+    "en": "Power Vinyasa Flow"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.instructorDetail.bio",
+    "en": "Bio"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.instructors.hotYogaCollective",
+    "en": "Hot Yoga Collective"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.onDemand.vinyasaFlow",
+    "en": "Vinyasa Flow"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.studioDetail.sessionTopic",
+    "en": "session.topic"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.studioDetail.eventTeacherBio",
+    "en": "event.teacher.bio"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.directory.studioDirectoryDetail.sStatusNote",
+    "en": "s.status_note"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.directory.studioDirectoryDetail.detailMapStylelabelJoin",
+    "en": "detail.map(styleLabel).join(\", \")"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.legal.supportPage.itemQ",
+    "en": "item.q"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.staff.staffCheckin.clsName",
+    "en": "cls.name"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.staff.staffWaitlist.clsClassname",
+    "en": "cls.className"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.staff.staffWaitlist.clsLocation",
+    "en": "cls.location"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.staff.staffWaitlist.classesReduceSCSCWaitlistFilter",
+    "en": "classes.reduce((s, c) => s + c.waitlist.filter((w) => w.status === \"promoted\").length, 0)"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.dashboard.clsTime",
+    "en": "cls.time"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.dashboard.wifiClassnameH3W3Online",
+    "en": "<Wifi className=\"h-3 w-3\" /> + Online"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.dashboard.opensubopportunitiesLength",
+    "en": "openSubOpportunities.length"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.dashboard.clsDate",
+    "en": "cls.date"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.dashboard.reqClassname",
+    "en": "req.className"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.dashboard.oppClassname",
+    "en": "opp.className"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.earnings.currentperiodLabel",
+    "en": "currentPeriod.label"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.earnings.currentperiodClasscount",
+    "en": "currentPeriod.classCount"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.profile.certName",
+    "en": "cert.name"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.schedule.subRequested",
+    "en": "Sub Requested"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.schedule.clsEndtime",
+    "en": "cls.endTime"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.subs.oppDayofweek",
+    "en": "opp.dayOfWeek"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.subs.oppTime",
+    "en": "opp.time"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.subs.reqDayofweek",
+    "en": "req.dayOfWeek"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.teach.subs.selectedopportunityClassname",
+    "en": "selectedOpportunity.className"
+  },
+  {
+    "f": "common.json",
+    "key": "pages.tools.studioCalculator.calcHeroPromise",
+    "en": "CALC_HERO_PROMISE"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.owner.steps.0.route",
+    "en": "/manage"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.owner.steps.1.route",
+    "en": "/manage/schedule"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.owner.steps.2.route",
+    "en": "/manage/students"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.owner.steps.3.route",
+    "en": "/manage/financials"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.owner.steps.4.route",
+    "en": "/manage/analytics"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.owner.steps.5.route",
+    "en": "/manage/settings"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.teacher.steps.4.route",
+    "en": "/teach/profile"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.student.steps.2.route",
+    "en": "/my-schedule"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.student.steps.2.title",
+    "en": "Your Schedule"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.student.steps.2.body",
+    "en": "All your upcoming and past bookings in one place. Cancel or modify bookings, see your waitlist status, and review your class history."
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.student.steps.2.hint",
+    "en": "Check your upcoming bookings and past attendance."
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.student.steps.3.route",
+    "en": "/account"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.student.steps.3.title",
+    "en": "Your Account"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.student.steps.3.body",
+    "en": "Membership details, class pack balance, billing history, and notification preferences. Everything about your account in one place."
+  },
+  {
+    "f": "common.json",
+    "key": "tour.configs.student.steps.3.hint",
+    "en": "Review your membership status and billing history."
+  },
+  {
+    "f": "common.json",
+    "key": "tour.chrome.sampleDataNote",
+    "en": "Sample data · Payments and messages are simulated."
+  },
+  {
+    "f": "common.json",
+    "key": "tour.chrome.previous",
+    "en": "Previous"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.chrome.next",
+    "en": "Next"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.chrome.finishTour",
+    "en": "Finish Tour"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.chrome.closeAria",
+    "en": "Close guided tour"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.chrome.openPageCta",
+    "en": "Open this page to explore this feature."
+  },
+  {
+    "f": "common.json",
+    "key": "tour.chrome.launcherIntro",
+    "en": "Take a quick guided tour to see what's available in this view. We'll highlight key features and show you where everything is."
+  },
+  {
+    "f": "common.json",
+    "key": "tour.chrome.stops",
+    "en": "{{count}} stops"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.chrome.skipTour",
+    "en": "Skip tour"
+  },
+  {
+    "f": "common.json",
+    "key": "tour.chrome.startTour",
+    "en": "Start tour"
+  },
+  {
+    "f": "common.json",
+    "key": "marketingShell.skipToMain",
+    "en": "Skip to main content"
+  },
+  {
+    "f": "common.json",
+    "key": "marketingShell.primaryNavAria",
+    "en": "Primary"
+  },
+  {
+    "f": "common.json",
+    "key": "marketingShell.nav.forStudios",
+    "en": "For studios"
+  },
+  {
+    "f": "common.json",
+    "key": "marketingShell.nav.studioApp",
+    "en": "Studio app"
+  },
+  {
+    "f": "common.json",
+    "key": "marketingShell.nav.findClass",
+    "en": "Find a class"
+  },
+  {
+    "f": "common.json",
+    "key": "marketingShell.signIn",
+    "en": "Sign in"
+  },
+  {
+    "f": "common.json",
+    "key": "marketingShell.setUp",
+    "en": "Set up"
+  },
+  {
+    "f": "common.json",
+    "key": "marketingShell.setUpYourStudio",
+    "en": "your studio"
+  },
+  {
+    "f": "common.json",
+    "key": "marketingShell.blog",
+    "en": "Blog"
+  },
+  {
+    "f": "common.json",
+    "key": "marketingShell.footerLocation",
+    "en": "Purafield Studio, Austin, Texas"
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.skipToMain",
+    "en": "Skip to main content"
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.subtitle",
+    "en": "Blog"
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.categoriesAria",
+    "en": "Blog categories"
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.allPosts",
+    "en": "All posts"
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.backToBlog",
+    "en": "Back to blog"
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.footerTagline",
+    "en": "Studio software for yoga, pilates, and movement."
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.profitCalc",
+    "en": "Profitability calculator"
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.tryDemo",
+    "en": "Try the demo"
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.footerAria",
+    "en": "Blog footer"
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.topics",
+    "en": "Topics"
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.studioProfitCalc",
+    "en": "Studio profitability calculator"
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.footerBlurb",
+    "en": "Studio management for yoga, pilates, and movement studios. Insights for studio owners, teachers, and operators."
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.copyright",
+    "en": "© {{year}} Tandava. Studio software for yoga, pilates, and movement."
+  },
+  {
+    "f": "common.json",
+    "key": "blogLayout.forStudios",
+    "en": "For studios"
+  },
+  {
+    "f": "common.json",
+    "key": "checkInQr.title",
+    "en": "Your Check-In Code"
+  },
+  {
+    "f": "common.json",
+    "key": "checkInQr.refreshTitle",
+    "en": "QR Code Refreshed"
+  },
+  {
+    "f": "common.json",
+    "key": "checkInQr.refreshDesc",
+    "en": "Your check-in code has been updated."
+  },
+  {
+    "f": "common.json",
+    "key": "checkInQr.copyTitle",
+    "en": "Code Copied"
+  },
+  {
+    "f": "common.json",
+    "key": "checkInQr.copyDesc",
+    "en": "Manual check-in code copied to clipboard."
+  },
+  {
+    "f": "common.json",
+    "key": "checkInQr.walletTitle",
+    "en": "Adding to {{wallet}} Wallet"
+  },
+  {
+    "f": "common.json",
+    "key": "checkInQr.walletDesc",
+    "en": "This would open the wallet pass in production."
+  },
+  {
+    "f": "common.json",
+    "key": "checkInQr.compactTitle",
+    "en": "Your Check-In Code"
+  },
+  {
+    "f": "common.json",
+    "key": "checkInQr.compactHint",
+    "en": "Scan at the studio kiosk for quick check-in"
+  },
+  {
+    "f": "common.json",
+    "key": "checkInQr.daysLeft",
+    "en": "{{count}}d left"
+  },
+  {
+    "f": "common.json",
+    "key": "checkInQr.cardTitle",
+    "en": "Check-In QR Code"
+  },
+  {
+    "f": "common.json",
+    "key": "engagementNudge.share",
+    "en": "Share"
+  },
+  {
+    "f": "common.json",
+    "key": "engagementNudge.continue",
+    "en": "Continue"
+  },
+  {
+    "f": "common.json",
+    "key": "videoPlayer.play",
+    "en": "Play"
+  },
+  {
+    "f": "common.json",
+    "key": "videoPlayer.pause",
+    "en": "Pause"
+  },
+  {
+    "f": "common.json",
+    "key": "videoPlayer.mute",
+    "en": "Mute"
+  },
+  {
+    "f": "common.json",
+    "key": "videoPlayer.unmute",
+    "en": "Unmute"
+  },
+  {
+    "f": "common.json",
+    "key": "videoPlayer.settings",
+    "en": "Settings"
+  },
+  {
+    "f": "common.json",
+    "key": "videoPlayer.fullscreen",
+    "en": "Fullscreen"
+  },
+  {
+    "f": "common.json",
+    "key": "videoPlayer.exitFullscreen",
+    "en": "Exit fullscreen"
+  },
+  {
+    "f": "common.json",
+    "key": "seo.defaultDescription",
+    "en": "Studio software for yoga, pilates and movement studios: schedule, class packs, memberships, online booking and check-in."
+  },
+  {
+    "f": "common.json",
+    "key": "seo.defaultTitle",
+    "en": "{{siteName}} | Studio software for yoga and pilates studios"
+  },
+  {
+    "f": "common.json",
+    "key": "promoVisual.replay",
+    "en": "Replay animation"
+  },
+  {
+    "f": "common.json",
+    "key": "studioApp.availabilityLive",
+    "en": "On the App Store for iPhone"
+  },
+  {
+    "f": "common.json",
+    "key": "studioApp.availabilitySoon",
+    "en": "Coming soon to the App Store"
+  },
+  {
+    "f": "common.json",
+    "key": "expiredPage.promotionEnded",
+    "en": "This Promotion Has Ended"
+  },
+  {
+    "f": "common.json",
+    "key": "checkInPass.qrAlt",
+    "en": "Check-in QR code for {{title}}"
+  },
+  {
+    "f": "common.json",
+    "key": "checkInPass.drawFailed",
+    "en": "The pass could not be drawn. Your name on the roster still works."
+  },
+  {
+    "f": "common.json",
+    "key": "checkInPass.drawing",
+    "en": "Drawing your pass…"
+  },
+  {
+    "f": "common.json",
+    "key": "checkInPass.brightnessTip",
+    "en": "Turn your screen brightness up if the scan is slow."
+  },
+  {
+    "f": "common.json",
+    "key": "attribution.title",
+    "en": "How they found you"
+  },
+  {
+    "f": "common.json",
+    "key": "attribution.beforeTracking",
+    "en": "Before tracking started"
+  },
+  {
+    "f": "common.json",
+    "key": "attribution.guestBooking",
+    "en": "Booked as a guest"
+  },
+  {
+    "f": "common.json",
+    "key": "attribution.memberBooking",
+    "en": "Booked"
+  },
+  {
+    "f": "common.json",
+    "key": "attribution.membershipStart",
+    "en": "Started a membership"
+  },
+  {
+    "f": "common.json",
+    "key": "attribution.packPurchase",
+    "en": "Bought a class pack"
+  },
+  {
+    "f": "common.json",
+    "key": "attribution.eventRegistration",
+    "en": "Registered for an event"
+  },
+  {
+    "f": "common.json",
+    "key": "attribution.accountClaimed",
+    "en": "Saved their details"
+  },
+  {
+    "f": "common.json",
+    "key": "teach.attendanceRecorded",
+    "en": "Attendance recorded"
+  },
+  {
+    "f": "common.json",
+    "key": "teach.attendanceConfirmed",
+    "en": "Attendance confirmed from roster"
+  },
+  {
+    "f": "common.json",
+    "key": "teach.attendanceError",
+    "en": "Attendance was not confirmed. Refresh the roster and try again."
+  },
+  {
+    "f": "manage.json",
+    "key": "nav.studioManager",
+    "en": "Studio Manager"
+  },
+  {
+    "f": "manage.json",
+    "key": "nav.analytics",
+    "en": "Analytics"
+  },
+  {
+    "f": "manage.json",
+    "key": "adminSettings.envVars.supabaseUrl",
+    "en": "Supabase URL"
+  },
+  {
+    "f": "manage.json",
+    "key": "adminSettings.envVars.sentryDsn",
+    "en": "Sentry DSN"
+  },
+  {
+    "f": "manage.json",
+    "key": "shared.checkDetails",
+    "en": "Check the details"
+  },
+  {
+    "f": "manage.json",
+    "key": "shared.saved",
+    "en": "Saved"
+  },
+  {
+    "f": "manage.json",
+    "key": "shared.off",
+    "en": "Off"
+  },
+  {
+    "f": "manage.json",
+    "key": "shared.export",
+    "en": "Export"
+  },
+  {
+    "f": "manage.json",
+    "key": "shared.edit",
+    "en": "Edit"
+  },
+  {
+    "f": "manage.json",
+    "key": "shared.delete",
+    "en": "Delete"
+  },
+  {
+    "f": "manage.json",
+    "key": "shared.connectSupabase",
+    "en": "Connect Supabase to edit studio details."
+  },
+  {
+    "f": "manage.json",
+    "key": "shared.configured",
+    "en": "Configured"
+  },
+  {
+    "f": "manage.json",
+    "key": "shared.notSet",
+    "en": "Not Set"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.moreInfo",
+    "en": "More info"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.whereStudentsComeFrom",
+    "en": "Where students come from"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.linksPostsAndSitesThatBringBookingsAnd",
+    "en": "Links, posts and sites that bring bookings and money"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.memberAnalytics",
+    "en": "Member Analytics"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.understandYourStudents",
+    "en": "Understand your students"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.salesConversion",
+    "en": "Sales & Conversion"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.trackAcquisitionAndGrowth",
+    "en": "Track acquisition and growth"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.financialPerformance",
+    "en": "Financial Performance"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.revenueExpensesAndForecasting",
+    "en": "Revenue, expenses, and forecasting"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.siteAppMetrics",
+    "en": "Site & App Metrics"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.trafficAttributionAndEngagement",
+    "en": "Traffic, attribution, and engagement"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.analytics",
+    "en": "Analytics"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.understandYourStudioSPerformance",
+    "en": "Understand your studio's performance"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.lastMonth",
+    "en": "Last Month"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.thisQuarter",
+    "en": "This Quarter"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.studioHealthScore",
+    "en": "Studio Health Score"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.revenueHealth30",
+    "en": "Revenue Health (30%)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.studentRetention30",
+    "en": "Student Retention (30%)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.classUtilization20",
+    "en": "Class Utilization (20%)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.growthTrajectory20",
+    "en": "Growth Trajectory (20%)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.analyticsHub.howDoYouCompare",
+    "en": "How Do You Compare?"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.dateRange",
+    "en": "Date range"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.creditThe",
+    "en": "Credit the"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.visitsNewPeopleBookingsAndMoneyByThe",
+    "en": "Visits, new people, bookings and money, by the link or site that brought them."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.byChannel",
+    "en": "By channel"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.couldnTLoadTheReportOnlyOwnersAnd",
+    "en": "Couldn't load the report. Only owners and admins can see it."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.noTrackedVisitsInThisRangeYet",
+    "en": "No tracked visits in this range yet."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.channel",
+    "en": "Channel"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.visits",
+    "en": "Visits"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.newPeople",
+    "en": "New people"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.bookings",
+    "en": "Bookings"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.bookedPer100",
+    "en": "Booked per 100"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.moneyIn",
+    "en": "Money in"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.new",
+    "en": "New"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.per100",
+    "en": "Per 100"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.attributionSources.tagTheLinksYouShareEspeciallyYourInstagram",
+    "en": "Tag the links you share, especially your Instagram bio link."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.eGVipMembersAtRiskNewThis",
+    "en": "e.g., VIP Members, At-Risk, New This Month"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.briefDescriptionOfThisSegment",
+    "en": "Brief description of this segment"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.filterType",
+    "en": "Filter type"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.operator",
+    "en": "Operator"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.value",
+    "en": "Value"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.searchSegments",
+    "en": "Search segments..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.membersWithActiveUnlimitedOrClassPackMembership",
+    "en": "Members with active unlimited or class pack membership"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.havenTVisitedIn14DaysWithActive",
+    "en": "Haven't visited in 14+ days with active membership"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.membersWhoJoinedInTheLast30Days",
+    "en": "Members who joined in the last 30 days"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.membersTaggedWithYogaRelatedInterests",
+    "en": "Members tagged with yoga-related interests"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.membersWhoseMembershipExpiredInLast90Days",
+    "en": "Members whose membership expired in last 90 days"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.refreshingSegment",
+    "en": "Refreshing segment"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.memberCountIsBeingRecalculated",
+    "en": "Member count is being recalculated..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.segmentDuplicated",
+    "en": "Segment duplicated"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.segmentDeleted",
+    "en": "Segment deleted"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.segmentCreated",
+    "en": "Segment created"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.audienceSegments",
+    "en": "Audience Segments"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.createAndManageMemberSegmentsForTargetedCampaign",
+    "en": "Create and manage member segments for targeted campaigns"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.segmentName",
+    "en": "Segment Name"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.description",
+    "en": "Description"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.dynamicSegment",
+    "en": "Dynamic Segment"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.automaticallyUpdatesAsMembersMatchFilters",
+    "en": "Automatically updates as members match filters"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.filters",
+    "en": "Filters"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.noFiltersAddedYet",
+    "en": "No filters added yet"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.clickAddFilterToDefineSegmentCriteria",
+    "en": "Click \"Add Filter\" to define segment criteria"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.equals",
+    "en": "equals"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.notEquals",
+    "en": "not equals"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.greaterThan",
+    "en": "greater than"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.lessThan",
+    "en": "less than"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.contains",
+    "en": "contains"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.within",
+    "en": "within"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.createSegment",
+    "en": "Create Segment"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.totalSegments",
+    "en": "Total Segments"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.dynamic",
+    "en": "Dynamic"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.totalReach",
+    "en": "Total Reach"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.largestSegment",
+    "en": "Largest Segment"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.audienceSegments.segmentationBestPractices",
+    "en": "Segmentation Best Practices"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.searchLogs",
+    "en": "Search logs..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.exported",
+    "en": "Exported"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.auditLogDataExportedToCsv",
+    "en": "Audit log data exported to CSV."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.allCategories",
+    "en": "All Categories"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.allSeverities",
+    "en": "All Severities"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.last24Hours",
+    "en": "Last 24 hours"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.last7Days",
+    "en": "Last 7 days"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.last30Days",
+    "en": "Last 30 days"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.last90Days",
+    "en": "Last 90 days"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.allTime",
+    "en": "All time"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.rarr",
+    "en": "&rarr;"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.eventDetails",
+    "en": "Event Details"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.impersonatingUser",
+    "en": "Impersonating user"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.target",
+    "en": "Target"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.changes",
+    "en": "Changes"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.additionalData",
+    "en": "Additional Data"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.auditLogs",
+    "en": "Audit Logs"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.noMatchingLogs",
+    "en": "No matching logs"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.auditLogs.tryAdjustingYourFilters",
+    "en": "Try adjusting your filters"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.daysWithoutAVisit",
+    "en": "Days without a visit"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.introOfferLink",
+    "en": "Intro offer link"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.guestFollowUp",
+    "en": "Guest follow-up"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.firstVisitWelcome",
+    "en": "First-visit welcome"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.lapsedCheckIn",
+    "en": "Lapsed check-in"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.automationsWillUseTheseSettingsFromTheNext",
+    "en": "Automations will use these settings from the next hourly run."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.couldnTSave",
+    "en": "Couldn't save"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.threeEmailsThatSendThemselvesInYourStudio",
+    "en": "Three emails that send themselves, in your studio's name. The defaults work without changes."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.onlyPeopleWhoSaidYesToYourEmails",
+    "en": "Only people who said yes to your emails and confirmed it from their inbox. Never between 9pm and 8am your time. At most one a day per person."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.everyEmailHasAOneClickUnsubscribeAnd",
+    "en": "Every email has a one-click unsubscribe, and replies go to the email on your studio profile."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.smartDefaultRecommended",
+    "en": "Smart default (recommended)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.twiceEachPersonSUsualGapBetweenClasses",
+    "en": "Twice each person's usual gap between classes, 14 to 45 days."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.sameNumberOfDaysForEveryone",
+    "en": "Same number of days for everyone"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.daysWithoutAVisit2",
+    "en": "days without a visit"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.pickANumberFrom7To120",
+    "en": "Pick a number from 7 to 120."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.optionalUsedByTheGuestFollowUpAnd",
+    "en": "Optional. Used by the guest follow-up and the first-visit welcome."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.useAFullLinkStartingWithHttps",
+    "en": "Use a full link starting with https://"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.couldnTLoadYourCurrentSettingsReloadThe",
+    "en": "Couldn't load your current settings. Reload the page before changing anything."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.automations.ownersAndAdminsCanChangeThese",
+    "en": "Owners and admins can change these."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.searchCampaigns",
+    "en": "Search campaigns..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.eGFebruaryNewsletter",
+    "en": "e.g. February Newsletter"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.briefDescriptionOfThisCampaign",
+    "en": "Brief description of this campaign..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.eGVipNewsletterPromo",
+    "en": "e.g. VIP, Newsletter, Promo"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.anyTime",
+    "en": "Any time"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.emailSubject",
+    "en": "Email subject..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.writeYourMessage",
+    "en": "Write your message..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.eGYourFebruaryNewsletterIsHere",
+    "en": "e.g. Your February newsletter is here!"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.textThatAppearsAfterTheSubjectInInbox",
+    "en": "Text that appears after the subject in inbox..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.welcomeSeriesForNewMembersWhoJoinedIn",
+    "en": "Welcome series for new members who joined in February"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.partnerYogaWorkshopPromotionWithEarlyBirdDiscoun",
+    "en": "Partner yoga workshop promotion with early bird discount"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.automatedReminder24HoursBeforeBookedClass",
+    "en": "Automated reminder 24 hours before booked class"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.pushNotificationForMembersWithExpiringMembership",
+    "en": "Push notification for members with expiring membership"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.monthlyStudioNewsletterWithUpdatesAndTips",
+    "en": "Monthly studio newsletter with updates and tips"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.reEngagementCampaignForMembersWhoHavenT",
+    "en": "Re-engagement campaign for members who haven't visited in 30+ days"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.announcingTheNewHotPilatesClassStartingNext",
+    "en": "Announcing the new Hot Pilates class starting next month"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.s24HourFlashSaleOn10ClassPacks",
+    "en": "24-hour flash sale on 10-class packs"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.campaignDuplicated",
+    "en": "Campaign duplicated"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.campaignDeleted",
+    "en": "Campaign deleted"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.editMode",
+    "en": "Edit mode"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.campaignEditorOpened",
+    "en": "Campaign editor opened."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.createAndManageEmailSmsAndPushNotification",
+    "en": "Create and manage email, SMS, and push notification campaigns"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.totalCampaigns",
+    "en": "Total Campaigns"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.totalSent",
+    "en": "Total Sent"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.avgOpenRate",
+    "en": "Avg Open Rate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.avgClickRate",
+    "en": "Avg Click Rate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.campaignAnalyticsChart",
+    "en": "Campaign analytics chart"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.visualizeSendsOpensAndClicksOverTime",
+    "en": "Visualize sends, opens, and clicks over time"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.drafts",
+    "en": "Drafts"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.scheduled",
+    "en": "Scheduled"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.completed",
+    "en": "Completed"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.push",
+    "en": "Push"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.noCampaignsFound",
+    "en": "No campaigns found"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.sent",
+    "en": "sent"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.delivered",
+    "en": "delivered"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.opened",
+    "en": "opened"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.clicked",
+    "en": "clicked"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.converted",
+    "en": "converted"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.campaignName",
+    "en": "Campaign Name *"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.campaignType",
+    "en": "Campaign Type *"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.sendNow",
+    "en": "Send Now"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.date",
+    "en": "Date"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.time",
+    "en": "Time"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.savedSegments",
+    "en": "Saved Segments"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.customFilter",
+    "en": "Custom Filter"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.selectOneOrMoreSavedAudienceSegments",
+    "en": "Select one or more saved audience segments"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.createACustomFilterToTargetSpecificMembers",
+    "en": "Create a custom filter to target specific members"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.membershipType",
+    "en": "Membership Type"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.tagsCommaSeparated",
+    "en": "Tags (comma-separated)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.lastVisitDaysAgo",
+    "en": "Last Visit (days ago)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.withinLast7Days",
+    "en": "Within last 7 days"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.withinLast14Days",
+    "en": "Within last 14 days"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.withinLast30Days",
+    "en": "Within last 30 days"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.moreThan30DaysAgo",
+    "en": "More than 30 days ago"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.moreThan60DaysAgo",
+    "en": "More than 60 days ago"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.moreThan90DaysAgo",
+    "en": "More than 90 days ago"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.basedOnSelectedSegments",
+    "en": "Based on selected segments"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.aBTesting",
+    "en": "A/B Testing"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.testTwoVersionsToFindTheWinner",
+    "en": "Test two versions to find the winner"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.winnerCriteria",
+    "en": "Winner Criteria"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.openRate",
+    "en": "Open Rate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.clickRate",
+    "en": "Click Rate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.subjectLine",
+    "en": "Subject Line *"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.previewText",
+    "en": "Preview Text"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.campaignSummary",
+    "en": "Campaign Summary"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.name",
+    "en": "Name"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.aBTest",
+    "en": "A/B Test"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.audience",
+    "en": "Audience"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.selectedSegments",
+    "en": "Selected Segments:"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.customFilter2",
+    "en": "Custom Filter:"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.contentPreview",
+    "en": "Content Preview"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.variantA",
+    "en": "Variant A"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.campaigns.variantB",
+    "en": "Variant B"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.s12ClassPacksExpiringThisWeek",
+    "en": "12 class packs expiring this week"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.attendanceUp18ThisMonth",
+    "en": "Attendance up 18% this month"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.teachers",
+    "en": "Teachers"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.activeStudents",
+    "en": "Active Students"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.revenueMtd",
+    "en": "Revenue (MTD)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.checkInRate",
+    "en": "Check-in Rate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.s3NoShowRate",
+    "en": "3% no-show rate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.todaySSchedule",
+    "en": "Today's Schedule"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.live",
+    "en": "LIVE"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.recentActivity",
+    "en": "Recent Activity"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.classesTaught",
+    "en": "Classes Taught"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.totalBookings",
+    "en": "Total Bookings"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.newStudents",
+    "en": "New Students"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.demoDashboard.revenue",
+    "en": "Revenue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.searchIntegrations",
+    "en": "Search integrations..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.importClientsAttendanceAndTransactionsFromMindbo",
+    "en": "Import clients, attendance, and transactions from MindBody CSV exports"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.importStudioDataFromWallaCsvExports",
+    "en": "Import studio data from Walla CSV exports"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.importStudioDataFromMomenceExports",
+    "en": "Import studio data from Momence exports"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.importStudioDataFromArketaExports",
+    "en": "Import studio data from Arketa exports"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.importStudioDataFromWellnesslivingExports",
+    "en": "Import studio data from WellnessLiving exports"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.importDataFromAnyCsvFileWithManual",
+    "en": "Import data from any CSV file with manual column mapping"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.acceptBookingsFromClasspassMembers",
+    "en": "Accept bookings from ClassPass members"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.acceptBookingsFromGympassCorporateMembers",
+    "en": "Accept bookings from Gympass corporate members"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.syncClassesAndBookingsToGoogleCalendar",
+    "en": "Sync classes and bookings to Google Calendar"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.syncClassesAndBookingsViaIcalFeed",
+    "en": "Sync classes and bookings via iCal feed"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.syncContactsAndSegmentsForEmailMarketing",
+    "en": "Sync contacts and segments for email marketing"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.syncCustomerDataForAdvancedEmailSmsMarketing",
+    "en": "Sync customer data for advanced email/SMS marketing"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.syncContactsAndDealsToHubspotCrm",
+    "en": "Sync contacts and deals to HubSpot CRM"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.exportTransactionsAndInvoicesToQuickbooks",
+    "en": "Export transactions and invoices to QuickBooks"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.exportTransactionsAndInvoicesToXero",
+    "en": "Export transactions and invoices to Xero"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.connectTo5000AppsViaZapier",
+    "en": "Connect to 5000+ apps via Zapier"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.sendEventsToYourOwnWebhookEndpoints",
+    "en": "Send events to your own webhook endpoints"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.trackWebsiteAndBookingConversions",
+    "en": "Track website and booking conversions"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.trackFacebookInstagramAdConversions",
+    "en": "Track Facebook/Instagram ad conversions"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.dataConnectors",
+    "en": "Data Connectors"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.importExportAndSyncYourStudioDataWith",
+    "en": "Import, export, and sync your studio data with external platforms"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.membersStudents",
+    "en": "Members / Students"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.transactions",
+    "en": "Transactions"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.attendanceHistory",
+    "en": "Attendance History"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.payrollData",
+    "en": "Payroll Data"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.fullBackupAllData",
+    "en": "Full Backup (All Data)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.csv",
+    "en": "CSV"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.excelXlsx",
+    "en": "Excel (XLSX)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.json",
+    "en": "JSON"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.quickbooksIif",
+    "en": "QuickBooks IIF"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.activeConnectors",
+    "en": "Active Connectors"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.syncsToday",
+    "en": "Syncs Today"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.s161k",
+    "en": "16.1K"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.recordsImported",
+    "en": "Records Imported"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.scheduledExports",
+    "en": "Scheduled Exports"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.overview",
+    "en": "Overview"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.migration",
+    "en": "Migration"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.integrations",
+    "en": "Integrations"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.exports",
+    "en": "Exports"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.compliance",
+    "en": "Compliance"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.activeConnections",
+    "en": "Active Connections"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.currentlySyncingIntegrations",
+    "en": "Currently syncing integrations"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.noActiveConnections",
+    "en": "No active connections"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.recentSyncActivity",
+    "en": "Recent Sync Activity"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.latestDataSynchronizations",
+    "en": "Latest data synchronizations"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.quickActions",
+    "en": "Quick Actions"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.migrateFromAnotherPlatform",
+    "en": "Migrate from Another Platform"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.importClientsHistoryAndTransactionsFromMindbodyW",
+    "en": "Import clients, history, and transactions from MindBody, Walla, Momence, or others"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.connectMarketingTools",
+    "en": "Connect Marketing Tools"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.syncWithMailchimpKlaviyoOrHubspotForAutomated",
+    "en": "Sync with Mailchimp, Klaviyo, or HubSpot for automated marketing"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.exportToAccounting",
+    "en": "Export to Accounting"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.sendTransactionsToQuickbooksOrXeroAutomatically",
+    "en": "Send transactions to QuickBooks or Xero automatically"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.switchingToTandava",
+    "en": "Switching to Tandava?"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.supportedPlatforms",
+    "en": "Supported Platforms"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.importHistory",
+    "en": "Import History"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.marketplace",
+    "en": "Marketplace"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.calendar",
+    "en": "Calendar"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.marketingCrm",
+    "en": "Marketing / CRM"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.accounting",
+    "en": "Accounting"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.automation",
+    "en": "Automation"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.noIntegrationsFoundMatchingYourSearch",
+    "en": "No integrations found matching your search"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.oneTimeExport",
+    "en": "One-Time Export"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.downloadYourDataInVariousFormats",
+    "en": "Download your data in various formats"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.automatedRecurringExports",
+    "en": "Automated recurring exports"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.addSchedule",
+    "en": "Add Schedule"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.accountingIntegrations",
+    "en": "Accounting Integrations"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.automaticallySyncTransactionsToYourAccountingSof",
+    "en": "Automatically sync transactions to your accounting software"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.dataPrivacyCompliance",
+    "en": "Data Privacy & Compliance"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.dataSubjectRequests",
+    "en": "Data Subject Requests"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.handleGdprCcpaRequestsFromMembers",
+    "en": "Handle GDPR/CCPA requests from members"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.auditLog",
+    "en": "Audit Log"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.trackAllDataAccessAndChanges",
+    "en": "Track all data access and changes"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.dataRetentionSettings",
+    "en": "Data Retention Settings"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataConnectors.configureHowLongDataIsRetainedBeforeAutomatic",
+    "en": "Configure how long data is retained before automatic deletion"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataDictionary.searchMetrics",
+    "en": "Search metrics..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataDictionary.dataDictionary",
+    "en": "Data Dictionary"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataDictionary.definitionsAndCalculationsForAllAnalyticsMetrics",
+    "en": "Definitions and calculations for all analytics metrics"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataDictionary.calculation",
+    "en": "Calculation"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataDictionary.example",
+    "en": "Example"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.dataDictionary.related",
+    "en": "Related:"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.definitions.searchDefinitions",
+    "en": "Search definitions..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.definitions.studioManagementTermsAndIndustryDefinitions",
+    "en": "Studio management terms and industry definitions"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.definitions.seeAlso",
+    "en": "See also:"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.widgetPreview",
+    "en": "Widget preview"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.copied",
+    "en": "Copied"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.pasteItIntoYourWebsiteSHtml",
+    "en": "Paste it into your website's HTML."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.classSchedule",
+    "en": "Class schedule"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.bookNowButton",
+    "en": "Book Now button"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.singleEvent",
+    "en": "Single event"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.donTHaveAWebsiteOrCanT",
+    "en": "Don't have a website, or can't edit it?"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.s1CheckYourDetails",
+    "en": "1. Check your details"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.studioSlug",
+    "en": "Studio slug"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.brandColorHex",
+    "en": "Brand color (hex)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.s2CopyASnippet",
+    "en": "2. Copy a snippet"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.pickTheWidgetYouWantAndPasteIt",
+    "en": "Pick the widget you want and paste it where it should appear."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.s3PasteItIntoYourSite",
+    "en": "3. Paste it into your site"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.stepsForThePlatformYourWebsiteIsBuilt",
+    "en": "Steps for the platform your website is built on."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.s4Preview",
+    "en": "4. Preview"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.theLiveWidgetForThisStudioAndColor",
+    "en": "The live widget for this studio and color (uses sample data in demo mode)."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.yourScheduleIsnTPublicYet",
+    "en": "Your schedule isn't public yet"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.embedSettings.howItWorks",
+    "en": "How it works"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.searchEvents",
+    "en": "Search events..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.allTypes",
+    "en": "All types"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.preview",
+    "en": "Preview"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.duplicate",
+    "en": "Duplicate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.eGArmBalanceWorkshopWithBrooke",
+    "en": "e.g. Arm Balance Workshop with Brooke"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.virtualMeditationRetreat",
+    "en": "Virtual Meditation Retreat"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.eventPreviewOpenedInNewTab",
+    "en": "Event preview opened in new tab."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.eventEditorOpened",
+    "en": "Event editor opened."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.duplicated",
+    "en": "Duplicated"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.eventDuplicatedAsDraft",
+    "en": "Event duplicated as draft."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.eventCreated",
+    "en": "Event created"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.continueEditingToAddDetailsPricingTiersAnd",
+    "en": "Continue editing to add details, pricing tiers, and publish."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.workshopsEvents",
+    "en": "Workshops & Events"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.manageWorkshopsTrainingsRetreatsSeriesAndSpecial",
+    "en": "Manage workshops, trainings, retreats, series, and special events"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.performanceByEventTypeOverRecentQuarters",
+    "en": "Performance by event type over recent quarters"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.eventsThisYear",
+    "en": "events this year"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.avgFill",
+    "en": "Avg fill"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.vsLastYear",
+    "en": "vs last year"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.eventType",
+    "en": "Event Type"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.workshopSingleSession14Hours",
+    "en": "Workshop (single session, 1-4 hours)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.seriesMultiWeekSameTimeEachWeek",
+    "en": "Series (multi-week, same time each week)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.trainingTeacherTrainingMultiDayCertification",
+    "en": "Training / Teacher Training (multi-day certification)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.retreatMultiDayImmersive",
+    "en": "Retreat (multi-day immersive)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.specialEventSoundBathSocialEtc",
+    "en": "Special Event (sound bath, social, etc.)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.immersionWeekendDeepDive",
+    "en": "Immersion (weekend deep-dive)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.title",
+    "en": "Title"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.startDateTime",
+    "en": "Start Date & Time"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.endDateTime",
+    "en": "End Date & Time"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.capacity",
+    "en": "Capacity"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.virtualHybrid",
+    "en": "Virtual / Hybrid"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.events.includeAVirtualAttendanceOption",
+    "en": "Include a virtual attendance option"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.featureSettings.settingsSaved",
+    "en": "Settings saved"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.featureSettings.featureSettingsHaveBeenUpdated",
+    "en": "Feature settings have been updated."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.featureSettings.settingsForTheseFeaturesWillBePreservedAnd",
+    "en": "Settings for these features will be preserved and can be re-enabled later."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.featureSettings.featureSettings",
+    "en": "Feature Settings"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.featureSettings.howFeatureTogglesWork",
+    "en": "How feature toggles work"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.demand",
+    "en": "Demand"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.financial",
+    "en": "Financial"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.risk",
+    "en": "Risk"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.revenueExpensesForecastingAndExpansionReadiness",
+    "en": "Revenue, expenses, forecasting, and expansion readiness"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.pL",
+    "en": "P&L"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.mrrForecasting",
+    "en": "MRR & Forecasting"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.seasonality",
+    "en": "Seasonality"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.expansion",
+    "en": "Expansion"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.profitLossStatement",
+    "en": "Profit & Loss Statement"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.grossRevenue",
+    "en": "Gross Revenue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.netRevenue",
+    "en": "Net Revenue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.expenses",
+    "en": "Expenses"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.totalExpenses",
+    "en": "Total Expenses"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.netOperatingIncome",
+    "en": "Net Operating Income"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.monthOverMonth",
+    "en": "Month-over-Month"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.lineItem",
+    "en": "Line Item"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.change",
+    "en": "Change"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.change2",
+    "en": "% Change"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.teacherPayroll302OfRevenue",
+    "en": "Teacher Payroll: 30.2% of revenue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.operatingMargin356",
+    "en": "Operating Margin: 35.6%"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.rent202OfRevenue",
+    "en": "Rent: 20.2% of revenue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.currentMrr",
+    "en": "Current MRR"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.mrrGrowth",
+    "en": "MRR Growth"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.projectedMrr6mo",
+    "en": "Projected MRR (6mo)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.revenueForecast",
+    "en": "Revenue Forecast"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.forecastAssumptions",
+    "en": "Forecast Assumptions"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.month",
+    "en": "Month"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.projectedMrr",
+    "en": "Projected MRR"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.totalRevenue",
+    "en": "Total Revenue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.confidence",
+    "en": "Confidence"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.aboveAverage",
+    "en": "Above average"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.belowAverage",
+    "en": "Below average"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.s10AnnualAverage",
+    "en": "1.0 = annual average"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.seasonalRecommendations",
+    "en": "Seasonal Recommendations"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.summerDipJunAug",
+    "en": "Summer Dip (Jun-Aug)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.yourRevenueDips2025DuringSummerMonths",
+    "en": "Your revenue dips 20-25% during summer months. Consider these strategies:"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.januarySurge",
+    "en": "January Surge"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.januaryIsYourStrongestMonth15AboveAverage",
+    "en": "January is your strongest month (+15% above average). Plan ahead:"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.septemberRebound",
+    "en": "September Rebound"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.yearOverYearComparison",
+    "en": "Year-over-Year Comparison"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.quarter",
+    "en": "Quarter"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.lastYear",
+    "en": "Last Year"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.growth",
+    "en": "Growth"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.expansionReadinessScore",
+    "en": "Expansion Readiness Score"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.notReady040",
+    "en": "Not Ready (0-40)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.building4060",
+    "en": "Building (40-60)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.strong6080",
+    "en": "Strong (60-80)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.compelling80",
+    "en": "Compelling (80+)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financialAnalytics.whereAreYourStudentsComingFrom",
+    "en": "Where are your students coming from?"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.s2FailedMembershipRenewals",
+    "en": "2 failed membership renewals"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.exportDownloaded",
+    "en": "Export downloaded"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.membershipCreationWillBeAvailableWithBackendInte",
+    "en": "Membership creation will be available with backend integration."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.packCreationWillBeAvailableWithBackendIntegratio",
+    "en": "Pack creation will be available with backend integration."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.membershipsClassPacksAndTransactions",
+    "en": "Memberships, class packs, and transactions"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.exportFormat",
+    "en": "Export Format"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.from",
+    "en": "From"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.to",
+    "en": "To"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.memberships",
+    "en": "Memberships"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.classPacks",
+    "en": "Class Packs"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.activePacks",
+    "en": "Active Packs"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.avgRevenueStudent",
+    "en": "Avg Revenue/Student"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.recentTransactions",
+    "en": "Recent Transactions"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.student",
+    "en": "Student"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.amount",
+    "en": "Amount"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.financials.status",
+    "en": "Status"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.skip",
+    "en": "Skip"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.namesEmailsPhoneNumbersEmergencyContacts",
+    "en": "Names, emails, phone numbers, emergency contacts"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.invalidFile",
+    "en": "Invalid file"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.pleaseUploadACsvFile",
+    "en": "Please upload a CSV file."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.emptyFile",
+    "en": "Empty file"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.thatCsvHasNoDataRows",
+    "en": "That CSV has no data rows."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.formatDetected",
+    "en": "Format detected"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.couldNotReadFile",
+    "en": "Could not read file"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.importUnavailable",
+    "en": "Import unavailable"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.loadYourStudioBeforeImportingMembers",
+    "en": "Load your studio before importing members."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.importFailed",
+    "en": "Import failed"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.importMembersFromAnotherPlatformOrACsv",
+    "en": "Import members from another platform or a CSV export"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.dataImportDisclaimer",
+    "en": "Data Import Disclaimer"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.selectSourcePlatform",
+    "en": "Select Source Platform"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.whereIsYourDataComingFromTandavaIs",
+    "en": "Where is your data coming from? Tandava is not affiliated with any of these providers."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.notAffiliatedWithThisProvider",
+    "en": "Not affiliated with this provider"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.whatAreYouImporting",
+    "en": "What are you importing?"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.selectTheTypeOfDataToImport",
+    "en": "Select the type of data to import"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.uploadCsvFile",
+    "en": "Upload CSV File"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.dropYourCsvFileHereOrClickTo",
+    "en": "Drop your CSV file here or click to browse"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.maximumFileSize50mb",
+    "en": "Maximum file size: 50MB"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.mapColumns",
+    "en": "Map Columns"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.csvColumn",
+    "en": "CSV Column"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.mapsTo",
+    "en": "Maps To"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.sampleValues",
+    "en": "Sample Values"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.sample",
+    "en": "Sample:"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.importPreview",
+    "en": "Import Preview"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.reviewWhatWillBeImportedBeforeConfirming",
+    "en": "Review what will be imported before confirming"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.totalRecords",
+    "en": "Total Records"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.mappedFields",
+    "en": "Mapped Fields"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.readyToImport",
+    "en": "Ready to import"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.first3Rows",
+    "en": "First 3 rows"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.importingYourData",
+    "en": "Importing your data..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.thisMayTakeAMoment",
+    "en": "This may take a moment"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.errors",
+    "en": "Errors"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.skipped",
+    "en": "Skipped"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.import.importMoreData",
+    "en": "Import More Data"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.searchProducts",
+    "en": "Search products..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.allLocations",
+    "en": "All Locations"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.stockStatus",
+    "en": "Stock Status"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.selectReason",
+    "en": "Select reason..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.selectDestination",
+    "en": "Select destination..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.stockAdjusted",
+    "en": "Stock adjusted"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.transferComplete",
+    "en": "Transfer complete"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.countRecorded",
+    "en": "Count recorded"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.totalOnHand",
+    "en": "Total On Hand"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.reserved",
+    "en": "Reserved"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.lowStockItems",
+    "en": "Low Stock Items"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.outOfStock",
+    "en": "Out of Stock"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.allStockLevels",
+    "en": "All Stock Levels"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.lowStockOnly",
+    "en": "Low Stock Only"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.outOfStockOnly",
+    "en": "Out of Stock Only"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.product",
+    "en": "Product"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.location",
+    "en": "Location"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.onHand",
+    "en": "On Hand"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.current",
+    "en": "Current"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.adjustment",
+    "en": "Adjustment"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.reason",
+    "en": "Reason"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.receivedShipment",
+    "en": "Received shipment"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.damagedDefective",
+    "en": "Damaged/Defective"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.customerReturn",
+    "en": "Customer return"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.correction",
+    "en": "Correction"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.other",
+    "en": "Other"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.confirm",
+    "en": "Confirm"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.quantityToTransfer",
+    "en": "Quantity to Transfer"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.destinationLocation",
+    "en": "Destination Location"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.systemCount",
+    "en": "System Count"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.inventory.physicalCount",
+    "en": "Physical Count"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.yogaForBeginners",
+    "en": "Yoga for Beginners"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.teacherTrainingSpring2026",
+    "en": "Teacher Training Spring 2026"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.hotYogaSoma",
+    "en": "Hot Yoga SOMA"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.newStudentSpecial",
+    "en": "New Student Special"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.valentineSPartnerYoga",
+    "en": "Valentine's Partner Yoga"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.newYearResolutionSpecial",
+    "en": "New Year Resolution Special"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.summerSolsticeRetreat2024",
+    "en": "Summer Solstice Retreat 2024"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.createAPrenatalYogaLandingPage",
+    "en": "Create a 'Prenatal Yoga' landing page"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.youOfferPrenatalClassesButHaveNoDedicated",
+    "en": "You offer prenatal classes but have no dedicated landing page. 'Prenatal yoga [your city]' has ~320 monthly searches. A targeted page could capture 15-30 new students/month."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.createACorporateYogaPage",
+    "en": "Create a 'Corporate Yoga' page"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.corporateWellnessIsAGrowingSegmentAPage",
+    "en": "Corporate wellness is a growing segment. A page targeting 'corporate yoga' and 'office yoga' in your area could attract B2B inquiries. Include pricing for private groups."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.optimizeYourNewStudentPageTitle",
+    "en": "Optimize your 'New Student' page title"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.yourBestPerformingPageNewStudentSpecialCould",
+    "en": "Your best-performing page ('New Student Special') could rank higher with a title like 'First Yoga Class Free | <your studio name>' instead of the current generic title."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.landingPageCreated",
+    "en": "Landing page created"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.statusUpdated",
+    "en": "Status updated"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.pageDuplicated",
+    "en": "Page duplicated"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.seoOptimizedPagesThatHelpNewStudentsDiscover",
+    "en": "SEO-optimized pages that help new students discover your studio"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.pagesWeThinkWouldHelpYourStudioRank",
+    "en": "Pages we think would help your studio rank higher and attract new students"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.createPage",
+    "en": "Create Page"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.landingPages.noPagesInThisCategory",
+    "en": "No pages in this category"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.onlyAStudioOwnerOrAdminCanEdit",
+    "en": "Only a studio owner or admin can edit classes and prices."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.couldNotLoadYourClassesRefreshToTry",
+    "en": "Could not load your classes. Refresh to try again."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.packsAndMemberships",
+    "en": "Packs and memberships"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.lengthAndCapacityChangesApplyToEveryScheduled",
+    "en": "Length and capacity changes apply to every scheduled class of this type."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.noClassesYetAddYourFirstOne",
+    "en": "No classes yet. Add your first one."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.newPricesApplyToTheNextPurchasePeople",
+    "en": "New prices apply to the next purchase. People who already bought keep what they paid for."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.classPacks",
+    "en": "Class packs"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.noClassPacks",
+    "en": "No class packs."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.noMemberships",
+    "en": "No memberships."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.classesAndPricing",
+    "en": "Classes and pricing"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.whatYouTeachAndWhatItCosts",
+    "en": "What you teach and what it costs."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.notSetUnavailableForAppPurchases",
+    "en": "Not set — unavailable for app purchases"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.inPersonOnly",
+    "en": "In-person only"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.onlineOrMixed",
+    "en": "Online or mixed"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.on",
+    "en": "On"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.offTakesItOffTheScheduleFutureClasses",
+    "en": "Off takes it off the schedule: future classes nobody booked are cancelled. Classes people already booked still run."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveOfferings.onSale",
+    "en": "On sale"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveSchedule.editClassTime",
+    "en": "Edit class time"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveSchedule.pickAClass",
+    "en": "Pick a class"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveSchedule.scheduleSaved",
+    "en": "Schedule saved"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveSchedule.theNext8WeeksAreUpdated",
+    "en": "The next 8 weeks are updated."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveSchedule.onlyAStudioOwnerOrAdminCanEdit",
+    "en": "Only a studio owner or admin can edit the schedule."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveSchedule.couldNotLoadYourScheduleRefreshToTry",
+    "en": "Could not load your schedule. Refresh to try again."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveSchedule.nothingOnTheWeeklyScheduleYet",
+    "en": "Nothing on the weekly schedule yet."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveSchedule.weeklySchedule",
+    "en": "Weekly schedule"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveSchedule.classesRepeatEveryWeekAndAreBookable8",
+    "en": "Classes repeat every week and are bookable 8 weeks ahead."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveSchedule.noTeacherSet",
+    "en": "No teacher set"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveSchedule.onTheSchedule",
+    "en": "On the schedule"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveSchedule.futureClassesNobodyBookedAreCancelledBookedOnes",
+    "en": "Future classes nobody booked are cancelled. Booked ones stay."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveTeam.thatDidnTWork",
+    "en": "That didn't work"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveTeam.teachersAndFrontDeskWhoSignInTo",
+    "en": "Teachers and front desk who sign in to the Tandava Studio app."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveTeam.howYourTeamGetsIn",
+    "en": "How your team gets in"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveTeam.noEmailAskThemToCheckSpamOr",
+    "en": "No email? Ask them to check spam, or tap Resend invite. The app has no sign-up screen: only people you add here can sign in."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveTeam.itSJustYouSoFarAddYour",
+    "en": "It's just you so far. Add your first teacher or front desk person above."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveTeam.everyAddRoleChangeAndRemovalIsRecorded",
+    "en": "Every add, role change and removal is recorded here and cannot be edited."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveTeam.fullName",
+    "en": "Full name"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.liveTeam.role",
+    "en": "Role"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageDashboard.gettingStarted",
+    "en": "Getting Started"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageDashboard.welcomeToYourStudioManagementDashboardHereS",
+    "en": "Welcome to your studio management dashboard. Here's what you can do:"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.manageYourStudioDetailsPoliciesAndIntegrations",
+    "en": "Manage your studio details, policies, and integrations."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.studioInformation",
+    "en": "Studio Information"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.nameLocationContactInfoAndHours",
+    "en": "Name, location, contact info, and hours."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.enableOrDisableOptionalFeaturesForYourStudio",
+    "en": "Enable or disable optional features for your studio."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.teacherTips",
+    "en": "Teacher Tips"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.allowStudentsToLeaveTipsForTeachersTips",
+    "en": "Allow students to leave tips for teachers. Tips appear on teacher dashboards and earnings reports."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.studentReviews",
+    "en": "Student Reviews"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.allowStudentsToLeaveReviewsForClassesAnd",
+    "en": "Allow students to leave reviews for classes and teachers. Only students who have attended a class can review it."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.reviewSecurity",
+    "en": "Review Security"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.paymentSetup",
+    "en": "Payment Setup"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.connectYourStripeAccountToAcceptPaymentsFor",
+    "en": "Connect your Stripe account to accept payments for classes, memberships, and class packs."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.stripeSStandardProcessingFeeAppliesTypically2",
+    "en": "Stripe's standard processing fee applies (typically 2.9% + 30 cents per transaction)."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.youCanManagePayoutsRefundsAndDisputesDirectly",
+    "en": "You can manage payouts, refunds, and disputes directly in your Stripe Dashboard."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.stripeIsNotConfiguredForThisInstanceContact",
+    "en": "Stripe is not configured for this instance. Contact your platform administrator."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.cancellationPolicy",
+    "en": "Cancellation Policy"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.displayedToMembersWhenTheyBookClasses",
+    "en": "Displayed to members when they book classes."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.connectSupabaseToConfigureYourCancellationPolicy",
+    "en": "Connect Supabase to configure your cancellation policy."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.needHelp",
+    "en": "Need Help?"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.getSupportFromThePlatformTeam",
+    "en": "Get support from the platform team."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.manageSettings.contactPlatformSupport",
+    "en": "Contact Platform Support"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.retentionEngagementAndLifetimeValueInsights",
+    "en": "Retention, engagement, and lifetime value insights"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.engagement",
+    "en": "Engagement"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.cohorts",
+    "en": "Cohorts"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.lifetimeValue",
+    "en": "Lifetime Value"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.memberFunnel",
+    "en": "Member Funnel"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.retentionCurve",
+    "en": "Retention Curve"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.retentionIsMeasuredFromEachStudentSFirst",
+    "en": "Retention is measured from each student's first class date."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.engagementScoreDistribution",
+    "en": "Engagement Score Distribution"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.preferredTimeSlots",
+    "en": "Preferred Time Slots"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.stylePreferences",
+    "en": "Style Preferences"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.activationMetrics",
+    "en": "Activation Metrics"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.s42Days",
+    "en": "4.2 days"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.avgTimeToActivate",
+    "en": "Avg Time to Activate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.activationRate",
+    "en": "Activation Rate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.monthlyCohortRetention",
+    "en": "Monthly Cohort Retention"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.cohortByAcquisitionSource",
+    "en": "Cohort by Acquisition Source"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.referralStudentsRetainSignificantlyBetterThanPro",
+    "en": "Referral students retain significantly better than promo or walk-in acquisitions."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.clvByAcquisitionSource",
+    "en": "CLV by Acquisition Source"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.clvTrendByCohort",
+    "en": "CLV Trend by Cohort"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.revenueConcentration",
+    "en": "Revenue Concentration"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.ofTotalRevenue",
+    "en": "of total revenue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.top20OfStudents",
+    "en": "top 20% of students"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.top20OfStudents2",
+    "en": "Top 20% of students"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.remaining80",
+    "en": "Remaining 80%"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberAnalytics.whatIsCustomerLifetimeValueClv",
+    "en": "What is Customer Lifetime Value (CLV)?"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.filterByStatus",
+    "en": "Filter by status"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.addNotesAboutThisStudent",
+    "en": "Add notes about this student..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.addATag",
+    "en": "Add a tag..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.selectDuration",
+    "en": "Select duration"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.travelInjuryPersonalReasons",
+    "en": "Travel, injury, personal reasons..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.whyIsThisMembershipBeingCancelled",
+    "en": "Why is this membership being cancelled?"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.unlimitedMonthlyFeb2026",
+    "en": "Unlimited Monthly - Feb 2026"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.s10ClassWorkshopPack",
+    "en": "10-Class Workshop Pack"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.unlimitedMonthlyJan2026",
+    "en": "Unlimited Monthly - Jan 2026"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.unlimitedMonthlyDec2025",
+    "en": "Unlimited Monthly - Dec 2025"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.lateCancellationFee",
+    "en": "Late Cancellation Fee"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.unlimitedMonthlyNov2025",
+    "en": "Unlimited Monthly - Nov 2025"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.unlimitedMonthlyOct2025",
+    "en": "Unlimited Monthly - Oct 2025"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.membershipPaused",
+    "en": "Membership paused"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.membershipResumed",
+    "en": "Membership resumed"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.membershipIsNowActiveAgain",
+    "en": "Membership is now active again."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.membershipCancelled",
+    "en": "Membership cancelled"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.tagAdded",
+    "en": "Tag added"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.tagRemoved",
+    "en": "Tag removed"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.emailOpened",
+    "en": "Email opened"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.noteAdded",
+    "en": "Note added"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.changePlan",
+    "en": "Change plan"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.planSelectionWouldOpenHere",
+    "en": "Plan selection would open here."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.notesSaved",
+    "en": "Notes saved"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.studentNotesUpdatedSuccessfully",
+    "en": "Student notes updated successfully."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.paymentFormWouldOpenHere",
+    "en": "Payment form would open here."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.totalClasses",
+    "en": "Total Classes"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.currentStreak",
+    "en": "Current Streak"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.weeks",
+    "en": "weeks"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.lifetimeRevenue",
+    "en": "Lifetime Revenue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.lastVisit",
+    "en": "Last Visit"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.membership",
+    "en": "Membership"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.notes",
+    "en": "Notes"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.billing",
+    "en": "Billing"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.pausedSinceFeb42026ScheduledToResume",
+    "en": "Paused since Feb 4, 2026. Scheduled to resume Mar 4, 2026."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.classesThisCycle",
+    "en": "Classes this cycle"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.remaining",
+    "en": "remaining"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.purchaseHistory",
+    "en": "Purchase History"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.item",
+    "en": "Item"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.class",
+    "en": "Class"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.teacher",
+    "en": "Teacher"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.noBookingsMatchThisFilter",
+    "en": "No bookings match this filter."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.privateNotesVisibleOnlyToStudioStaff",
+    "en": "Private notes visible only to studio staff."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.internalTags",
+    "en": "Internal Tags"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.transactionHistory",
+    "en": "Transaction History"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.fromGiftCardGc4829",
+    "en": "From gift card #GC-4829"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.noCreditsOnFile",
+    "en": "No credits on file"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.pauseDuration",
+    "en": "Pause Duration"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.s1Week",
+    "en": "1 Week"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.s2Weeks",
+    "en": "2 Weeks"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.s1Month",
+    "en": "1 Month"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.s2Months",
+    "en": "2 Months"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.scheduledResumeDate",
+    "en": "Scheduled resume date:"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.reasonOptional",
+    "en": "Reason (optional)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.effectiveDate",
+    "en": "Effective Date"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.endOfCurrentBillingPeriodFeb152026",
+    "en": "End of current billing period (Feb 15, 2026)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.immediately",
+    "en": "Immediately"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.memberDetail.cancellingBeforeTheEndOfTheBillingPeriod",
+    "en": "Cancelling before the end of the billing period incurs an early cancellation fee."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.sgXxxxxx",
+    "en": "SG.xxxxxx"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.oxatlYogaStudio",
+    "en": "Oxatl Yoga Studio"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.helloOxatlyogaCom",
+    "en": "hello@oxatlyoga.com"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.supportOxatlyogaCom",
+    "en": "support@oxatlyoga.com"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.acxxxxxxxxxxxxxxxxx",
+    "en": "ACxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.yourAuthToken",
+    "en": "Your auth token"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.bel62iuyguivxikv69yvieuibia",
+    "en": "BEl62iUYgUivxIkv69yViEuiBIa-..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.yourPrivateVapidKey",
+    "en": "Your private VAPID key"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.testNotificationSent",
+    "en": "Test notification sent"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.connectionInitiated",
+    "en": "Connection initiated"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.platformDisconnected",
+    "en": "Platform disconnected"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.configureAutomatedNotificationsSmsMessagingAndRe",
+    "en": "Configure automated notifications, SMS messaging, and review requests"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.providerAgnosticNotifications",
+    "en": "Provider-Agnostic Notifications"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.configureYourEmailProviderForSendingNotification",
+    "en": "Configure your email provider for sending notifications and marketing emails"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.emailProvider",
+    "en": "Email Provider"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.sendgridHighDeliverabilityAnalytics",
+    "en": "SendGrid - High deliverability, analytics"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.resendModernEmailApi",
+    "en": "Resend - Modern email API"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.postmarkFastTransactionalEmail",
+    "en": "Postmark - Fast transactional email"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.amazonSesLowCostScalable",
+    "en": "Amazon SES - Low cost, scalable"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.mailgunEmailValidationRouting",
+    "en": "Mailgun - Email validation, routing"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.customSmtpUseYourOwnServer",
+    "en": "Custom SMTP - Use your own server"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.apiKey",
+    "en": "API Key"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.fromName",
+    "en": "From Name"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.fromEmail",
+    "en": "From Email"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.replyToEmail",
+    "en": "Reply-To Email"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.emailNotificationTypes",
+    "en": "Email Notification Types"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.configureWhichEmailsAreSentAutomatically",
+    "en": "Configure which emails are sent automatically"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.reviewRequestAutomation",
+    "en": "Review Request Automation"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.automaticallyRequestReviewsFromMembersAfterClass",
+    "en": "Automatically request reviews from members after class attendance"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.delayAfterClassHours",
+    "en": "Delay after class (hours)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.s1Hour",
+    "en": "1 hour"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.s2Hours",
+    "en": "2 hours"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.s4Hours",
+    "en": "4 hours"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.s24Hours",
+    "en": "24 hours"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.s48Hours",
+    "en": "48 hours"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.waitThisLongAfterClassBeforeSendingRequest",
+    "en": "Wait this long after class before sending request"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.minimumClassesAttended",
+    "en": "Minimum classes attended"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.s3Classes",
+    "en": "3 classes"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.s5Classes",
+    "en": "5 classes"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.s10Classes",
+    "en": "10 classes"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.onlyRequestReviewsFromMembersWhoHaveAttended",
+    "en": "Only request reviews from members who have attended at least this many classes"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.preferredPlatform",
+    "en": "Preferred platform"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.googleBusiness",
+    "en": "Google Business"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.yelp",
+    "en": "Yelp"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.facebook",
+    "en": "Facebook"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.rotatePlatforms",
+    "en": "Rotate platforms"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.requestFrequencyLimit",
+    "en": "Request frequency limit"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.oncePer30Days",
+    "en": "Once per 30 days"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.oncePer60Days",
+    "en": "Once per 60 days"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.oncePer90Days",
+    "en": "Once per 90 days"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.oncePer6Months",
+    "en": "Once per 6 months"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.donTAskTheSameMemberMoreOften",
+    "en": "Don't ask the same member more often than this"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.connectYourBusinessProfilesToEnableReviewRequest",
+    "en": "Connect your business profiles to enable review requests"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.connectToEnableReviewRequests",
+    "en": "Connect to enable review requests"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.textRemindersAreNotSwitchedOnForHosted",
+    "en": "Text reminders are not switched on for hosted studios yet. Email confirmations and reminders work today."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.configureYourSmsProviderForSendingNotifications",
+    "en": "Configure your SMS provider for sending notifications"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.smsProvider",
+    "en": "SMS Provider"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.twilio",
+    "en": "Twilio"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.messagebird",
+    "en": "MessageBird"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.vonageNexmo",
+    "en": "Vonage (Nexmo)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.accountSid",
+    "en": "Account SID"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.authToken",
+    "en": "Auth Token"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.smsPhoneNumber",
+    "en": "SMS Phone Number"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.thePhoneNumberThatWillSendSmsMessages",
+    "en": "The phone number that will send SMS messages"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.smsCredentialsAreStoredSecurelyAndEncryptedAt",
+    "en": "SMS credentials are stored securely and encrypted at rest."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.customizeTheMessageTemplatesForDifferentNotifica",
+    "en": "Customize the message templates for different notification types"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.configureWebPushNotificationsForBrowsersAndMobil",
+    "en": "Configure web push notifications for browsers and mobile devices"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.vapidKeysAreRequiredForWebPushNotifications",
+    "en": "VAPID keys are required for web push notifications. Generate them using a tool like web-push-codelab."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.publicKey",
+    "en": "Public Key"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.privateKey",
+    "en": "Private Key"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.setWhenMembersReceiveClassRemindersByDefault",
+    "en": "Set when members receive class reminders by default. Members can customize their own preferences."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.primaryReminder",
+    "en": "Primary reminder"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.thisIsWhenTheMainReminderNotificationIs",
+    "en": "This is when the main reminder notification is sent"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.secondReminder",
+    "en": "Second reminder"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.sendAnEarlierReminderNotification",
+    "en": "Send an earlier reminder notification"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.secondReminderTiming",
+    "en": "Second reminder timing"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.s6HoursBefore",
+    "en": "6 hours before"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.s12HoursBefore",
+    "en": "12 hours before"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.s24HoursBefore",
+    "en": "24 hours before"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.s48HoursBefore",
+    "en": "48 hours before"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.notificationSettings.selectWhichChannelsToUseForClassReminders",
+    "en": "Select which channels to use for class reminders (members can opt out individually)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.offerings.newOffering",
+    "en": "New offering"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.offerings.offeringCreationFormOpened",
+    "en": "Offering creation form opened."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.offerings.editingOfferingDetails",
+    "en": "Editing offering details."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.offerings.offeringDuplicatedAsDraft",
+    "en": "Offering duplicated as draft."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.offerings.deactivated",
+    "en": "Deactivated"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.offerings.offeringHasBeenDeactivated",
+    "en": "Offering has been deactivated."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.offerings.reactivated",
+    "en": "Reactivated"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.offerings.offeringHasBeenReactivated",
+    "en": "Offering has been reactivated."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.offerings.avgAttendance",
+    "en": "Avg attendance"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.offerings.inactive",
+    "en": "Inactive"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.eGMorningFlow",
+    "en": "e.g., Morning Flow"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.selectInstructor",
+    "en": "Select instructor"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.searchVideos",
+    "en": "Search videos..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.manageYourVideoContentSeriesAndCollectionsUpload",
+    "en": "Manage your video content, series, and collections. Upload new classes or import from YouTube, Vimeo, and Zoom."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.upload",
+    "en": "Upload"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.youtube",
+    "en": "YouTube"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.zoom",
+    "en": "Zoom"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.dragAndDropYourVideoFileHere",
+    "en": "Drag and drop your video file here"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.mp4MovOrWebmUpTo5gb",
+    "en": "MP4, MOV, or WebM up to 5GB"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.instructor",
+    "en": "Instructor"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.brookeSandoval",
+    "en": "Brooke Sandoval"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.anikaDesai",
+    "en": "Anika Desai"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.ariaSwift",
+    "en": "Aria Swift"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.youtubeUrl",
+    "en": "YouTube URL"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.pasteAPublicOrUnlistedYoutubeVideoUrl",
+    "en": "Paste a public or unlisted YouTube video URL"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.importRecordingsFromYourZoomCloudStorage",
+    "en": "Import recordings from your Zoom cloud storage."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.import",
+    "en": "Import"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.continue",
+    "en": "Continue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.allStatus",
+    "en": "All Status"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.published",
+    "en": "Published"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.processing",
+    "en": "Processing"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.processing2",
+    "en": "Processing..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.addNewVideo",
+    "en": "Add New Video"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.createSeries",
+    "en": "Create Series"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.noCollectionsYet",
+    "en": "No Collections Yet"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onDemand.organizeYourVideosIntoThemedCollectionsForEasy",
+    "en": "Organize your videos into themed collections for easy discovery."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.eGOxatlYoga",
+    "en": "e.g. Oxatl Yoga"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.aBriefDescriptionOfYourStudio",
+    "en": "A brief description of your studio..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.s123MainStAustinTx78704",
+    "en": "123 Main St, Austin, TX 78704"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.mainStudioHotRoom",
+    "en": "Main Studio, Hot Room"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.showersMatRentalsChangingRoomsLockers",
+    "en": "Showers, Mat Rentals, Changing Rooms, Lockers"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.branding",
+    "en": "Branding"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.createAClassOffering",
+    "en": "Create a Class Offering"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.eGMorningVinyasa",
+    "en": "e.g. Morning Vinyasa"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.setUpARecurringClass",
+    "en": "Set Up a Recurring Class"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.selectAClass",
+    "en": "Select a class"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.selectATeacher",
+    "en": "Select a teacher"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.selectRoom",
+    "en": "Select room"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.pricingPlans",
+    "en": "Pricing Plans"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.eGUnlimitedMonthly",
+    "en": "e.g. Unlimited Monthly"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.eG10ClassPack",
+    "en": "e.g. 10-Class Pack"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.addYourTeam",
+    "en": "Add Your Team"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.camilaReyes",
+    "en": "Camila Reyes"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.mayaYourstudioCom",
+    "en": "maya@yourstudio.com"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.liabilityWaiver",
+    "en": "Liability Waiver"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.iAcknowledgeThatYogaInvolvesPhysicalActivityAnd",
+    "en": "I acknowledge that yoga involves physical activity and that I participate at my own risk..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.importExistingData",
+    "en": "Import Existing Data"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.setUpPayments",
+    "en": "Set up payments"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.readyToLaunch",
+    "en": "Ready to Launch"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.publishMyBookingPage",
+    "en": "Publish my booking page"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.listMyStudioOnTandavaDiscover",
+    "en": "List my studio on Tandava Discover"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.studioSetupSteps",
+    "en": "Studio setup steps"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.paymentsSetUp",
+    "en": "Payments set up"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.yourStudioCanNowTakePayments",
+    "en": "Your studio can now take payments."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.someInvitesFailed",
+    "en": "Some invites failed"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.demoMode",
+    "en": "Demo mode"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.payoutSetupIsAvailableOnceABackendIs",
+    "en": "Payout setup is available once a backend is configured."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.couldnTStartPayoutSetup",
+    "en": "Couldn't start payout setup"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.couldnTLaunch",
+    "en": "Couldn't launch"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.studioLaunched",
+    "en": "Studio launched!"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.yourStudioIsNowLiveWelcomeToTandava",
+    "en": "Your studio is now live. Welcome to Tandava!"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.timezone",
+    "en": "Timezone"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.chooseYourStudioSLocalTimeThisIs",
+    "en": "Choose your studio's local time. This is how class times appear to members."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.completeTheOfferingsStepFirstToScheduleA",
+    "en": "Complete the Offerings step first to schedule a class, or skip for now."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.unlimitedClasses",
+    "en": "Unlimited classes"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.classPack",
+    "en": "Class Pack"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.waiverContent",
+    "en": "Waiver Content"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.studentsWillBeRequiredToAgreeToThis",
+    "en": "Students will be required to agree to this waiver before booking."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.paymentsAreSetUp",
+    "en": "Payments are set up"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.yourStudioCanAcceptMembershipsClassPacksAnd",
+    "en": "Your studio can accept memberships, class packs, and drop-in payments."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.setUpYourPayouts",
+    "en": "Set up your payouts"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.studentsCanBookAndBuyOnYourOwn",
+    "en": "Students can book and buy on your own page. You can turn it off any time in Settings."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.studentsSearchingTandavaDiscoverCanFindAndBook",
+    "en": "Students searching Tandava Discover can find and book your classes."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.studioSetup",
+    "en": "Studio Setup"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.onboarding.completeTheseStepsToGetYourStudioUp",
+    "en": "Complete these steps to get your studio up and running. Every step can be skipped and finished later. Your progress is saved as you go."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.searchByNameSkuOrBarcode",
+    "en": "Search by name, SKU, or barcode..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.category",
+    "en": "Category"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.eGMandukaProYogaMat",
+    "en": "e.g. Manduka PRO Yoga Mat"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.describeTheProduct",
+    "en": "Describe the product..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.matMandPro",
+    "en": "MAT-MAND-PRO"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.upcOrEan",
+    "en": "UPC or EAN"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.premiumBestSellerEcoFriendly",
+    "en": "Premium, Best Seller, Eco-Friendly"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.professionalGrade6mmYogaMatWithSuperiorCushionin",
+    "en": "Professional-grade 6mm yoga mat with superior cushioning and grip"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.ecoFriendlyCorkBlocksForSupportAndAlignment",
+    "en": "Eco-friendly cork blocks for support and alignment"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.lavenderAndChamomileBlendForRelaxation",
+    "en": "Lavender and chamomile blend for relaxation"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.durableCottonStrapWithMetalDRingBuckle",
+    "en": "Durable cotton strap with metal D-ring buckle"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.cleanMatRentalForDropInStudents",
+    "en": "Clean mat rental for drop-in students"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.lifetimeAccessToWorkshopRecordingLibrary",
+    "en": "Lifetime access to workshop recording library"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.traditionalRoundMeditationCushionWithBuckwheatHu",
+    "en": "Traditional round meditation cushion with buckwheat hull filling"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.caffeineFreeBlendWithTulsiGingerAndLemongrass",
+    "en": "Caffeine-free blend with tulsi, ginger, and lemongrass"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.productDataExportedToCsv",
+    "en": "Product data exported to CSV."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.productEditorOpened",
+    "en": "Product editor opened."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.editTags",
+    "en": "Edit tags"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.tagEditorOpened",
+    "en": "Tag editor opened."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.productCreated",
+    "en": "Product created"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.yourNewProductHasBeenAddedToThe",
+    "en": "Your new product has been added to the catalog."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.activeProducts",
+    "en": "Active Products"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.lowStock",
+    "en": "Low Stock"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.inventoryValue",
+    "en": "Inventory Value"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.physical",
+    "en": "Physical"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.consumable",
+    "en": "Consumable"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.rental",
+    "en": "Rental"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.digital",
+    "en": "Digital"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.price",
+    "en": "Price"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.stock",
+    "en": "Stock"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.notTracked",
+    "en": "Not tracked"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.basicInfo",
+    "en": "Basic Info"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.productName",
+    "en": "Product Name"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.sku",
+    "en": "SKU"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.barcodeOptional",
+    "en": "Barcode (optional)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.productType",
+    "en": "Product Type"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.physicalProduct",
+    "en": "Physical Product"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.rentalItem",
+    "en": "Rental Item"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.digitalProduct",
+    "en": "Digital Product"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.mats",
+    "en": "Mats"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.props",
+    "en": "Props"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.wellness",
+    "en": "Wellness"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.apparel",
+    "en": "Apparel"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.rentals",
+    "en": "Rentals"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.productImages",
+    "en": "Product Images"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.clickToUploadOrDragAndDrop",
+    "en": "Click to upload or drag and drop"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.pngJpgUpTo5mb",
+    "en": "PNG, JPG up to 5MB"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.usedToCalculateMargin",
+    "en": "Used to calculate margin"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.calculatedMargin",
+    "en": "Calculated Margin"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.trackInventory",
+    "en": "Track Inventory"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.monitorStockLevelsAndGetLowStockAlerts",
+    "en": "Monitor stock levels and get low stock alerts"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.initialStockQuantity",
+    "en": "Initial Stock Quantity"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.lowStockThreshold",
+    "en": "Low Stock Threshold"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.alertWhenStockFallsBelowThisLevel",
+    "en": "Alert when stock falls below this level"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.currentStock",
+    "en": "Current Stock"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.newStock",
+    "en": "New Stock"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.adjustmentAmount",
+    "en": "Adjustment Amount"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.usePositiveNumbersToAddStockNegativeTo",
+    "en": "Use positive numbers to add stock, negative to remove"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.receivedFromSupplier",
+    "en": "Received from supplier"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.sold",
+    "en": "Sold"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.inventoryCorrection",
+    "en": "Inventory correction"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.products.confirmAdjustment",
+    "en": "Confirm Adjustment"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.searchPromoCodes",
+    "en": "Search promo codes..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.disable",
+    "en": "Disable"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.enable",
+    "en": "Enable"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.eGWelcome20",
+    "en": "e.g. WELCOME20"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.eGNewStudentWelcome",
+    "en": "e.g. New Student Welcome"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.promoCodeCreated",
+    "en": "Promo code created"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.manageDiscountsIntroOffersAndPromotionalCampaign",
+    "en": "Manage discounts, intro offers, and promotional campaigns"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.code",
+    "en": "Code"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.displayName",
+    "en": "Display Name"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.discountType",
+    "en": "Discount Type"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.percentageOff",
+    "en": "Percentage Off"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.fixedAmountOff",
+    "en": "Fixed Amount Off"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.freeClasses",
+    "en": "Free Classes"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.maxTotalUses",
+    "en": "Max Total Uses"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.expires",
+    "en": "Expires"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.newStudentsOnly",
+    "en": "New students only"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.onlyStudentsWhoHavenTBookedBefore",
+    "en": "Only students who haven't booked before"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.promoCodes.createPromoCode",
+    "en": "Create Promo Code"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.searchByPoNumberOrVendor",
+    "en": "Search by PO number or vendor..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.vendor",
+    "en": "Vendor"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.selectAVendor",
+    "en": "Select a vendor..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.searchProductsToAdd",
+    "en": "Search products to add..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.internalNotes",
+    "en": "Internal notes..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.inventoryReceived",
+    "en": "Inventory received"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.pendingOrders",
+    "en": "Pending Orders"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.shipped",
+    "en": "Shipped"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.received30d",
+    "en": "Received (30d)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.totalPendingValue",
+    "en": "Total Pending Value"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.draft",
+    "en": "Draft"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.submitted",
+    "en": "Submitted"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.confirmed",
+    "en": "Confirmed"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.partial",
+    "en": "Partial"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.received",
+    "en": "Received"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.cancelled",
+    "en": "Cancelled"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.allVendors",
+    "en": "All Vendors"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.lineItems",
+    "en": "Line Items"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.noItemsAddedYet",
+    "en": "No items added yet"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.searchForProductsAboveToAddThem",
+    "en": "Search for products above to add them"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.notesOptional",
+    "en": "Notes (optional)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.subtotal",
+    "en": "Subtotal"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.shipping",
+    "en": "Shipping"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.created",
+    "en": "Created"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.qty",
+    "en": "Qty"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.unitCost",
+    "en": "Unit Cost"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.tax",
+    "en": "Tax"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.purchaseOrders.totalReceiving",
+    "en": "Total Receiving"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.reports.reportDataExportedToCsv",
+    "en": "Report data exported to CSV."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.reports.studioPerformanceAndAnalytics",
+    "en": "Studio performance and analytics"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.reports.recurringRevenue",
+    "en": "Recurring Revenue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.reports.packSales",
+    "en": "Pack Sales"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.reports.dropInRevenue",
+    "en": "Drop-in Revenue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.reports.noShowRate",
+    "en": "No-show Rate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.reports.topClassesByAttendance",
+    "en": "Top Classes by Attendance"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.reports.teacherPerformance",
+    "en": "Teacher Performance"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.reports.avgStudents",
+    "en": "Avg Students"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.reports.membershipBreakdown",
+    "en": "Membership Breakdown"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.reports.payrollSummary",
+    "en": "Payroll Summary"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.reports.totalPayrollThisMonth",
+    "en": "Total Payroll This Month"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.reports.s68ClassesAcross4Teachers",
+    "en": "68 classes across 4 teachers"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.s20OffFirstPurchase",
+    "en": "20% off first purchase"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.freeClassForBoth",
+    "en": "Free class for both"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.acquisitionChannelsPromoPerformanceAndConversion",
+    "en": "Acquisition channels, promo performance, and conversion funnels"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.acquisition",
+    "en": "Acquisition"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.promoPerformance",
+    "en": "Promo Performance"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.conversion",
+    "en": "Conversion"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.referrals",
+    "en": "Referrals"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.newStudentsThisMonth",
+    "en": "New Students This Month"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.acquisitionCostEst",
+    "en": "Acquisition Cost (est.)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.acquisitionBySource",
+    "en": "Acquisition by Source"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.source",
+    "en": "Source"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.ofTotal",
+    "en": "% of Total"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.avgFirstPurchase",
+    "en": "Avg First Purchase"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.convToMember",
+    "en": "Conv. to Member"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.monthlyAcquisitionTrend",
+    "en": "Monthly Acquisition Trend"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.last6MonthsAprilSawTheHighestAcquisition",
+    "en": "Last 6 months. April saw the highest acquisition driven by spring promos."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.uses",
+    "en": "Uses"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.discountGiven",
+    "en": "Discount Given"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.revenueGenerated",
+    "en": "Revenue Generated"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.netLift",
+    "en": "Net Lift"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.roi",
+    "en": "ROI"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.subsequentPurchasesWithin30Days",
+    "en": "Subsequent Purchases (within 30 days)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.salesLiftAnalysis",
+    "en": "Sales Lift Analysis"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.beforePromo",
+    "en": "Before Promo"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.avgWeeklyRevenue",
+    "en": "Avg Weekly Revenue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.duringPromo",
+    "en": "During Promo"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.afterPromo",
+    "en": "After Promo"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.howRoiIsCalculated",
+    "en": "How ROI is calculated:"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.conversionByLandingPage",
+    "en": "Conversion by Landing Page"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.views",
+    "en": "Views"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.signups",
+    "en": "Signups"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.convRate",
+    "en": "Conv. Rate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.conversionByDevice",
+    "en": "Conversion by Device"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.suggestion",
+    "en": "Suggestion:"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.activeReferralProgram",
+    "en": "Active Referral Program"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.totalReferrals",
+    "en": "Total Referrals"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.successfulConversions",
+    "en": "Successful Conversions"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.referralRevenue",
+    "en": "Referral Revenue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.topReferrers",
+    "en": "Top Referrers"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.sent",
+    "en": "Sent"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.converted",
+    "en": "Converted"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.reward",
+    "en": "Reward"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.referralFunnel",
+    "en": "Referral Funnel"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.salesAnalytics.avgClv",
+    "en": "Avg CLV"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.searchClassesOrTeachers",
+    "en": "Search classes or teachers..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.chooseATeacher",
+    "en": "Choose a teacher..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.selectTime",
+    "en": "Select time..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.selectStyle",
+    "en": "Select style..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.subConfirmed",
+    "en": "Sub confirmed"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.classCancelled",
+    "en": "Class cancelled"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.classAdded",
+    "en": "Class added"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.manageClassesSubsAndCancellations",
+    "en": "Manage classes, subs, and cancellations"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.leadInstructor",
+    "en": "Lead Instructor"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.assistant",
+    "en": "Assistant"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.staffInstructor",
+    "en": "Staff Instructor"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.teacherInTraining",
+    "en": "Teacher in Training"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.confirmSub",
+    "en": "Confirm Sub"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.cancelClass",
+    "en": "Cancel Class"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.scheduleManage.thisClassWillAppearInTheWeeklySchedule",
+    "en": "This class will appear in the weekly schedule"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.bookingPageLive",
+    "en": "Booking page live"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.listOnTandavaDiscover",
+    "en": "List on Tandava Discover"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.guestBooking",
+    "en": "Guest booking"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.describeYourStudioIn150160Characters",
+    "en": "Describe your studio in 150-160 characters..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.pasteVerificationMetaTagContent",
+    "en": "Paste verification meta tag content..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.gXxxxxxxxxx",
+    "en": "G-XXXXXXXXXX"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.accounts123Locations456",
+    "en": "accounts/123/locations/456"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.couldNotLoadYourStudio",
+    "en": "Could not load your studio"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.demoModeNothingIsStored",
+    "en": "Demo mode: nothing is stored."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.noStudioYet",
+    "en": "No studio yet"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.finishStudioSetupFirstThenComeBackTo",
+    "en": "Finish studio setup first, then come back to settings."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.stillLoading",
+    "en": "Still loading"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.yourStudioSettingsHaveNotLoadedYetTry",
+    "en": "Your studio settings have not loaded yet. Try again in a moment."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.checkTheseFields",
+    "en": "Check these fields"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.yourStudioSettingsHaveBeenUpdated",
+    "en": "Your studio settings have been updated."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.finishStudioSetupFirst",
+    "en": "Finish studio setup first."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.addLocation",
+    "en": "Add location"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.locationFormOpenedConfigureWithSupabaseForPersis",
+    "en": "Location form opened. Configure with Supabase for persistence."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.logoUploadRequiresSupabaseStorageConnection",
+    "en": "Logo upload requires Supabase Storage connection."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.copiedToClipboard",
+    "en": "Copied to clipboard"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.configureYourStudioPreferencesAndPolicies",
+    "en": "Configure your studio preferences and policies"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.everySettingOnThisPageSavesToYour",
+    "en": "Every setting on this page saves to your studio. Locations, notifications and SEO settings are coming later."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.yourOwnBookingPageWorksOnItsOwn",
+    "en": "Your own booking page works on its own. Listing on Tandava Discover is optional."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.yourPublicClassesAlsoAppearWhereStudentsSearch",
+    "en": "Your public classes also appear where students search for a class. Listing turns your booking page on."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.guestBookingNoAccountNeeded",
+    "en": "Guest booking (no account needed)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.newStudentsBookAClassWithNameAnd",
+    "en": "New students book a class with name and email in one step. Needs your booking page live."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.basicDetailsAboutYourStudio",
+    "en": "Basic details about your studio"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.studioName",
+    "en": "Studio Name"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.urlSlug",
+    "en": "URL Slug"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.contactEmail",
+    "en": "Contact Email"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.website",
+    "en": "Website"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.easternEt",
+    "en": "Eastern (ET)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.centralCt",
+    "en": "Central (CT)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.mountainMt",
+    "en": "Mountain (MT)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.pacificPt",
+    "en": "Pacific (PT)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.currency",
+    "en": "Currency"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.locations",
+    "en": "Locations"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.manageYourStudioLocations",
+    "en": "Manage your studio locations"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.somaLocation",
+    "en": "SOMA Location"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.east6thStreetAustinTx",
+    "en": "East 6th Street, Austin, TX"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.s3Rooms",
+    "en": "3 rooms"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.mainStudioHotRoomMeditationRoom",
+    "en": "Main Studio, Hot Room, Meditation Room"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.cancellationNoShowPolicies",
+    "en": "Cancellation & No-Show Policies"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.setTheRulesForClassCancellationsAndNo",
+    "en": "Set the rules for class cancellations and no-shows"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.cancellationWindowMinutesBeforeClass",
+    "en": "Cancellation Window (minutes before class)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.waitlist",
+    "en": "Waitlist"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.allowStudentsToJoinAWaitlistWhenClasses",
+    "en": "Allow students to join a waitlist when classes are full"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.maxWaitlistSize",
+    "en": "Max Waitlist Size"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.brandCustomization",
+    "en": "Brand Customization"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.customizeHowYourStudioAppearsToStudents",
+    "en": "Customize how your studio appears to students"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.primaryColor",
+    "en": "Primary Color"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.secondaryColor",
+    "en": "Secondary Color"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.logo",
+    "en": "Logo"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.dragAndDropYourLogoOrClickTo",
+    "en": "Drag and drop your logo, or click to upload"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.pngSvgOrJpg512x512pxRecommended",
+    "en": "PNG, SVG, or JPG (512x512px recommended)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.setUpPayoutsSoStudentsCanPayYou",
+    "en": "Set up payouts so students can pay you online"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.configureWhenAndHowStudentsAndStaffAre",
+    "en": "Configure when and how students and staff are notified"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.searchEngineOptimization",
+    "en": "Search Engine Optimization"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.helpSearchEnginesAndAiAssistantsUnderstandYour",
+    "en": "Help search engines and AI assistants understand your studio"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.metaDescription",
+    "en": "Meta Description"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.appearsInGoogleSearchResults",
+    "en": "Appears in Google search results"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.googleSearchConsoleVerification",
+    "en": "Google Search Console Verification"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.autoGenerateSitemap",
+    "en": "Auto-generate Sitemap"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.automaticallyUpdateSitemapWhenContentChanges",
+    "en": "Automatically update sitemap when content changes"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.analyticsTracking",
+    "en": "Analytics & Tracking"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.connectTrackingToolsToMeasureYourMarketingPerfor",
+    "en": "Connect tracking tools to measure your marketing performance"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.googleAnalytics4Id",
+    "en": "Google Analytics 4 ID"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.facebookPixelId",
+    "en": "Facebook Pixel ID"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.googleBusinessProfileId",
+    "en": "Google Business Profile ID"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.linksYourStudioToGoogleMapsAndLocal",
+    "en": "Links your studio to Google Maps and local search"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.settings.aiAssistantDiscovery",
+    "en": "AI Assistant Discovery"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.shareLinks.springChallenge",
+    "en": "spring challenge"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.shareLinks.pasteItWhereverYouShareYourClasses",
+    "en": "Paste it wherever you share your classes."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.shareLinks.yourPageIsnTPublicYet",
+    "en": "Your page isn't public yet"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.shareLinks.yourStudioPage",
+    "en": "Your studio page"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.shareLinks.whereAreYouPuttingIt",
+    "en": "Where are you putting it?"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.shareLinks.nameThisPushOptional",
+    "en": "Name this push (optional)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.shareLinks.letsYouTellTwoPushesApartInYour",
+    "en": "Lets you tell two pushes apart in your reports later."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.shareLinks.wantThemToBookWithoutMakingAnAccount",
+    "en": "Want them to book without making an account?"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.beginnerYogaGuide",
+    "en": "Beginner Yoga Guide"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.hotYogaBenefits",
+    "en": "Hot Yoga Benefits"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.teacherTraining2024",
+    "en": "Teacher Training 2024"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.prenatalYoga",
+    "en": "Prenatal Yoga"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.trafficAttributionLandingPagesAndNewsletterPerfo",
+    "en": "Traffic, attribution, landing pages, and newsletter performance"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.traffic",
+    "en": "Traffic"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.attribution",
+    "en": "Attribution"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.returning",
+    "en": "returning"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.topPages",
+    "en": "Top Pages"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.peakTrafficOnMondayAndTuesdayVisitorsTend",
+    "en": "Peak traffic on Monday and Tuesday -- visitors tend to plan their week early. Saturday sees the lowest traffic."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.understandingAttribution",
+    "en": "Understanding attribution"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.landingPagePerformance",
+    "en": "Landing Page Performance"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.topConvertingPages",
+    "en": "Top Converting Pages"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.pagesNeedAttention",
+    "en": "Pages need attention"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.recommendationsOpen",
+    "en": "Recommendations open"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.topIssues",
+    "en": "Top Issues"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.pageSeoScores",
+    "en": "Page SEO Scores"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.subscriberStatus",
+    "en": "Subscriber Status"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.signupSources",
+    "en": "Signup Sources"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.siteAnalytics.insightBookingSourcedSubscribersPerformBetter",
+    "en": "Insight: Booking-sourced subscribers perform better"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.searchConversations",
+    "en": "Search conversations..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.typeYourMessage",
+    "en": "Type your message..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.messageSent",
+    "en": "Message sent"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.yourMessageHasBeenSentSuccessfully",
+    "en": "Your message has been sent successfully."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.markedAsRead",
+    "en": "Marked as read"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.conversationMarkedAsRead",
+    "en": "Conversation marked as read."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.conversationArchived",
+    "en": "Conversation archived"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.theConversationHasBeenArchived",
+    "en": "The conversation has been archived."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.twoWaySmsMessagingWithYourMembers",
+    "en": "Two-way SMS messaging with your members"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.allConversations",
+    "en": "All conversations"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.unreadOnly",
+    "en": "Unread only"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.assignedToMe",
+    "en": "Assigned to me"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.pressEnterToSendShiftEnterForNew",
+    "en": "Press Enter to send, Shift+Enter for new line"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.selectAConversation",
+    "en": "Select a conversation"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.smsInbox.chooseAConversationFromTheListToView",
+    "en": "Choose a conversation from the list to view messages"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.students.noActivePlan",
+    "en": "No active plan"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.students.total",
+    "en": "total"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.students.activePlan",
+    "en": "Active Plan"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.students.manage",
+    "en": "Manage"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.students.noActiveMembershipOrPack",
+    "en": "No active membership or pack"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.students.addMembership",
+    "en": "Add Membership"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.recurring",
+    "en": "Recurring"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.searchTasks",
+    "en": "Search tasks..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.assignee",
+    "en": "Assignee"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.priority",
+    "en": "Priority"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.enterTaskTitle",
+    "en": "Enter task title"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.addTaskDetails",
+    "en": "Add task details..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.selectAssignee",
+    "en": "Select assignee"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.selectCategory",
+    "en": "Select category"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.selectLocation",
+    "en": "Select location"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.addChecklistItem",
+    "en": "Add checklist item..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.addAComment",
+    "en": "Add a comment..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.restockYogaMatsInHotRoom",
+    "en": "Restock yoga mats in Hot Room"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.checkInventoryAndRestockMatsFromStorageReplace",
+    "en": "Check inventory and restock mats from storage. Replace any worn mats."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.deepCleanMeditationRoom",
+    "en": "Deep clean meditation room"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.weeklyDeepCleaningIncludingFloorsCushionsAndProp",
+    "en": "Weekly deep cleaning including floors, cushions, and props."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.fixWobblyCeilingFanInMainStudio",
+    "en": "Fix wobbly ceiling fan in main studio"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.theCeilingFanNearTheFrontDeskHas",
+    "en": "The ceiling fan near the front desk has been making noise. Check and tighten as needed."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.updateClassScheduleOnWebsite",
+    "en": "Update class schedule on website"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.addNewSaturdayMorningClassesToThePublic",
+    "en": "Add new Saturday morning classes to the public schedule."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.respondToMemberInquiryAboutPrivateSessions",
+    "en": "Respond to member inquiry about private sessions"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.wrenSorensenAskedAboutPrivateYogaSessionsFollow",
+    "en": "Wren Sorensen asked about private yoga sessions. Follow up with pricing and availability."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.orderNewBolsters",
+    "en": "Order new bolsters"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.weNeed10NewBolstersForTheRestorative",
+    "en": "We need 10 new bolsters for the restorative classes."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.morningStudioOpeningChecklist",
+    "en": "Morning studio opening checklist"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.dailyOpeningTasksForTheStudio",
+    "en": "Daily opening tasks for the studio."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.manageAndTrackStaffTasksAcrossYourStudio",
+    "en": "Manage and track staff tasks across your studio"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.totalTasks",
+    "en": "Total Tasks"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.overdue",
+    "en": "Overdue"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.completedToday",
+    "en": "Completed Today"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.myTasks",
+    "en": "My Tasks"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.allStaff",
+    "en": "All Staff"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.allPriorities",
+    "en": "All Priorities"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.urgent",
+    "en": "Urgent"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.high",
+    "en": "High"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.medium",
+    "en": "Medium"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.low",
+    "en": "Low"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.noTasks",
+    "en": "No tasks"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.task",
+    "en": "Task"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.dueDate",
+    "en": "Due Date"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.unassigned",
+    "en": "Unassigned"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.noDueDate",
+    "en": "No due date"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.toDo",
+    "en": "To Do"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.inProgress",
+    "en": "In Progress"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.noTasksFound",
+    "en": "No tasks found"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.tryAdjustingYourFiltersOrCreateANew",
+    "en": "Try adjusting your filters or create a new task"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.title",
+    "en": "Title *"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.dueTime",
+    "en": "Due Time"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.none",
+    "en": "None"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.checklist",
+    "en": "Checklist"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.recurringTask",
+    "en": "Recurring Task"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.automaticallyCreateNewInstances",
+    "en": "Automatically create new instances"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.recurrence",
+    "en": "Recurrence"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.daily",
+    "en": "Daily"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.weekly",
+    "en": "Weekly"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.monthly",
+    "en": "Monthly"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.activity",
+    "en": "Activity"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.taskCompleted",
+    "en": "Task completed"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.comments",
+    "en": "Comments"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.tasks.attachments",
+    "en": "Attachments"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.teachers.searchTeachersOrSpecialties",
+    "en": "Search teachers or specialties..."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.teachers.returnRate",
+    "en": "Return Rate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.teachers.classesMo",
+    "en": "Classes/mo"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.teachers.certifications",
+    "en": "Certifications"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.teachers.rate",
+    "en": "Rate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.teachers.studentReturnRate",
+    "en": "Student Return Rate"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.teachers.ofStudentsReturn",
+    "en": "of students return"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.teachers.avgStudentsClass",
+    "en": "Avg Students / Class"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.teachers.perSession",
+    "en": "per session"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.teachers.totalStudentsTaught",
+    "en": "Total Students Taught"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.teachers.weeklySchedule",
+    "en": "Weekly Schedule"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.teachers.noScheduledClasses",
+    "en": "No scheduled classes"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.eGNewsletterFacebookGoogle",
+    "en": "e.g. newsletter, facebook, google"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.eGEmailCpcSocial",
+    "en": "e.g. email, cpc, social"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.eGSpringSaleNewStudentPromo",
+    "en": "e.g. spring-sale, new-student-promo"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.eGYogaClassesHotYoga",
+    "en": "e.g. yoga classes, hot yoga"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.eGHeaderCtaSidebarBanner",
+    "en": "e.g. header-cta, sidebar-banner"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.setAsDefault",
+    "en": "Set as default"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.filter",
+    "en": "Filter"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.eGNewsletterCampaign",
+    "en": "e.g. Newsletter Campaign"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.eGForWeeklyEmailNewsletters",
+    "en": "e.g. For weekly email newsletters"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.defaultTemplateForWeeklyNewsletters",
+    "en": "Default template for weekly newsletters"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.forPaidFacebookCampaigns",
+    "en": "For paid Facebook campaigns"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.linkInBioTracking",
+    "en": "Link in bio tracking"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.forPaidSearchCampaigns",
+    "en": "For paid search campaigns"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.emailNewsletters",
+    "en": "Email newsletters"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.facebookPaidAds",
+    "en": "Facebook paid ads"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.facebookOrganicPosts",
+    "en": "Facebook organic posts"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.googleAds",
+    "en": "Google Ads"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.googleSearchForReference",
+    "en": "Google search (for reference)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.instagramPostsStories",
+    "en": "Instagram posts/stories"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.twitterXPosts",
+    "en": "Twitter/X posts"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.partnerReferrals",
+    "en": "Partner referrals"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.copied",
+    "en": "Copied!"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.urlCopiedToClipboard",
+    "en": "URL copied to clipboard."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.shortUrlCopiedToClipboard",
+    "en": "Short URL copied to clipboard."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.templateApplied",
+    "en": "Template applied"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.templateUpdated",
+    "en": "Template updated"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.templateSaved",
+    "en": "Template saved"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.templateDeleted",
+    "en": "Template deleted"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.theTemplateHasBeenRemoved",
+    "en": "The template has been removed."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.defaultUpdated",
+    "en": "Default updated"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.createTrackedLinksToMeasureYourMarketingCampaign",
+    "en": "Create tracked links to measure your marketing campaigns"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.addUtmParametersToTrackWhereYourTraffic",
+    "en": "Add UTM parameters to track where your traffic comes from"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.destinationUrl",
+    "en": "Destination URL"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.whereTheTrafficComesFrom",
+    "en": "Where the traffic comes from"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.marketingChannelType",
+    "en": "Marketing channel type"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.utmCampaignOptional",
+    "en": "utm_campaign (optional)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.campaignNameOrPromotion",
+    "en": "Campaign name or promotion"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.utmTermOptional",
+    "en": "utm_term (optional)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.paidSearchKeywords",
+    "en": "Paid search keywords"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.utmContentOptional",
+    "en": "utm_content (optional)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.aBTestOrAdVariation",
+    "en": "A/B test or ad variation"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.generatedUrl",
+    "en": "Generated URL"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.clear",
+    "en": "Clear"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.savedTemplates",
+    "en": "Saved Templates"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.recentLinks",
+    "en": "Recent Links"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.quickApplyTemplatesToSpeedUpLinkCreation",
+    "en": "Quick-apply templates to speed up link creation"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.noSavedTemplatesYetCreateOneToSpeed",
+    "en": "No saved templates yet. Create one to speed up link building."
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.trackPerformanceOfYourGeneratedLinks",
+    "en": "Track performance of your generated links"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.templateName",
+    "en": "Template Name"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.descriptionOptional",
+    "en": "Description (optional)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.settingsToSave",
+    "en": "Settings to save:"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.qrCodePreview",
+    "en": "QR Code Preview"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.integrationPending",
+    "en": "(Integration pending)"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.downloadPng",
+    "en": "Download PNG"
+  },
+  {
+    "f": "manage.json",
+    "key": "pages.utmBuilder.downloadSvg",
+    "en": "Download SVG"
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.empty",
+    "en": "No classes in the next {{days}} days."
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.cancelClass",
+    "en": "Cancel class"
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.cancelAndTell",
+    "en": "Cancel and tell {{count}} {{peopleLabel}}"
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.person",
+    "en": "person"
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.people",
+    "en": "people"
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.source.pack",
+    "en": "Pack class back"
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.source.membership",
+    "en": "Membership class back"
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.source.drop_in",
+    "en": "Refund"
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.source.free",
+    "en": "Free booking"
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.source.waitlist",
+    "en": "Waitlist"
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.loadBookedError",
+    "en": "Could not load who is booked"
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.loadCancelError",
+    "en": "Could not load this cancellation"
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.followupIncomplete",
+    "en": "The class is cancelled, but the follow-up may not have finished. Try again to finish it."
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.cancelError",
+    "en": "Could not cancel the class."
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.resumeError",
+    "en": "Could not finish the follow-up."
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.studentFallback",
+    "en": "Student"
+  },
+  {
+    "f": "manage.json",
+    "key": "upcomingClasses.cancelPlaceholder",
+    "en": "Camila is unwell tonight. Sorry, and see you Thursday."
+  },
+  {
+    "f": "manage.json",
+    "key": "landingPages.wizard.steps.template",
+    "en": "Choose Template"
+  },
+  {
+    "f": "manage.json",
+    "key": "landingPages.wizard.steps.content",
+    "en": "Page Content"
+  },
+  {
+    "f": "manage.json",
+    "key": "landingPages.wizard.steps.seo",
+    "en": "SEO Settings"
+  },
+  {
+    "f": "manage.json",
+    "key": "landingPages.wizard.steps.expiration",
+    "en": "Expiration"
+  },
+  {
+    "f": "manage.json",
+    "key": "landingPages.wizard.steps.preview",
+    "en": "Preview"
+  },
+  {
+    "f": "schedule.json",
+    "key": "locationPlusOnline",
+    "en": "{{location}} + Online"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.mySchedule",
+    "en": "My schedule"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.powerVinyasaFlow",
+    "en": "Power Vinyasa Flow"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.morningFlow",
+    "en": "Morning Flow"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.inversionsWorkshop",
+    "en": "Inversions Workshop"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.hotPowerYoga",
+    "en": "Hot Power Yoga"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.yinYogaMeditation",
+    "en": "Yin Yoga & Meditation"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.privateYogaSession",
+    "en": "Private Yoga Session"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.notCancelled",
+    "en": "Not cancelled"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.bookingCancelled",
+    "en": "Booking cancelled"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.bookingCanceled",
+    "en": "Booking canceled"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.thanksForYourFeedback",
+    "en": "Thanks for your feedback!"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.bookingTitle",
+    "en": "booking.title"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.bookingTeacherName",
+    "en": "booking.teacher.name"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.bookingStarttime",
+    "en": "booking.startTime"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.bookingLocation",
+    "en": "booking.location"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.bookingCanceldeadline",
+    "en": "booking.cancelDeadline"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.manageYourUpcomingClassesWorkshopsAndAppointment",
+    "en": "Manage your upcoming classes, workshops, and appointments"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.past",
+    "en": "Past"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.noUpcomingBookings",
+    "en": "No upcoming bookings"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.youDonTHaveAnyClassesWorkshopsOr",
+    "en": "You don't have any classes, workshops, or appointments scheduled."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.noPastBookings",
+    "en": "No past bookings"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.yourBookingHistoryWillAppearHere",
+    "en": "Your booking history will appear here."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.cancelBooking",
+    "en": "Cancel Booking?"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.selectedbookingTitle",
+    "en": "selectedBooking?.title"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.my.cancelBooking2",
+    "en": "Cancel Booking"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.searchClassesTeachersStudios",
+    "en": "Search classes, teachers, studios..."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.level",
+    "en": "Level"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.s2ClassesLeftOnYourPack",
+    "en": "2 classes left on your pack"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.aDynamicEnergizingPracticeThatLinksBreathWith",
+    "en": "A dynamic, energizing practice that links breath with movement. Expect sun salutations, standing poses, and creative sequences that build heat and strength."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.aSlowPacedStyleOfYogaWithPoses",
+    "en": "A slow-paced style of yoga with poses held for longer periods. Perfect for deep stretching and mindfulness practice."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.startYourDayWithAnAccessibleUpliftingFlow",
+    "en": "Start your day with an accessible, uplifting flow. Perfect for beginners or anyone wanting a gentler morning practice."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.anIntenseAthleticPracticeInAHeatedRoom",
+    "en": "An intense, athletic practice in a heated room. Expect challenging sequences, arm balances, and inversions."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.gentleStretch",
+    "en": "Gentle Stretch"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.aRelaxingClassFocusedOnGentleStretchesAnd",
+    "en": "A relaxing class focused on gentle stretches and relaxation. Perfect for stress relief and recovery days."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.inversionsWorkshopHeadstandHandstand",
+    "en": "Inversions Workshop: Headstand & Handstand"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.masterTheFoundationsOfInversionsInThisComprehens",
+    "en": "Master the foundations of inversions in this comprehensive workshop. Learn proper alignment, build strength, and overcome fear with expert guidance."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.yogaForRunners3WeekSeries",
+    "en": "Yoga for Runners: 3-Week Series"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.aComprehensiveSeriesDesignedSpecificallyForRunne",
+    "en": "A comprehensive series designed specifically for runners. Focus on hip flexibility, IT band release, and recovery techniques."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.oneOnOneSessionTailoredToYourNeeds",
+    "en": "One-on-one session tailored to your needs and goals."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.traditionalThaiBodyworkCombiningPassiveStretchin",
+    "en": "Traditional Thai bodywork combining passive stretching and pressure points."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.assessmentAndPersonalizedPracticeDesignForSpecif",
+    "en": "Assessment and personalized practice design for specific conditions."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.s7DayYogaAndSurfRetreat",
+    "en": "7-Day Yoga and Surf Retreat"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.immerseYourselfInDailyYogaMeditationAndWellness",
+    "en": "Immerse yourself in daily yoga, meditation, and wellness practices surrounded by Bali's natural beauty. Includes accommodation, meals, and excursions."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.jungleWellnessEscape",
+    "en": "Jungle Wellness Escape"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.aWeekInCostaRicaWithTwoYoga",
+    "en": "A week in Costa Rica with two yoga classes a day, optional surf lessons and guided rainforest hikes."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.mediterraneanMindfulness",
+    "en": "Mediterranean Mindfulness"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.combineAncientYogaTraditionsWithMediterraneanCul",
+    "en": "Combine ancient yoga traditions with Mediterranean culture. Practice overlooking the Aegean Sea, explore historic sites, and enjoy Greek cuisine."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.morningEnergyFlowOnDemand",
+    "en": "Morning Energy Flow (On-Demand)"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.deepHipOpeningOnDemand",
+    "en": "Deep Hip Opening (On-Demand)"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.browseClassesWorkshopsAppointmentsAndRetreatsAcr",
+    "en": "Browse classes, workshops, appointments, and retreats across all studios"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.appointments",
+    "en": "Appointments"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.studio2",
+    "en": "studio"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.level2",
+    "en": "level"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.includeOnDemandClasses",
+    "en": "Include On-Demand Classes"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.showRecordingsYouCanWatchAnytime",
+    "en": "Show recordings you can watch anytime"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.browseLibrary",
+    "en": "Browse Library"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.noClassesMatchYourFiltersTryAdjustingYour",
+    "en": "No classes match your filters. Try adjusting your search criteria."
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.watchAnytimeProgressSyncsAcrossDevices",
+    "en": "Watch anytime, progress syncs across devices"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.classitemTitle",
+    "en": "classItem.title"
+  },
+  {
+    "f": "schedule.json",
+    "key": "pages.browse.calendarViewComingSoon",
+    "en": "Calendar view coming soon"
+  }
+]

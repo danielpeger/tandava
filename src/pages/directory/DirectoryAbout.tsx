@@ -14,11 +14,14 @@ import { Band, Eyebrow } from "@/components/marketing/brand";
 import meta from "@/data/directory/meta.json";
 import display from "@/data/directory/display.json";
 import { formatRefreshed, updateMailto } from "@/lib/directory";
+import { useTranslation } from "react-i18next";
 
 const INDEXABLE = import.meta.env.VITE_DIRECTORY_INDEXABLE === "true";
 const CRAWLER = "TandavaStudioDirectory/1.0 (+https://tandavastudio.com/studios/about)";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
+
+  const { t } = useTranslation("common");
   return (
     <section className="border-t border-ink/10 py-8">
       <h2 className="font-brand text-2xl font-extrabold tracking-[-0.02em]">{title}</h2>
@@ -28,13 +31,15 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function DirectoryAbout() {
+
+  const { t } = useTranslation("common");
   const email = display.update_email;
   return (
     <MarketingShell>
       <div className="mkt-grid">
         <div className="max-w-4xl mx-auto px-6 pb-16 pt-12 sm:pt-16">
           <SEOHead
-            title="How the studio directory works"
+            title={t("pages.directory.directoryAbout.howTheStudioDirectoryWorks")}
             description="Where the Tandava yoga studio directory gets its listings, how accurate they are, and how a studio can update or remove its listing."
             canonical="/studios/about"
             noindex={!INDEXABLE}
@@ -43,7 +48,7 @@ export default function DirectoryAbout() {
           <section className="mb-4">
             <Eyebrow>Studio directory</Eyebrow>
             <h1 className="mt-4 font-brand text-[2.25rem] font-extrabold leading-[0.95] tracking-[-0.045em] sm:text-[3rem]">
-              How the <Band>directory works.</Band>
+              {t("pages.directory.directoryAbout.howThe")} <Band>{t("pages.directory.directoryAbout.directoryWorks")}</Band>
             </h1>
             <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink/75">
               A free, public search directory of yoga studios. It helps people find a studio and then sends them to the
@@ -51,7 +56,7 @@ export default function DirectoryAbout() {
             </p>
           </section>
 
-          <Section title="What this is">
+          <Section title={t("pages.directory.directoryAbout.whatThisIs")}>
             <p>
               The directory lists yoga and movement studios with basic public business facts: name, neighborhood and city,
               website and social links, the styles they teach, and the booking software their public booking pages use.
@@ -68,7 +73,7 @@ export default function DirectoryAbout() {
             </p>
           </Section>
 
-          <Section title="Where listings come from">
+          <Section title={t("pages.directory.directoryAbout.whereListingsComeFrom")}>
             <p>
               Most listings start from{" "}
               <a className="underline underline-offset-4" href="https://www.openstreetmap.org/about" rel="noopener noreferrer" target="_blank">
@@ -91,7 +96,7 @@ export default function DirectoryAbout() {
             </p>
           </Section>
 
-          <Section title="Accuracy">
+          <Section title={t("pages.directory.directoryAbout.accuracy")}>
             <p>
               Listings are provided as is and are not guaranteed to be accurate, complete or current. Studios move, change
               schedules, switch software and close. Every listing shows the date it was last refreshed. Please check details
@@ -102,7 +107,7 @@ export default function DirectoryAbout() {
             </p>
           </Section>
 
-          <Section title="Update or remove a listing">
+          <Section title={t("pages.directory.directoryAbout.updateOrRemoveAListing")}>
             <p>
               If you run a studio, you can ask us to correct your listing, add details, mark it closed, or remove it. Email{" "}
               <a className="font-semibold underline underline-offset-4" href={updateMailto(email, undefined, "update")}>
@@ -117,15 +122,13 @@ export default function DirectoryAbout() {
             </p>
           </Section>
 
-          <Section title="Our site checker">
+          <Section title={t("pages.directory.directoryAbout.ourSiteChecker")}>
             <p>
               To keep software and links current, an automated checker may visit a studio's own homepage and public booking
               page about once a month. It identifies itself as <code className="rounded bg-ink/5 px-1">{CRAWLER}</code>, follows
               robots.txt, reads only public pages, never signs in, books or submits forms, and waits between requests.
             </p>
-            <p>
-              To opt out, block that user agent in robots.txt or email us and we will stop checking your site.
-            </p>
+            <p>{t("pages.directory.directoryAbout.toOptOutBlockThatUserAgentIn")}</p>
           </Section>
 
           <p className="mt-8 text-sm text-ink/60">

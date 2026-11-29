@@ -16,6 +16,14 @@
     "whatToBringText": "请提前 10-15 分钟到达签到。请携带水和毛巾，穿着舒适的服装。场馆提供瑜伽垫，您也可以自带。",
     "cancellationPolicy": "取消政策：",
     "manageBooking": "管理您的预订",
-    "needChanges": "需要更改？"
+    "needChanges": "需要更改？",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

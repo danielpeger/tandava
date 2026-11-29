@@ -10,9 +10,11 @@ import { anyAnalytics } from "@/content/legal/analytics";
 import { WEB_ANALYTICS } from "@/config/analytics";
 import { analyticsOptedOut, setAnalyticsOptOut } from "@/lib/analytics/web";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 /** The privacy page's analytics switch for this browser (applies from the next page load). */
 function AnalyticsSwitch() {
+  const { t } = useTranslation("common");
   const [off, setOff] = useState(() => analyticsOptedOut());
   return (
     <div className="space-y-2 text-[15px]">
@@ -36,6 +38,8 @@ function AnalyticsSwitch() {
 }
 
 function Paragraph({ text }: { text: string }) {
+
+  const { t } = useTranslation("common");
   if (text.startsWith("- ")) {
     return (
       <ul className="list-disc ps-5 space-y-1.5">
@@ -47,6 +51,7 @@ function Paragraph({ text }: { text: string }) {
 }
 
 export function LegalDocView({ doc }: { doc: LegalDoc }) {
+  const { t } = useTranslation("common");
   // Moving between policies via the links at the bottom starts at the top.
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -83,7 +88,7 @@ export function LegalDocView({ doc }: { doc: LegalDoc }) {
             {doc.slug === "privacy" && s.heading === "Website and product analytics" && anyAnalytics(WEB_ANALYTICS) && <AnalyticsSwitch />}
           </section>
         ))}
-        <nav aria-label="Policies" className="flex gap-4 border-t pt-6 text-sm">
+        <nav aria-label={t("pages.legal.legalPage.policies")} className="flex gap-4 border-t pt-6 text-sm">
           {ALL_LEGAL_LINKS.filter((l) => l.to !== `/${doc.slug}`).map((l) => (
             <Link key={l.to} to={l.to} className="text-primary hover:underline">{l.label}</Link>
           ))}

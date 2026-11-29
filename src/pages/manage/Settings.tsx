@@ -43,8 +43,11 @@ import { PayoutsCard } from "@/components/manage/PayoutsCard";
 import { nativeApp } from "@/lib/native/platform";
 import { useToast } from "@/hooks/use-toast";
 import { OXATL_STUDIO } from "@/data/demo/oxatl-yoga";
+import { useTranslation } from "react-i18next";
 
 export default function SettingsManage() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   // Demo defaults come from the canonical demo studio; a live studio's row replaces them.
   const [studioName, setStudioName] = useState(OXATL_STUDIO.name);
@@ -121,7 +124,7 @@ export default function SettingsManage() {
     backendData.getStudioSettings(studioId).then(({ data, error }) => {
       if (cancelled) return;
       if (error || !data) {
-        toast({ title: "Could not load your studio", description: error?.message ?? "Try again in a moment.", variant: "destructive" });
+        toast({ title: t("pages.settings.couldNotLoadYourStudio"), description: error?.message ?? "Try again in a moment.", variant: "destructive" });
         return;
       }
       applyRow(data);
@@ -136,15 +139,15 @@ export default function SettingsManage() {
 
   const handleSave = async () => {
     if (!live) {
-      toast({ title: "Settings saved", description: "Demo mode: nothing is stored." });
+      toast({ title: t("pages.featureSettings.settingsSaved"), description: t("pages.settings.demoModeNothingIsStored") });
       return;
     }
     if (!studioId) {
-      toast({ title: "No studio yet", description: "Finish studio setup first, then come back to settings.", variant: "destructive" });
+      toast({ title: t("pages.settings.noStudioYet"), description: t("pages.settings.finishStudioSetupFirstThenComeBackTo"), variant: "destructive" });
       return;
     }
     if (!loaded) {
-      toast({ title: "Still loading", description: "Your studio settings have not loaded yet. Try again in a moment.", variant: "destructive" });
+      toast({ title: t("pages.settings.stillLoading"), description: t("pages.settings.yourStudioSettingsHaveNotLoadedYetTry"), variant: "destructive" });
       return;
     }
     const result = toPatch({
@@ -164,18 +167,18 @@ export default function SettingsManage() {
       maxWaitlist,
     });
     if (result.status === "invalid") {
-      toast({ title: "Check these fields", description: result.errors.join(" "), variant: "destructive" });
+      toast({ title: t("pages.settings.checkTheseFields"), description: result.errors.join(" "), variant: "destructive" });
       return;
     }
     setSaving(true);
     const { data, error } = await backendData.updateStudioSettings(studioId, result.patch);
     setSaving(false);
     if (error || !data) {
-      toast({ title: "Not saved", description: error?.message ?? "Try again in a moment.", variant: "destructive" });
+      toast({ title: t("shared.notSaved"), description: error?.message ?? "Try again in a moment.", variant: "destructive" });
       return;
     }
     applyRow(data);
-    toast({ title: "Settings saved", description: "Your studio settings have been updated." });
+    toast({ title: t("pages.featureSettings.settingsSaved"), description: t("pages.settings.yourStudioSettingsHaveBeenUpdated") });
   };
 
   /** Listing switches save immediately: an owner who unlists expects it to take effect now. */
@@ -194,19 +197,19 @@ export default function SettingsManage() {
       return;
     }
     if (!studioId) {
-      toast({ title: "No studio yet", description: "Finish studio setup first.", variant: "destructive" });
+      toast({ title: t("pages.settings.noStudioYet"), description: t("pages.settings.finishStudioSetupFirst"), variant: "destructive" });
       return;
     }
     const { data, error } = await backendData.updateStudioSettings(studioId, patch);
     if (error || !data) {
-      toast({ title: "Not saved", description: error?.message ?? "Try again in a moment.", variant: "destructive" });
+      toast({ title: t("shared.notSaved"), description: error?.message ?? "Try again in a moment.", variant: "destructive" });
       return;
     }
     // Only the switches: unsaved edits elsewhere in the form stay as typed.
     setDiscoverable(Boolean(data.discoverable));
     setPageLive(Boolean(data.page_live));
     setExpressEnabled(Boolean(data.express_booking_enabled));
-    toast({ title: "Saved" });
+    toast({ title: t("shared.saved") });
   };
 
   return (
@@ -214,12 +217,10 @@ export default function SettingsManage() {
       <div className="space-y-6 max-w-3xl">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Studio Settings</h1>
-          <p className="text-sm text-muted-foreground mt-1">Configure your studio preferences and policies</p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("studioSettings")}</h1>
+          <p className="text-sm text-muted-foreground mt-1">{t("pages.settings.configureYourStudioPreferencesAndPolicies")}</p>
           {live && (
-            <p className="text-xs text-muted-foreground mt-2">
-              Every setting on this page saves to your studio. Locations, notifications and SEO settings are coming later.
-            </p>
+            <p className="text-xs text-muted-foreground mt-2">{t("pages.settings.everySettingOnThisPageSavesToYour")}</p>
           )}
         </div>
 
@@ -231,30 +232,22 @@ export default function SettingsManage() {
             </TabsTrigger>
             {showSettingsTab("locations", live) && (
             <TabsTrigger value="locations" className="text-xs">
-              <MapPin className="h-3.5 w-3.5 me-1.5" />
-              Locations
-            </TabsTrigger>
+              <MapPin className="h-3.5 w-3.5 me-1.5" />{t("pages.settings.locations")}</TabsTrigger>
             )}
             <TabsTrigger value="policies" className="text-xs">
               <Shield className="h-3.5 w-3.5 me-1.5" />
               Policies
             </TabsTrigger>
             <TabsTrigger value="branding" className="text-xs">
-              <Palette className="h-3.5 w-3.5 me-1.5" />
-              Branding
-            </TabsTrigger>
+              <Palette className="h-3.5 w-3.5 me-1.5" />{t("pages.onboarding.branding")}</TabsTrigger>
             {/* Payout setup is web only: the Studio app sells and sets up nothing about payments. */}
             {!nativeApp && (
             <TabsTrigger value="billing" className="text-xs">
-              <CreditCard className="h-3.5 w-3.5 me-1.5" />
-              Billing
-            </TabsTrigger>
+              <CreditCard className="h-3.5 w-3.5 me-1.5" />{t("pages.memberDetail.billing")}</TabsTrigger>
             )}
             {showSettingsTab("notifications", live) && (
             <TabsTrigger value="notifications" className="text-xs">
-              <Bell className="h-3.5 w-3.5 me-1.5" />
-              Notifications
-            </TabsTrigger>
+              <Bell className="h-3.5 w-3.5 me-1.5" />{t("nav.notifications")}</TabsTrigger>
             )}
             {showSettingsTab("seo", live) && (
             <TabsTrigger value="seo" className="text-xs">
@@ -273,87 +266,85 @@ export default function SettingsManage() {
                   <Globe className="h-5 w-5" />
                   Booking page and Discover
                 </CardTitle>
-                <CardDescription>
-                  Your own booking page works on its own. Listing on Tandava Discover is optional.
-                </CardDescription>
+                <CardDescription>{t("pages.settings.yourOwnBookingPageWorksOnItsOwn")}</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-sm font-medium">Booking page live</p>
+                    <p className="text-sm font-medium">{t("pages.settings.bookingPageLive")}</p>
                     <p className="text-xs text-muted-foreground">
                       Students can see your classes and book or buy at{" "}
                       <span className="font-mono">{(import.meta.env.VITE_APP_URL || "https://tandavastudio.com").replace(/^https?:\/\//, "")}/s/{studioSlug}</span>
                       . Turn off while you are still setting up.
                     </p>
                   </div>
-                  <Switch aria-label="Booking page live" checked={pageLive} onCheckedChange={(v) => saveSwitch({ page_live: v })} disabled={live && (studioLoading || !loaded)} />
+                  <Switch aria-label={t("pages.settings.bookingPageLive")} checked={pageLive} onCheckedChange={(v) => saveSwitch({ page_live: v })} disabled={live && (studioLoading || !loaded)} />
                 </div>
                 <Separator className="my-4" />
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-sm font-medium">List on Tandava Discover</p>
-                    <p className="text-xs text-muted-foreground">Your public classes also appear where students search for a class. Listing turns your booking page on.</p>
+                    <p className="text-sm font-medium">{t("pages.settings.listOnTandavaDiscover")}</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.settings.yourPublicClassesAlsoAppearWhereStudentsSearch")}</p>
                   </div>
-                  <Switch aria-label="List on Tandava Discover" checked={discoverable} onCheckedChange={(v) => saveSwitch({ discoverable: v })} disabled={live && (studioLoading || !loaded)} />
+                  <Switch aria-label={t("pages.settings.listOnTandavaDiscover")} checked={discoverable} onCheckedChange={(v) => saveSwitch({ discoverable: v })} disabled={live && (studioLoading || !loaded)} />
                 </div>
                 <Separator className="my-4" />
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-sm font-medium">Guest booking (no account needed)</p>
-                    <p className="text-xs text-muted-foreground">New students book a class with name and email in one step. Needs your booking page live.</p>
+                    <p className="text-sm font-medium">{t("pages.settings.guestBookingNoAccountNeeded")}</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.settings.newStudentsBookAClassWithNameAnd")}</p>
                   </div>
-                  <Switch aria-label="Guest booking" checked={expressEnabled} onCheckedChange={(v) => saveSwitch({ express_booking_enabled: v })} disabled={live && (studioLoading || !loaded)} />
+                  <Switch aria-label={t("pages.settings.guestBooking")} checked={expressEnabled} onCheckedChange={(v) => saveSwitch({ express_booking_enabled: v })} disabled={live && (studioLoading || !loaded)} />
                 </div>
               </CardContent>
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle>Studio Information</CardTitle>
-                <CardDescription>Basic details about your studio</CardDescription>
+                <CardTitle>{t("pages.manageSettings.studioInformation")}</CardTitle>
+                <CardDescription>{t("pages.settings.basicDetailsAboutYourStudio")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="studioName">Studio Name</Label>
+                    <Label htmlFor="studioName">{t("pages.settings.studioName")}</Label>
                     <Input id="studioName" value={studioName} onChange={(e) => setStudioName(e.target.value)} />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="studioSlug">URL Slug</Label>
+                    <Label htmlFor="studioSlug">{t("pages.settings.urlSlug")}</Label>
                     <Input id="studioSlug" value={studioSlug} readOnly={live} onChange={(e) => setStudioSlug(e.target.value)} />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="email">Contact Email</Label>
+                    <Label htmlFor="email">{t("pages.settings.contactEmail")}</Label>
                     <Input id="email" type="email" value={studioEmail} onChange={(e) => setStudioEmail(e.target.value)} />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="phone">Phone</Label>
+                    <Label htmlFor="phone">{t("pages.settings.phone")}</Label>
                     <Input id="phone" value={studioPhone} onChange={(e) => setStudioPhone(e.target.value)} />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="website">Website</Label>
+                  <Label htmlFor="website">{t("pages.settings.website")}</Label>
                   <Input id="website" value={studioWebsite} onChange={(e) => setStudioWebsite(e.target.value)} />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Timezone</Label>
+                    <Label>{t("pages.onboarding.timezone")}</Label>
                     <Select value={timezone} onValueChange={setTimezone}>
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="America/New_York">Eastern (ET)</SelectItem>
-                        <SelectItem value="America/Chicago">Central (CT)</SelectItem>
-                        <SelectItem value="America/Denver">Mountain (MT)</SelectItem>
-                        <SelectItem value="America/Los_Angeles">Pacific (PT)</SelectItem>
+                        <SelectItem value="America/New_York">{t("pages.settings.easternEt")}</SelectItem>
+                        <SelectItem value="America/Chicago">{t("pages.settings.centralCt")}</SelectItem>
+                        <SelectItem value="America/Denver">{t("pages.settings.mountainMt")}</SelectItem>
+                        <SelectItem value="America/Los_Angeles">{t("pages.settings.pacificPt")}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                   <div className="space-y-2">
-                    <Label>Currency</Label>
+                    <Label>{t("pages.settings.currency")}</Label>
                     <Select value={currency} onValueChange={setCurrency}>
                       <SelectTrigger>
                         <SelectValue />
@@ -384,10 +375,10 @@ export default function SettingsManage() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <div>
-                    <CardTitle>Locations</CardTitle>
-                    <CardDescription>Manage your studio locations</CardDescription>
+                    <CardTitle>{t("pages.settings.locations")}</CardTitle>
+                    <CardDescription>{t("pages.settings.manageYourStudioLocations")}</CardDescription>
                   </div>
-                  <Button size="sm" onClick={() => toast({ title: "Add location", description: "Location form opened. Configure with Supabase for persistence." })}>
+                  <Button size="sm" onClick={() => toast({ title: t("pages.settings.addLocation"), description: t("pages.settings.locationFormOpenedConfigureWithSupabaseForPersis") })}>
                     <MapPin className="h-4 w-4 me-2" />
                     Add Location
                   </Button>
@@ -397,14 +388,14 @@ export default function SettingsManage() {
                 <div className="p-4 rounded-xl border border-border">
                   <div className="flex items-start justify-between">
                     <div>
-                      <h3 className="text-sm font-semibold">SOMA Location</h3>
-                      <p className="text-xs text-muted-foreground mt-0.5">East 6th Street, Austin, TX</p>
+                      <h3 className="text-sm font-semibold">{t("pages.settings.somaLocation")}</h3>
+                      <p className="text-xs text-muted-foreground mt-0.5">{t("pages.settings.east6thStreetAustinTx")}</p>
                       <div className="flex gap-2 mt-2 text-xs text-muted-foreground">
-                        <span>3 rooms</span>
-                        <span>Main Studio, Hot Room, Meditation Room</span>
+                        <span>{t("pages.settings.s3Rooms")}</span>
+                        <span>{t("pages.settings.mainStudioHotRoomMeditationRoom")}</span>
                       </div>
                     </div>
-                    <Button variant="outline" size="sm">Edit</Button>
+                    <Button variant="outline" size="sm">{t("shared.edit")}</Button>
                   </div>
                 </div>
               </CardContent>
@@ -416,12 +407,12 @@ export default function SettingsManage() {
           <TabsContent value="policies" className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Cancellation & No-Show Policies</CardTitle>
-                <CardDescription>Set the rules for class cancellations and no-shows</CardDescription>
+                <CardTitle>{t("pages.settings.cancellationNoShowPolicies")}</CardTitle>
+                <CardDescription>{t("pages.settings.setTheRulesForClassCancellationsAndNo")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label>Cancellation Window (minutes before class)</Label>
+                  <Label>{t("pages.settings.cancellationWindowMinutesBeforeClass")}</Label>
                   <Input
                     type="number"
                     value={cancelMinutes}
@@ -455,15 +446,15 @@ export default function SettingsManage() {
 
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium">Waitlist</p>
-                    <p className="text-xs text-muted-foreground">Allow students to join a waitlist when classes are full</p>
+                    <p className="text-sm font-medium">{t("pages.settings.waitlist")}</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.settings.allowStudentsToJoinAWaitlistWhenClasses")}</p>
                   </div>
                   <Switch checked={waitlistEnabled} onCheckedChange={setWaitlistEnabled} />
                 </div>
 
                 {waitlistEnabled && (
                   <div className="space-y-2">
-                    <Label>Max Waitlist Size</Label>
+                    <Label>{t("pages.settings.maxWaitlistSize")}</Label>
                     <Input
                       type="number"
                       value={maxWaitlist}
@@ -486,13 +477,13 @@ export default function SettingsManage() {
           <TabsContent value="branding" className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Brand Customization</CardTitle>
-                <CardDescription>Customize how your studio appears to students</CardDescription>
+                <CardTitle>{t("pages.settings.brandCustomization")}</CardTitle>
+                <CardDescription>{t("pages.settings.customizeHowYourStudioAppearsToStudents")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Primary Color</Label>
+                    <Label>{t("pages.settings.primaryColor")}</Label>
                     <div className="flex items-center gap-2">
                       <Input
                         type="color"
@@ -504,7 +495,7 @@ export default function SettingsManage() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label>Secondary Color</Label>
+                    <Label>{t("pages.settings.secondaryColor")}</Label>
                     <div className="flex items-center gap-2">
                       <Input
                         type="color"
@@ -523,11 +514,11 @@ export default function SettingsManage() {
                 <Separator />
 
                 <div className="space-y-2">
-                  <Label>Logo</Label>
+                  <Label>{t("pages.settings.logo")}</Label>
                   <div className="border-2 border-dashed border-border rounded-xl p-8 text-center">
-                    <p className="text-sm text-muted-foreground">Drag and drop your logo, or click to upload</p>
-                    <p className="text-xs text-muted-foreground mt-1">PNG, SVG, or JPG (512x512px recommended)</p>
-                    <Button variant="outline" size="sm" className="mt-3" onClick={() => toast({ title: "Upload", description: "Logo upload requires Supabase Storage connection." })}>Upload Logo</Button>
+                    <p className="text-sm text-muted-foreground">{t("pages.settings.dragAndDropYourLogoOrClickTo")}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{t("pages.settings.pngSvgOrJpg512x512pxRecommended")}</p>
+                    <Button variant="outline" size="sm" className="mt-3" onClick={() => toast({ title: t("pages.onDemand.upload"), description: t("pages.settings.logoUploadRequiresSupabaseStorageConnection") })}>Upload Logo</Button>
                   </div>
                 </div>
                   </>
@@ -553,20 +544,18 @@ export default function SettingsManage() {
               <>
             <Card>
               <CardHeader>
-                <CardTitle>Payments</CardTitle>
-                <CardDescription>Set up payouts so students can pay you online</CardDescription>
+                <CardTitle>{t("payouts.title")}</CardTitle>
+                <CardDescription>{t("pages.settings.setUpPayoutsSoStudentsCanPayYou")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="p-4 rounded-xl border-2 border-dashed border-border text-center">
                   <CreditCard className="h-8 w-8 text-muted-foreground mx-auto" />
-                  <h3 className="text-sm font-semibold mt-3">Set up payouts</h3>
+                  <h3 className="text-sm font-semibold mt-3">{t("payouts.setUpPayouts")}</h3>
                   <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
                     Students pay by card for memberships, class packs and drop-ins, and the money is paid out to your bank.
                     Payments are processed by Stripe.
                   </p>
-                  <Button className="mt-4" onClick={() => toast({ title: "Payments", description: "Payout setup is available once a backend is configured." })}>
-                    Set up payouts
-                  </Button>
+                  <Button className="mt-4" onClick={() => toast({ title: t("payouts.title"), description: t("pages.onboarding.payoutSetupIsAvailableOnceABackendIs") })}>{t("payouts.setUpPayouts")}</Button>
                 </div>
               </CardContent>
             </Card>
@@ -581,8 +570,8 @@ export default function SettingsManage() {
           <TabsContent value="notifications" className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Notification Preferences</CardTitle>
-                <CardDescription>Configure when and how students and staff are notified</CardDescription>
+                <CardTitle>{t("pages.settings.notificationPreferences")}</CardTitle>
+                <CardDescription>{t("pages.settings.configureWhenAndHowStudentsAndStaffAre")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 {[
@@ -652,21 +641,21 @@ export default function SettingsManage() {
             {/* Meta Settings */}
             <Card>
               <CardHeader>
-                <CardTitle>Search Engine Optimization</CardTitle>
-                <CardDescription>Help search engines and AI assistants understand your studio</CardDescription>
+                <CardTitle>{t("pages.settings.searchEngineOptimization")}</CardTitle>
+                <CardDescription>{t("pages.settings.helpSearchEnginesAndAiAssistantsUnderstandYour")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="metaDesc">Meta Description</Label>
+                  <Label htmlFor="metaDesc">{t("pages.settings.metaDescription")}</Label>
                   <Textarea
                     id="metaDesc"
                     value={metaDescription}
                     onChange={(e) => setMetaDescription(e.target.value)}
-                    placeholder="Describe your studio in 150-160 characters..."
+                    placeholder={t("pages.settings.describeYourStudioIn150160Characters")}
                     rows={3}
                   />
                   <div className="flex justify-between text-xs text-muted-foreground">
-                    <span>Appears in Google search results</span>
+                    <span>{t("pages.settings.appearsInGoogleSearchResults")}</span>
                     <span className={metaDescription.length > 160 ? "text-accent-coral" : ""}>
                       {metaDescription.length}/160
                     </span>
@@ -677,12 +666,12 @@ export default function SettingsManage() {
 
                 {/* Google Search Console */}
                 <div className="space-y-2">
-                  <Label htmlFor="googleVerify">Google Search Console Verification</Label>
+                  <Label htmlFor="googleVerify">{t("pages.settings.googleSearchConsoleVerification")}</Label>
                   <Input
                     id="googleVerify"
                     value={googleVerification}
                     onChange={(e) => setGoogleVerification(e.target.value)}
-                    placeholder="Paste verification meta tag content..."
+                    placeholder={t("pages.settings.pasteVerificationMetaTagContent")}
                   />
                   <p className="text-xs text-muted-foreground">
                     Get this from{" "}
@@ -698,8 +687,8 @@ export default function SettingsManage() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium">Auto-generate Sitemap</p>
-                      <p className="text-xs text-muted-foreground">Automatically update sitemap when content changes</p>
+                      <p className="text-sm font-medium">{t("pages.settings.autoGenerateSitemap")}</p>
+                      <p className="text-xs text-muted-foreground">{t("pages.settings.automaticallyUpdateSitemapWhenContentChanges")}</p>
                     </div>
                     <Switch checked={sitemapAutoGenerate} onCheckedChange={setSitemapAutoGenerate} />
                   </div>
@@ -709,7 +698,7 @@ export default function SettingsManage() {
                     <code className="text-xs flex-1">https://{studioSlug}.tandava.yoga/sitemap.xml</code>
                     <Button variant="ghost" size="sm" className="h-7 w-7 p-0" onClick={() => {
                       navigator.clipboard.writeText(`https://${studioSlug}.tandava.yoga/sitemap.xml`);
-                      toast({ title: "Copied to clipboard" });
+                      toast({ title: t("pages.settings.copiedToClipboard") });
                     }}>
                       <Copy className="h-3.5 w-3.5" />
                     </Button>
@@ -728,22 +717,22 @@ export default function SettingsManage() {
             {/* Analytics & Tracking */}
             <Card>
               <CardHeader>
-                <CardTitle>Analytics & Tracking</CardTitle>
-                <CardDescription>Connect tracking tools to measure your marketing performance</CardDescription>
+                <CardTitle>{t("pages.settings.analyticsTracking")}</CardTitle>
+                <CardDescription>{t("pages.settings.connectTrackingToolsToMeasureYourMarketingPerfor")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="ga4">Google Analytics 4 ID</Label>
+                  <Label htmlFor="ga4">{t("pages.settings.googleAnalytics4Id")}</Label>
                   <Input
                     id="ga4"
                     value={googleAnalyticsId}
                     onChange={(e) => setGoogleAnalyticsId(e.target.value)}
-                    placeholder="G-XXXXXXXXXX"
+                    placeholder={t("pages.settings.gXxxxxxxxxx")}
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="fbPixel">Facebook Pixel ID</Label>
+                  <Label htmlFor="fbPixel">{t("pages.settings.facebookPixelId")}</Label>
                   <Input
                     id="fbPixel"
                     value={facebookPixelId}
@@ -753,16 +742,14 @@ export default function SettingsManage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="gbp">Google Business Profile ID</Label>
+                  <Label htmlFor="gbp">{t("pages.settings.googleBusinessProfileId")}</Label>
                   <Input
                     id="gbp"
                     value={googleBusinessProfileId}
                     onChange={(e) => setGoogleBusinessProfileId(e.target.value)}
-                    placeholder="accounts/123/locations/456"
+                    placeholder={t("pages.settings.accounts123Locations456")}
                   />
-                  <p className="text-xs text-muted-foreground">
-                    Links your studio to Google Maps and local search
-                  </p>
+                  <p className="text-xs text-muted-foreground">{t("pages.settings.linksYourStudioToGoogleMapsAndLocal")}</p>
                 </div>
 
                 <div className="flex justify-end pt-2">
@@ -780,7 +767,7 @@ export default function SettingsManage() {
                 <div className="flex items-start gap-3">
                   <Lightbulb className="h-5 w-5 text-accent-gold mt-0.5" />
                   <div>
-                    <p className="text-sm font-medium">AI Assistant Discovery</p>
+                    <p className="text-sm font-medium">{t("pages.settings.aiAssistantDiscovery")}</p>
                     <p className="text-xs text-muted-foreground mt-1">
                       Tandava automatically optimizes your site for AI assistants like ChatGPT and Claude.
                       Your class schedules, pricing, and studio information are structured so AI can

@@ -4,6 +4,7 @@ import { ManageLayout } from "@/components/manage/ManageLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useTranslation } from "react-i18next";
 import {
   Select,
   SelectContent,
@@ -36,7 +37,8 @@ import {
 // Mock data
 // ---------------------------------------------------------------------------
 
-const kpiCards = [
+function buildKpiCards(t: (key: string) => string) {
+  return [
   {
     label: "MRR",
     value: "$14,100",
@@ -82,18 +84,20 @@ const kpiCards = [
       "Total revenue divided by active students. Rising values mean students are purchasing higher-value plans or attending more often.",
   },
 ];
+}
 
-const navCards = [
+function buildNavCards(t: (key: string) => string) {
+  return [
   {
-    title: "Where students come from",
-    description: "Links, posts and sites that bring bookings and money",
+    title: t("pages.analyticsHub.whereStudentsComeFrom"),
+    description: t("pages.analyticsHub.linksPostsAndSitesThatBringBookingsAnd"),
     icon: Compass,
     href: "/manage/analytics/sources",
     highlights: [] as { label: string; value: string }[],
   },
   {
-    title: "Member Analytics",
-    description: "Understand your students",
+    title: t("pages.analyticsHub.memberAnalytics"),
+    description: t("pages.analyticsHub.understandYourStudents"),
     icon: Users,
     href: "/manage/analytics/members",
     highlights: [
@@ -103,8 +107,8 @@ const navCards = [
     ],
   },
   {
-    title: "Sales & Conversion",
-    description: "Track acquisition and growth",
+    title: t("pages.analyticsHub.salesConversion"),
+    description: t("pages.analyticsHub.trackAcquisitionAndGrowth"),
     icon: TrendingUp,
     href: "/manage/analytics/sales",
     highlights: [
@@ -114,8 +118,8 @@ const navCards = [
     ],
   },
   {
-    title: "Financial Performance",
-    description: "Revenue, expenses, and forecasting",
+    title: t("pages.analyticsHub.financialPerformance"),
+    description: t("pages.analyticsHub.revenueExpensesAndForecasting"),
     icon: DollarSign,
     href: "/manage/analytics/financials",
     highlights: [
@@ -125,8 +129,8 @@ const navCards = [
     ],
   },
   {
-    title: "Site & App Metrics",
-    description: "Traffic, attribution, and engagement",
+    title: t("pages.analyticsHub.siteAppMetrics"),
+    description: t("pages.analyticsHub.trafficAttributionAndEngagement"),
     icon: BarChart3,
     href: "/manage/analytics/site",
     highlights: [
@@ -136,8 +140,10 @@ const navCards = [
     ],
   },
 ];
+}
 
-const healthScore = {
+function buildHealthScore(t: (key: string) => string) {
+  return {
   overall: 78,
   label: "Your studio is performing well",
   subscores: [
@@ -162,16 +168,20 @@ const healthScore = {
       explanation: "New signups outpace cancellations and referrals are trending up.",
     },
   ],
-};
+  };
+}
 
-const benchmarks = [
+function buildBenchmarks(t: (key: string) => string) {
+  return [
   { metric: "Revenue / Student", yours: 113, median: 110, unit: "$", max: 150 },
   { metric: "Fill Rate", yours: 72, median: 60, unit: "%", max: 100 },
   { metric: "Churn Rate", yours: 5, median: 5, unit: "%", max: 15, lowerIsBetter: true },
   { metric: "Classes / Student / Mo", yours: 4.2, median: 4.0, unit: "", max: 8 },
 ];
+}
 
-const scheduledReports = [
+function buildScheduledReports(t: (key: string) => string) {
+  return [
   {
     name: "Weekly Summary",
     schedule: "Every Monday at 8:00 AM",
@@ -183,6 +193,7 @@ const scheduledReports = [
     recipients: "you@studio.com, manager@studio.com",
   },
 ];
+}
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -205,6 +216,8 @@ function scoreBgColor(score: number) {
 // ---------------------------------------------------------------------------
 
 function InfoTip({ text }: { text: string }) {
+
+  const { t } = useTranslation("manage");
   const [open, setOpen] = useState(false);
   return (
     <span className="relative inline-flex items-center">
@@ -212,7 +225,7 @@ function InfoTip({ text }: { text: string }) {
         type="button"
         onClick={() => setOpen(!open)}
         className="ms-1 text-muted-foreground hover:text-foreground transition-colors"
-        aria-label="More info"
+        aria-label={t("pages.analyticsHub.moreInfo")}
       >
         <HelpCircle className="h-3.5 w-3.5" />
       </button>
@@ -230,6 +243,13 @@ function InfoTip({ text }: { text: string }) {
 // ---------------------------------------------------------------------------
 
 export default function AnalyticsHub() {
+
+  const { t } = useTranslation("manage");
+  const kpiCards = buildKpiCards(t);
+  const navCards = buildNavCards(t);
+  const healthScore = buildHealthScore(t);
+  const benchmarks = buildBenchmarks(t);
+  const scheduledReports = buildScheduledReports(t);
   const [period, setPeriod] = useState("this_month");
 
   return (
@@ -238,10 +258,8 @@ export default function AnalyticsHub() {
         {/* ---- Header ---- */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Analytics</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Understand your studio's performance
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("pages.analyticsHub.analytics")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.analyticsHub.understandYourStudioSPerformance")}</p>
           </div>
           <div className="flex items-center gap-2">
             <Select value={period} onValueChange={setPeriod}>
@@ -249,17 +267,15 @@ export default function AnalyticsHub() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="this_week">This Week</SelectItem>
-                <SelectItem value="this_month">This Month</SelectItem>
-                <SelectItem value="last_month">Last Month</SelectItem>
-                <SelectItem value="this_quarter">This Quarter</SelectItem>
-                <SelectItem value="this_year">This Year</SelectItem>
+                <SelectItem value="this_week">{t("pages.analyticsHub.thisWeek")}</SelectItem>
+                <SelectItem value="this_month">{t("pages.analyticsHub.thisMonth")}</SelectItem>
+                <SelectItem value="last_month">{t("pages.analyticsHub.lastMonth")}</SelectItem>
+                <SelectItem value="this_quarter">{t("pages.analyticsHub.thisQuarter")}</SelectItem>
+                <SelectItem value="this_year">{t("pages.analyticsHub.thisYear")}</SelectItem>
               </SelectContent>
             </Select>
             <Button variant="outline" size="sm">
-              <Download className="h-4 w-4 me-2" />
-              Export
-            </Button>
+              <Download className="h-4 w-4 me-2" />{t("shared.export")}</Button>
           </div>
         </div>
 
@@ -329,7 +345,7 @@ export default function AnalyticsHub() {
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-lg">Studio Health Score</CardTitle>
+              <CardTitle className="text-lg">{t("pages.analyticsHub.studioHealthScore")}</CardTitle>
               <InfoTip text="A composite score (0-100) summarizing revenue stability, student retention, class utilization, and growth. Updated daily." />
             </div>
           </CardHeader>
@@ -387,19 +403,19 @@ export default function AnalyticsHub() {
                   </p>
                   <ul className="list-disc list-inside space-y-1 text-xs">
                     <li>
-                      <span className="font-medium text-foreground">Revenue Health (30%)</span> --
+                      <span className="font-medium text-foreground">{t("pages.analyticsHub.revenueHealth30")}</span> --
                       looks at MRR growth, churn-related revenue loss, and revenue diversity.
                     </li>
                     <li>
-                      <span className="font-medium text-foreground">Student Retention (30%)</span> --
+                      <span className="font-medium text-foreground">{t("pages.analyticsHub.studentRetention30")}</span> --
                       measures 30-day return rate, churn rate, and engagement score distribution.
                     </li>
                     <li>
-                      <span className="font-medium text-foreground">Class Utilization (20%)</span> --
+                      <span className="font-medium text-foreground">{t("pages.analyticsHub.classUtilization20")}</span> --
                       average fill rate across all scheduled classes, weighted by time slot.
                     </li>
                     <li>
-                      <span className="font-medium text-foreground">Growth Trajectory (20%)</span> --
+                      <span className="font-medium text-foreground">{t("pages.analyticsHub.growthTrajectory20")}</span> --
                       net new members, referral rate, and trial-to-member conversion.
                     </li>
                   </ul>
@@ -417,7 +433,7 @@ export default function AnalyticsHub() {
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-lg">How Do You Compare?</CardTitle>
+              <CardTitle className="text-lg">{t("pages.analyticsHub.howDoYouCompare")}</CardTitle>
               <InfoTip text="We compare your metrics to the median for small yoga studios with 100-300 active members." />
             </div>
           </CardHeader>

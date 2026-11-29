@@ -41,6 +41,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 type InstructorRole = 'lead' | 'assistant' | 'staff_instructor' | 'teacher_in_training';
 
@@ -115,6 +116,8 @@ const availableSubs = [
 ];
 
 function DemoScheduleManage() {
+
+  const { t } = useTranslation("manage");
   const [selectedDay, setSelectedDay] = useState("Mon");
   const [searchQuery, setSearchQuery] = useState("");
   const [subDialogOpen, setSubDialogOpen] = useState(false);
@@ -145,7 +148,7 @@ function DemoScheduleManage() {
     const subTeacher = availableSubs.find((t) => t.id === selectedSub);
     const roleLabel = instructorRoleLabels[subInstructorRole];
     toast({
-      title: "Sub confirmed",
+      title: t("pages.scheduleManage.subConfirmed"),
       description: `${subTeacher?.name} (${roleLabel}) will teach ${selectedClass.name} at ${selectedClass.time}. ${notifyStudents ? "Students have been notified." : ""}`,
     });
     setSubDialogOpen(false);
@@ -164,7 +167,7 @@ function DemoScheduleManage() {
       ),
     }));
     toast({
-      title: "Class cancelled",
+      title: t("pages.scheduleManage.classCancelled"),
       description: `${selectedClass.name} at ${selectedClass.time} has been cancelled. ${notifyStudents ? `${selectedClass.booked} students notified.` : ""}`,
     });
     setCancelDialogOpen(false);
@@ -209,7 +212,7 @@ function DemoScheduleManage() {
     }));
     const roleLabel = instructorRoleLabels[newClassInstructorRole];
     toast({
-      title: "Class added",
+      title: t("pages.scheduleManage.classAdded"),
       description: `${newClassName} at ${newClassTime} with ${teacher?.name || "TBD"} (${roleLabel})${newClassRecurring ? ", repeats weekly on " + selectedDay : ""}`,
     });
     setAddClassDialogOpen(false);
@@ -227,13 +230,11 @@ function DemoScheduleManage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Schedule</h1>
-            <p className="text-sm text-muted-foreground mt-1">Manage classes, subs, and cancellations</p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.schedule")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.scheduleManage.manageClassesSubsAndCancellations")}</p>
           </div>
           <Button size="sm" onClick={() => setAddClassDialogOpen(true)}>
-            <Plus className="h-4 w-4 me-2" />
-            Add Class
-          </Button>
+            <Plus className="h-4 w-4 me-2" />{t("schedule.addClass")}</Button>
         </div>
 
         {/* Week Navigation */}
@@ -263,7 +264,7 @@ function DemoScheduleManage() {
         <div className="relative max-w-sm">
           <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search classes or teachers..."
+            placeholder={t("pages.scheduleManage.searchClassesOrTeachers")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="ps-9"
@@ -303,7 +304,7 @@ function DemoScheduleManage() {
                             </Badge>
                           )}
                           {cls.isCancelled && (
-                            <Badge variant="destructive" className="text-xs">Cancelled</Badge>
+                            <Badge variant="destructive" className="text-xs">{t("pages.purchaseOrders.cancelled")}</Badge>
                           )}
                           {cls.isSubbed && (
                             <Badge variant="outline" className="text-xs border-accent-gold/50 text-accent-gold">
@@ -379,9 +380,7 @@ function DemoScheduleManage() {
                                 setCancelDialogOpen(true);
                               }}
                             >
-                              <Ban className="h-4 w-4 me-2" />
-                              Cancel Class
-                            </DropdownMenuItem>
+                              <Ban className="h-4 w-4 me-2" />{t("pages.scheduleManage.cancelClass")}</DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
                       )}
@@ -413,7 +412,7 @@ function DemoScheduleManage() {
                 <label className="text-sm font-medium">Select Substitute Teacher</label>
                 <Select value={selectedSub} onValueChange={setSelectedSub}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Choose a teacher..." />
+                    <SelectValue placeholder={t("pages.scheduleManage.chooseATeacher")} />
                   </SelectTrigger>
                   <SelectContent>
                     {availableSubs
@@ -437,10 +436,10 @@ function DemoScheduleManage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="lead">Lead Instructor</SelectItem>
-                    <SelectItem value="assistant">Assistant</SelectItem>
-                    <SelectItem value="staff_instructor">Staff Instructor</SelectItem>
-                    <SelectItem value="teacher_in_training">Teacher in Training</SelectItem>
+                    <SelectItem value="lead">{t("pages.scheduleManage.leadInstructor")}</SelectItem>
+                    <SelectItem value="assistant">{t("pages.scheduleManage.assistant")}</SelectItem>
+                    <SelectItem value="staff_instructor">{t("pages.scheduleManage.staffInstructor")}</SelectItem>
+                    <SelectItem value="teacher_in_training">{t("pages.scheduleManage.teacherInTraining")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -457,12 +456,8 @@ function DemoScheduleManage() {
             </div>
           )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => setSubDialogOpen(false)}>
-              Cancel
-            </Button>
-            <Button onClick={handleSub} disabled={!selectedSub}>
-              Confirm Sub
-            </Button>
+            <Button variant="outline" onClick={() => setSubDialogOpen(false)}>{t("shared.cancel")}</Button>
+            <Button onClick={handleSub} disabled={!selectedSub}>{t("pages.scheduleManage.confirmSub")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -471,7 +466,7 @@ function DemoScheduleManage() {
       <Dialog open={cancelDialogOpen} onOpenChange={setCancelDialogOpen}>
         <DialogContent className="sm:max-w-md rounded-2xl">
           <DialogHeader>
-            <DialogTitle>Cancel Class</DialogTitle>
+            <DialogTitle>{t("pages.scheduleManage.cancelClass")}</DialogTitle>
           </DialogHeader>
           {selectedClass && (
             <div className="space-y-4">
@@ -500,9 +495,7 @@ function DemoScheduleManage() {
             <Button variant="outline" onClick={() => setCancelDialogOpen(false)}>
               Keep Class
             </Button>
-            <Button variant="destructive" onClick={handleCancel}>
-              Cancel Class
-            </Button>
+            <Button variant="destructive" onClick={handleCancel}>{t("pages.scheduleManage.cancelClass")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -516,23 +509,23 @@ function DemoScheduleManage() {
           <div className="space-y-4">
             <div className="p-3 rounded-xl bg-primary/5 border border-primary/20">
               <p className="text-sm font-medium">Adding to: <span className="font-semibold">{selectedDay}</span></p>
-              <p className="text-xs text-muted-foreground mt-0.5">This class will appear in the weekly schedule</p>
+              <p className="text-xs text-muted-foreground mt-0.5">{t("pages.scheduleManage.thisClassWillAppearInTheWeeklySchedule")}</p>
             </div>
 
             <div className="space-y-2">
               <label className="text-sm font-medium">Class Name</label>
               <Input
-                placeholder="e.g. Morning Vinyasa"
+                placeholder={t("pages.onboarding.eGMorningVinyasa")}
                 value={newClassName}
                 onChange={(e) => setNewClassName(e.target.value)}
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium">Time</label>
+              <label className="text-sm font-medium">{t("pages.campaigns.time")}</label>
               <Select value={newClassTime} onValueChange={setNewClassTime}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Select time..." />
+                  <SelectValue placeholder={t("pages.scheduleManage.selectTime")} />
                 </SelectTrigger>
                 <SelectContent>
                   {["6:00 AM", "7:00 AM", "8:00 AM", "9:00 AM", "9:30 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "4:30 PM", "5:00 PM", "5:30 PM", "6:00 PM", "7:00 PM", "7:30 PM"].map((t) => (
@@ -543,10 +536,10 @@ function DemoScheduleManage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium">Teacher</label>
+              <label className="text-sm font-medium">{t("pages.memberDetail.teacher")}</label>
               <Select value={newClassTeacher} onValueChange={setNewClassTeacher}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Choose a teacher..." />
+                  <SelectValue placeholder={t("pages.scheduleManage.chooseATeacher")} />
                 </SelectTrigger>
                 <SelectContent>
                   {availableSubs.map((teacher) => (
@@ -565,10 +558,10 @@ function DemoScheduleManage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="lead">Lead Instructor</SelectItem>
-                  <SelectItem value="assistant">Assistant</SelectItem>
-                  <SelectItem value="staff_instructor">Staff Instructor</SelectItem>
-                  <SelectItem value="teacher_in_training">Teacher in Training</SelectItem>
+                  <SelectItem value="lead">{t("pages.scheduleManage.leadInstructor")}</SelectItem>
+                  <SelectItem value="assistant">{t("pages.scheduleManage.assistant")}</SelectItem>
+                  <SelectItem value="staff_instructor">{t("pages.scheduleManage.staffInstructor")}</SelectItem>
+                  <SelectItem value="teacher_in_training">{t("pages.scheduleManage.teacherInTraining")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -577,7 +570,7 @@ function DemoScheduleManage() {
               <label className="text-sm font-medium">Style</label>
               <Select value={newClassStyle} onValueChange={setNewClassStyle}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Select style..." />
+                  <SelectValue placeholder={t("pages.scheduleManage.selectStyle")} />
                 </SelectTrigger>
                 <SelectContent>
                   {["Vinyasa", "Hatha", "Power", "Yin", "Restorative", "Ashtanga", "Meditation", "Hot"].map((s) => (
@@ -598,12 +591,8 @@ function DemoScheduleManage() {
             </label>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setAddClassDialogOpen(false)}>
-              Cancel
-            </Button>
-            <Button onClick={handleAddClass} disabled={!newClassName || !newClassTime || !newClassTeacher}>
-              Add Class
-            </Button>
+            <Button variant="outline" onClick={() => setAddClassDialogOpen(false)}>{t("shared.cancel")}</Button>
+            <Button onClick={handleAddClass} disabled={!newClassName || !newClassTime || !newClassTeacher}>{t("schedule.addClass")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -613,6 +602,7 @@ function DemoScheduleManage() {
 
 /** Sample data in demo mode; the studio's real weekly schedule when live (LP-5). */
 export default function ScheduleManage() {
+  const { t } = useTranslation("manage");
   const { isDemoMode } = useAuth();
   return isDemoMode ? <DemoScheduleManage /> : <LiveSchedule />;
 }

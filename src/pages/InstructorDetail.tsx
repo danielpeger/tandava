@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
+import { useTranslation } from "react-i18next";
 import {
   Star,
   Calendar,
@@ -95,12 +96,14 @@ const instructorStudios = [
 ];
 
 const InstructorDetail = () => {
+
+  const { t } = useTranslation("common");
   const { id } = useParams();
   const { toast } = useToast();
   const [isFavorite, setIsFavorite] = useState(false);
 
   const handleBook = (classId: string) => {
-    toast({ title: "Class selected", description: "Opening booking details..." });
+    toast({ title: t("pages.instructorDetail.classSelected"), description: t("pages.instructorDetail.openingBookingDetails") });
   };
 
   return (
@@ -139,7 +142,7 @@ const InstructorDetail = () => {
                 >
                   <Heart className={`h-4 w-4 ${isFavorite ? "fill-destructive text-destructive" : ""}`} />
                 </Button>
-                <Button variant="outline" size="icon" onClick={() => toast({ title: "Link copied", description: "Instructor profile link copied to clipboard." })}>
+                <Button variant="outline" size="icon" onClick={() => toast({ title: t("pages.instructorDetail.linkCopied"), description: t("pages.instructorDetail.instructorProfileLinkCopiedToClipboard") })}>
                   <Share2 className="h-4 w-4" />
                 </Button>
               </div>
@@ -188,10 +191,10 @@ const InstructorDetail = () => {
         {/* Main content */}
         <Tabs defaultValue="classes" className="w-full">
           <TabsList>
-            <TabsTrigger value="classes">Upcoming Classes</TabsTrigger>
-            <TabsTrigger value="studios">Studios</TabsTrigger>
-            <TabsTrigger value="about">About</TabsTrigger>
-            <TabsTrigger value="reviews">Reviews</TabsTrigger>
+            <TabsTrigger value="classes">{t("pages.instructorDetail.upcomingClasses")}</TabsTrigger>
+            <TabsTrigger value="studios">{t("demo.pages.studios.title")}</TabsTrigger>
+            <TabsTrigger value="about">{t("pages.instructorDetail.about")}</TabsTrigger>
+            <TabsTrigger value="reviews">{t("pages.instructorDetail.reviews")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="classes" className="mt-6 space-y-4">
@@ -211,7 +214,7 @@ const InstructorDetail = () => {
           <TabsContent value="about" className="mt-6 space-y-6">
             <Card>
               <CardContent className="pt-6">
-                <h3 className="font-semibold mb-3">Bio</h3>
+                <h3 className="font-semibold mb-3">{t("pages.instructorDetail.bio")}</h3>
                 <div className="text-muted-foreground whitespace-pre-line">
                   {instructorData.bio}
                 </div>
@@ -235,7 +238,7 @@ const InstructorDetail = () => {
 
           <TabsContent value="reviews" className="mt-6">
             <div className="text-center py-12 text-muted-foreground">
-              <p>Reviews coming soon</p>
+              <p>{t("pages.instructorDetail.reviewsComingSoon")}</p>
             </div>
           </TabsContent>
         </Tabs>

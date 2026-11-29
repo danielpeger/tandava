@@ -10,6 +10,7 @@
  * using a pointer.
  */
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Area,
   AreaChart,
@@ -40,6 +41,7 @@ interface Props {
 }
 
 export function BreakEvenMountain({ inputs, results, onMembersChange }: Props) {
+  const { t } = useTranslation("common");
   const reduced = usePrefersReducedMotion();
 
   const { curve, ceiling, zeroOffset } = useMemo(() => {
@@ -71,7 +73,7 @@ export function BreakEvenMountain({ inputs, results, onMembersChange }: Props) {
 
   return (
     <section className="rounded-xl border border-border bg-card p-4">
-      <h3 className="text-sm font-medium text-foreground">Net cash by member count</h3>
+      <h3 className="text-sm font-medium text-foreground">{t("tools.studioCalc.breakEvenMountain.title")}</h3>
       <p className="mt-0.5 text-[11px] text-muted-foreground">
         Break-even at {count(results.breakEvenMembers)} members. Drag the slider to move your
         member count.

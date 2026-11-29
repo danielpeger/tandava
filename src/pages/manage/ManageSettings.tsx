@@ -8,8 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { isStripeConfigured } from "@/lib/stripe";
 import { ExternalLink, Heart, Star, ShieldCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 export default function ManageSettings() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const [tipsEnabled, setTipsEnabled] = useState(false);
   const [reviewsEnabled, setReviewsEnabled] = useState(true);
@@ -17,30 +20,30 @@ export default function ManageSettings() {
 
   return (
     <ManageLayout>
-      <SEOHead title="Studio Settings" noindex />
+      <SEOHead title={t("studioSettings")} noindex />
 
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
-          <p className="text-muted-foreground">Manage your studio details, policies, and integrations.</p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("nav.settings")}</h1>
+          <p className="text-muted-foreground">{t("pages.manageSettings.manageYourStudioDetailsPoliciesAndIntegrations")}</p>
         </div>
 
         {/* Studio Info */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Studio Information</CardTitle>
-            <CardDescription>Name, location, contact info, and hours.</CardDescription>
+            <CardTitle className="text-base">{t("pages.manageSettings.studioInformation")}</CardTitle>
+            <CardDescription>{t("pages.manageSettings.nameLocationContactInfoAndHours")}</CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-muted-foreground">Connect Supabase to edit studio details.</p>
+            <p className="text-sm text-muted-foreground">{t("shared.connectSupabase")}</p>
           </CardContent>
         </Card>
 
         {/* Feature Toggles */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Feature Settings</CardTitle>
-            <CardDescription>Enable or disable optional features for your studio.</CardDescription>
+            <CardTitle className="text-base">{t("pages.featureSettings.featureSettings")}</CardTitle>
+            <CardDescription>{t("pages.manageSettings.enableOrDisableOptionalFeaturesForYourStudio")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             {/* Tips Toggle */}
@@ -50,10 +53,8 @@ export default function ManageSettings() {
                   <Heart className="h-4 w-4 text-accent-coral" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium">Teacher Tips</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    Allow students to leave tips for teachers. Tips appear on teacher dashboards and earnings reports.
-                  </p>
+                  <p className="text-sm font-medium">{t("pages.manageSettings.teacherTips")}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{t("pages.manageSettings.allowStudentsToLeaveTipsForTeachersTips")}</p>
                   {tipsEnabled && (
                     <Badge className="mt-1.5 text-[10px] bg-accent-sage/20 text-accent-sage border-0">
                       Active. Teachers can see tips.
@@ -82,10 +83,8 @@ export default function ManageSettings() {
                   <Star className="h-4 w-4 text-accent-gold" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium">Student Reviews</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    Allow students to leave reviews for classes and teachers. Only students who have attended a class can review it.
-                  </p>
+                  <p className="text-sm font-medium">{t("pages.manageSettings.studentReviews")}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{t("pages.manageSettings.allowStudentsToLeaveReviewsForClassesAnd")}</p>
                   {reviewsEnabled && (
                     <p className="text-[10px] text-muted-foreground mt-1">
                       Reviews below {reviewsMinStars} stars are hidden from public profiles.
@@ -114,7 +113,7 @@ export default function ManageSettings() {
                   <ShieldCheck className="h-4 w-4 text-primary" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium">Review Security</p>
+                  <p className="text-sm font-medium">{t("pages.manageSettings.reviewSecurity")}</p>
                   <p className="text-xs text-muted-foreground mt-0.5">
                     Only verified attendees can post reviews. Rate limiting prevents abuse. Reviews below 3 stars are hidden from public profiles until the teacher's average reaches 3+.
                   </p>
@@ -128,10 +127,8 @@ export default function ManageSettings() {
         {/* Stripe Connect */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Payment Setup</CardTitle>
-            <CardDescription>
-              Connect your Stripe account to accept payments for classes, memberships, and class packs.
-            </CardDescription>
+            <CardTitle className="text-base">{t("pages.manageSettings.paymentSetup")}</CardTitle>
+            <CardDescription>{t("pages.manageSettings.connectYourStripeAccountToAcceptPaymentsFor")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {isStripeConfigured() ? (
@@ -145,14 +142,12 @@ export default function ManageSettings() {
                   Connect Stripe Account
                 </Button>
                 <div className="text-xs text-muted-foreground space-y-1">
-                  <p>Stripe's standard processing fee applies (typically 2.9% + 30 cents per transaction).</p>
-                  <p>You can manage payouts, refunds, and disputes directly in your Stripe Dashboard.</p>
+                  <p>{t("pages.manageSettings.stripeSStandardProcessingFeeAppliesTypically2")}</p>
+                  <p>{t("pages.manageSettings.youCanManagePayoutsRefundsAndDisputesDirectly")}</p>
                 </div>
               </div>
             ) : (
-              <p className="text-sm text-muted-foreground">
-                Stripe is not configured for this instance. Contact your platform administrator.
-              </p>
+              <p className="text-sm text-muted-foreground">{t("pages.manageSettings.stripeIsNotConfiguredForThisInstanceContact")}</p>
             )}
           </CardContent>
         </Card>
@@ -160,22 +155,22 @@ export default function ManageSettings() {
         {/* Cancellation Policy */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Cancellation Policy</CardTitle>
-            <CardDescription>Displayed to members when they book classes.</CardDescription>
+            <CardTitle className="text-base">{t("pages.manageSettings.cancellationPolicy")}</CardTitle>
+            <CardDescription>{t("pages.manageSettings.displayedToMembersWhenTheyBookClasses")}</CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-muted-foreground">Connect Supabase to configure your cancellation policy.</p>
+            <p className="text-sm text-muted-foreground">{t("pages.manageSettings.connectSupabaseToConfigureYourCancellationPolicy")}</p>
           </CardContent>
         </Card>
 
         {/* Support */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Need Help?</CardTitle>
-            <CardDescription>Get support from the platform team.</CardDescription>
+            <CardTitle className="text-base">{t("pages.manageSettings.needHelp")}</CardTitle>
+            <CardDescription>{t("pages.manageSettings.getSupportFromThePlatformTeam")}</CardDescription>
           </CardHeader>
           <CardContent>
-            <Button variant="outline">Contact Platform Support</Button>
+            <Button variant="outline">{t("pages.manageSettings.contactPlatformSupport")}</Button>
           </CardContent>
         </Card>
       </div>

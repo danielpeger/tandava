@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -172,6 +173,15 @@ const EXPIRED_BEHAVIOR_OPTIONS: Array<{
 ];
 
 export function LandingPageWizard({ open, onOpenChange, onComplete, initialTemplate }: LandingPageWizardProps) {
+  const { t } = useTranslation("manage");
+  const wizardSteps = useMemo(
+    () =>
+      WIZARD_STEPS.map((step) => ({
+        ...step,
+        title: t(`landingPages.wizard.steps.${step.id}`),
+      })),
+    [t],
+  );
   const [currentStep, setCurrentStep] = useState(0);
   const [data, setData] = useState<LandingPageData>({
     title: "",
@@ -189,7 +199,7 @@ export function LandingPageWizard({ open, onOpenChange, onComplete, initialTempl
   const [keywordInput, setKeywordInput] = useState("");
 
   const selectedTemplate = TEMPLATES.find((t) => t.id === data.template);
-  const progress = ((currentStep + 1) / WIZARD_STEPS.length) * 100;
+  const progress = ((currentStep + 1) / wizardSteps.length) * 100;
 
   const updateData = (updates: Partial<LandingPageData>) => {
     setData((prev) => ({ ...prev, ...updates }));
@@ -277,7 +287,7 @@ export function LandingPageWizard({ open, onOpenChange, onComplete, initialTempl
   };
 
   const handleNext = () => {
-    if (currentStep < WIZARD_STEPS.length - 1) {
+    if (currentStep < wizardSteps.length - 1) {
       setCurrentStep((prev) => prev + 1);
     }
   };
@@ -309,7 +319,7 @@ export function LandingPageWizard({ open, onOpenChange, onComplete, initialTempl
   };
 
   const renderStep = () => {
-    switch (WIZARD_STEPS[currentStep].id) {
+    switch (wizardSteps[currentStep].id) {
       case "template":
         return (
           <div className="space-y-4">
@@ -722,7 +732,7 @@ export function LandingPageWizard({ open, onOpenChange, onComplete, initialTempl
   };
 
   const canProceed = () => {
-    switch (WIZARD_STEPS[currentStep].id) {
+    switch (wizardSteps[currentStep].id) {
       case "template":
         return !!data.template;
       case "content":
@@ -752,7 +762,7 @@ export function LandingPageWizard({ open, onOpenChange, onComplete, initialTempl
         <div className="space-y-2 pb-2">
           <Progress value={progress} className="h-1" />
           <div className="flex justify-between">
-            {WIZARD_STEPS.map((step, index) => (
+            {wizardSteps.map((step, index) => (
               <button
                 key={step.id}
                 onClick={() => index < currentStep && setCurrentStep(index)}
@@ -786,7 +796,7 @@ export function LandingPageWizard({ open, onOpenChange, onComplete, initialTempl
             Back
           </Button>
 
-          {currentStep === WIZARD_STEPS.length - 1 ? (
+          {currentStep === wizardSteps.length - 1 ? (
             <Button onClick={handleComplete} disabled={!canProceed()}>
               Create Page
               <Check className="h-4 w-4 ms-2" />

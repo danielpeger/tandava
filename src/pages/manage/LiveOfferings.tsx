@@ -25,6 +25,7 @@ import {
   type MembershipForm, type OfferingForm, type PackForm,
 } from "@/lib/hosted/catalog";
 import { Clock, Loader2, Pencil, Plus, Users } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 type Editing =
   | { kind: "offering"; id?: string; form: OfferingForm }
@@ -33,6 +34,8 @@ type Editing =
   | null;
 
 function Field({ label, id, hint, children }: { label: string; id?: string; hint?: string; children: ReactNode }) {
+
+  const { t } = useTranslation("manage");
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>
@@ -43,10 +46,14 @@ function Field({ label, id, hint, children }: { label: string; id?: string; hint
 }
 
 function OffBadge({ active }: { active: boolean | null }) {
-  return active === false ? <Badge variant="secondary">Off</Badge> : null;
+
+  const { t } = useTranslation("manage");
+  return active === false ? <Badge variant="secondary">{t("shared.off")}</Badge> : null;
 }
 
 export default function LiveOfferings() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const { studio, catalog, isLoading, error, noStudio, save } = useStudioCatalog();
   const [editing, setEditing] = useState<Editing>(null);
@@ -73,17 +80,17 @@ export default function LiveOfferings() {
       result = membershipFromForm(editing.form);
     }
     if (result.errors) {
-      toast({ title: "Check the details", description: result.errors.join(" "), variant: "destructive" });
+      toast({ title: t("shared.checkDetails"), description: result.errors.join(" "), variant: "destructive" });
       return;
     }
     setSaving(true);
     const err = await save(table, { ...result.patch, ...extra, ...(editing.id ? { id: editing.id } : {}) });
     setSaving(false);
     if (err) {
-      toast({ title: "Not saved", description: err, variant: "destructive" });
+      toast({ title: t("shared.notSaved"), description: err, variant: "destructive" });
       return;
     }
-    toast({ title: "Saved" });
+    toast({ title: t("shared.saved") });
     setEditing(null);
   };
 
@@ -94,25 +101,25 @@ export default function LiveOfferings() {
   if (isLoading) {
     body = <div className="flex justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" /></div>;
   } else if (noStudio) {
-    body = <p className="text-sm text-muted-foreground">Only a studio owner or admin can edit classes and prices.</p>;
+    body = <p className="text-sm text-muted-foreground">{t("pages.liveOfferings.onlyAStudioOwnerOrAdminCanEdit")}</p>;
   } else if (error || !catalog) {
-    body = <p className="text-sm text-destructive">Could not load your classes. Refresh to try again.</p>;
+    body = <p className="text-sm text-destructive">{t("pages.liveOfferings.couldNotLoadYourClassesRefreshToTry")}</p>;
   } else {
     body = (
       <Tabs defaultValue="classes">
         <TabsList>
-          <TabsTrigger value="classes">Classes</TabsTrigger>
-          <TabsTrigger value="pricing">Packs and memberships</TabsTrigger>
+          <TabsTrigger value="classes">{t("pages.liveOfferings.classes")}</TabsTrigger>
+          <TabsTrigger value="pricing">{t("pages.liveOfferings.packsAndMemberships")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="classes" className="space-y-4 pt-4">
           <div className="flex justify-between items-center">
-            <p className="text-sm text-muted-foreground">Length and capacity changes apply to every scheduled class of this type.</p>
+            <p className="text-sm text-muted-foreground">{t("pages.liveOfferings.lengthAndCapacityChangesApplyToEveryScheduled")}</p>
             <Button size="sm" onClick={() => setEditing({ kind: "offering", form: emptyOfferingForm() })}>
-              <Plus className="h-4 w-4 me-2" />Add class
+              <Plus className="h-4 w-4 me-2" />{t("pages.liveOfferings.addClass")}
             </Button>
           </div>
-          {catalog.offerings.length === 0 && <p className="text-sm text-muted-foreground">No classes yet. Add your first one.</p>}
+          {catalog.offerings.length === 0 && <p className="text-sm text-muted-foreground">{t("pages.liveOfferings.noClassesYetAddYourFirstOne")}</p>}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {catalog.offerings.map((o: CatalogOffering) => (
               <Card key={o.id} className={o.is_active === false ? "opacity-60" : undefined}>
@@ -122,16 +129,16 @@ export default function LiveOfferings() {
                     <div className="flex items-center gap-1">
                       <Badge variant="outline">{purchaseScopeLabel(o.purchase_scope)}</Badge>
                       <OffBadge active={o.is_active} />
-                      <Button variant="ghost" size="icon" className="h-7 w-7" aria-label={`Edit ${o.name}`}
+                      <Button variant="ghost" size="icon" className="h-7 w-7" aria-label={t("pages.liveOfferings.editOfferingAria", { name: o.name })}
                         onClick={() => setEditing({ kind: "offering", id: o.id, form: offeringToForm(o) })}>
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{o.duration_minutes} min</span>
-                    <span className="flex items-center gap-1"><Users className="h-3 w-3" />{o.capacity} spots</span>
-                    <span>Drop-in: {price(o.drop_in_price_cents)}</span>
+                    <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{t("pages.liveOfferings.durationMin", { minutes: o.duration_minutes })}</span>
+                    <span className="flex items-center gap-1"><Users className="h-3 w-3" />{t("pages.liveOfferings.capacitySpots", { count: o.capacity })}</span>
+                    <span>{t("pages.liveOfferings.dropInLabel", { price: price(o.drop_in_price_cents) })}</span>
                   </div>
                 </CardContent>
               </Card>
@@ -140,29 +147,27 @@ export default function LiveOfferings() {
         </TabsContent>
 
         <TabsContent value="pricing" className="space-y-6 pt-4">
-          <p className="text-sm text-muted-foreground">
-            New prices apply to the next purchase. People who already bought keep what they paid for.
-          </p>
+          <p className="text-sm text-muted-foreground">{t("pages.liveOfferings.newPricesApplyToTheNextPurchasePeople")}</p>
           <section className="space-y-3">
             <div className="flex justify-between items-center">
-              <h2 className="text-sm font-medium">Class packs</h2>
+              <h2 className="text-sm font-medium">{t("pages.liveOfferings.classPacks")}</h2>
               <Button size="sm" variant="outline" onClick={() => setEditing({ kind: "pack", form: emptyPackForm() })}>
-                <Plus className="h-4 w-4 me-2" />Add pack
+                <Plus className="h-4 w-4 me-2" />{t("pages.liveOfferings.addPack")}
               </Button>
             </div>
-            {catalog.packs.length === 0 && <p className="text-sm text-muted-foreground">No class packs.</p>}
+            {catalog.packs.length === 0 && <p className="text-sm text-muted-foreground">{t("pages.liveOfferings.noClassPacks")}</p>}
             {catalog.packs.map((p: CatalogPack) => (
               <Card key={p.id} className={p.is_active === false ? "opacity-60" : undefined}>
                 <CardContent className="p-4 flex items-center justify-between gap-2">
                   <div>
                     <p className="text-sm font-medium">{p.name}</p>
                     <p className="text-xs text-muted-foreground">{purchaseScopeLabel(p.purchase_scope)}</p>
-                    <p className="text-xs text-muted-foreground">{p.class_count} classes, valid {p.validity_days} days</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.liveOfferings.packSummary", { count: p.class_count, days: p.validity_days })}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-medium">{price(p.price_cents)}</span>
                     <OffBadge active={p.is_active} />
-                    <Button variant="ghost" size="icon" className="h-7 w-7" aria-label={`Edit ${p.name}`}
+                    <Button variant="ghost" size="icon" className="h-7 w-7" aria-label={t("pages.liveOfferings.editOfferingAria", { name: p.name })}
                       onClick={() => setEditing({ kind: "pack", id: p.id, form: packToForm(p) })}>
                       <Pencil className="h-3.5 w-3.5" />
                     </Button>
@@ -173,12 +178,12 @@ export default function LiveOfferings() {
           </section>
           <section className="space-y-3">
             <div className="flex justify-between items-center">
-              <h2 className="text-sm font-medium">Memberships</h2>
+              <h2 className="text-sm font-medium">{t("pages.financials.memberships")}</h2>
               <Button size="sm" variant="outline" onClick={() => setEditing({ kind: "membership", form: emptyMembershipForm() })}>
-                <Plus className="h-4 w-4 me-2" />Add membership
+                <Plus className="h-4 w-4 me-2" />{t("pages.liveOfferings.addMembership")}
               </Button>
             </div>
-            {catalog.memberships.length === 0 && <p className="text-sm text-muted-foreground">No memberships.</p>}
+            {catalog.memberships.length === 0 && <p className="text-sm text-muted-foreground">{t("pages.liveOfferings.noMemberships")}</p>}
             {catalog.memberships.map((m: CatalogMembership) => (
               <Card key={m.id} className={m.is_active === false ? "opacity-60" : undefined}>
                 <CardContent className="p-4 flex items-center justify-between gap-2">
@@ -186,13 +191,16 @@ export default function LiveOfferings() {
                     <p className="text-sm font-medium">{m.name}</p>
                     <p className="text-xs text-muted-foreground">{purchaseScopeLabel(m.purchase_scope)}</p>
                     <p className="text-xs text-muted-foreground">
-                      {m.classes_per_cycle === null ? "Unlimited" : `${m.classes_per_cycle} classes`} per {cycleNoun(m.billing_cycle)}
+                      {m.classes_per_cycle === null
+                        ? t("pages.liveOfferings.membershipUnlimited")
+                        : t("pages.liveOfferings.membershipClassesPerCycle", { count: m.classes_per_cycle })}{" "}
+                      {t("pages.liveOfferings.membershipPerCycle", { cycle: cycleNoun(m.billing_cycle) })}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-medium">{price(m.price_cents)}</span>
                     <OffBadge active={m.is_active} />
-                    <Button variant="ghost" size="icon" className="h-7 w-7" aria-label={`Edit ${m.name}`}
+                    <Button variant="ghost" size="icon" className="h-7 w-7" aria-label={t("pages.liveOfferings.editOfferingAria", { name: m.name })}
                       onClick={() => setEditing({ kind: "membership", id: m.id, form: membershipToForm(m) })}>
                       <Pencil className="h-3.5 w-3.5" />
                     </Button>
@@ -211,16 +219,20 @@ export default function LiveOfferings() {
         .find((item) => item.id === editing.id)?.purchase_scope
     : undefined;
   const scopeLocked = Boolean(savedScope && savedScope !== "unknown");
-  const title = editing
-    ? `${editing.id ? "Edit" : "Add"} ${editing.kind === "offering" ? "class" : editing.kind === "pack" ? "class pack" : "membership"}`
-    : "";
+  const dialogTitle = (() => {
+    if (!editing) return "";
+    const verb = editing.id ? "edit" : "add";
+    const kind =
+      editing.kind === "offering" ? "Class" : editing.kind === "pack" ? "Pack" : "Membership";
+    return t(`pages.liveOfferings.dialogTitles.${verb}${kind}`);
+  })();
 
   return (
     <ManageLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Classes and pricing</h1>
-          <p className="text-sm text-muted-foreground mt-1">What you teach and what it costs.</p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("pages.liveOfferings.classesAndPricing")}</h1>
+          <p className="text-sm text-muted-foreground mt-1">{t("pages.liveOfferings.whatYouTeachAndWhatItCosts")}</p>
         </div>
         {body}
       </div>
@@ -228,21 +240,21 @@ export default function LiveOfferings() {
       <Dialog open={editing !== null} onOpenChange={(open) => { if (!open) setEditing(null); }}>
         <DialogContent className="max-h-[90dvh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{title}</DialogTitle>
-            <DialogDescription>Nothing is deleted. Turn it off to stop selling or scheduling it.</DialogDescription>
+            <DialogTitle>{dialogTitle}</DialogTitle>
+            <DialogDescription>{t("pages.liveOfferings.dialogNothingDeleted")}</DialogDescription>
           </DialogHeader>
 
           {editing && (
-            <Field label="Delivery format" id="f-delivery-format"
-              hint={scopeLocked ? "This format is fixed to protect purchases. Create a new product for a different format."
-                : "In-person only means no online classes or recordings. Packs and memberships with this format can only be used for in-person classes. Saving a format makes it permanent."}>
+            <Field label={t("pages.liveOfferings.fields.deliveryFormat")} id="f-delivery-format"
+              hint={scopeLocked ? t("pages.liveOfferings.fields.deliveryLocked")
+                : t("pages.liveOfferings.fields.deliveryHint")}>
               <Select value={editing.form.purchaseScope} disabled={scopeLocked || saving}
                 onValueChange={(value: PurchaseScope) => setForm("purchaseScope", value)}>
                 <SelectTrigger id="f-delivery-format"><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="unknown">Not set — unavailable for app purchases</SelectItem>
-                  <SelectItem value="in_person">In-person only</SelectItem>
-                  <SelectItem value="digital_or_mixed">Online or mixed</SelectItem>
+                  <SelectItem value="unknown">{t("pages.liveOfferings.notSetUnavailableForAppPurchases")}</SelectItem>
+                  <SelectItem value="in_person">{t("pages.liveOfferings.inPersonOnly")}</SelectItem>
+                  <SelectItem value="digital_or_mixed">{t("pages.liveOfferings.onlineOrMixed")}</SelectItem>
                 </SelectContent>
               </Select>
             </Field>
@@ -250,43 +262,43 @@ export default function LiveOfferings() {
 
           {editing?.kind === "offering" && (
             <div className="space-y-4">
-              <Field label="Name" id="f-name"><Input id="f-name" value={editing.form.name} onChange={(e) => setForm("name", e.target.value)} /></Field>
-              <Field label="Description" id="f-description">
+              <Field label={t("pages.liveOfferings.fields.name")} id="f-name"><Input id="f-name" value={editing.form.name} onChange={(e) => setForm("name", e.target.value)} /></Field>
+              <Field label={t("pages.liveOfferings.fields.description")} id="f-description">
                 <Textarea id="f-description" rows={3} value={editing.form.description} onChange={(e) => setForm("description", e.target.value)} />
               </Field>
               <div className="grid grid-cols-2 gap-3">
-                <Field label="Length (minutes)" id="f-length-minutes">
+                <Field label={t("pages.liveOfferings.fields.lengthMinutes")} id="f-length-minutes">
                   <Input id="f-length-minutes" inputMode="numeric" value={editing.form.duration} onChange={(e) => setForm("duration", e.target.value)} />
                 </Field>
-                <Field label="Capacity" id="f-capacity" hint="Lowering it never removes anyone. A class already over shows full.">
+                <Field label={t("pages.liveOfferings.fields.capacity")} id="f-capacity" hint={t("pages.liveOfferings.fields.capacityHint")}>
                   <Input id="f-capacity" inputMode="numeric" value={editing.form.capacity} onChange={(e) => setForm("capacity", e.target.value)} />
                 </Field>
               </div>
-              <Field label="Drop-in price" id="f-drop-in-price" hint="0 for a free class. Blank if only members and pack holders can book.">
+              <Field label={t("pages.liveOfferings.fields.dropInPrice")} id="f-drop-in-price" hint={t("pages.liveOfferings.fields.dropInHint")}>
                 <Input id="f-drop-in-price" inputMode="decimal" placeholder="25" value={editing.form.dropIn} onChange={(e) => setForm("dropIn", e.target.value)} />
               </Field>
               <div className="flex items-center justify-between">
-                <Label htmlFor="offering-active">On</Label>
+                <Label htmlFor="offering-active">{t("pages.liveOfferings.on")}</Label>
                 <Switch id="offering-active" checked={editing.form.isActive} onCheckedChange={(v) => setForm("isActive", v)} />
               </div>
               {editing.id && !editing.form.isActive && (
-                <p className="text-xs text-muted-foreground">Off takes it off the schedule: future classes nobody booked are cancelled. Classes people already booked still run.</p>
+                <p className="text-xs text-muted-foreground">{t("pages.liveOfferings.offTakesItOffTheScheduleFutureClasses")}</p>
               )}
             </div>
           )}
 
           {editing?.kind === "pack" && (
             <div className="space-y-4">
-              <Field label="Name" id="f-name" hint="Blank uses the size, like 10-Class Pack.">
+              <Field label={t("pages.liveOfferings.fields.name")} id="f-name" hint={t("pages.liveOfferings.fields.packNameHint")}>
                 <Input id="f-name" value={editing.form.name} onChange={(e) => setForm("name", e.target.value)} />
               </Field>
               <div className="grid grid-cols-3 gap-3">
-                <Field label="Classes" id="f-classes"><Input id="f-classes" inputMode="numeric" value={editing.form.classes} onChange={(e) => setForm("classes", e.target.value)} /></Field>
-                <Field label="Price" id="f-price"><Input id="f-price" inputMode="decimal" value={editing.form.price} onChange={(e) => setForm("price", e.target.value)} /></Field>
-                <Field label="Valid days" id="f-valid-days"><Input id="f-valid-days" inputMode="numeric" value={editing.form.validDays} onChange={(e) => setForm("validDays", e.target.value)} /></Field>
+                <Field label={t("pages.liveOfferings.fields.classes")} id="f-classes"><Input id="f-classes" inputMode="numeric" value={editing.form.classes} onChange={(e) => setForm("classes", e.target.value)} /></Field>
+                <Field label={t("pages.liveOfferings.fields.price")} id="f-price"><Input id="f-price" inputMode="decimal" value={editing.form.price} onChange={(e) => setForm("price", e.target.value)} /></Field>
+                <Field label={t("pages.liveOfferings.fields.validDays")} id="f-valid-days"><Input id="f-valid-days" inputMode="numeric" value={editing.form.validDays} onChange={(e) => setForm("validDays", e.target.value)} /></Field>
               </div>
               <div className="flex items-center justify-between">
-                <Label htmlFor="pack-active">On sale</Label>
+                <Label htmlFor="pack-active">{t("pages.liveOfferings.onSale")}</Label>
                 <Switch id="pack-active" checked={editing.form.isActive} onCheckedChange={(v) => setForm("isActive", v)} />
               </div>
             </div>
@@ -294,10 +306,10 @@ export default function LiveOfferings() {
 
           {editing?.kind === "membership" && (
             <div className="space-y-4">
-              <Field label="Name" id="f-name"><Input id="f-name" value={editing.form.name} onChange={(e) => setForm("name", e.target.value)} /></Field>
+              <Field label={t("pages.liveOfferings.fields.name")} id="f-name"><Input id="f-name" value={editing.form.name} onChange={(e) => setForm("name", e.target.value)} /></Field>
               <div className="grid grid-cols-2 gap-3">
-                <Field label="Price" id="f-price"><Input id="f-price" inputMode="decimal" value={editing.form.price} onChange={(e) => setForm("price", e.target.value)} /></Field>
-                <Field label="Bills">
+                <Field label={t("pages.liveOfferings.fields.price")} id="f-price"><Input id="f-price" inputMode="decimal" value={editing.form.price} onChange={(e) => setForm("price", e.target.value)} /></Field>
+                <Field label={t("pages.liveOfferings.fields.bills")}>
                   <Select value={editing.form.cycle} disabled={Boolean(editing.id)} onValueChange={(v) => setForm("cycle", v as BillingCycle)}>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
@@ -306,23 +318,23 @@ export default function LiveOfferings() {
                   </Select>
                 </Field>
               </div>
-              <Field label="Classes per cycle" id="f-classes-per-cycle" hint="Blank for unlimited.">
+              <Field label={t("pages.liveOfferings.fields.classesPerCycle")} id="f-classes-per-cycle" hint={t("pages.liveOfferings.fields.classesPerCycleHint")}>
                 <Input id="f-classes-per-cycle" disabled={Boolean(editing.id)} inputMode="numeric" value={editing.form.classesPerCycle} onChange={(e) => setForm("classesPerCycle", e.target.value)} />
               </Field>
               <div className="flex items-center justify-between">
-                <Label htmlFor="membership-active">On sale</Label>
+                <Label htmlFor="membership-active">{t("pages.liveOfferings.onSale")}</Label>
                 <Switch id="membership-active" checked={editing.form.isActive} onCheckedChange={(v) => setForm("isActive", v)} />
               </div>
               {editing.id && (
-                <p className="text-xs text-muted-foreground">Current members keep their price. The new price is for new sign-ups. Billing and the class limit cannot change: add a new membership and turn this one off.</p>
+                <p className="text-xs text-muted-foreground">{t("pages.liveOfferings.fields.membershipEditHint")}</p>
               )}
             </div>
           )}
 
           <DialogFooter>
-            <Button variant="outline" onClick={() => setEditing(null)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setEditing(null)}>{t("shared.cancel")}</Button>
             <Button onClick={submit} disabled={saving}>
-              {saving && <Loader2 className="h-4 w-4 me-2 animate-spin" />}Save
+              {saving && <Loader2 className="h-4 w-4 me-2 animate-spin" />}{t("shared.save")}
             </Button>
           </DialogFooter>
         </DialogContent>

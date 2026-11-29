@@ -16,6 +16,7 @@ import { nativeApp, blocksNativePayment, authRedirectOrigin, allowsSignUp } from
  */
 
 import { captchaOption } from "@/lib/auth/captcha";
+import { isFramedWindow, supabaseAuthOptions } from "@/lib/auth/frameSession";
 import { safeNextPath } from "@/lib/auth/next";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database";
@@ -63,11 +64,7 @@ function getClient(): SupabaseClient<Database> {
       supabaseUrl || "https://placeholder.supabase.co",
       supabaseAnonKey || "placeholder-key",
       {
-        auth: {
-          autoRefreshToken: true,
-          persistSession: true,
-          detectSessionInUrl: true,
-        },
+        auth: supabaseAuthOptions(isFramedWindow(typeof window === "undefined" ? undefined : window)),
       }
     );
   }

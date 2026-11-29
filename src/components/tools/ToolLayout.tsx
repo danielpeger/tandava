@@ -8,6 +8,7 @@
 
 import { ReactNode, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const TandavaMark = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -24,6 +25,7 @@ const TandavaMark = ({ className }: { className?: string }) => (
 );
 
 export function ToolLayout({ children }: { children: ReactNode }) {
+  const { t } = useTranslation("common");
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export function ToolLayout({ children }: { children: ReactNode }) {
         href="#tool-main"
         className="sr-only absolute start-4 top-4 z-[70] rounded-md bg-card px-3 py-2 text-sm font-medium shadow-md focus:not-sr-only focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
       >
-        Skip to main content
+        {t("tools.skipToMain")}
       </a>
 
       <header className="sticky top-0 z-50 w-full border-b border-border bg-card/95 backdrop-blur-md">
@@ -47,8 +49,8 @@ export function ToolLayout({ children }: { children: ReactNode }) {
           >
             <TandavaMark className="h-8 w-8 text-primary" />
             <span className="font-display text-xl font-bold tracking-tight">
-              Tandava{" "}
-              <span className="font-normal text-muted-foreground">Tools</span>
+              {t("appNames.member")}{" "}
+              <span className="font-normal text-muted-foreground">{t("tools.brandTools")}</span>
             </span>
           </Link>
 
@@ -57,13 +59,13 @@ export function ToolLayout({ children }: { children: ReactNode }) {
               to="/blog"
               className="hidden rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:inline-flex"
             >
-              Blog
+              {t("tools.blog")}
             </Link>
             <Link
               to="/demo"
               className="shrink-0 rounded-full border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
-              Try the demo
+              {t("tools.tryDemo")}
             </Link>
           </div>
         </div>
@@ -76,18 +78,18 @@ export function ToolLayout({ children }: { children: ReactNode }) {
       <footer className="border-t border-border bg-card/50 py-10">
         <div className="container flex flex-col items-center justify-between gap-2 text-xs text-muted-foreground sm:flex-row">
           <span>
-            &copy; {new Date().getFullYear()} Tandava. Studio software for yoga, pilates, and movement.
+            &copy; {new Date().getFullYear()} {t("appNames.member")}. {t("tools.footerTagline")}
           </span>
           <nav aria-label="Tool footer" className="flex gap-5">
             <Link to="/for-studios" className="transition-colors hover:text-foreground">
-              For studios
+              {t("tools.forStudios")}
             </Link>
             <a
               href="https://github.com/TaylorONeal/tandava"
               className="transition-colors hover:text-foreground"
               rel="noreferrer"
             >
-              GitHub
+              {t("tools.github")}
             </a>
           </nav>
         </div>

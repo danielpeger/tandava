@@ -22,11 +22,14 @@ import {
   updateMailto,
 } from "@/lib/directory";
 import { DirectoryNotice } from "./DirectoryNotice";
+import { useTranslation } from "react-i18next";
 
 const STUDIOS = studiosData as DirectoryStudio[];
 const INDEXABLE = import.meta.env.VITE_DIRECTORY_INDEXABLE === "true";
 
 export default function StudioDirectoryDetail() {
+
+  const { t } = useTranslation("common");
   const { slug } = useParams();
   const s = STUDIOS.find((x) => x.slug === slug);
 
@@ -39,7 +42,7 @@ export default function StudioDirectoryDetail() {
           </Link>
           {!s ? (
             <div className="mt-8">
-              <SEOHead title="Studio not found" noindex />
+              <SEOHead title={t("pages.directory.studioDirectoryDetail.studioNotFound")} noindex />
               <h1 className="font-brand text-3xl font-extrabold">We don't list that studio</h1>
               <p className="mt-3 text-ink/70">It may have been removed at the studio's request, or the link is wrong.</p>
             </div>
@@ -53,6 +56,8 @@ export default function StudioDirectoryDetail() {
 }
 
 function StudioBody({ s }: { s: DirectoryStudio }) {
+
+  const { t } = useTranslation("common");
   const archived = !s.is_active;
   const tags = [...new Set(s.styles.map((id) => styleFacet(id)?.id).filter(Boolean) as string[])];
   const detail = s.styles.filter((id) => !tags.includes(id) && styleFacet(id));
@@ -136,7 +141,7 @@ function StudioBody({ s }: { s: DirectoryStudio }) {
         </div>
         {display.show_phone && s.phone && (
           <div>
-            <dt className="font-semibold">Phone</dt>
+            <dt className="font-semibold">{t("pages.account.phone")}</dt>
             <dd className="mt-1 text-ink/75"><a className="underline underline-offset-4" href={`tel:${s.phone}`}>{s.phone}</a></dd>
           </div>
         )}

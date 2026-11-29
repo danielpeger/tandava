@@ -14,6 +14,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { checkoutClassPack, checkoutMembership } from "@/lib/stripe";
 import { authHref } from "@/lib/authReturn";
 import { trackFunnel } from "@/lib/funnel";
+import { useTranslation } from "react-i18next";
 
 interface Props {
   purchaseScope?: PurchaseScope;
@@ -27,14 +28,15 @@ interface Props {
 }
 
 export function PurchaseButton({ purchaseScope, kind, studioId, studioSlug, itemId, label, variant = "default", style }: Props) {
+  const { t } = useTranslation("booking");
   const { user } = useAuth();
   const { toast } = useToast();
   const [busy, setBusy] = useState(false);
 
   if (nativeApp && (!nativePhysicalPayments || purchaseScope !== "in_person")) {
     return <p className="mt-3 text-xs text-muted-foreground">{purchaseScope === "in_person"
-      ? "App purchases are not available yet."
-      : "This plan is not available to purchase in the app."}</p>;
+      ? t("appPurchaseUnavailable")
+      : t("planNotInApp")}</p>;
   }
 
   if (!user) {
@@ -54,7 +56,7 @@ export function PurchaseButton({ purchaseScope, kind, studioId, studioSlug, item
         : await checkoutClassPack(studioId, itemId, studioSlug);
     setBusy(false);
     if (error) {
-      toast({ title: "Couldn't start checkout", description: error, variant: "destructive" });
+      toast({ title: t("checkoutStartFailed"), description: error, variant: "destructive" });
     }
   };
 

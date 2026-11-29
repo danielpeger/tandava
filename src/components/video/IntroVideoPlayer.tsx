@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,7 @@ export function IntroVideoPlayer({
   title,
   className,
 }: IntroVideoPlayerProps) {
+  const { t } = useTranslation("common");
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -66,6 +68,7 @@ export function IntroVideoPlayer({
           <div className="absolute inset-0 bg-foreground/20 flex items-center justify-center">
             <button
               onClick={handlePlay}
+              aria-label={t("videoPlayer.play")}
               className="h-16 w-16 rounded-full bg-primary flex items-center justify-center shadow-lg hover:scale-105 transition-transform"
             >
               <Play className="h-7 w-7 text-primary-foreground ms-1" />
@@ -95,6 +98,7 @@ export function IntroVideoPlayer({
                 variant="ghost"
                 size="icon-sm"
                 onClick={togglePlay}
+                aria-label={isPlaying ? t("videoPlayer.pause") : t("videoPlayer.play")}
                 className="text-background hover:text-background hover:bg-background/20"
               >
                 {isPlaying ? (
@@ -107,6 +111,7 @@ export function IntroVideoPlayer({
                 variant="ghost"
                 size="icon-sm"
                 onClick={toggleMute}
+                aria-label={isMuted ? t("videoPlayer.unmute") : t("videoPlayer.mute")}
                 className="text-background hover:text-background hover:bg-background/20"
               >
                 {isMuted ? (

@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { EmbedLayout, openHosted } from "./EmbedLayout";
 import { CalendarDays } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 /**
  * Compact single-event embed. Registration (and payment) happens on the hosted
@@ -8,6 +9,7 @@ import { CalendarDays } from "lucide-react";
  */
 export default function EmbedEvent() {
   const { id } = useParams();
+  const { t } = useTranslation("common");
 
   return (
     <EmbedLayout>
@@ -18,15 +20,15 @@ export default function EmbedEvent() {
         >
           <CalendarDays className="h-5 w-5" />
         </div>
-        <p className="text-sm font-medium">Register for this event</p>
+        <p className="text-sm font-medium">{t("embed.registerEvent")}</p>
         <button
           onClick={() => openHosted(`/events/${id ?? ""}`)}
           className="w-full rounded-md px-3 py-2 text-sm font-semibold text-white"
           style={{ background: "var(--embed-primary, #4fd1c5)" }}
         >
-          View details & register
+          {t("embed.viewDetailsRegister")}
         </button>
-        <p className="text-[10px] text-muted-foreground">Powered by Tandava</p>
+        <p className="text-[10px] text-muted-foreground">{t("embed.poweredBy")}</p>
       </div>
     </EmbedLayout>
   );

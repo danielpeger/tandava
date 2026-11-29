@@ -34,6 +34,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 interface SubOpportunity {
   id: string;
@@ -186,6 +187,8 @@ const mockRequests: SubRequest[] = [
 ];
 
 export default function TeachSubs() {
+
+  const { t } = useTranslation("common");
   const [claimDialogOpen, setClaimDialogOpen] = useState(false);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
   const [selectedOpportunity, setSelectedOpportunity] =
@@ -201,7 +204,7 @@ export default function TeachSubs() {
   const handleClaimSub = () => {
     if (!selectedOpportunity) return;
     toast({
-      title: "Sub claimed!",
+      title: t("pages.teach.subs.subClaimed"),
       description: `You are now teaching ${selectedOpportunity.className} on ${selectedOpportunity.date} at ${selectedOpportunity.time}.`,
     });
     setClaimDialogOpen(false);
@@ -211,7 +214,7 @@ export default function TeachSubs() {
   const handleCancelRequest = () => {
     if (!selectedRequest) return;
     toast({
-      title: "Request cancelled",
+      title: t("pages.teach.subs.requestCancelled"),
       description: `Your sub request for ${selectedRequest.className} has been cancelled.`,
     });
     setCancelDialogOpen(false);
@@ -225,9 +228,7 @@ export default function TeachSubs() {
           <Badge
             variant="outline"
             className="text-[10px] border-accent-gold/50 text-accent-gold"
-          >
-            Pending
-          </Badge>
+          >{t("status.pending")}</Badge>
         );
       case "claimed":
         return (
@@ -237,9 +238,7 @@ export default function TeachSubs() {
         );
       case "cancelled":
         return (
-          <Badge variant="secondary" className="text-[10px]">
-            Cancelled
-          </Badge>
+          <Badge variant="secondary" className="text-[10px]">{t("status.cancelled")}</Badge>
         );
       default:
         return null;
@@ -251,10 +250,8 @@ export default function TeachSubs() {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Subs</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Find coverage or pick up extra classes
-          </p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("teachNav.subs")}</h1>
+          <p className="text-sm text-muted-foreground mt-1">{t("pages.teach.subs.findCoverageOrPickUpExtraClasses")}</p>
         </div>
 
         <Tabs defaultValue="opportunities" className="space-y-6">
@@ -280,21 +277,15 @@ export default function TeachSubs() {
           {/* Open Opportunities */}
           <TabsContent value="opportunities" className="space-y-4">
             <div className="flex items-center justify-between">
-              <p className="text-sm text-muted-foreground">
-                Classes that need coverage matching your qualifications
-              </p>
+              <p className="text-sm text-muted-foreground">{t("pages.teach.subs.classesThatNeedCoverageMatchingYourQualification")}</p>
             </div>
 
             {mockOpportunities.length === 0 ? (
               <Card>
                 <CardContent className="py-12 text-center">
                   <Repeat2 className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <p className="text-muted-foreground">
-                    No open sub opportunities right now
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Check back later for new requests
-                  </p>
+                  <p className="text-muted-foreground">{t("pages.teach.subs.noOpenSubOpportunitiesRightNow")}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{t("pages.teach.subs.checkBackLaterForNewRequests")}</p>
                 </CardContent>
               </Card>
             ) : (
@@ -395,9 +386,7 @@ export default function TeachSubs() {
             {/* Pending Requests */}
             {pendingRequests.length > 0 && (
               <div className="space-y-3">
-                <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-                  Pending Requests
-                </h2>
+                <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">{t("pages.teach.subs.pendingRequests")}</h2>
                 {pendingRequests.map((req) => (
                   <Card
                     key={req.id}
@@ -454,9 +443,7 @@ export default function TeachSubs() {
                             setCancelDialogOpen(true);
                           }}
                         >
-                          <X className="h-3 w-3 me-1" />
-                          Cancel
-                        </Button>
+                          <X className="h-3 w-3 me-1" />{t("actions.cancel")}</Button>
                       </div>
                     </CardContent>
                   </Card>
@@ -467,9 +454,7 @@ export default function TeachSubs() {
             {/* Past Requests */}
             {pastRequests.length > 0 && (
               <div className="space-y-3">
-                <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-                  Past Requests
-                </h2>
+                <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">{t("pages.teach.subs.pastRequests")}</h2>
                 {pastRequests.map((req) => (
                   <Card key={req.id} className="bg-secondary/30">
                     <CardContent className="p-4">
@@ -523,10 +508,8 @@ export default function TeachSubs() {
               <Card>
                 <CardContent className="py-12 text-center">
                   <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <p className="text-muted-foreground">No sub requests yet</p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Request a sub from your schedule when you need coverage
-                  </p>
+                  <p className="text-muted-foreground">{t("pages.teach.subs.noSubRequestsYet")}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{t("pages.teach.subs.requestASubFromYourScheduleWhenYou")}</p>
                 </CardContent>
               </Card>
             )}
@@ -538,7 +521,7 @@ export default function TeachSubs() {
       <Dialog open={claimDialogOpen} onOpenChange={setClaimDialogOpen}>
         <DialogContent className="sm:max-w-md rounded-2xl">
           <DialogHeader>
-            <DialogTitle>Claim This Sub</DialogTitle>
+            <DialogTitle>{t("pages.teach.subs.claimThisSub")}</DialogTitle>
             <DialogDescription>
               Confirm that you want to teach this class.
             </DialogDescription>
@@ -577,7 +560,7 @@ export default function TeachSubs() {
               </div>
 
               <div className="flex items-center justify-between p-4 rounded-xl bg-accent-mint/10 border border-accent-mint/40">
-                <span className="text-sm font-medium">Compensation</span>
+                <span className="text-sm font-medium">{t("pages.teach.subs.compensation")}</span>
                 <span className="text-lg font-bold text-foreground">
                   ${selectedOpportunity.pay}
                 </span>
@@ -585,9 +568,7 @@ export default function TeachSubs() {
             </div>
           )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => setClaimDialogOpen(false)}>
-              Cancel
-            </Button>
+            <Button variant="outline" onClick={() => setClaimDialogOpen(false)}>{t("actions.cancel")}</Button>
             <Button onClick={handleClaimSub}>
               <Check className="h-4 w-4 me-2" />
               Confirm Claim

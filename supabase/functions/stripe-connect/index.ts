@@ -1,16 +1,19 @@
 /**
  * Stripe Connect Onboarding (Supabase Edge Function)
  *
- * Links a studio to its own Stripe account (Connect Standard) so it can
- * accept payments. Two actions:
+ * Links a studio to its own Stripe account so checkout can pay it out.
+ * Accounts are created with Accounts v2 as recipients: checkout uses
+ * destination charges, so the studio receives transfers and Stripe hosts an
+ * Express onboarding form. Actions:
  *
- *   { action: "start" }  — create (or reuse) the studio's Stripe account and
- *                          return an Account Link URL to Stripe's hosted
- *                          onboarding. The browser redirects there and Stripe
- *                          sends the owner back to /manage/onboarding.
- *   { action: "status" } — re-check the account with Stripe and persist
- *                          stripe_onboarding_complete + wizard progress.
- *                          Called when the owner returns from Stripe.
+ *   { action: "start" }     — create (or reuse) the studio's Stripe account and
+ *                             return an Account Link URL to Stripe's hosted
+ *                             onboarding. The browser redirects there and Stripe
+ *                             sends the owner back to /manage/onboarding.
+ *   { action: "status" }    — re-check the account with Stripe and persist
+ *                             stripe_onboarding_complete + wizard progress.
+ *                             Called when the owner returns from Stripe.
+ *   { action: "dashboard" } — one-time link to the studio's Express dashboard.
  *
  * Auth: the caller's JWT must belong to the studio's owner.
  *
@@ -29,6 +32,7 @@ const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
 const appUrl = Deno.env.get("APP_URL") ?? "http://localhost:8080";
+const STRIPE_V2_VERSION = "2026-11-18.preview";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -42,6 +46,50 @@ function json(body: unknown, status = 200): Response {
     status,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
+}
+
+async function stripeV2(method: string, path: string, body?: unknown): Promise<Record<string, unknown>> {
+  const res = await fetch(`https://api.stripe.com${path}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${stripeKey}`,
+      "Stripe-Version": STRIPE_V2_VERSION,
+      ...(body ? { "Content-Type": "application/json" } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({})) as { error?: { message?: string } };
+  if (!res.ok) {
+    const message = typeof data?.error?.message === "string"
+      ? data.error.message
+      : `Stripe ${path} failed (${res.status})`;
+    throw new Error(message);
+  }
+  return data as Record<string, unknown>;
+}
+
+/** Two-letter country for the connected account. Location first, then the platform account. */
+async function connectedCountry(
+  db: ReturnType<typeof createClient>,
+  stripe: Stripe,
+  studioId: string,
+): Promise<string> {
+  const { data: locations } = await db
+    .from("locations")
+    .select("country")
+    .eq("studio_id", studioId)
+    .limit(5);
+  for (const row of locations ?? []) {
+    const raw = String(row.country ?? "").trim();
+    if (/^[A-Za-z]{2}$/.test(raw)) return raw.toUpperCase();
+  }
+  const platform = await stripe.accounts.retrieve();
+  return (platform.country ?? "US").toUpperCase();
+}
+
+function transferStatus(account: Record<string, unknown>): string | undefined {
+  const configuration = account.configuration as { recipient?: { capabilities?: { stripe_balance?: { stripe_transfers?: { status?: string } } } } } | undefined;
+  return configuration?.recipient?.capabilities?.stripe_balance?.stripe_transfers?.status;
 }
 
 serve(async (req) => {
@@ -93,21 +141,59 @@ serve(async (req) => {
     if (action === "start") {
       let accountId = studio.stripe_account_id as string | null;
       if (!accountId) {
-        const account = await stripe.accounts.create({
-          type: "standard",
-          email: studio.email ?? user.email ?? undefined,
-          business_profile: { name: studio.name },
+        const country = await connectedCountry(db, stripe, studioId);
+        const account = await stripeV2("POST", "/v2/core/accounts", {
+          contact_email: studio.email ?? user.email ?? undefined,
+          display_name: studio.name,
           metadata: { studio_id: studioId },
+          identity: { country: country.toLowerCase() },
+          dashboard: "express",
+          defaults: {
+            responsibilities: {
+              fees_collector: "application",
+              losses_collector: "application",
+            },
+          },
+          configuration: {
+            recipient: {
+              capabilities: {
+                stripe_balance: {
+                  stripe_transfers: { requested: true },
+                },
+              },
+            },
+          },
         });
-        accountId = account.id;
+        accountId = String(account.id ?? "");
+        if (!accountId) throw new Error("Stripe did not return an account id");
         await db.from("studios").update({ stripe_account_id: accountId }).eq("id", studioId);
       }
 
-      const link = await stripe.accountLinks.create({
+      const link = await stripeV2("POST", "/v2/core/account_links", {
         account: accountId,
-        refresh_url: `${appUrl}/manage/onboarding?stripe=refresh`,
-        return_url: `${appUrl}/manage/onboarding?stripe=return`,
-        type: "account_onboarding",
+        use_case: {
+          type: "account_onboarding",
+          account_onboarding: {
+            configurations: ["recipient"],
+            refresh_url: `${appUrl}/manage/onboarding?stripe=refresh`,
+            return_url: `${appUrl}/manage/onboarding?stripe=return`,
+          },
+        },
+      });
+      return json({ ok: true, url: link.url });
+    }
+
+    if (action === "dashboard") {
+      if (!studio.stripe_account_id) return json({ error: "Payouts are not set up yet" }, 400);
+      const link = await stripeV2("POST", "/v2/core/account_links", {
+        account: studio.stripe_account_id,
+        use_case: {
+          type: "account_dashboard",
+          account_dashboard: {
+            configurations: ["recipient"],
+            refresh_url: `${appUrl}/manage/settings`,
+          },
+        },
       });
       return json({ ok: true, url: link.url });
     }
@@ -118,11 +204,23 @@ serve(async (req) => {
       }
       const account = await stripe.accounts.retrieve(studio.stripe_account_id);
       const connected = Boolean(account.details_submitted);
+      let chargesEnabled = Boolean(account.charges_enabled) || account.capabilities?.transfers === "active";
+      if (!chargesEnabled) {
+        try {
+          const v2 = await stripeV2(
+            "GET",
+            `/v2/core/accounts/${studio.stripe_account_id}?include=configuration.recipient`,
+          );
+          chargesEnabled = transferStatus(v2) === "active";
+        } catch (err) {
+          console.error("[stripe-connect] v2 capability check failed:", err);
+        }
+      }
 
-      // Always mirror Stripe's own answer: checkout only routes money to a studio
-      // whose account has charges_enabled (the account.updated webhook keeps it fresh).
+      // Checkout routes money only when this flag is true. For a recipient
+      // account that flag is the transfers capability, not charges_enabled.
       await db.from("studios")
-        .update({ stripe_charges_enabled: Boolean(account.charges_enabled) })
+        .update({ stripe_charges_enabled: chargesEnabled })
         .eq("id", studioId);
 
       if (connected && !studio.stripe_onboarding_complete) {
@@ -147,7 +245,7 @@ serve(async (req) => {
       return json({
         ok: true,
         connected,
-        chargesEnabled: Boolean(account.charges_enabled),
+        chargesEnabled,
         detailsSubmitted: Boolean(account.details_submitted),
       });
     }

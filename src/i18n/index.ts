@@ -5,7 +5,7 @@
  * - Lazy-loaded translation files from /locales/{lng}/{ns}.json
  * - Browser language detection with localStorage persistence
  * - Namespace splitting per UI area (common, booking, schedule, manage, auth, validation, email)
- * - Fallback chain: user preference → browser language → English
+ * - Fallback chain: saved preference → default UI locale (VITE_DEFAULT_LOCALE, default hu) → English for missing keys
  *
  * Developer guide:
  *   1. Use `const { t } = useTranslation('namespace')` in components
@@ -46,6 +46,7 @@ export const SUPPORTED_LANGUAGES = [
   { code: 'ta', name: 'Tamil', nativeName: 'தமிழ்', flag: '🇸🇬' },
   { code: 'vi', name: 'Vietnamese', nativeName: 'Tiếng Việt', flag: '🇻🇳' },
   { code: 'ar', name: 'Arabic', nativeName: 'العربية', flag: '🇸🇦' },
+  { code: 'hu', name: 'Hungarian', nativeName: 'Magyar', flag: '🇭🇺' },
 ] as const;
 
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]['code'];
@@ -80,13 +81,33 @@ export function getIntlLocale(language: string): string {
   return INTL_LOCALE_MAP[language] ?? language;
 }
 
+const SUPPORTED_CODES = SUPPORTED_LANGUAGES.map((l) => l.code);
+
+/**
+ * Default UI language when the user has no saved preference in localStorage.
+ * Override per deployment with VITE_DEFAULT_LOCALE (must be in SUPPORTED_LANGUAGES).
+ */
+export function resolveDefaultUiLocale(envValue: string | undefined): SupportedLanguage {
+  if (envValue && (SUPPORTED_CODES as readonly string[]).includes(envValue)) {
+    return envValue as SupportedLanguage;
+  }
+  return 'hu';
+}
+
+const DEFAULT_UI_LOCALE = resolveDefaultUiLocale(
+  import.meta.env.VITE_DEFAULT_LOCALE as string | undefined,
+);
+
 i18n
   .use(HttpBackend)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    // Fallback to English when a translation is missing
+    // Missing keys still fall back to English (source of truth)
     fallbackLng: 'en',
+
+    // Initial language when nothing is stored yet (see detection order)
+    lng: DEFAULT_UI_LOCALE,
 
     // Only allow languages we have translations for
     supportedLngs: SUPPORTED_LANGUAGES.map(l => l.code),
@@ -100,9 +121,9 @@ i18n
       loadPath: '/locales/{{lng}}/{{ns}}.json',
     },
 
-    // Language detection: check localStorage first, then browser, then HTML tag
+    // Saved preference wins; otherwise use html lang / configured default (not navigator)
     detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
+      order: ['localStorage', 'htmlTag'],
       lookupLocalStorage: 'tandava-language',
       caches: ['localStorage'],
       // Chinese needs script-aware mapping: default language-only fallback

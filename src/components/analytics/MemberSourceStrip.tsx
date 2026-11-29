@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { HelpTip } from "@/components/help/HelpTip";
+import { useTranslation } from "react-i18next";
 import { Compass } from "lucide-react";
 import { isBackendConfigured } from "@/lib/backend";
 import { useMemberAttribution, useMyAdminStudio } from "@/hooks/useAttribution";
@@ -17,23 +18,26 @@ const SAMPLE: MemberAttribution = {
   ],
 };
 
-const TYPE_LABEL: Record<string, string> = {
-  guest_booking: "Booked as a guest",
-  member_booking: "Booked",
-  membership_start: "Started a membership",
-  pack_purchase: "Bought a class pack",
-  event_registration: "Registered for an event",
-  account_claimed: "Saved their details",
+const TYPE_LABEL_KEYS: Record<string, string> = {
+  guest_booking: "guestBooking",
+  member_booking: "memberBooking",
+  membership_start: "membershipStart",
+  pack_purchase: "packPurchase",
+  event_registration: "eventRegistration",
+  account_claimed: "accountClaimed",
 };
 
-function describeTouch(t: TouchSnapshot | null | undefined): string {
-  if (!t?.channel) return "Before tracking started";
-  const detail = [t.utm_source ?? t.referrer_domain, t.utm_campaign].filter(Boolean).join(" · ");
-  return detail ? `${channelLabel(t.channel)} (${detail})` : channelLabel(t.channel);
+function describeTouch(touch: TouchSnapshot | null | undefined, beforeTracking: string): string {
+  if (!touch?.channel) return beforeTracking;
+  const detail = [touch.utm_source ?? touch.referrer_domain, touch.utm_campaign]
+    .filter(Boolean)
+    .join(" · ");
+  return detail ? `${channelLabel(touch.channel)} (${detail})` : channelLabel(touch.channel);
 }
 
 /** "How they found you" on the member page (PRD-024 phase 1). Staff only. */
 export function MemberSourceStrip({ profileId }: { profileId: string | undefined }) {
+  const { t } = useTranslation("common");
   const live = isBackendConfigured();
   // The studio this person runs, not the first one they teach at.
   const { data: studio } = useMyAdminStudio();
@@ -53,12 +57,16 @@ export function MemberSourceStrip({ profileId }: { profileId: string | undefined
           <Compass className="h-5 w-5 text-muted-foreground mt-0.5 shrink-0" aria-hidden="true" />
           <div className="min-w-0">
             <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider flex items-center gap-1">
-              How they found you <HelpTip id="attribution" />
+              {t("attribution.title")} <HelpTip id="attribution" />
             </p>
-            <p className="font-medium break-words">{describeTouch(a.first_touch)}</p>
+            <p className="font-medium break-words">
+              {describeTouch(a.first_touch, t("attribution.beforeTracking"))}
+            </p>
             {first && (
               <p className="text-sm text-muted-foreground">
-                {TYPE_LABEL[first.type] ?? first.type}
+                {TYPE_LABEL_KEYS[first.type]
+                  ? t(`attribution.${TYPE_LABEL_KEYS[first.type]}`)
+                  : first.type}
                 {first.days_to_convert !== null && first.days_to_convert > 0
                   ? ` ${first.days_to_convert} days after the first visit`
                   : first.days_to_convert === 0

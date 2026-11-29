@@ -16,6 +16,14 @@
     "whatToBringText": "Ledang rauh 10-15 menit sadurungnyane anggen check-in. Bakta toya miwah anduk, tur ngangge busana sane luung. Matras sampun kasediaang, nanging ragane dados makta padidi.",
     "cancellationPolicy": "Uger-uger Pembatalan:",
     "manageBooking": "Atur pemesanan ragane",
-    "needChanges": "Wenten sane jagi kaubah?"
+    "needChanges": "Wenten sane jagi kaubah?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

@@ -38,6 +38,7 @@ import {
 import type { EmailProviderType, SmsProviderType, PushProviderType } from "@/lib/notifications/types";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
+import { useTranslation } from "react-i18next";
 
 // Mock review platform connections
 const reviewPlatforms = [
@@ -95,6 +96,8 @@ const defaultSmsTemplates = [
 ];
 
 export default function NotificationSettings() {
+
+  const { t } = useTranslation("manage");
   const { isDemoMode } = useAuth();
   const { toast } = useToast();
 
@@ -126,28 +129,28 @@ export default function NotificationSettings() {
 
   const handleSave = (section: string) => {
     toast({
-      title: "Settings saved",
+      title: t("pages.featureSettings.settingsSaved"),
       description: `${section} settings have been updated.`,
     });
   };
 
   const handleTestNotification = (type: string) => {
     toast({
-      title: "Test notification sent",
+      title: t("pages.notificationSettings.testNotificationSent"),
       description: `A test ${type} notification has been sent to your account.`,
     });
   };
 
   const handleConnectPlatform = (platform: string) => {
     toast({
-      title: "Connection initiated",
+      title: t("pages.notificationSettings.connectionInitiated"),
       description: `Connecting to ${platform}... (This is a demo)`,
     });
   };
 
   const handleDisconnectPlatform = (platform: string) => {
     toast({
-      title: "Platform disconnected",
+      title: t("pages.notificationSettings.platformDisconnected"),
       description: `${platform} has been disconnected.`,
       variant: "destructive",
     });
@@ -164,17 +167,15 @@ export default function NotificationSettings() {
       <div className="space-y-6 max-w-4xl">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Notification Settings</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Configure automated notifications, SMS messaging, and review requests
-          </p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("pages.notificationSettings.notificationSettings")}</h1>
+          <p className="text-sm text-muted-foreground mt-1">{t("pages.notificationSettings.configureAutomatedNotificationsSmsMessagingAndRe")}</p>
         </div>
 
         {/* Provider-agnostic info banner */}
         <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 flex items-start gap-3">
           <Shield className="h-5 w-5 text-blue-500 shrink-0 mt-0.5" />
           <div className="text-sm text-blue-800">
-            <p className="font-medium">Provider-Agnostic Notifications</p>
+            <p className="font-medium">{t("pages.notificationSettings.providerAgnosticNotifications")}</p>
             <p className="text-xs mt-0.5">
               Tandava supports multiple notification providers. You can switch providers anytime
               without changing your application code. All credentials are encrypted at rest.
@@ -185,17 +186,11 @@ export default function NotificationSettings() {
         <Tabs defaultValue="email" className="space-y-6">
           <TabsList className="w-full justify-start overflow-x-auto">
             <TabsTrigger value="email" className="text-xs">
-              <Mail className="h-3.5 w-3.5 me-1.5" />
-              Email
-            </TabsTrigger>
+              <Mail className="h-3.5 w-3.5 me-1.5" />{t("pages.campaigns.email")}</TabsTrigger>
             <TabsTrigger value="sms" className="text-xs">
-              <MessageSquare className="h-3.5 w-3.5 me-1.5" />
-              SMS
-            </TabsTrigger>
+              <MessageSquare className="h-3.5 w-3.5 me-1.5" />{t("pages.campaigns.sms")}</TabsTrigger>
             <TabsTrigger value="push" className="text-xs">
-              <Bell className="h-3.5 w-3.5 me-1.5" />
-              Push
-            </TabsTrigger>
+              <Bell className="h-3.5 w-3.5 me-1.5" />{t("pages.campaigns.push")}</TabsTrigger>
             <TabsTrigger value="reviews" className="text-xs">
               <Star className="h-3.5 w-3.5 me-1.5" />
               Reviews
@@ -230,9 +225,7 @@ export default function NotificationSettings() {
                       <Mail className="h-5 w-5" />
                       Email Provider Configuration
                     </CardTitle>
-                    <CardDescription>
-                      Configure your email provider for sending notifications and marketing emails
-                    </CardDescription>
+                    <CardDescription>{t("pages.notificationSettings.configureYourEmailProviderForSendingNotification")}</CardDescription>
                   </div>
                   <Badge variant="outline" className="bg-success/10 text-success border-success/30">
                     <CheckCircle2 className="h-3 w-3 me-1" />
@@ -242,18 +235,18 @@ export default function NotificationSettings() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label>Email Provider</Label>
+                  <Label>{t("pages.notificationSettings.emailProvider")}</Label>
                   <Select defaultValue="sendgrid">
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="sendgrid">SendGrid - High deliverability, analytics</SelectItem>
-                      <SelectItem value="resend">Resend - Modern email API</SelectItem>
-                      <SelectItem value="postmark">Postmark - Fast transactional email</SelectItem>
-                      <SelectItem value="ses">Amazon SES - Low cost, scalable</SelectItem>
-                      <SelectItem value="mailgun">Mailgun - Email validation, routing</SelectItem>
-                      <SelectItem value="smtp">Custom SMTP - Use your own server</SelectItem>
+                      <SelectItem value="sendgrid">{t("pages.notificationSettings.sendgridHighDeliverabilityAnalytics")}</SelectItem>
+                      <SelectItem value="resend">{t("pages.notificationSettings.resendModernEmailApi")}</SelectItem>
+                      <SelectItem value="postmark">{t("pages.notificationSettings.postmarkFastTransactionalEmail")}</SelectItem>
+                      <SelectItem value="ses">{t("pages.notificationSettings.amazonSesLowCostScalable")}</SelectItem>
+                      <SelectItem value="mailgun">{t("pages.notificationSettings.mailgunEmailValidationRouting")}</SelectItem>
+                      <SelectItem value="smtp">{t("pages.notificationSettings.customSmtpUseYourOwnServer")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -267,11 +260,11 @@ export default function NotificationSettings() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="emailApiKey">API Key</Label>
+                    <Label htmlFor="emailApiKey">{t("pages.notificationSettings.apiKey")}</Label>
                     <Input
                       id="emailApiKey"
                       type="password"
-                      placeholder="SG.xxxxxx"
+                      placeholder={t("pages.notificationSettings.sgXxxxxx")}
                       defaultValue="SG.****"
                     />
                   </div>
@@ -283,16 +276,16 @@ export default function NotificationSettings() {
                   <h4 className="font-medium">Sender Settings</h4>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label>From Name</Label>
-                      <Input placeholder="Oxatl Yoga Studio" defaultValue="Oxatl Yoga Studio" />
+                      <Label>{t("pages.notificationSettings.fromName")}</Label>
+                      <Input placeholder={t("pages.notificationSettings.oxatlYogaStudio")} defaultValue="Oxatl Yoga Studio" />
                     </div>
                     <div className="space-y-2">
-                      <Label>From Email</Label>
-                      <Input placeholder="hello@oxatlyoga.com" defaultValue="hello@oxatlyoga.com" />
+                      <Label>{t("pages.notificationSettings.fromEmail")}</Label>
+                      <Input placeholder={t("pages.notificationSettings.helloOxatlyogaCom")} defaultValue="hello@oxatlyoga.com" />
                     </div>
                     <div className="space-y-2">
-                      <Label>Reply-To Email</Label>
-                      <Input placeholder="support@oxatlyoga.com" defaultValue="support@oxatlyoga.com" />
+                      <Label>{t("pages.notificationSettings.replyToEmail")}</Label>
+                      <Input placeholder={t("pages.notificationSettings.supportOxatlyogaCom")} defaultValue="support@oxatlyoga.com" />
                     </div>
                   </div>
                 </div>
@@ -314,10 +307,8 @@ export default function NotificationSettings() {
             {/* Email Notification Types */}
             <Card>
               <CardHeader>
-                <CardTitle>Email Notification Types</CardTitle>
-                <CardDescription>
-                  Configure which emails are sent automatically
-                </CardDescription>
+                <CardTitle>{t("pages.notificationSettings.emailNotificationTypes")}</CardTitle>
+                <CardDescription>{t("pages.notificationSettings.configureWhichEmailsAreSentAutomatically")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
                 {[
@@ -350,10 +341,8 @@ export default function NotificationSettings() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <div>
-                    <CardTitle>Review Request Automation</CardTitle>
-                    <CardDescription>
-                      Automatically request reviews from members after class attendance
-                    </CardDescription>
+                    <CardTitle>{t("pages.notificationSettings.reviewRequestAutomation")}</CardTitle>
+                    <CardDescription>{t("pages.notificationSettings.automaticallyRequestReviewsFromMembersAfterClass")}</CardDescription>
                   </div>
                   <Switch
                     checked={reviewAutomationEnabled}
@@ -365,73 +354,67 @@ export default function NotificationSettings() {
                 <CardContent className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label>Delay after class (hours)</Label>
+                      <Label>{t("pages.notificationSettings.delayAfterClassHours")}</Label>
                       <Select value={reviewDelayHours} onValueChange={setReviewDelayHours}>
                         <SelectTrigger>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="1">1 hour</SelectItem>
-                          <SelectItem value="2">2 hours</SelectItem>
-                          <SelectItem value="4">4 hours</SelectItem>
-                          <SelectItem value="24">24 hours</SelectItem>
-                          <SelectItem value="48">48 hours</SelectItem>
+                          <SelectItem value="1">{t("pages.notificationSettings.s1Hour")}</SelectItem>
+                          <SelectItem value="2">{t("pages.notificationSettings.s2Hours")}</SelectItem>
+                          <SelectItem value="4">{t("pages.notificationSettings.s4Hours")}</SelectItem>
+                          <SelectItem value="24">{t("pages.notificationSettings.s24Hours")}</SelectItem>
+                          <SelectItem value="48">{t("pages.notificationSettings.s48Hours")}</SelectItem>
                         </SelectContent>
                       </Select>
-                      <p className="text-xs text-muted-foreground">
-                        Wait this long after class before sending request
-                      </p>
+                      <p className="text-xs text-muted-foreground">{t("pages.notificationSettings.waitThisLongAfterClassBeforeSendingRequest")}</p>
                     </div>
                     <div className="space-y-2">
-                      <Label>Minimum classes attended</Label>
+                      <Label>{t("pages.notificationSettings.minimumClassesAttended")}</Label>
                       <Select value={reviewMinClasses} onValueChange={setReviewMinClasses}>
                         <SelectTrigger>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="1">1 class</SelectItem>
-                          <SelectItem value="3">3 classes</SelectItem>
-                          <SelectItem value="5">5 classes</SelectItem>
-                          <SelectItem value="10">10 classes</SelectItem>
+                          <SelectItem value="1">{t("pages.notificationSettings.s1Class")}</SelectItem>
+                          <SelectItem value="3">{t("pages.notificationSettings.s3Classes")}</SelectItem>
+                          <SelectItem value="5">{t("pages.notificationSettings.s5Classes")}</SelectItem>
+                          <SelectItem value="10">{t("pages.notificationSettings.s10Classes")}</SelectItem>
                         </SelectContent>
                       </Select>
-                      <p className="text-xs text-muted-foreground">
-                        Only request reviews from members who have attended at least this many classes
-                      </p>
+                      <p className="text-xs text-muted-foreground">{t("pages.notificationSettings.onlyRequestReviewsFromMembersWhoHaveAttended")}</p>
                     </div>
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label>Preferred platform</Label>
+                      <Label>{t("pages.notificationSettings.preferredPlatform")}</Label>
                       <Select value={reviewPlatformPriority} onValueChange={setReviewPlatformPriority}>
                         <SelectTrigger>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="google">Google Business</SelectItem>
-                          <SelectItem value="yelp">Yelp</SelectItem>
-                          <SelectItem value="facebook">Facebook</SelectItem>
-                          <SelectItem value="rotate">Rotate platforms</SelectItem>
+                          <SelectItem value="google">{t("pages.notificationSettings.googleBusiness")}</SelectItem>
+                          <SelectItem value="yelp">{t("pages.notificationSettings.yelp")}</SelectItem>
+                          <SelectItem value="facebook">{t("pages.notificationSettings.facebook")}</SelectItem>
+                          <SelectItem value="rotate">{t("pages.notificationSettings.rotatePlatforms")}</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label>Request frequency limit</Label>
+                      <Label>{t("pages.notificationSettings.requestFrequencyLimit")}</Label>
                       <Select value={reviewFrequencyDays} onValueChange={setReviewFrequencyDays}>
                         <SelectTrigger>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="30">Once per 30 days</SelectItem>
-                          <SelectItem value="60">Once per 60 days</SelectItem>
-                          <SelectItem value="90">Once per 90 days</SelectItem>
-                          <SelectItem value="180">Once per 6 months</SelectItem>
+                          <SelectItem value="30">{t("pages.notificationSettings.oncePer30Days")}</SelectItem>
+                          <SelectItem value="60">{t("pages.notificationSettings.oncePer60Days")}</SelectItem>
+                          <SelectItem value="90">{t("pages.notificationSettings.oncePer90Days")}</SelectItem>
+                          <SelectItem value="180">{t("pages.notificationSettings.oncePer6Months")}</SelectItem>
                         </SelectContent>
                       </Select>
-                      <p className="text-xs text-muted-foreground">
-                        Don't ask the same member more often than this
-                      </p>
+                      <p className="text-xs text-muted-foreground">{t("pages.notificationSettings.donTAskTheSameMemberMoreOften")}</p>
                     </div>
                   </div>
 
@@ -456,9 +439,7 @@ export default function NotificationSettings() {
                   <Link2 className="h-5 w-5" />
                   Review Platform Connections
                 </CardTitle>
-                <CardDescription>
-                  Connect your business profiles to enable review requests
-                </CardDescription>
+                <CardDescription>{t("pages.notificationSettings.connectYourBusinessProfilesToEnableReviewRequest")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 {reviewPlatforms.map((platform) => (
@@ -494,9 +475,7 @@ export default function NotificationSettings() {
                             {platform.reviewCount} reviews | {platform.avgRating} avg rating | Synced {platform.lastSync}
                           </p>
                         ) : (
-                          <p className="text-sm text-muted-foreground">
-                            Connect to enable review requests
-                          </p>
+                          <p className="text-sm text-muted-foreground">{t("pages.notificationSettings.connectToEnableReviewRequests")}</p>
                         )}
                       </div>
                     </div>
@@ -535,9 +514,7 @@ export default function NotificationSettings() {
                   <Settings2 className="h-5 w-5" />
                   Text messages
                 </CardTitle>
-                <CardDescription>
-                  Text reminders are not switched on for hosted studios yet. Email confirmations and reminders work today.
-                </CardDescription>
+                <CardDescription>{t("pages.notificationSettings.textRemindersAreNotSwitchedOnForHosted")}</CardDescription>
               </CardHeader>
             </Card>
             ) : (
@@ -549,9 +526,7 @@ export default function NotificationSettings() {
                       <Settings2 className="h-5 w-5" />
                       SMS Provider Configuration
                     </CardTitle>
-                    <CardDescription>
-                      Configure your SMS provider for sending notifications
-                    </CardDescription>
+                    <CardDescription>{t("pages.notificationSettings.configureYourSmsProviderForSendingNotifications")}</CardDescription>
                   </div>
                   <Switch checked={smsEnabled} onCheckedChange={setSmsEnabled} />
                 </div>
@@ -559,15 +534,15 @@ export default function NotificationSettings() {
               {smsEnabled && (
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <Label>SMS Provider</Label>
+                    <Label>{t("pages.notificationSettings.smsProvider")}</Label>
                     <Select value={smsProvider} onValueChange={setSmsProvider}>
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="twilio">Twilio</SelectItem>
-                        <SelectItem value="messagebird">MessageBird</SelectItem>
-                        <SelectItem value="vonage">Vonage (Nexmo)</SelectItem>
+                        <SelectItem value="twilio">{t("pages.notificationSettings.twilio")}</SelectItem>
+                        <SelectItem value="messagebird">{t("pages.notificationSettings.messagebird")}</SelectItem>
+                        <SelectItem value="vonage">{t("pages.notificationSettings.vonageNexmo")}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -582,21 +557,21 @@ export default function NotificationSettings() {
 
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor="sid">Account SID</Label>
+                        <Label htmlFor="sid">{t("pages.notificationSettings.accountSid")}</Label>
                         <Input
                           id="sid"
                           type="password"
-                          placeholder="ACxxxxxxxxxxxxxxxxx"
+                          placeholder={t("pages.notificationSettings.acxxxxxxxxxxxxxxxxx")}
                           value={twilioSid}
                           onChange={(e) => setTwilioSid(e.target.value)}
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="token">Auth Token</Label>
+                        <Label htmlFor="token">{t("pages.notificationSettings.authToken")}</Label>
                         <Input
                           id="token"
                           type="password"
-                          placeholder="Your auth token"
+                          placeholder={t("pages.notificationSettings.yourAuthToken")}
                           value={twilioToken}
                           onChange={(e) => setTwilioToken(e.target.value)}
                         />
@@ -604,24 +579,20 @@ export default function NotificationSettings() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="phone">SMS Phone Number</Label>
+                      <Label htmlFor="phone">{t("pages.notificationSettings.smsPhoneNumber")}</Label>
                       <Input
                         id="phone"
-                        placeholder="+1 (555) 000-0000"
+                        placeholder={t("pages.notificationSettings.s15550000000")}
                         value={twilioPhone}
                         onChange={(e) => setTwilioPhone(e.target.value)}
                       />
-                      <p className="text-xs text-muted-foreground">
-                        The phone number that will send SMS messages
-                      </p>
+                      <p className="text-xs text-muted-foreground">{t("pages.notificationSettings.thePhoneNumberThatWillSendSmsMessages")}</p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
                     <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
-                    <p className="text-sm text-amber-700 dark:text-amber-400">
-                      SMS credentials are stored securely and encrypted at rest.
-                    </p>
+                    <p className="text-sm text-amber-700 dark:text-amber-400">{t("pages.notificationSettings.smsCredentialsAreStoredSecurelyAndEncryptedAt")}</p>
                   </div>
 
                   <div className="flex justify-between pt-2">
@@ -646,9 +617,7 @@ export default function NotificationSettings() {
                   <MessageSquare className="h-5 w-5" />
                   SMS Templates
                 </CardTitle>
-                <CardDescription>
-                  Customize the message templates for different notification types
-                </CardDescription>
+                <CardDescription>{t("pages.notificationSettings.customizeTheMessageTemplatesForDifferentNotifica")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 {smsTemplates.map((template) => (
@@ -703,9 +672,7 @@ export default function NotificationSettings() {
                       <Smartphone className="h-5 w-5" />
                       Push Notification Settings
                     </CardTitle>
-                    <CardDescription>
-                      Configure web push notifications for browsers and mobile devices
-                    </CardDescription>
+                    <CardDescription>{t("pages.notificationSettings.configureWebPushNotificationsForBrowsersAndMobil")}</CardDescription>
                   </div>
                   <Switch checked={pushEnabled} onCheckedChange={setPushEnabled} />
                 </div>
@@ -717,27 +684,25 @@ export default function NotificationSettings() {
                       <Key className="h-4 w-4" />
                       VAPID Keys (Web Push)
                     </div>
-                    <p className="text-xs text-muted-foreground">
-                      VAPID keys are required for web push notifications. Generate them using a tool like web-push-codelab.
-                    </p>
+                    <p className="text-xs text-muted-foreground">{t("pages.notificationSettings.vapidKeysAreRequiredForWebPushNotifications")}</p>
 
                     <div className="space-y-4">
                       <div className="space-y-2">
-                        <Label htmlFor="vapidPublic">Public Key</Label>
+                        <Label htmlFor="vapidPublic">{t("pages.notificationSettings.publicKey")}</Label>
                         <Input
                           id="vapidPublic"
-                          placeholder="BEl62iUYgUivxIkv69yViEuiBIa-..."
+                          placeholder={t("pages.notificationSettings.bel62iuyguivxikv69yvieuibia")}
                           value={vapidPublicKey}
                           onChange={(e) => setVapidPublicKey(e.target.value)}
                           className="font-mono text-sm"
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="vapidPrivate">Private Key</Label>
+                        <Label htmlFor="vapidPrivate">{t("pages.notificationSettings.privateKey")}</Label>
                         <Input
                           id="vapidPrivate"
                           type="password"
-                          placeholder="Your private VAPID key"
+                          placeholder={t("pages.notificationSettings.yourPrivateVapidKey")}
                           value={vapidPrivateKey}
                           onChange={(e) => setVapidPrivateKey(e.target.value)}
                           className="font-mono text-sm"
@@ -790,55 +755,49 @@ export default function NotificationSettings() {
                   <Clock className="h-5 w-5" />
                   Default Reminder Timing
                 </CardTitle>
-                <CardDescription>
-                  Set when members receive class reminders by default. Members can customize their own preferences.
-                </CardDescription>
+                <CardDescription>{t("pages.notificationSettings.setWhenMembersReceiveClassRemindersByDefault")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <Label>Primary reminder</Label>
+                    <Label>{t("pages.notificationSettings.primaryReminder")}</Label>
                     <Select value={reminderTiming} onValueChange={setReminderTiming}>
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="0.5">30 minutes before</SelectItem>
-                        <SelectItem value="1">1 hour before</SelectItem>
-                        <SelectItem value="2">2 hours before</SelectItem>
-                        <SelectItem value="3">3 hours before</SelectItem>
-                        <SelectItem value="4">4 hours before</SelectItem>
+                        <SelectItem value="0.5">{t("pages.notificationSettings.s30MinutesBefore")}</SelectItem>
+                        <SelectItem value="1">{t("pages.notificationSettings.s1HourBefore")}</SelectItem>
+                        <SelectItem value="2">{t("pages.notificationSettings.s2HoursBefore")}</SelectItem>
+                        <SelectItem value="3">{t("pages.notificationSettings.s3HoursBefore")}</SelectItem>
+                        <SelectItem value="4">{t("pages.notificationSettings.s4HoursBefore")}</SelectItem>
                       </SelectContent>
                     </Select>
-                    <p className="text-xs text-muted-foreground">
-                      This is when the main reminder notification is sent
-                    </p>
+                    <p className="text-xs text-muted-foreground">{t("pages.notificationSettings.thisIsWhenTheMainReminderNotificationIs")}</p>
                   </div>
 
                   <Separator />
 
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="font-medium">Second reminder</p>
-                      <p className="text-sm text-muted-foreground">
-                        Send an earlier reminder notification
-                      </p>
+                      <p className="font-medium">{t("pages.notificationSettings.secondReminder")}</p>
+                      <p className="text-sm text-muted-foreground">{t("pages.notificationSettings.sendAnEarlierReminderNotification")}</p>
                     </div>
                     <Switch checked={secondReminder} onCheckedChange={setSecondReminder} />
                   </div>
 
                   {secondReminder && (
                     <div className="space-y-2">
-                      <Label>Second reminder timing</Label>
+                      <Label>{t("pages.notificationSettings.secondReminderTiming")}</Label>
                       <Select value={secondReminderTiming} onValueChange={setSecondReminderTiming}>
                         <SelectTrigger>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="6">6 hours before</SelectItem>
-                          <SelectItem value="12">12 hours before</SelectItem>
-                          <SelectItem value="24">24 hours before</SelectItem>
-                          <SelectItem value="48">48 hours before</SelectItem>
+                          <SelectItem value="6">{t("pages.notificationSettings.s6HoursBefore")}</SelectItem>
+                          <SelectItem value="12">{t("pages.notificationSettings.s12HoursBefore")}</SelectItem>
+                          <SelectItem value="24">{t("pages.notificationSettings.s24HoursBefore")}</SelectItem>
+                          <SelectItem value="48">{t("pages.notificationSettings.s48HoursBefore")}</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -849,9 +808,7 @@ export default function NotificationSettings() {
 
                 <div className="p-4 rounded-xl border space-y-3">
                   <h4 className="font-medium">Reminder delivery channels</h4>
-                  <p className="text-xs text-muted-foreground">
-                    Select which channels to use for class reminders (members can opt out individually)
-                  </p>
+                  <p className="text-xs text-muted-foreground">{t("pages.notificationSettings.selectWhichChannelsToUseForClassReminders")}</p>
                   <div className="space-y-3">
                     {[
                       { label: "Email", desc: "Send reminder via email", enabled: true },

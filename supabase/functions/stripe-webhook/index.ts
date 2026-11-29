@@ -243,9 +243,13 @@ async function handle(event: Stripe.Event) {
     case "account.updated": {
       const account = event.data.object as Stripe.Account;
       if (event.account && account.id !== event.account) return { status: "ignored", reason: "account mismatch" };
+      // Recipient accounts (destination charges) never get charges_enabled.
+      // Being paid out is the transfers capability. Older Standard accounts
+      // still report charges_enabled.
+      const canReceive = Boolean(account.charges_enabled) || account.capabilities?.transfers === "active";
       return rpc("set_studio_charges_enabled", {
         p_account_id: account.id,
-        p_charges_enabled: account.charges_enabled,
+        p_charges_enabled: canReceive,
         p_details_submitted: account.details_submitted,
       });
     }

@@ -5,6 +5,7 @@
  * Introduces the studio and guides them to book their first class.
  */
 
+import { useTranslation } from "react-i18next";
 import {
   EmailLayout,
   EmailHeading,
@@ -43,6 +44,7 @@ export function WelcomeEmail({
   completeProfileLink,
   introOffer,
 }: WelcomeEmailProps) {
+  const { t } = useTranslation("email");
   return (
     <EmailLayout
       studioName={studioName}

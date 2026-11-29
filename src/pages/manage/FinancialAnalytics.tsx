@@ -4,6 +4,7 @@ import { ManageLayout } from "@/components/manage/ManageLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useTranslation } from "react-i18next";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Select,
@@ -38,6 +39,8 @@ import {
 // ---------------------------------------------------------------------------
 
 function InfoTip({ text }: { text: string }) {
+
+  const { t } = useTranslation("manage");
   const [open, setOpen] = useState(false);
   return (
     <span className="relative inline-flex items-center">
@@ -45,7 +48,7 @@ function InfoTip({ text }: { text: string }) {
         type="button"
         onClick={() => setOpen(!open)}
         className="ms-1 text-muted-foreground hover:text-foreground transition-colors"
-        aria-label="More info"
+        aria-label={t("pages.analyticsHub.moreInfo")}
       >
         <HelpCircle className="h-3.5 w-3.5" />
       </button>
@@ -201,9 +204,10 @@ const yoyComparison = [
 
 const expansionScore = 72;
 
-const signalCards = [
+function buildSignalCards(t: (key: string) => string) {
+  return [
   {
-    title: "Capacity",
+    title: t("pages.events.capacity"),
     icon: BarChart3,
     signal: "Strong signal",
     signalColor: "text-accent-sage",
@@ -214,7 +218,7 @@ const signalCards = [
     ],
   },
   {
-    title: "Demand",
+    title: t("pages.financialAnalytics.demand"),
     icon: TrendingUp,
     signal: "Moderate signal",
     signalColor: "text-accent-gold",
@@ -224,7 +228,7 @@ const signalCards = [
     ],
   },
   {
-    title: "Financial",
+    title: t("pages.financialAnalytics.financial"),
     icon: DollarSign,
     signal: "Strong signal",
     signalColor: "text-accent-sage",
@@ -234,7 +238,7 @@ const signalCards = [
     ],
   },
   {
-    title: "Risk",
+    title: t("pages.financialAnalytics.risk"),
     icon: AlertTriangle,
     signal: "Consider carefully",
     signalColor: "text-accent-gold",
@@ -244,6 +248,7 @@ const signalCards = [
     ],
   },
 ];
+}
 
 const studentZipCodes = [
   { zip: "98101", students: 45 },
@@ -282,6 +287,9 @@ function expansionScoreLabel(score: number): { label: string; color: string; bgC
 // ---------------------------------------------------------------------------
 
 export default function FinancialAnalytics() {
+
+  const { t } = useTranslation("manage");
+  const signalCards = buildSignalCards(t);
   const [period, setPeriod] = useState("this_month");
   const [seasonView, setSeasonView] = useState<"revenue" | "bookings" | "students">("revenue");
 
@@ -304,20 +312,16 @@ export default function FinancialAnalytics() {
             to="/manage/analytics"
             className="flex items-center gap-1 hover:text-foreground transition-colors"
           >
-            <ChevronLeft className="h-4 w-4" />
-            Analytics
-          </Link>
+            <ChevronLeft className="h-4 w-4" />{t("pages.analyticsHub.analytics")}</Link>
           <span>/</span>
-          <span className="text-foreground font-medium">Financial Performance</span>
+          <span className="text-foreground font-medium">{t("pages.analyticsHub.financialPerformance")}</span>
         </div>
 
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Financial Performance</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Revenue, expenses, forecasting, and expansion readiness
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("pages.analyticsHub.financialPerformance")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.financialAnalytics.revenueExpensesForecastingAndExpansionReadiness")}</p>
           </div>
           <div className="flex items-center gap-2">
             <Select value={period} onValueChange={setPeriod}>
@@ -325,27 +329,25 @@ export default function FinancialAnalytics() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="this_week">This Week</SelectItem>
-                <SelectItem value="this_month">This Month</SelectItem>
-                <SelectItem value="last_month">Last Month</SelectItem>
-                <SelectItem value="this_quarter">This Quarter</SelectItem>
-                <SelectItem value="this_year">This Year</SelectItem>
+                <SelectItem value="this_week">{t("pages.analyticsHub.thisWeek")}</SelectItem>
+                <SelectItem value="this_month">{t("pages.analyticsHub.thisMonth")}</SelectItem>
+                <SelectItem value="last_month">{t("pages.analyticsHub.lastMonth")}</SelectItem>
+                <SelectItem value="this_quarter">{t("pages.analyticsHub.thisQuarter")}</SelectItem>
+                <SelectItem value="this_year">{t("pages.analyticsHub.thisYear")}</SelectItem>
               </SelectContent>
             </Select>
             <Button variant="outline" size="sm">
-              <Download className="h-4 w-4 me-2" />
-              Export
-            </Button>
+              <Download className="h-4 w-4 me-2" />{t("shared.export")}</Button>
           </div>
         </div>
 
         {/* Tabs */}
         <Tabs defaultValue="pnl" className="space-y-6">
           <TabsList>
-            <TabsTrigger value="pnl">P&L</TabsTrigger>
-            <TabsTrigger value="mrr">MRR & Forecasting</TabsTrigger>
-            <TabsTrigger value="seasonality">Seasonality</TabsTrigger>
-            <TabsTrigger value="expansion">Expansion</TabsTrigger>
+            <TabsTrigger value="pnl">{t("pages.financialAnalytics.pL")}</TabsTrigger>
+            <TabsTrigger value="mrr">{t("pages.financialAnalytics.mrrForecasting")}</TabsTrigger>
+            <TabsTrigger value="seasonality">{t("pages.financialAnalytics.seasonality")}</TabsTrigger>
+            <TabsTrigger value="expansion">{t("pages.financialAnalytics.expansion")}</TabsTrigger>
           </TabsList>
 
           {/* ================================================================
@@ -356,7 +358,7 @@ export default function FinancialAnalytics() {
             <Card>
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">Profit & Loss Statement</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.financialAnalytics.profitLossStatement")}</CardTitle>
                   <div className="flex items-center gap-2">
                     <Button variant="outline" size="sm">
                       <Settings className="h-4 w-4 me-2" />
@@ -372,9 +374,7 @@ export default function FinancialAnalytics() {
               <CardContent>
                 {/* REVENUE */}
                 <div className="mb-1">
-                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-                    Revenue
-                  </p>
+                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">{t("pages.demoDashboard.revenue")}</p>
                   <div className="space-y-1.5">
                     {revenueItems.map((item) => (
                       <div key={item.label} className="flex items-center justify-between px-3 py-1.5">
@@ -394,7 +394,7 @@ export default function FinancialAnalytics() {
                   <div className="border-t border-border my-3 mx-3" />
 
                   <div className="flex items-center justify-between px-3 py-1.5">
-                    <span className="text-sm font-semibold">Gross Revenue</span>
+                    <span className="text-sm font-semibold">{t("pages.financialAnalytics.grossRevenue")}</span>
                     <span className="text-sm font-bold w-24 text-end">
                       ${grossRevenue.toLocaleString()}
                     </span>
@@ -412,7 +412,7 @@ export default function FinancialAnalytics() {
                   <div className="border-t border-border my-3 mx-3" />
 
                   <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-accent-sage/5">
-                    <span className="text-sm font-semibold">Net Revenue</span>
+                    <span className="text-sm font-semibold">{t("pages.financialAnalytics.netRevenue")}</span>
                     <span className="text-base font-bold text-accent-sage">
                       ${netRevenue.toLocaleString()}
                     </span>
@@ -421,9 +421,7 @@ export default function FinancialAnalytics() {
 
                 {/* EXPENSES */}
                 <div className="mt-6 mb-1">
-                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-                    Expenses
-                  </p>
+                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">{t("pages.financialAnalytics.expenses")}</p>
                   <div className="space-y-1.5">
                     {expenseItems.map((item) => (
                       <div key={item.label} className="flex items-center justify-between px-3 py-1.5">
@@ -450,7 +448,7 @@ export default function FinancialAnalytics() {
                   <div className="border-t border-border my-3 mx-3" />
 
                   <div className="flex items-center justify-between px-3 py-1.5">
-                    <span className="text-sm font-semibold">Total Expenses</span>
+                    <span className="text-sm font-semibold">{t("pages.financialAnalytics.totalExpenses")}</span>
                     <span className="text-sm font-bold w-24 text-end">
                       ${totalExpenses.toLocaleString()}
                     </span>
@@ -461,7 +459,7 @@ export default function FinancialAnalytics() {
                 <div className="mt-6 p-4 rounded-xl bg-primary/5 border border-primary/20">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-semibold">Net Operating Income</p>
+                      <p className="text-sm font-semibold">{t("pages.financialAnalytics.netOperatingIncome")}</p>
                       <p className="text-xs text-muted-foreground">{operatingMargin}% margin</p>
                     </div>
                     <p className="text-2xl font-bold text-primary">
@@ -485,15 +483,15 @@ export default function FinancialAnalytics() {
             {/* Month-over-Month Comparison */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Month-over-Month</CardTitle>
+                <CardTitle className="text-lg">{t("pages.financialAnalytics.monthOverMonth")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="hidden md:grid grid-cols-[2fr,1fr,1fr,1fr,1fr] gap-4 px-4 py-3 border-b border-border text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  <span>Line Item</span>
-                  <span>This Month</span>
-                  <span>Last Month</span>
-                  <span>Change</span>
-                  <span>% Change</span>
+                  <span>{t("pages.financialAnalytics.lineItem")}</span>
+                  <span>{t("pages.analyticsHub.thisMonth")}</span>
+                  <span>{t("pages.analyticsHub.lastMonth")}</span>
+                  <span>{t("pages.financialAnalytics.change")}</span>
+                  <span>{t("pages.financialAnalytics.change2")}</span>
                 </div>
                 {monthComparison.map((row) => {
                   const isPositive = row.label === "Total Expenses" ? row.delta < 0 : row.delta > 0;
@@ -538,7 +536,7 @@ export default function FinancialAnalytics() {
                 <div className="p-4 rounded-xl bg-secondary/50">
                   <div className="flex items-center gap-2 mb-1">
                     <ShieldCheck className="h-4 w-4 text-accent-sage" />
-                    <p className="text-sm font-medium">Teacher Payroll: 30.2% of revenue</p>
+                    <p className="text-sm font-medium">{t("pages.financialAnalytics.teacherPayroll302OfRevenue")}</p>
                   </div>
                   <p className="text-xs text-muted-foreground ms-6">
                     Benchmark: 28-35%. Your payroll ratio is within the healthy range for a studio
@@ -548,7 +546,7 @@ export default function FinancialAnalytics() {
                 <div className="p-4 rounded-xl bg-secondary/50">
                   <div className="flex items-center gap-2 mb-1">
                     <ShieldCheck className="h-4 w-4 text-accent-sage" />
-                    <p className="text-sm font-medium">Operating Margin: 35.6%</p>
+                    <p className="text-sm font-medium">{t("pages.financialAnalytics.operatingMargin356")}</p>
                   </div>
                   <p className="text-xs text-muted-foreground ms-6">
                     Benchmark: 25-40%. Your margin is healthy, indicating good cost control
@@ -558,7 +556,7 @@ export default function FinancialAnalytics() {
                 <div className="p-4 rounded-xl bg-secondary/50">
                   <div className="flex items-center gap-2 mb-1">
                     <Info className="h-4 w-4 text-muted-foreground" />
-                    <p className="text-sm font-medium">Rent: 20.2% of revenue</p>
+                    <p className="text-sm font-medium">{t("pages.financialAnalytics.rent202OfRevenue")}</p>
                   </div>
                   <p className="text-xs text-muted-foreground ms-6">
                     Benchmark: 15-25%. Rent is your second-largest expense. If revenue grows, this
@@ -582,7 +580,7 @@ export default function FinancialAnalytics() {
                     <InfoTip text="Monthly Recurring Revenue from active memberships, excluding one-time purchases." />
                   </div>
                   <p className="text-2xl font-bold mt-2">$14,100</p>
-                  <p className="text-xs text-muted-foreground">Current MRR</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.financialAnalytics.currentMrr")}</p>
                 </CardContent>
               </Card>
 
@@ -595,7 +593,7 @@ export default function FinancialAnalytics() {
                     </Badge>
                   </div>
                   <p className="text-2xl font-bold mt-2">+$420</p>
-                  <p className="text-xs text-muted-foreground">MRR Growth</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.financialAnalytics.mrrGrowth")}</p>
                 </CardContent>
               </Card>
 
@@ -619,7 +617,7 @@ export default function FinancialAnalytics() {
                     </Badge>
                   </div>
                   <p className="text-2xl font-bold mt-2">$16,800</p>
-                  <p className="text-xs text-muted-foreground">Projected MRR (6mo)</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.financialAnalytics.projectedMrr6mo")}</p>
                 </CardContent>
               </Card>
             </div>
@@ -681,14 +679,12 @@ export default function FinancialAnalytics() {
             {/* Revenue Forecast */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Revenue Forecast</CardTitle>
+                <CardTitle className="text-lg">{t("pages.financialAnalytics.revenueForecast")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 {/* Assumptions Panel */}
                 <div className="p-4 rounded-xl bg-secondary/30">
-                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-                    Forecast Assumptions
-                  </p>
+                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">{t("pages.financialAnalytics.forecastAssumptions")}</p>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                     {forecastAssumptions.map((a) => (
                       <div key={a.label} className="flex items-center justify-between">
@@ -702,11 +698,11 @@ export default function FinancialAnalytics() {
                 {/* Forecast Table */}
                 <div>
                   <div className="hidden md:grid grid-cols-[1fr,1fr,1fr,1fr,1fr] gap-4 px-4 py-3 border-b border-border text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                    <span>Month</span>
-                    <span>Projected MRR</span>
-                    <span>Total Revenue</span>
-                    <span>Members</span>
-                    <span>Confidence</span>
+                    <span>{t("pages.financialAnalytics.month")}</span>
+                    <span>{t("pages.financialAnalytics.projectedMrr")}</span>
+                    <span>{t("pages.financialAnalytics.totalRevenue")}</span>
+                    <span>{t("members.title")}</span>
+                    <span>{t("pages.financialAnalytics.confidence")}</span>
                   </div>
                   {forecastTable.map((row) => (
                     <div
@@ -772,25 +768,19 @@ export default function FinancialAnalytics() {
                       size="sm"
                       onClick={() => setSeasonView("revenue")}
                       className="text-xs"
-                    >
-                      Revenue
-                    </Button>
+                    >{t("pages.demoDashboard.revenue")}</Button>
                     <Button
                       variant={seasonView === "bookings" ? "default" : "outline"}
                       size="sm"
                       onClick={() => setSeasonView("bookings")}
                       className="text-xs"
-                    >
-                      Bookings
-                    </Button>
+                    >{t("pages.attributionSources.bookings")}</Button>
                     <Button
                       variant={seasonView === "students" ? "default" : "outline"}
                       size="sm"
                       onClick={() => setSeasonView("students")}
                       className="text-xs"
-                    >
-                      New Students
-                    </Button>
+                    >{t("pages.demoDashboard.newStudents")}</Button>
                   </div>
                 </div>
               </CardHeader>
@@ -826,14 +816,14 @@ export default function FinancialAnalytics() {
                 <div className="flex items-center gap-4 mt-4 text-xs text-muted-foreground">
                   <div className="flex items-center gap-1.5">
                     <div className="h-3 w-3 rounded-sm bg-accent-sage/60" />
-                    <span>Above average</span>
+                    <span>{t("pages.financialAnalytics.aboveAverage")}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <div className="h-3 w-3 rounded-sm bg-accent-gold/50" />
-                    <span>Below average</span>
+                    <span>{t("pages.financialAnalytics.belowAverage")}</span>
                   </div>
                   <span className="text-muted-foreground/60">|</span>
-                  <span>1.0 = annual average</span>
+                  <span>{t("pages.financialAnalytics.s10AnnualAverage")}</span>
                 </div>
               </CardContent>
             </Card>
@@ -841,17 +831,15 @@ export default function FinancialAnalytics() {
             {/* Seasonal Recommendations */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Seasonal Recommendations</CardTitle>
+                <CardTitle className="text-lg">{t("pages.financialAnalytics.seasonalRecommendations")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="p-4 rounded-xl bg-accent-gold/5 border border-accent-gold/20">
                   <div className="flex items-center gap-2 mb-2">
                     <AlertTriangle className="h-4 w-4 text-accent-gold" />
-                    <p className="text-sm font-semibold">Summer Dip (Jun-Aug)</p>
+                    <p className="text-sm font-semibold">{t("pages.financialAnalytics.summerDipJunAug")}</p>
                   </div>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    Your revenue dips 20-25% during summer months. Consider these strategies:
-                  </p>
+                  <p className="text-sm text-muted-foreground mb-2">{t("pages.financialAnalytics.yourRevenueDips2025DuringSummerMonths")}</p>
                   <ul className="text-xs text-muted-foreground space-y-1 ms-6 list-disc">
                     <li>Launch summer promo campaigns in late May</li>
                     <li>Offer outdoor or park classes as a seasonal differentiator</li>
@@ -863,11 +851,9 @@ export default function FinancialAnalytics() {
                 <div className="p-4 rounded-xl bg-accent-sage/5 border border-accent-sage/20">
                   <div className="flex items-center gap-2 mb-2">
                     <TrendingUp className="h-4 w-4 text-accent-sage" />
-                    <p className="text-sm font-semibold">January Surge</p>
+                    <p className="text-sm font-semibold">{t("pages.financialAnalytics.januarySurge")}</p>
                   </div>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    January is your strongest month (+15% above average). Plan ahead:
-                  </p>
+                  <p className="text-sm text-muted-foreground mb-2">{t("pages.financialAnalytics.januaryIsYourStrongestMonth15AboveAverage")}</p>
                   <ul className="text-xs text-muted-foreground space-y-1 ms-6 list-disc">
                     <li>Add pop-up or overflow classes to handle increased demand</li>
                     <li>Prepare onboarding materials for a wave of new students</li>
@@ -878,7 +864,7 @@ export default function FinancialAnalytics() {
                 <div className="p-4 rounded-xl bg-primary/5 border border-primary/10">
                   <div className="flex items-center gap-2 mb-2">
                     <Target className="h-4 w-4 text-primary" />
-                    <p className="text-sm font-semibold">September Rebound</p>
+                    <p className="text-sm font-semibold">{t("pages.financialAnalytics.septemberRebound")}</p>
                   </div>
                   <p className="text-sm text-muted-foreground">
                     September shows a strong "back to school" rebound (+10%). This is a great time
@@ -892,14 +878,14 @@ export default function FinancialAnalytics() {
             {/* Year-over-Year Comparison */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Year-over-Year Comparison</CardTitle>
+                <CardTitle className="text-lg">{t("pages.financialAnalytics.yearOverYearComparison")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="hidden md:grid grid-cols-[1fr,1fr,1fr,1fr] gap-4 px-4 py-3 border-b border-border text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  <span>Quarter</span>
-                  <span>Last Year</span>
-                  <span>This Year</span>
-                  <span>Growth</span>
+                  <span>{t("pages.financialAnalytics.quarter")}</span>
+                  <span>{t("pages.financialAnalytics.lastYear")}</span>
+                  <span>{t("pages.analyticsHub.thisYear")}</span>
+                  <span>{t("pages.financialAnalytics.growth")}</span>
                 </div>
                 {yoyComparison.map((row) => (
                   <div
@@ -950,7 +936,7 @@ export default function FinancialAnalytics() {
                       {expansionScore} / 100
                     </p>
                     <p className="text-sm font-medium">{scoreInfo.label}</p>
-                    <p className="text-xs text-muted-foreground mt-1">Expansion Readiness Score</p>
+                    <p className="text-xs text-muted-foreground mt-1">{t("pages.financialAnalytics.expansionReadinessScore")}</p>
                   </div>
                 </div>
 
@@ -963,10 +949,10 @@ export default function FinancialAnalytics() {
                     />
                   </div>
                   <div className="flex justify-between mt-1.5">
-                    <span className="text-[10px] text-destructive">Not Ready (0-40)</span>
-                    <span className="text-[10px] text-accent-gold">Building (40-60)</span>
-                    <span className="text-[10px] text-accent-sage">Strong (60-80)</span>
-                    <span className="text-[10px] text-accent-sage font-semibold">Compelling (80+)</span>
+                    <span className="text-[10px] text-destructive">{t("pages.financialAnalytics.notReady040")}</span>
+                    <span className="text-[10px] text-accent-gold">{t("pages.financialAnalytics.building4060")}</span>
+                    <span className="text-[10px] text-accent-sage">{t("pages.financialAnalytics.strong6080")}</span>
+                    <span className="text-[10px] text-accent-sage font-semibold">{t("pages.financialAnalytics.compelling80")}</span>
                   </div>
                 </div>
               </CardContent>
@@ -997,7 +983,7 @@ export default function FinancialAnalytics() {
                     <ul className="space-y-1.5">
                       {card.metrics.map((metric, i) => (
                         <li key={i} className="text-xs text-muted-foreground flex items-start gap-2">
-                          <span className="text-muted-foreground/40 mt-0.5">--</span>
+                          <span className="text-muted-foreground/40 mt-0.5">{t("pages.financialAnalytics.text")}</span>
                           {metric}
                         </li>
                       ))}
@@ -1017,9 +1003,7 @@ export default function FinancialAnalytics() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Where are your students coming from?
-                </p>
+                <p className="text-sm text-muted-foreground mb-4">{t("pages.financialAnalytics.whereAreYourStudentsComingFrom")}</p>
                 <div className="space-y-2">
                   {studentZipCodes.map((z) => {
                     const maxStudents = studentZipCodes[0].students;

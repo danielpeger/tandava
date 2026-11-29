@@ -4,6 +4,7 @@ import { ManageLayout } from "@/components/manage/ManageLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useTranslation } from "react-i18next";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Select,
@@ -39,6 +40,8 @@ import {
 // ---------------------------------------------------------------------------
 
 function InfoTip({ text }: { text: string }) {
+
+  const { t } = useTranslation("manage");
   const [open, setOpen] = useState(false);
   return (
     <span className="relative inline-flex items-center">
@@ -46,7 +49,7 @@ function InfoTip({ text }: { text: string }) {
         type="button"
         onClick={() => setOpen(!open)}
         className="ms-1 text-muted-foreground hover:text-foreground transition-colors"
-        aria-label="More info"
+        aria-label={t("pages.analyticsHub.moreInfo")}
       >
         <HelpCircle className="h-3.5 w-3.5" />
       </button>
@@ -63,7 +66,8 @@ function InfoTip({ text }: { text: string }) {
 // Mock data -- Acquisition
 // ---------------------------------------------------------------------------
 
-const acquisitionSources = [
+function buildAcquisitionSources(t: (key: string) => string) {
+  return [
   { source: "Organic Search", students: 4, pctTotal: 33, avgFirstPurchase: 149, convToMember: 58 },
   { source: "Referral", students: 3, pctTotal: 25, avgFirstPurchase: 135, convToMember: 78 },
   { source: "Promo Code", students: 2, pctTotal: 17, avgFirstPurchase: 95, convToMember: 55 },
@@ -71,8 +75,10 @@ const acquisitionSources = [
   { source: "Walk-in", students: 1, pctTotal: 8, avgFirstPurchase: 25, convToMember: 35 },
   { source: "Landing Page", students: 1, pctTotal: 9, avgFirstPurchase: 110, convToMember: 62 },
 ];
+}
 
-const monthlyAcquisition = [
+function buildMonthlyAcquisition(t: (key: string) => string) {
+  return [
   { month: "Jan", count: 8 },
   { month: "Feb", count: 10 },
   { month: "Mar", count: 9 },
@@ -80,23 +86,27 @@ const monthlyAcquisition = [
   { month: "May", count: 11 },
   { month: "Jun", count: 12 },
 ];
+}
 
-const firstPurchaseBreakdown = [
+function buildFirstPurchaseBreakdown(t: (key: string) => string) {
+  return [
   { type: "Intro Pack", pct: 45 },
   { type: "Drop-in", pct: 28 },
   { type: "Monthly Membership", pct: 18 },
   { type: "Class Pack", pct: 9 },
 ];
+}
 
 // ---------------------------------------------------------------------------
 // Mock data -- Promo Performance
 // ---------------------------------------------------------------------------
 
-const activePromos = [
+function buildActivePromos(t: (key: string) => string) {
+  return [
   {
     name: "Welcome 20% Off",
     code: "WELCOME20",
-    description: "20% off first purchase",
+    description: t("pages.salesAnalytics.s20OffFirstPurchase"),
     redemptions: 23,
     revenue: 1840,
     roi: 287,
@@ -122,7 +132,7 @@ const activePromos = [
   {
     name: "Bring a Friend",
     code: "BRINGAFRIEND",
-    description: "Free class for both",
+    description: t("pages.salesAnalytics.freeClassForBoth"),
     redemptions: 15,
     revenue: 2100,
     roi: 340,
@@ -133,6 +143,7 @@ const activePromos = [
     subsequentPct: 80,
   },
 ];
+}
 
 // ---------------------------------------------------------------------------
 // Mock data -- Conversion
@@ -191,6 +202,12 @@ const referralFunnel = [
 // ---------------------------------------------------------------------------
 
 export default function SalesAnalytics() {
+
+  const { t } = useTranslation("manage");
+  const acquisitionSources = buildAcquisitionSources(t);
+  const monthlyAcquisition = buildMonthlyAcquisition(t);
+  const firstPurchaseBreakdown = buildFirstPurchaseBreakdown(t);
+  const activePromos = buildActivePromos(t);
   const [period, setPeriod] = useState("this_month");
   const [selectedPromo, setSelectedPromo] = useState(0);
 
@@ -205,20 +222,16 @@ export default function SalesAnalytics() {
             to="/manage/analytics"
             className="flex items-center gap-1 hover:text-foreground transition-colors"
           >
-            <ChevronLeft className="h-4 w-4" />
-            Analytics
-          </Link>
+            <ChevronLeft className="h-4 w-4" />{t("pages.analyticsHub.analytics")}</Link>
           <span>/</span>
-          <span className="text-foreground font-medium">Sales & Conversion</span>
+          <span className="text-foreground font-medium">{t("pages.analyticsHub.salesConversion")}</span>
         </div>
 
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Sales & Conversion</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Acquisition channels, promo performance, and conversion funnels
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("pages.analyticsHub.salesConversion")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.salesAnalytics.acquisitionChannelsPromoPerformanceAndConversion")}</p>
           </div>
           <div className="flex items-center gap-2">
             <Select value={period} onValueChange={setPeriod}>
@@ -226,27 +239,25 @@ export default function SalesAnalytics() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="this_week">This Week</SelectItem>
-                <SelectItem value="this_month">This Month</SelectItem>
-                <SelectItem value="last_month">Last Month</SelectItem>
-                <SelectItem value="this_quarter">This Quarter</SelectItem>
-                <SelectItem value="this_year">This Year</SelectItem>
+                <SelectItem value="this_week">{t("pages.analyticsHub.thisWeek")}</SelectItem>
+                <SelectItem value="this_month">{t("pages.analyticsHub.thisMonth")}</SelectItem>
+                <SelectItem value="last_month">{t("pages.analyticsHub.lastMonth")}</SelectItem>
+                <SelectItem value="this_quarter">{t("pages.analyticsHub.thisQuarter")}</SelectItem>
+                <SelectItem value="this_year">{t("pages.analyticsHub.thisYear")}</SelectItem>
               </SelectContent>
             </Select>
             <Button variant="outline" size="sm">
-              <Download className="h-4 w-4 me-2" />
-              Export
-            </Button>
+              <Download className="h-4 w-4 me-2" />{t("shared.export")}</Button>
           </div>
         </div>
 
         {/* Tabs */}
         <Tabs defaultValue="acquisition" className="space-y-6">
           <TabsList>
-            <TabsTrigger value="acquisition">Acquisition</TabsTrigger>
-            <TabsTrigger value="promos">Promo Performance</TabsTrigger>
-            <TabsTrigger value="conversion">Conversion</TabsTrigger>
-            <TabsTrigger value="referrals">Referrals</TabsTrigger>
+            <TabsTrigger value="acquisition">{t("pages.salesAnalytics.acquisition")}</TabsTrigger>
+            <TabsTrigger value="promos">{t("pages.salesAnalytics.promoPerformance")}</TabsTrigger>
+            <TabsTrigger value="conversion">{t("pages.salesAnalytics.conversion")}</TabsTrigger>
+            <TabsTrigger value="referrals">{t("pages.salesAnalytics.referrals")}</TabsTrigger>
           </TabsList>
 
           {/* ================================================================
@@ -264,7 +275,7 @@ export default function SalesAnalytics() {
                     </Badge>
                   </div>
                   <p className="text-2xl font-bold mt-2">12</p>
-                  <p className="text-xs text-muted-foreground">New Students This Month</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.salesAnalytics.newStudentsThisMonth")}</p>
                 </CardContent>
               </Card>
 
@@ -275,7 +286,7 @@ export default function SalesAnalytics() {
                     <InfoTip text="Estimated cost per acquired student based on total marketing spend divided by new signups this month." />
                   </div>
                   <p className="text-2xl font-bold mt-2">$42</p>
-                  <p className="text-xs text-muted-foreground">Acquisition Cost (est.)</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.salesAnalytics.acquisitionCostEst")}</p>
                 </CardContent>
               </Card>
 
@@ -284,7 +295,7 @@ export default function SalesAnalytics() {
                   <div className="flex items-center justify-between">
                     <Share2 className="h-5 w-5 text-accent-coral" />
                   </div>
-                  <p className="text-2xl font-bold mt-2">Referrals</p>
+                  <p className="text-2xl font-bold mt-2">{t("pages.salesAnalytics.referrals")}</p>
                   <p className="text-xs text-muted-foreground flex items-center">
                     Top Source (38%)
                     <InfoTip text="The acquisition channel that brought in the most new students this period." />
@@ -312,16 +323,16 @@ export default function SalesAnalytics() {
             {/* Acquisition by Source Table */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Acquisition by Source</CardTitle>
+                <CardTitle className="text-lg">{t("pages.salesAnalytics.acquisitionBySource")}</CardTitle>
               </CardHeader>
               <CardContent>
                 {/* Table header */}
                 <div className="hidden md:grid grid-cols-[2fr,1fr,1fr,1fr,1fr] gap-4 px-4 py-3 border-b border-border text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  <span>Source</span>
-                  <span>New Students</span>
-                  <span>% of Total</span>
-                  <span>Avg First Purchase</span>
-                  <span>Conv. to Member</span>
+                  <span>{t("pages.salesAnalytics.source")}</span>
+                  <span>{t("pages.demoDashboard.newStudents")}</span>
+                  <span>{t("pages.salesAnalytics.ofTotal")}</span>
+                  <span>{t("pages.salesAnalytics.avgFirstPurchase")}</span>
+                  <span>{t("pages.salesAnalytics.convToMember")}</span>
                 </div>
                 {acquisitionSources.map((row, i) => (
                   <div
@@ -349,7 +360,7 @@ export default function SalesAnalytics() {
               {/* Monthly Acquisition Trend */}
               <Card>
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-lg">Monthly Acquisition Trend</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.salesAnalytics.monthlyAcquisitionTrend")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {monthlyAcquisition.map((m) => (
@@ -367,9 +378,7 @@ export default function SalesAnalytics() {
                       </div>
                     </div>
                   ))}
-                  <p className="text-xs text-muted-foreground pt-1">
-                    Last 6 months. April saw the highest acquisition driven by spring promos.
-                  </p>
+                  <p className="text-xs text-muted-foreground pt-1">{t("pages.salesAnalytics.last6MonthsAprilSawTheHighestAcquisition")}</p>
                 </CardContent>
               </Card>
 
@@ -429,13 +438,13 @@ export default function SalesAnalytics() {
                     <div className="flex items-center gap-4 mt-3 pt-3 border-t border-border">
                       <div>
                         <p className="text-sm font-bold">{promo.redemptions}</p>
-                        <p className="text-[10px] text-muted-foreground">Uses</p>
+                        <p className="text-[10px] text-muted-foreground">{t("pages.salesAnalytics.uses")}</p>
                       </div>
                       <div>
                         <p className="text-sm font-bold text-accent-gold">
                           ${promo.revenue.toLocaleString()}
                         </p>
-                        <p className="text-[10px] text-muted-foreground">Revenue</p>
+                        <p className="text-[10px] text-muted-foreground">{t("pages.demoDashboard.revenue")}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -459,34 +468,28 @@ export default function SalesAnalytics() {
               <CardContent>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                   <div className="p-4 rounded-xl bg-destructive/5 text-center">
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                      Discount Given
-                    </p>
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider">{t("pages.salesAnalytics.discountGiven")}</p>
                     <p className="text-xl font-bold text-destructive mt-1">
                       ${activePromos[selectedPromo].discountGiven.toLocaleString()}
                     </p>
                   </div>
                   <div className="p-4 rounded-xl bg-secondary/50 text-center relative">
                     <ArrowRight className="hidden lg:block absolute -start-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                      Revenue Generated
-                    </p>
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider">{t("pages.salesAnalytics.revenueGenerated")}</p>
                     <p className="text-xl font-bold text-accent-gold mt-1">
                       ${activePromos[selectedPromo].revenueGenerated.toLocaleString()}
                     </p>
                   </div>
                   <div className="p-4 rounded-xl bg-secondary/50 text-center relative">
                     <ArrowRight className="hidden lg:block absolute -start-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                      Net Lift
-                    </p>
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider">{t("pages.salesAnalytics.netLift")}</p>
                     <p className="text-xl font-bold text-accent-sage mt-1">
                       ${activePromos[selectedPromo].netLift.toLocaleString()}
                     </p>
                   </div>
                   <div className="p-4 rounded-xl bg-accent-sage/10 text-center relative">
                     <ArrowRight className="hidden lg:block absolute -start-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider">ROI</p>
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider">{t("pages.salesAnalytics.roi")}</p>
                     <p className="text-xl font-bold text-accent-sage mt-1">
                       {activePromos[selectedPromo].roi}%
                     </p>
@@ -494,7 +497,7 @@ export default function SalesAnalytics() {
                 </div>
 
                 <div className="p-4 rounded-xl bg-secondary/30">
-                  <p className="text-sm font-medium mb-1">Subsequent Purchases (within 30 days)</p>
+                  <p className="text-sm font-medium mb-1">{t("pages.salesAnalytics.subsequentPurchasesWithin30Days")}</p>
                   <p className="text-xs text-muted-foreground">
                     {activePromos[selectedPromo].subsequentPurchases} of{" "}
                     {activePromos[selectedPromo].redemptions} promo users made another purchase (
@@ -510,32 +513,26 @@ export default function SalesAnalytics() {
             {/* Sales Lift Analysis */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Sales Lift Analysis</CardTitle>
+                <CardTitle className="text-lg">{t("pages.salesAnalytics.salesLiftAnalysis")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-3 gap-4">
                   <div className="p-4 rounded-xl bg-secondary/50 text-center">
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                      Before Promo
-                    </p>
-                    <p className="text-xs text-muted-foreground">Avg Weekly Revenue</p>
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider">{t("pages.salesAnalytics.beforePromo")}</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.salesAnalytics.avgWeeklyRevenue")}</p>
                     <p className="text-xl font-bold mt-2">$4,200</p>
                   </div>
                   <div className="p-4 rounded-xl bg-accent-sage/10 text-center">
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                      During Promo
-                    </p>
-                    <p className="text-xs text-muted-foreground">Avg Weekly Revenue</p>
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider">{t("pages.salesAnalytics.duringPromo")}</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.salesAnalytics.avgWeeklyRevenue")}</p>
                     <p className="text-xl font-bold mt-2">$5,100</p>
                     <Badge className="text-[10px] bg-accent-sage/20 text-accent-sage mt-1">
                       +21%
                     </Badge>
                   </div>
                   <div className="p-4 rounded-xl bg-secondary/50 text-center">
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider">
-                      After Promo
-                    </p>
-                    <p className="text-xs text-muted-foreground">Avg Weekly Revenue</p>
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider">{t("pages.salesAnalytics.afterPromo")}</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.salesAnalytics.avgWeeklyRevenue")}</p>
                     <p className="text-xl font-bold mt-2">$4,500</p>
                     <Badge className="text-[10px] bg-accent-sage/20 text-accent-sage mt-1">
                       +7% sustained
@@ -549,7 +546,7 @@ export default function SalesAnalytics() {
             <div className="flex items-start gap-3 p-4 rounded-xl bg-secondary/30 border border-border">
               <Info className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
               <p className="text-sm text-muted-foreground">
-                <span className="font-medium text-foreground">How ROI is calculated:</span>{" "}
+                <span className="font-medium text-foreground">{t("pages.salesAnalytics.howRoiIsCalculated")}</span>{" "}
                 (Revenue from promo users - Discount given) / Discount given. This measures how much
                 additional revenue each dollar of discount generates.
               </p>
@@ -605,14 +602,14 @@ export default function SalesAnalytics() {
               {/* Conversion by Landing Page */}
               <Card>
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-lg">Conversion by Landing Page</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.salesAnalytics.conversionByLandingPage")}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="hidden md:grid grid-cols-[2fr,1fr,1fr,1fr] gap-3 px-3 py-2 text-xs font-medium text-muted-foreground uppercase tracking-wider border-b border-border">
-                    <span>Page</span>
-                    <span>Views</span>
-                    <span>Signups</span>
-                    <span>Conv. Rate</span>
+                    <span>{t("pages.salesAnalytics.page")}</span>
+                    <span>{t("pages.salesAnalytics.views")}</span>
+                    <span>{t("pages.salesAnalytics.signups")}</span>
+                    <span>{t("pages.salesAnalytics.convRate")}</span>
                   </div>
                   {landingPages.map((page) => (
                     <div
@@ -644,7 +641,7 @@ export default function SalesAnalytics() {
               {/* Conversion by Device */}
               <Card>
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-lg">Conversion by Device</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.salesAnalytics.conversionByDevice")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {deviceConversion.map((d) => (
@@ -697,7 +694,7 @@ export default function SalesAnalytics() {
                       </Badge>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      <span className="font-medium text-foreground">Suggestion:</span>{" "}
+                      <span className="font-medium text-foreground">{t("pages.salesAnalytics.suggestion")}</span>{" "}
                       {point.suggestion}
                     </p>
                   </div>
@@ -716,7 +713,7 @@ export default function SalesAnalytics() {
                 <CardContent className="pt-5 pb-4 px-4">
                   <Gift className="h-5 w-5 text-primary" />
                   <p className="text-2xl font-bold mt-2">1</p>
-                  <p className="text-xs text-muted-foreground">Active Referral Program</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.salesAnalytics.activeReferralProgram")}</p>
                 </CardContent>
               </Card>
 
@@ -724,7 +721,7 @@ export default function SalesAnalytics() {
                 <CardContent className="pt-5 pb-4 px-4">
                   <Users className="h-5 w-5 text-accent-coral" />
                   <p className="text-2xl font-bold mt-2">34</p>
-                  <p className="text-xs text-muted-foreground">Total Referrals</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.salesAnalytics.totalReferrals")}</p>
                 </CardContent>
               </Card>
 
@@ -735,7 +732,7 @@ export default function SalesAnalytics() {
                     <Badge className="text-[10px] bg-accent-sage/20 text-accent-sage">65%</Badge>
                   </div>
                   <p className="text-2xl font-bold mt-2">22</p>
-                  <p className="text-xs text-muted-foreground">Successful Conversions</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.salesAnalytics.successfulConversions")}</p>
                 </CardContent>
               </Card>
 
@@ -743,7 +740,7 @@ export default function SalesAnalytics() {
                 <CardContent className="pt-5 pb-4 px-4">
                   <DollarSign className="h-5 w-5 text-accent-gold" />
                   <p className="text-2xl font-bold mt-2">$3,740</p>
-                  <p className="text-xs text-muted-foreground">Referral Revenue</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.salesAnalytics.referralRevenue")}</p>
                 </CardContent>
               </Card>
             </div>
@@ -751,15 +748,15 @@ export default function SalesAnalytics() {
             {/* Top Referrers Table */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Top Referrers</CardTitle>
+                <CardTitle className="text-lg">{t("pages.salesAnalytics.topReferrers")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="hidden md:grid grid-cols-[2fr,1fr,1fr,1fr,1fr] gap-4 px-4 py-3 border-b border-border text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                  <span>Name</span>
-                  <span>Sent</span>
-                  <span>Converted</span>
-                  <span>Revenue</span>
-                  <span>Reward</span>
+                  <span>{t("pages.campaigns.name")}</span>
+                  <span>{t("pages.salesAnalytics.sent")}</span>
+                  <span>{t("pages.salesAnalytics.converted")}</span>
+                  <span>{t("pages.demoDashboard.revenue")}</span>
+                  <span>{t("pages.salesAnalytics.reward")}</span>
                 </div>
                 {topReferrers.map((ref, i) => (
                   <div
@@ -782,7 +779,7 @@ export default function SalesAnalytics() {
               {/* Referral Funnel */}
               <Card>
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-lg">Referral Funnel</CardTitle>
+                  <CardTitle className="text-lg">{t("pages.salesAnalytics.referralFunnel")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {referralFunnel.map((step) => {
@@ -842,7 +839,7 @@ export default function SalesAnalytics() {
                           style={{ width: `${(item.clv / 1680) * 100}%` }}
                         />
                       </div>
-                      <p className="text-xs text-muted-foreground mt-1">Avg CLV</p>
+                      <p className="text-xs text-muted-foreground mt-1">{t("pages.salesAnalytics.avgClv")}</p>
                     </div>
                   ))}
                   <p className="text-xs text-muted-foreground">

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { useTranslation } from "react-i18next";
 import { useToast } from "@/hooks/use-toast";
 import {
   Clock,
@@ -137,6 +138,8 @@ const DEFAULT_SETTINGS: WaitlistSettings = {
 // ============================================================================
 
 function MemberTypeBadge({ type }: { type: WaitlistEntry["memberType"] }) {
+
+  const { t } = useTranslation("common");
   const config = {
     unlimited: { label: "Unlimited", variant: "default" as const },
     pack: { label: "Class Pack", variant: "secondary" as const },
@@ -151,6 +154,8 @@ function MemberTypeBadge({ type }: { type: WaitlistEntry["memberType"] }) {
 // ============================================================================
 
 function StatusBadge({ status }: { status: WaitlistEntry["status"] }) {
+
+  const { t } = useTranslation("common");
   const config = {
     waiting: { label: "Waiting", className: "bg-muted text-muted-foreground" },
     promoted: { label: "Promoted, awaiting response", className: "bg-warning/15 text-warning" },
@@ -167,6 +172,8 @@ function StatusBadge({ status }: { status: WaitlistEntry["status"] }) {
 // ============================================================================
 
 export default function StaffWaitlist() {
+
+  const { t } = useTranslation("common");
   const { toast } = useToast();
   const [classes, setClasses] = useState(DEMO_WAITLISTED_CLASSES);
   const [settings, setSettings] = useState<WaitlistSettings>(DEFAULT_SETTINGS);
@@ -200,7 +207,7 @@ export default function StaffWaitlist() {
     const cls = classes.find((c) => c.id === classId);
     const entry = cls?.waitlist.find((w) => w.id === entryId);
     toast({
-      title: "Member promoted",
+      title: t("pages.staff.staffWaitlist.memberPromoted"),
       description: `${entry?.memberName} has been notified. They have ${settings.responseDeadlineMinutes} minutes to confirm.`,
     });
   };
@@ -221,7 +228,7 @@ export default function StaffWaitlist() {
     const cls = classes.find((c) => c.id === classId);
     const entry = cls?.waitlist.find((w) => w.id === entryId);
     toast({
-      title: "Booking confirmed",
+      title: t("pages.staff.staffWaitlist.bookingConfirmed"),
       description: `${entry?.memberName} is now booked into ${cls?.className}.`,
     });
   };
@@ -239,7 +246,7 @@ export default function StaffWaitlist() {
         };
       })
     );
-    toast({ title: "Removed from waitlist", description: "Member has been removed and notified." });
+    toast({ title: t("pages.staff.staffWaitlist.removedFromWaitlist"), description: t("pages.staff.staffWaitlist.memberHasBeenRemovedAndNotified") });
   };
 
   const handleAutoPromoteAll = () => {
@@ -263,20 +270,20 @@ export default function StaffWaitlist() {
       })
     );
     toast({
-      title: "Auto-promotion triggered",
-      description: "Next person on each waitlist has been notified.",
+      title: t("pages.staff.staffWaitlist.autoPromotionTriggered"),
+      description: t("pages.staff.staffWaitlist.nextPersonOnEachWaitlistHasBeenNotified"),
     });
   };
 
   return (
     <StaffLayout>
-      <SEOHead title="Waitlist" noindex />
+      <SEOHead title={t("staffNav.waitlist")} noindex />
 
       <div className="space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Waitlist Management</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{t("demo.pages.staff_waitlist.title")}</h1>
             <p className="text-muted-foreground">
               {totalWaiting} member{totalWaiting !== 1 ? "s" : ""} waiting across {classes.length} class{classes.length !== 1 ? "es" : ""}
             </p>
@@ -287,9 +294,7 @@ export default function StaffWaitlist() {
               size="sm"
               onClick={() => setShowSettings(!showSettings)}
             >
-              <Settings2 className="h-4 w-4 me-1.5" />
-              Settings
-            </Button>
+              <Settings2 className="h-4 w-4 me-1.5" />{t("adminNav.settings")}</Button>
             <Button size="sm" onClick={handleAutoPromoteAll}>
               <Zap className="h-4 w-4 me-1.5" />
               Auto-Promote Next
@@ -305,7 +310,7 @@ export default function StaffWaitlist() {
                 <Settings2 className="h-4 w-4" />
                 Waitlist Automation Settings
               </CardTitle>
-              <CardDescription>Configure how waitlist promotions are handled</CardDescription>
+              <CardDescription>{t("pages.staff.staffWaitlist.configureHowWaitlistPromotionsAreHandled")}</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid sm:grid-cols-2 gap-6">
@@ -333,7 +338,7 @@ export default function StaffWaitlist() {
                     />
                   </div>
                   <div>
-                    <Label className="text-xs text-muted-foreground">Response deadline</Label>
+                    <Label className="text-xs text-muted-foreground">{t("pages.staff.staffWaitlist.responseDeadline")}</Label>
                     <div className="flex items-center gap-2 mt-1">
                       {[5, 10, 15, 30, 60].map((min) => (
                         <button
@@ -352,10 +357,10 @@ export default function StaffWaitlist() {
                   </div>
                 </div>
                 <div className="space-y-4">
-                  <Label className="text-xs text-muted-foreground">Notification channels</Label>
+                  <Label className="text-xs text-muted-foreground">{t("pages.staff.staffWaitlist.notificationChannels")}</Label>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <Label htmlFor="sms" className="text-sm">SMS</Label>
+                      <Label htmlFor="sms" className="text-sm">{t("pages.account.notificationPreferences.sms")}</Label>
                       <Switch
                         id="sms"
                         checked={settings.notifyBySms}
@@ -363,7 +368,7 @@ export default function StaffWaitlist() {
                       />
                     </div>
                     <div className="flex items-center justify-between">
-                      <Label htmlFor="email" className="text-sm">Email</Label>
+                      <Label htmlFor="email" className="text-sm">{t("contact.email")}</Label>
                       <Switch
                         id="email"
                         checked={settings.notifyByEmail}
@@ -371,7 +376,7 @@ export default function StaffWaitlist() {
                       />
                     </div>
                     <div className="flex items-center justify-between">
-                      <Label htmlFor="push" className="text-sm">Push notification</Label>
+                      <Label htmlFor="push" className="text-sm">{t("pages.staff.staffWaitlist.pushNotification")}</Label>
                       <Switch
                         id="push"
                         checked={settings.notifyByPush}
@@ -423,7 +428,7 @@ export default function StaffWaitlist() {
                           <div className="flex items-center gap-1.5 text-sm">
                             <Users className="h-3.5 w-3.5 text-muted-foreground" />
                             <span className="font-medium text-red-500">{cls.bookedCount}/{cls.capacity}</span>
-                            <span className="text-muted-foreground">Full</span>
+                            <span className="text-muted-foreground">{t("pages.staff.staffWaitlist.full")}</span>
                           </div>
                           <p className="text-xs text-muted-foreground">
                             {waitingCount} waiting{promotedCount > 0 ? ` · ${promotedCount} promoted` : ""}
@@ -511,9 +516,7 @@ export default function StaffWaitlist() {
                                   variant="default"
                                   onClick={(e) => { e.stopPropagation(); handleConfirm(cls.id, entry.id); }}
                                 >
-                                  <CheckCircle2 className="h-3.5 w-3.5 me-1" />
-                                  Confirm
-                                </Button>
+                                  <CheckCircle2 className="h-3.5 w-3.5 me-1" />{t("actions.confirm")}</Button>
                                 <Button
                                   size="sm"
                                   variant="ghost"
@@ -532,9 +535,7 @@ export default function StaffWaitlist() {
                       ))}
 
                       {cls.waitlist.length === 0 && (
-                        <p className="text-sm text-muted-foreground text-center py-4">
-                          Waitlist is empty.
-                        </p>
+                        <p className="text-sm text-muted-foreground text-center py-4">{t("pages.staff.staffWaitlist.waitlistIsEmpty")}</p>
                       )}
                     </div>
                   </CardContent>
@@ -549,13 +550,13 @@ export default function StaffWaitlist() {
           <Card>
             <CardContent className="pt-4 pb-4">
               <p className="text-2xl font-bold">{classes.length}</p>
-              <p className="text-xs text-muted-foreground">Classes at capacity</p>
+              <p className="text-xs text-muted-foreground">{t("pages.staff.staffWaitlist.classesAtCapacity")}</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="pt-4 pb-4">
               <p className="text-2xl font-bold">{totalWaiting}</p>
-              <p className="text-xs text-muted-foreground">Members waiting</p>
+              <p className="text-xs text-muted-foreground">{t("pages.staff.staffWaitlist.membersWaiting")}</p>
             </CardContent>
           </Card>
           <Card>
@@ -563,7 +564,7 @@ export default function StaffWaitlist() {
               <p className="text-2xl font-bold">
                 {classes.reduce((s, c) => s + c.waitlist.filter((w) => w.status === "promoted").length, 0)}
               </p>
-              <p className="text-xs text-muted-foreground">Pending response</p>
+              <p className="text-xs text-muted-foreground">{t("pages.staff.staffWaitlist.pendingResponse")}</p>
             </CardContent>
           </Card>
           <Card>
@@ -571,7 +572,7 @@ export default function StaffWaitlist() {
               <p className="text-2xl font-bold">
                 {classes.reduce((s, c) => s + c.waitlist.filter((w) => w.status === "confirmed").length, 0)}
               </p>
-              <p className="text-xs text-muted-foreground">Confirmed today</p>
+              <p className="text-xs text-muted-foreground">{t("pages.staff.staffWaitlist.confirmedToday")}</p>
             </CardContent>
           </Card>
         </div>

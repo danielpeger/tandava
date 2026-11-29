@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Star } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export interface InstructorCardProps {
   id: string;
@@ -26,6 +27,7 @@ export function InstructorCard({
   classCount,
   studios,
 }: InstructorCardProps) {
+  const { t } = useTranslation("schedule");
   return (
     <Link
       to={`/instructors/${id}`}
@@ -61,9 +63,9 @@ export function InstructorCard({
           </div>
 
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
-            <span>{classCount} classes taught</span>
+            <span>{t("classesTaughtCount", { count: classCount })}</span>
             <span>•</span>
-            <span>{studios.length} studio{studios.length !== 1 ? "s" : ""}</span>
+            <span>{t("common:units.studio", { count: studios.length })}</span>
           </div>
         </div>
       </div>

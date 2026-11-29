@@ -7,28 +7,30 @@ import { MarketingShell } from "@/components/layout/MarketingShell";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { LEGAL_CONTACT, LEGAL_OPERATOR, LEGAL_PUBLISHED } from "@/content/legal";
 import { SUPPORT_ITEMS, SUPPORT_SUMMARY } from "@/content/support";
+import { useTranslation } from "react-i18next";
 
 export default function SupportPage() {
+
+  const { t } = useTranslation("common");
   if (!LEGAL_PUBLISHED) {
     return (
       <MarketingShell maxWidth="max-w-3xl">
-        <SEOHead title="Support" description={SUPPORT_SUMMARY} noindex />
+        <SEOHead title={t("pages.legal.supportPage.support")} description={SUPPORT_SUMMARY} noindex />
         <article className="max-w-3xl mx-auto px-6 py-12 space-y-3">
-          <h1 className="font-brand text-4xl font-extrabold tracking-tight">Support</h1>
-          <p className="text-muted-foreground">Contact the studio that runs this site.</p>
+          <h1 className="font-brand text-4xl font-extrabold tracking-tight">{t("pages.legal.supportPage.support")}</h1>
+          <p className="text-muted-foreground">{t("pages.legal.supportPage.contactTheStudioThatRunsThisSite")}</p>
         </article>
       </MarketingShell>
     );
   }
   return (
     <MarketingShell maxWidth="max-w-3xl">
-      <SEOHead title="Support" description={SUPPORT_SUMMARY} />
+      <SEOHead title={t("pages.legal.supportPage.support")} description={SUPPORT_SUMMARY} />
       <article className="max-w-3xl mx-auto px-6 py-12 sm:py-16">
         <header className="space-y-3 border-b-2 border-ink pb-8">
-          <h1 className="font-brand text-[2.6rem] font-extrabold leading-none tracking-[-0.04em] sm:text-5xl">Support</h1>
+          <h1 className="font-brand text-[2.6rem] font-extrabold leading-none tracking-[-0.04em] sm:text-5xl">{t("pages.legal.supportPage.support")}</h1>
           <p className="text-muted-foreground">{SUPPORT_SUMMARY}</p>
-          <p className="text-[15px]">
-            Email <a className="underline underline-offset-4 hover:text-plum" href={`mailto:${LEGAL_CONTACT}`}>{LEGAL_CONTACT}</a> and
+          <p className="text-[15px]">{t("contact.email")}<a className="underline underline-offset-4 hover:text-plum" href={`mailto:${LEGAL_CONTACT}`}>{LEGAL_CONTACT}</a> and
             a person at {LEGAL_OPERATOR} will reply.
           </p>
         </header>
@@ -38,9 +40,9 @@ export default function SupportPage() {
             <p>{item.a}</p>
           </section>
         ))}
-        <nav aria-label="Policies" className="flex gap-4 pt-6 text-sm font-semibold">
-          <Link to="/privacy" className="underline underline-offset-4 hover:text-plum">Privacy</Link>
-          <Link to="/terms" className="underline underline-offset-4 hover:text-plum">Terms</Link>
+        <nav aria-label={t("pages.legal.legalPage.policies")} className="flex gap-4 pt-6 text-sm font-semibold">
+          <Link to="/privacy" className="underline underline-offset-4 hover:text-plum">{t("pages.account.privacy")}</Link>
+          <Link to="/terms" className="underline underline-offset-4 hover:text-plum">{t("checkoutLegal.terms")}</Link>
         </nav>
       </article>
     </MarketingShell>

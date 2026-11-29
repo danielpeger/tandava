@@ -2,32 +2,35 @@ import { AdminLayout } from "@/components/layout/AdminLayout";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useTranslation } from "react-i18next";
 
 export default function AdminFeedback() {
+  const { t } = useTranslation("manage");
+
   return (
     <AdminLayout>
-      <SEOHead title="Feedback & Support" noindex />
+      <SEOHead title={t("adminFeedback.seoTitle")} noindex />
 
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Feedback & Support</h1>
-          <p className="text-muted-foreground">Platform feedback from users and support tickets from studio owners.</p>
+          <h1 className="text-2xl font-bold tracking-tight">{t("adminFeedback.title")}</h1>
+          <p className="text-muted-foreground">{t("adminFeedback.subtitle")}</p>
         </div>
 
         <Tabs defaultValue="feedback">
           <TabsList>
-            <TabsTrigger value="feedback">User Feedback</TabsTrigger>
-            <TabsTrigger value="support">Support Tickets</TabsTrigger>
+            <TabsTrigger value="feedback">{t("adminFeedback.tabFeedback")}</TabsTrigger>
+            <TabsTrigger value="support">{t("adminFeedback.tabSupport")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="feedback">
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Platform Feedback</CardTitle>
+                <CardTitle className="text-base">{t("adminFeedback.platformFeedback")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="text-center py-12 text-muted-foreground">
-                  <p>No feedback yet. Users can submit feedback from Account → Help & Support.</p>
+                  <p>{t("adminFeedback.emptyFeedback")}</p>
                 </div>
               </CardContent>
             </Card>
@@ -36,11 +39,11 @@ export default function AdminFeedback() {
           <TabsContent value="support">
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Studio Owner Support</CardTitle>
+                <CardTitle className="text-base">{t("adminFeedback.studioSupport")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="text-center py-12 text-muted-foreground">
-                  <p>No support tickets. Studio owners can request help from Manage → Settings → Support.</p>
+                  <p>{t("adminFeedback.emptySupport")}</p>
                 </div>
               </CardContent>
             </Card>

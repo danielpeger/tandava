@@ -12,6 +12,7 @@
  * a fixed overlay, so it never shifts layout (CLS 0).
  */
 import { useEffect, useState, type RefObject } from "react";
+import { useTranslation } from "react-i18next";
 import { ArrowUp } from "lucide-react";
 import type { StudioResults } from "@/lib/studioEcon";
 import { money, pct, count } from "@/lib/studioNarrative";
@@ -26,6 +27,7 @@ interface Props {
 }
 
 export function MobileStatsBar({ results, members, watchRef }: Props) {
+  const { t } = useTranslation("common");
   const [headlineVisible, setHeadlineVisible] = useState(true);
   const reduced = usePrefersReducedMotion();
 
@@ -52,14 +54,19 @@ export function MobileStatsBar({ results, members, watchRef }: Props) {
           reduced ? undefined : { behavior: "smooth", block: "start" },
         )
       }
-      aria-label={`Jump to results. EBITDA ${money(results.ebitda)} a month, break-even ${count(results.breakEvenMembers)} members against ${count(members)} now, rent ${pct(results.rentPctRevenue, 1)} of revenue.`}
+      aria-label={t("tools.studioCalc.mobileStats.jumpAria", {
+        ebitda: money(results.ebitda),
+        breakEven: count(results.breakEvenMembers),
+        members: count(members),
+        rentPct: pct(results.rentPctRevenue, 1),
+      })}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 px-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-md lg:hidden"
       data-testid="mobile-stats-bar"
     >
       <span className="mx-auto flex w-full max-w-md items-center justify-between gap-3 text-start">
         <span>
           <span className="block text-[10px] uppercase tracking-wide text-muted-foreground">
-            EBITDA / mo
+            {t("tools.studioCalc.mobileStats.ebitda")}
           </span>
           <span
             className="block text-sm font-medium tabular-nums"
@@ -70,12 +77,12 @@ export function MobileStatsBar({ results, members, watchRef }: Props) {
         </span>
         <span>
           <span className="block text-[10px] uppercase tracking-wide text-muted-foreground">
-            Break-even
+            {t("tools.studioCalc.mobileStats.breakEven")}
           </span>
           <span className="block text-sm tabular-nums text-foreground">
             {Number.isFinite(results.breakEvenMembers)
               ? `${count(results.breakEvenMembers)} of ${count(members)}`
-              : "unreachable"}
+              : t("tools.studioCalc.mobileStats.unreachable")}
             <span
               className="ms-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle"
               style={{ backgroundColor: past ? CHART.positive : CHART.negative }}
@@ -85,7 +92,7 @@ export function MobileStatsBar({ results, members, watchRef }: Props) {
         </span>
         <span>
           <span className="block text-[10px] uppercase tracking-wide text-muted-foreground">
-            Rent
+            {t("tools.studioCalc.mobileStats.rent")}
           </span>
           <span className="flex items-center gap-1.5 text-sm tabular-nums text-foreground">
             <span

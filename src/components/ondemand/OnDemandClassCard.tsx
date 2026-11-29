@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Clock, Play, CheckCircle, Lock, Ticket, CreditCard } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 export type VideoAccessType = "free" | "members_only" | "class_pack" | "purchase" | "rental" | "subscription";
 
@@ -30,20 +31,13 @@ const levelVariants = {
   ADVANCED: "destructive",
 } as const;
 
-const levelLabels = {
-  BEGINNER: "Beginner",
-  ALL: "All Levels",
-  INTERMEDIATE: "Intermediate",
-  ADVANCED: "Advanced",
-};
-
-const accessLabels: Record<VideoAccessType, { label: string; className: string }> = {
-  free: { label: "Free", className: "bg-success/10 text-success border-success/30" },
-  members_only: { label: "Members", className: "bg-accent-mint/20 text-foreground border-accent-mint" },
-  class_pack: { label: "Class Pack", className: "bg-accent/40 text-foreground border-foreground/20" },
-  purchase: { label: "Purchase", className: "bg-amber-500/10 text-amber-700 border-amber-300" },
-  rental: { label: "Rental", className: "bg-rose-500/10 text-rose-700 border-rose-300" },
-  subscription: { label: "Subscription", className: "bg-sky-500/10 text-sky-700 border-sky-300" },
+const accessStyles: Record<VideoAccessType, string> = {
+  free: "bg-success/10 text-success border-success/30",
+  members_only: "bg-accent-mint/20 text-foreground border-accent-mint",
+  class_pack: "bg-accent/40 text-foreground border-foreground/20",
+  purchase: "bg-amber-500/10 text-amber-700 border-amber-300",
+  rental: "bg-rose-500/10 text-rose-700 border-rose-300",
+  subscription: "bg-sky-500/10 text-sky-700 border-sky-300",
 };
 
 function AccessIcon({ accessType }: { accessType: VideoAccessType }) {
@@ -75,7 +69,15 @@ export function OnDemandClassCard({
   price,
   onClick,
 }: OnDemandClassCardProps) {
-  const access = accessLabels[accessType];
+  const { t } = useTranslation("common");
+  const levelLabels = {
+    BEGINNER: t("levels.beginner"),
+    ALL: t("levels.allLevels"),
+    INTERMEDIATE: t("levels.intermediate"),
+    ADVANCED: t("levels.advanced"),
+  };
+  const accessClassName = accessStyles[accessType];
+  const accessLabel = t(`onDemand.access.${accessType}`);
 
   return (
     <button
@@ -100,17 +102,17 @@ export function OnDemandClassCard({
         {/* Duration badge */}
         <div className="absolute bottom-2 end-2 px-2 py-1 rounded-lg bg-foreground/80 text-background text-xs font-medium flex items-center gap-1">
           <Clock className="h-3 w-3" />
-          {duration} min
+          {t("units.min", { count: duration })}
         </div>
 
         {/* Access type badge - top left */}
         {accessType !== "free" && (
           <div className={cn(
             "absolute top-2 start-2 px-2 py-1 rounded-full text-xs font-medium flex items-center gap-1 border backdrop-blur-sm",
-            access.className
+            accessClassName
           )}>
             <AccessIcon accessType={accessType} />
-            {access.label}
+            {accessLabel}
             {price != null && (accessType === "purchase" || accessType === "rental") && (
               <span className="ms-0.5">${price}</span>
             )}
@@ -120,7 +122,7 @@ export function OnDemandClassCard({
         {/* Free badge */}
         {accessType === "free" && (
           <div className="absolute top-2 start-2 px-2 py-1 rounded-full text-xs font-medium flex items-center gap-1 border backdrop-blur-sm bg-card/90 text-success border-success/30">
-            Free
+            {t("onDemand.access.free")}
           </div>
         )}
 
@@ -138,7 +140,7 @@ export function OnDemandClassCard({
         {isCompleted && (
           <div className="absolute top-2 end-2 px-2 py-1 rounded-full bg-mint text-foreground text-xs font-medium flex items-center gap-1">
             <CheckCircle className="h-3 w-3" />
-            Completed
+            {t("onDemand.completed")}
           </div>
         )}
       </div>

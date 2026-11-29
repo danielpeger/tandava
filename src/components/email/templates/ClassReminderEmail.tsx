@@ -5,6 +5,7 @@
  * Helps reduce no-shows with timely reminders.
  */
 
+import { useTranslation } from "react-i18next";
 import {
   EmailLayout,
   EmailHeading,
@@ -58,6 +59,7 @@ export function ClassReminderEmail({
   directionsLink,
   cancellationDeadline,
 }: ClassReminderEmailProps) {
+  const { t } = useTranslation("email");
   const urgencyMessage =
     hoursUntilClass <= 2
       ? "Starting soon!"

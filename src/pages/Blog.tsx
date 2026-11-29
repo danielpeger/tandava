@@ -14,8 +14,11 @@ import {
   BLOG_PUBLISHED,
 } from "@/lib/blog";
 import { ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const Blog = () => {
+
+  const { t } = useTranslation("common");
   const posts = getAllPosts();
   const featured = getFeaturedPost();
   const categories = getCategoriesWithCounts();
@@ -27,7 +30,7 @@ const Blog = () => {
   return (
     <BlogLayout>
       <SEOHead
-        title="Blog | Studio Growth, Guides & Product Updates"
+        title={t("pages.blog.blogStudioGrowthGuidesProductUpdates")}
         description={description}
         canonical="/blog"
         ogType="website"
@@ -49,9 +52,7 @@ const Blog = () => {
 
       {/* Hero */}
       <section className="mx-auto max-w-3xl text-center">
-        <h1 className="font-display text-4xl font-bold tracking-tight md:text-5xl">
-          The Tandava Blog
-        </h1>
+        <h1 className="font-display text-4xl font-bold tracking-tight md:text-5xl">{t("pages.blog.theTandavaBlog")}</h1>
         <p className="mt-4 text-lg text-muted-foreground">{description}</p>
       </section>
 
@@ -68,9 +69,7 @@ const Blog = () => {
           {/* Featured */}
           {featured && (
             <section className="mt-12" aria-labelledby="featured-heading">
-              <h2 id="featured-heading" className="sr-only">
-                Featured post
-              </h2>
+              <h2 id="featured-heading" className="sr-only">{t("pages.blog.featuredPost")}</h2>
               <BlogCard post={featured} featured />
             </section>
           )}
@@ -81,9 +80,7 @@ const Blog = () => {
               <h2
                 id="topics-heading"
                 className="font-display text-2xl font-semibold"
-              >
-                Browse by topic
-              </h2>
+              >{t("pages.blog.browseByTopic")}</h2>
               <div className="mt-4 flex flex-wrap gap-3">
                 {categories.map((cat) => (
                   <Link
@@ -108,9 +105,7 @@ const Blog = () => {
                 <h2
                   id="recent-heading"
                   className="font-display text-2xl font-semibold"
-                >
-                  Latest articles
-                </h2>
+                >{t("pages.blog.latestArticles")}</h2>
               </div>
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((post) => (
@@ -124,9 +119,7 @@ const Blog = () => {
 
       {/* CTA */}
       <section className="mt-20 rounded-2xl border border-border bg-gradient-to-br from-primary/10 to-accent-teal/10 p-8 text-center md:p-12">
-        <h2 className="font-display text-2xl font-semibold md:text-3xl">
-          Run your studio on Tandava
-        </h2>
+        <h2 className="font-display text-2xl font-semibold md:text-3xl">{t("pages.blog.runYourStudioOnTandava")}</h2>
         <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
           Schedule, memberships, payments and a booking page that works on a
           phone. No per-member fees, and your classes show up on Tandava

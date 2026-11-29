@@ -2,6 +2,7 @@
  * The five studio presets. Selecting one populates every input, which is how
  * the page gets from landing to a credible answer in three clicks.
  */
+import { useTranslation } from "react-i18next";
 import { Star, Info } from "lucide-react";
 import {
   Tooltip,
@@ -19,12 +20,13 @@ interface Props {
 }
 
 export function PresetCards({ activePresetId, dirty, onSelect }: Props) {
+  const { t } = useTranslation("common");
   const reduced = usePrefersReducedMotion();
 
   return (
     <div>
       <h2 className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
-        Start from a studio
+        {t("tools.studioCalc.presetHeading")}
       </h2>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {PRESETS.map((preset) => {
@@ -57,10 +59,12 @@ export function PresetCards({ activePresetId, dirty, onSelect }: Props) {
                         className="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-[11px] font-medium text-accent-foreground"
                         tabIndex={0}
                         role="note"
-                        aria-label={`Editor's pick. ${preset.editorsPickReason}`}
+                        aria-label={t("tools.studioCalc.editorsPickAria", {
+                          reason: preset.editorsPickReason,
+                        })}
                       >
                         <Star className="h-3 w-3" aria-hidden />
-                        Editor&apos;s pick
+                        {t("tools.studioCalc.editorsPick")}
                       </span>
                     </TooltipTrigger>
                     <TooltipContent className="max-w-xs text-xs leading-relaxed">
@@ -75,7 +79,7 @@ export function PresetCards({ activePresetId, dirty, onSelect }: Props) {
               {active && dirty && (
                 <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
                   <Info className="h-3 w-3" aria-hidden />
-                  edited
+                  {t("tools.studioCalc.edited")}
                 </span>
               )}
             </button>

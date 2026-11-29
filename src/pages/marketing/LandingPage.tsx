@@ -15,11 +15,14 @@ import { STUDIO_SIGNUP_HREF } from "@/lib/audience";
 import { STUDIO_APP_LIVE } from "@/config/studioApp";
 import { landingPageFor } from "@/content/marketing/pages";
 import { landingLd } from "@/content/marketing/schema";
+import { useTranslation } from "react-i18next";
 import NotFound from "@/pages/NotFound";
 
 const SITE_URL = import.meta.env.VITE_APP_URL || "https://tandavastudio.com";
 
 export default function LandingPage({ route }: { route: string }) {
+
+  const { t } = useTranslation("common");
   const page = landingPageFor(route, STUDIO_APP_LIVE);
   if (!page) return <NotFound />;
 
@@ -84,7 +87,7 @@ export default function LandingPage({ route }: { route: string }) {
       ))}
 
       {page.faq.length > 0 && (
-        <Section id="landing-faq" eyebrow="Questions" title="What people ask." className="mt-16">
+        <Section id="landing-faq" eyebrow="Questions" title={t("pages.marketing.landingPage.whatPeopleAsk")} className="mt-16">
           <dl className="divide-y divide-ink/15 border-y border-ink/15">
             {page.faq.map((f) => (
               <div key={f.q} className="py-4">
@@ -99,16 +102,14 @@ export default function LandingPage({ route }: { route: string }) {
       <section className="mt-20 bg-lime" aria-labelledby="ready-title">
         <div className="max-w-6xl mx-auto grid gap-6 px-6 py-12 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div className="min-w-0">
-            <h2 id="ready-title" className="font-brand text-3xl font-extrabold tracking-[-0.03em] sm:text-[2.6rem]">Ready when you are</h2>
-            <p className="mt-3 max-w-[60ch] text-ink/80">
-              Studios sign up on the web. Setup takes no card, and pricing is agreed with you before you take a single payment.
-            </p>
+            <h2 id="ready-title" className="font-brand text-3xl font-extrabold tracking-[-0.03em] sm:text-[2.6rem]">{t("pages.marketing.landingPage.readyWhenYouAre")}</h2>
+            <p className="mt-3 max-w-[60ch] text-ink/80">{t("pages.marketing.landingPage.studiosSignUpOnTheWebSetupTakes")}</p>
           </div>
           <CtaLink to={STUDIO_SIGNUP_HREF}>Set up your studio</CtaLink>
         </div>
       </section>
 
-      <nav className="max-w-6xl mx-auto px-6 pt-16" aria-label="Related">
+      <nav className="max-w-6xl mx-auto px-6 pt-16" aria-label={t("pages.marketing.landingPage.related")}>
         <Eyebrow>Read more</Eyebrow>
         <ul className="mt-3 grid gap-x-8 border-t border-ink/15 sm:grid-cols-2">
           {page.related.map((r) => (

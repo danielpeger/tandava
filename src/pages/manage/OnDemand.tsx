@@ -29,6 +29,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { useTranslation } from "react-i18next";
 import {
   Play,
   Upload,
@@ -54,7 +55,8 @@ import {
 } from 'lucide-react';
 
 // Mock data
-const MOCK_VIDEOS = [
+function buildMOCK_VIDEOS(t: (key: string) => string) {
+  return [
   {
     id: '1',
     title: 'Morning Vinyasa Flow',
@@ -131,8 +133,10 @@ const MOCK_VIDEOS = [
     publishedAt: null,
   },
 ];
+}
 
-const MOCK_SERIES = [
+function buildMOCK_SERIES(t: (key: string) => string) {
+  return [
   {
     id: 's1',
     title: '30-Day Beginner Series',
@@ -152,6 +156,7 @@ const MOCK_SERIES = [
     status: 'published',
   },
 ];
+}
 
 function formatDuration(seconds: number): string {
   const hours = Math.floor(seconds / 3600);
@@ -163,13 +168,14 @@ function formatDuration(seconds: number): string {
 }
 
 function getStatusBadge(status: string) {
+  const { t } = useTranslation("manage");
   switch (status) {
     case 'published':
-      return <Badge className="bg-success/10 text-success border-success/30">Published</Badge>;
+      return <Badge className="bg-success/10 text-success border-success/30">{t("pages.onDemand.published")}</Badge>;
     case 'draft':
-      return <Badge variant="outline" className="text-muted-foreground">Draft</Badge>;
+      return <Badge variant="outline" className="text-muted-foreground">{t("pages.purchaseOrders.draft")}</Badge>;
     case 'processing':
-      return <Badge className="bg-warning/10 text-warning border-warning/30">Processing</Badge>;
+      return <Badge className="bg-warning/10 text-warning border-warning/30">{t("pages.onDemand.processing")}</Badge>;
     case 'archived':
       return <Badge variant="secondary">Archived</Badge>;
     default:
@@ -178,15 +184,16 @@ function getStatusBadge(status: string) {
 }
 
 function getAccessBadge(accessType: string) {
+  const { t } = useTranslation("manage");
   switch (accessType) {
     case 'free':
       return <Badge variant="outline" className="text-success border-success/40">Free</Badge>;
     case 'members_only':
-      return <Badge variant="outline" className="bg-accent-mint/20 text-foreground border-accent-mint">Members</Badge>;
+      return <Badge variant="outline" className="bg-accent-mint/20 text-foreground border-accent-mint">{t("members.title")}</Badge>;
     case 'purchase':
       return <Badge variant="outline" className="text-amber-600 border-amber-300">Purchase</Badge>;
     case 'rental':
-      return <Badge variant="outline" className="text-rose-600 border-rose-300">Rental</Badge>;
+      return <Badge variant="outline" className="text-rose-600 border-rose-300">{t("pages.products.rental")}</Badge>;
     default:
       return <Badge variant="outline">{accessType}</Badge>;
   }
@@ -206,6 +213,10 @@ function getHostingIcon(hostingType: string) {
 }
 
 export default function OnDemand() {
+
+  const { t } = useTranslation("manage");
+  const MOCK_VIDEOS = buildMOCK_VIDEOS(t);
+  const MOCK_SERIES = buildMOCK_SERIES(t);
   const [activeTab, setActiveTab] = useState('videos');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [searchQuery, setSearchQuery] = useState('');
@@ -228,12 +239,8 @@ export default function OnDemand() {
         <div className="relative">
           <div className="flex items-start justify-between">
             <div>
-              <h1 className="text-3xl font-light tracking-tight text-foreground mb-2">
-                On-Demand Library
-              </h1>
-              <p className="text-muted-foreground max-w-xl">
-                Manage your video content, series, and collections. Upload new classes or import from YouTube, Vimeo, and Zoom.
-              </p>
+              <h1 className="text-3xl font-light tracking-tight text-foreground mb-2">{t("pages.onDemand.onDemandLibrary")}</h1>
+              <p className="text-muted-foreground max-w-xl">{t("pages.onDemand.manageYourVideoContentSeriesAndCollectionsUpload")}</p>
             </div>
             <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
               <DialogTrigger asChild>
@@ -244,44 +251,40 @@ export default function OnDemand() {
               </DialogTrigger>
               <DialogContent className="sm:max-w-xl">
                 <DialogHeader>
-                  <DialogTitle>Add New Video</DialogTitle>
+                  <DialogTitle>{t("pages.onDemand.addNewVideo")}</DialogTitle>
                   <DialogDescription>
                     Upload a video file or import from an external platform.
                   </DialogDescription>
                 </DialogHeader>
                 <Tabs value={uploadTab} onValueChange={setUploadTab} className="mt-4">
                   <TabsList className="grid w-full grid-cols-3">
-                    <TabsTrigger value="upload">Upload</TabsTrigger>
-                    <TabsTrigger value="youtube">YouTube</TabsTrigger>
-                    <TabsTrigger value="zoom">Zoom</TabsTrigger>
+                    <TabsTrigger value="upload">{t("pages.onDemand.upload")}</TabsTrigger>
+                    <TabsTrigger value="youtube">{t("pages.onDemand.youtube")}</TabsTrigger>
+                    <TabsTrigger value="zoom">{t("pages.onDemand.zoom")}</TabsTrigger>
                   </TabsList>
                   <TabsContent value="upload" className="mt-4 space-y-4">
                     <div className="border-2 border-dashed border-border rounded-xl p-8 text-center hover:border-border-strong transition-colors cursor-pointer">
                       <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
                         <Upload className="w-6 h-6 text-muted-foreground" />
                       </div>
-                      <p className="text-sm text-muted-foreground mb-1">
-                        Drag and drop your video file here
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        MP4, MOV, or WebM up to 5GB
-                      </p>
+                      <p className="text-sm text-muted-foreground mb-1">{t("pages.onDemand.dragAndDropYourVideoFileHere")}</p>
+                      <p className="text-xs text-muted-foreground">{t("pages.onDemand.mp4MovOrWebmUpTo5gb")}</p>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label>Title</Label>
-                        <Input placeholder="e.g., Morning Flow" />
+                        <Label>{t("pages.events.title")}</Label>
+                        <Input placeholder={t("pages.onDemand.eGMorningFlow")} />
                       </div>
                       <div className="space-y-2">
-                        <Label>Instructor</Label>
+                        <Label>{t("pages.onDemand.instructor")}</Label>
                         <Select>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select instructor" />
+                            <SelectValue placeholder={t("pages.onDemand.selectInstructor")} />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="maya">Brooke Sandoval</SelectItem>
-                            <SelectItem value="luna">Anika Desai</SelectItem>
-                            <SelectItem value="aria">Aria Swift</SelectItem>
+                            <SelectItem value="maya">{t("pages.onDemand.brookeSandoval")}</SelectItem>
+                            <SelectItem value="luna">{t("pages.onDemand.anikaDesai")}</SelectItem>
+                            <SelectItem value="aria">{t("pages.onDemand.ariaSwift")}</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -289,11 +292,9 @@ export default function OnDemand() {
                   </TabsContent>
                   <TabsContent value="youtube" className="mt-4 space-y-4">
                     <div className="space-y-2">
-                      <Label>YouTube URL</Label>
+                      <Label>{t("pages.onDemand.youtubeUrl")}</Label>
                       <Input placeholder="https://youtube.com/watch?v=..." />
-                      <p className="text-xs text-muted-foreground">
-                        Paste a public or unlisted YouTube video URL
-                      </p>
+                      <p className="text-xs text-muted-foreground">{t("pages.onDemand.pasteAPublicOrUnlistedYoutubeVideoUrl")}</p>
                     </div>
                     <div className="p-4 bg-amber-50 rounded-lg border border-amber-100">
                       <p className="text-sm text-amber-800">
@@ -303,9 +304,7 @@ export default function OnDemand() {
                   </TabsContent>
                   <TabsContent value="zoom" className="mt-4 space-y-4">
                     <div className="p-4 bg-blue-50 rounded-lg border border-blue-100 mb-4">
-                      <p className="text-sm text-blue-800">
-                        Import recordings from your Zoom cloud storage.
-                      </p>
+                      <p className="text-sm text-blue-800">{t("pages.onDemand.importRecordingsFromYourZoomCloudStorage")}</p>
                     </div>
                     <div className="space-y-3">
                       {[
@@ -323,15 +322,15 @@ export default function OnDemand() {
                               <p className="text-xs text-muted-foreground">{recording.date} · {recording.duration}</p>
                             </div>
                           </div>
-                          <Button variant="outline" size="sm">Import</Button>
+                          <Button variant="outline" size="sm">{t("pages.onDemand.import")}</Button>
                         </div>
                       ))}
                     </div>
                   </TabsContent>
                 </Tabs>
                 <DialogFooter className="mt-6">
-                  <Button variant="outline" onClick={() => setIsUploadOpen(false)}>Cancel</Button>
-                  <Button>Continue</Button>
+                  <Button variant="outline" onClick={() => setIsUploadOpen(false)}>{t("shared.cancel")}</Button>
+                  <Button>{t("pages.onDemand.continue")}</Button>
                 </DialogFooter>
               </DialogContent>
             </Dialog>
@@ -364,9 +363,7 @@ export default function OnDemand() {
               Videos
             </TabsTrigger>
             <TabsTrigger value="series" className="gap-2">
-              <FolderPlus className="w-4 h-4" />
-              Series
-            </TabsTrigger>
+              <FolderPlus className="w-4 h-4" />{t("pages.events.series")}</TabsTrigger>
             <TabsTrigger value="collections" className="gap-2">
               <Grid3X3 className="w-4 h-4" />
               Collections
@@ -378,7 +375,7 @@ export default function OnDemand() {
             <div className="relative">
               <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
-                placeholder="Search videos..."
+                placeholder={t("pages.onDemand.searchVideos")}
                 className="ps-9 w-64"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -392,10 +389,10 @@ export default function OnDemand() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Status</SelectItem>
-                <SelectItem value="published">Published</SelectItem>
-                <SelectItem value="draft">Drafts</SelectItem>
-                <SelectItem value="processing">Processing</SelectItem>
+                <SelectItem value="all">{t("pages.onDemand.allStatus")}</SelectItem>
+                <SelectItem value="published">{t("pages.onDemand.published")}</SelectItem>
+                <SelectItem value="draft">{t("pages.campaigns.drafts")}</SelectItem>
+                <SelectItem value="processing">{t("pages.onDemand.processing")}</SelectItem>
               </SelectContent>
             </Select>
 
@@ -452,7 +449,7 @@ export default function OnDemand() {
                       <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
                         <div className="text-center">
                           <Loader2 className="w-8 h-8 text-white animate-spin mx-auto mb-2" />
-                          <p className="text-white text-sm">Processing...</p>
+                          <p className="text-white text-sm">{t("pages.onDemand.processing2")}</p>
                         </div>
                       </div>
                     )}
@@ -477,22 +474,16 @@ export default function OnDemand() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem>
-                            <Pencil className="w-4 h-4 me-2" />
-                            Edit
-                          </DropdownMenuItem>
+                            <Pencil className="w-4 h-4 me-2" />{t("shared.edit")}</DropdownMenuItem>
                           <DropdownMenuItem>
-                            <ExternalLink className="w-4 h-4 me-2" />
-                            Preview
-                          </DropdownMenuItem>
+                            <ExternalLink className="w-4 h-4 me-2" />{t("pages.events.preview")}</DropdownMenuItem>
                           <DropdownMenuItem>
                             <Link2 className="w-4 h-4 me-2" />
                             Copy Link
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem className="text-red-600">
-                            <Trash2 className="w-4 h-4 me-2" />
-                            Delete
-                          </DropdownMenuItem>
+                            <Trash2 className="w-4 h-4 me-2" />{t("shared.delete")}</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>
@@ -531,7 +522,7 @@ export default function OnDemand() {
                 <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-3 group-hover:bg-secondary transition-colors">
                   <Plus className="w-6 h-6 text-muted-foreground" />
                 </div>
-                <p className="text-sm text-muted-foreground">Add New Video</p>
+                <p className="text-sm text-muted-foreground">{t("pages.onDemand.addNewVideo")}</p>
               </button>
             </div>
           ) : (
@@ -541,9 +532,9 @@ export default function OnDemand() {
                 <thead>
                   <tr className="border-b border-border bg-muted/30">
                     <th className="text-start text-xs font-medium text-muted-foreground uppercase tracking-wider px-4 py-3">Video</th>
-                    <th className="text-start text-xs font-medium text-muted-foreground uppercase tracking-wider px-4 py-3">Status</th>
+                    <th className="text-start text-xs font-medium text-muted-foreground uppercase tracking-wider px-4 py-3">{t("pages.financials.status")}</th>
                     <th className="text-start text-xs font-medium text-muted-foreground uppercase tracking-wider px-4 py-3">Access</th>
-                    <th className="text-start text-xs font-medium text-muted-foreground uppercase tracking-wider px-4 py-3">Views</th>
+                    <th className="text-start text-xs font-medium text-muted-foreground uppercase tracking-wider px-4 py-3">{t("pages.salesAnalytics.views")}</th>
                     <th className="text-start text-xs font-medium text-muted-foreground uppercase tracking-wider px-4 py-3">Rating</th>
                     <th className="text-start text-xs font-medium text-muted-foreground uppercase tracking-wider px-4 py-3">Duration</th>
                     <th className="w-12"></th>
@@ -593,18 +584,12 @@ export default function OnDemand() {
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem>
-                              <Pencil className="w-4 h-4 me-2" />
-                              Edit
-                            </DropdownMenuItem>
+                              <Pencil className="w-4 h-4 me-2" />{t("shared.edit")}</DropdownMenuItem>
                             <DropdownMenuItem>
-                              <ExternalLink className="w-4 h-4 me-2" />
-                              Preview
-                            </DropdownMenuItem>
+                              <ExternalLink className="w-4 h-4 me-2" />{t("pages.events.preview")}</DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem className="text-red-600">
-                              <Trash2 className="w-4 h-4 me-2" />
-                              Delete
-                            </DropdownMenuItem>
+                              <Trash2 className="w-4 h-4 me-2" />{t("shared.delete")}</DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </td>
@@ -656,7 +641,7 @@ export default function OnDemand() {
               <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-3 group-hover:bg-secondary transition-colors">
                 <FolderPlus className="w-6 h-6 text-muted-foreground" />
               </div>
-              <p className="text-sm text-muted-foreground">Create Series</p>
+              <p className="text-sm text-muted-foreground">{t("pages.onDemand.createSeries")}</p>
             </button>
           </div>
         </TabsContent>
@@ -667,10 +652,8 @@ export default function OnDemand() {
             <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
               <Grid3X3 className="w-8 h-8 text-muted-foreground" />
             </div>
-            <h3 className="text-lg font-medium text-foreground mb-2">No Collections Yet</h3>
-            <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
-              Organize your videos into themed collections for easy discovery.
-            </p>
+            <h3 className="text-lg font-medium text-foreground mb-2">{t("pages.onDemand.noCollectionsYet")}</h3>
+            <p className="text-muted-foreground mb-6 max-w-sm mx-auto">{t("pages.onDemand.organizeYourVideosIntoThemedCollectionsForEasy")}</p>
             <Button>
               <Plus className="w-4 h-4 me-2" />
               Create Collection

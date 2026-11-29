@@ -16,6 +16,14 @@
     "whatToBringText": "Please arrive 10-15 minutes early for check-in. Bring water, a towel, and wear comfortable clothing. Mats are provided, but feel free to bring your own.",
     "cancellationPolicy": "Cancellation Policy:",
     "manageBooking": "Manage your booking",
-    "needChanges": "Need to make changes?"
+    "needChanges": "Need to make changes?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

@@ -21,6 +21,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 // ---------------------------------------------------------------------------
 // Data Dictionary Entries
@@ -278,6 +279,8 @@ const metrics: MetricDefinition[] = [
 // ---------------------------------------------------------------------------
 
 export default function DataDictionary() {
+
+  const { t } = useTranslation("manage");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
@@ -311,10 +314,8 @@ export default function DataDictionary() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Data Dictionary</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Definitions and calculations for all analytics metrics
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("pages.dataDictionary.dataDictionary")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.dataDictionary.definitionsAndCalculationsForAllAnalyticsMetrics")}</p>
           </div>
           <Link to="/manage/analytics">
             <Badge variant="outline" className="cursor-pointer hover:bg-muted">
@@ -328,7 +329,7 @@ export default function DataDictionary() {
         <div className="relative">
           <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search metrics..."
+            placeholder={t("pages.dataDictionary.searchMetrics")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="ps-10"
@@ -378,9 +379,7 @@ export default function DataDictionary() {
 
                           {metric.calculation && (
                             <div className="p-3 rounded-lg bg-muted/50">
-                              <p className="text-xs font-medium text-muted-foreground mb-1">
-                                Calculation
-                              </p>
+                              <p className="text-xs font-medium text-muted-foreground mb-1">{t("pages.dataDictionary.calculation")}</p>
                               <code className="text-sm font-mono">
                                 {metric.calculation}
                               </code>
@@ -389,18 +388,14 @@ export default function DataDictionary() {
 
                           {metric.example && (
                             <div className="p-3 rounded-lg bg-accent-sage/10">
-                              <p className="text-xs font-medium text-accent-sage mb-1">
-                                Example
-                              </p>
+                              <p className="text-xs font-medium text-accent-sage mb-1">{t("pages.dataDictionary.example")}</p>
                               <p className="text-sm">{metric.example}</p>
                             </div>
                           )}
 
                           {metric.relatedTerms && metric.relatedTerms.length > 0 && (
                             <div className="flex flex-wrap gap-2">
-                              <span className="text-xs text-muted-foreground">
-                                Related:
-                              </span>
+                              <span className="text-xs text-muted-foreground">{t("pages.dataDictionary.related")}</span>
                               {metric.relatedTerms.map((term) => (
                                 <Badge
                                   key={term}
@@ -447,9 +442,7 @@ export default function DataDictionary() {
 
                           {metric.calculation && (
                             <div className="p-3 rounded-lg bg-muted/50">
-                              <p className="text-xs font-medium text-muted-foreground mb-1">
-                                Calculation
-                              </p>
+                              <p className="text-xs font-medium text-muted-foreground mb-1">{t("pages.dataDictionary.calculation")}</p>
                               <code className="text-sm font-mono">
                                 {metric.calculation}
                               </code>
@@ -458,18 +451,14 @@ export default function DataDictionary() {
 
                           {metric.example && (
                             <div className="p-3 rounded-lg bg-accent-sage/10">
-                              <p className="text-xs font-medium text-accent-sage mb-1">
-                                Example
-                              </p>
+                              <p className="text-xs font-medium text-accent-sage mb-1">{t("pages.dataDictionary.example")}</p>
                               <p className="text-sm">{metric.example}</p>
                             </div>
                           )}
 
                           {metric.relatedTerms && metric.relatedTerms.length > 0 && (
                             <div className="flex flex-wrap gap-2">
-                              <span className="text-xs text-muted-foreground">
-                                Related:
-                              </span>
+                              <span className="text-xs text-muted-foreground">{t("pages.dataDictionary.related")}</span>
                               {metric.relatedTerms.map((term) => (
                                 <Badge
                                   key={term}

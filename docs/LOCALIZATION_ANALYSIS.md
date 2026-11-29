@@ -930,12 +930,15 @@ Each locale needs:
 - [x] Configure language detection cascade (localStorage → browser → English)
 - [x] US calendar style enforced (12-hour AM/PM, Sunday week start)
 
-### Phase 2: Core String Extraction (Roadmap — estimated 5-8 days)
+### Phase 2: Core String Extraction — largely DONE (2026-11-29)
 
-- [ ] Replace hardcoded strings with `t()` calls in booking flow components
-- [ ] Replace hardcoded strings in schedule components (ClassCard, ClassDetailModal)
-- [ ] Replace hardcoded strings in auth pages (Login, Register)
-- [ ] Replace hardcoded strings in management nav and dashboard
+- [x] Replace hardcoded strings with `t()` calls in booking flow components
+- [x] Replace hardcoded strings in schedule components (ClassCard, ClassDetailModal)
+- [x] Replace hardcoded strings in auth pages (Login, Register, Reset flows)
+- [x] Replace hardcoded strings in management nav, dashboard, and manage pages
+- [x] Wire layouts (App, Manage, Teach, Staff, Admin) and shared components
+- [ ] Demo mock content and studio-specific data remain English (by design)
+- [ ] Long legal/marketing markdown bodies may remain English
 - [ ] Replace validation messages in `lib/validation.ts` and Zod schemas with translation keys
 - [ ] Replace toast messages across all components
 - [ ] Replace reference data labels (levels, delivery modes, payment methods)

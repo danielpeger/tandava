@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MapPin, Star, Users, Calendar } from "lucide-react";
+import { MapPin, Star, Calendar } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export interface StudioCardProps {
   id: string;
@@ -30,6 +31,7 @@ export function StudioCard({
   styles,
   classesToday,
 }: StudioCardProps) {
+  const { t } = useTranslation("schedule");
   return (
     <Link
       to={`/studios/${id}`}
@@ -73,7 +75,7 @@ export function StudioCard({
           </div>
           <div className="flex items-center gap-1 text-primary font-medium">
             <Calendar className="h-4 w-4" />
-            <span>{classesToday} classes today</span>
+            <span>{t("classesToday", { count: classesToday })}</span>
           </div>
         </div>
       </div>

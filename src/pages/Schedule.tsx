@@ -30,6 +30,7 @@ import {
   Play,
 } from "lucide-react";
 import { EngagementNudge } from "@/components/EngagementNudge";
+import { useTranslation } from "react-i18next";
 
 // Mock data with enhanced class descriptions
 const mockClasses = [
@@ -273,6 +274,8 @@ const mockOnDemandClasses = [
 ];
 
 const Schedule = () => {
+
+  const { t } = useTranslation("schedule");
   const [activeTab, setActiveTab] = useState("classes");
   const [viewMode, setViewMode] = useState<"list" | "calendar">("list");
   const [searchQuery, setSearchQuery] = useState("");
@@ -315,19 +318,17 @@ const Schedule = () => {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Schedule</h1>
-          <p className="text-muted-foreground mt-1">
-            Browse classes, workshops, appointments, and retreats across all studios
-          </p>
+          <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+          <p className="text-muted-foreground mt-1">{t("pages.browse.browseClassesWorkshopsAppointmentsAndRetreatsAcr")}</p>
         </div>
 
         {/* Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
             <TabsList className="grid w-full sm:w-auto grid-cols-4">
-              <TabsTrigger value="classes" className="px-4">Classes</TabsTrigger>
-              <TabsTrigger value="workshops" className="px-4">Workshops</TabsTrigger>
-              <TabsTrigger value="appointments" className="px-4">Appointments</TabsTrigger>
+              <TabsTrigger value="classes" className="px-4">{t("pages.browse.classes")}</TabsTrigger>
+              <TabsTrigger value="workshops" className="px-4">{t("pages.browse.workshops")}</TabsTrigger>
+              <TabsTrigger value="appointments" className="px-4">{t("pages.browse.appointments")}</TabsTrigger>
               <TabsTrigger value="retreats" className="px-4 gap-1">
                 <Plane className="h-3.5 w-3.5" />
                 Retreats
@@ -358,7 +359,7 @@ const Schedule = () => {
             <div className="relative flex-1">
               <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search classes, teachers, studios..."
+                placeholder={t("pages.browse.searchClassesTeachersStudios")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="ps-9"
@@ -368,7 +369,7 @@ const Schedule = () => {
             <div className="flex items-center gap-2">
               <Select value={studioFilter} onValueChange={setStudioFilter}>
                 <SelectTrigger className="w-[140px]">
-                  <SelectValue placeholder="Studio" />
+                  <SelectValue placeholder={t("pages.browse.studio")} />
                 </SelectTrigger>
                 <SelectContent>
                   {filters.studios.map((studio) => (
@@ -381,7 +382,7 @@ const Schedule = () => {
 
               <Select value={styleFilter} onValueChange={setStyleFilter}>
                 <SelectTrigger className="w-[140px]">
-                  <SelectValue placeholder="Style" />
+                  <SelectValue placeholder={t("pages.browse.style")} />
                 </SelectTrigger>
                 <SelectContent>
                   {filters.styles.map((style) => (
@@ -394,7 +395,7 @@ const Schedule = () => {
 
               <Select value={levelFilter} onValueChange={setLevelFilter}>
                 <SelectTrigger className="w-[140px]">
-                  <SelectValue placeholder="Level" />
+                  <SelectValue placeholder={t("pages.browse.level")} />
                 </SelectTrigger>
                 <SelectContent>
                   {filters.levels.map((level) => (
@@ -418,12 +419,8 @@ const Schedule = () => {
                 <Play className="h-5 w-5 text-foreground" />
               </div>
               <div>
-                <Label htmlFor="ondemand-toggle" className="font-semibold cursor-pointer">
-                  Include On-Demand Classes
-                </Label>
-                <p className="text-sm text-muted-foreground">
-                  Show recordings you can watch anytime
-                </p>
+                <Label htmlFor="ondemand-toggle" className="font-semibold cursor-pointer">{t("pages.browse.includeOnDemandClasses")}</Label>
+                <p className="text-sm text-muted-foreground">{t("pages.browse.showRecordingsYouCanWatchAnytime")}</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
@@ -433,9 +430,7 @@ const Schedule = () => {
                 onCheckedChange={setShowOnDemand}
               />
               <Link to="/on-demand">
-                <Button variant="outline" size="sm">
-                  Browse Library
-                </Button>
+                <Button variant="outline" size="sm">{t("pages.browse.browseLibrary")}</Button>
               </Link>
             </div>
           </div>
@@ -443,7 +438,7 @@ const Schedule = () => {
           {/* Contextual nudge — pack running low */}
           <EngagementNudge
             type="pack_running_low"
-            title="2 classes left on your pack"
+            title={t("pages.browse.s2ClassesLeftOnYourPack")}
             message="Renew or upgrade to unlimited so you never miss a class."
             actionLabel="View options"
             actionUrl="/account"
@@ -485,7 +480,7 @@ const Schedule = () => {
                 ))}
                 {filteredClasses.length === 0 && (
                   <div className="text-center py-8 text-muted-foreground">
-                    <p>No classes match your filters. Try adjusting your search criteria.</p>
+                    <p>{t("pages.browse.noClassesMatchYourFiltersTryAdjustingYour")}</p>
                   </div>
                 )}
                 
@@ -497,9 +492,7 @@ const Schedule = () => {
                         <Play className="h-3 w-3" />
                         On-Demand
                       </Badge>
-                      <span className="text-sm text-muted-foreground">
-                        Watch anytime, progress syncs across devices
-                      </span>
+                      <span className="text-sm text-muted-foreground">{t("pages.browse.watchAnytimeProgressSyncsAcrossDevices")}</span>
                     </div>
                     {mockOnDemandClasses.map((classItem) => (
                       <Link
@@ -537,7 +530,7 @@ const Schedule = () => {
             ) : (
               <div className="rounded-xl border bg-card p-8 text-center text-muted-foreground">
                 <Calendar className="h-12 w-12 mx-auto mb-3 opacity-50" />
-                <p>Calendar view coming soon</p>
+                <p>{t("pages.browse.calendarViewComingSoon")}</p>
               </div>
             )}
           </TabsContent>

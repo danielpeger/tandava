@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import { useTranslation } from "react-i18next";
 import { Progress } from "@/components/ui/progress";
 import {
   Dialog,
@@ -64,13 +65,14 @@ import type {
 // MOCK DATA - Connector Definitions
 // =============================================================================
 
-const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; status?: ConnectorStatus })[] = [
+function buildConnectorDefinitions(t: (key: string) => string): (ConnectorDefinition & { configured?: boolean; status?: ConnectorStatus })[] {
+  return [
   // Migration Connectors
   {
     id: "1",
     slug: "mindbody-import",
     name: "MindBody",
-    description: "Import clients, attendance, and transactions from MindBody CSV exports",
+    description: t("pages.dataConnectors.importClientsAttendanceAndTransactionsFromMindbo"),
     icon_url: null,
     connector_type: "import",
     category: "migration",
@@ -92,7 +94,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "2",
     slug: "walla-import",
     name: "Walla",
-    description: "Import studio data from Walla CSV exports",
+    description: t("pages.dataConnectors.importStudioDataFromWallaCsvExports"),
     icon_url: null,
     connector_type: "import",
     category: "migration",
@@ -114,7 +116,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "3",
     slug: "momence-import",
     name: "Momence",
-    description: "Import studio data from Momence exports",
+    description: t("pages.dataConnectors.importStudioDataFromMomenceExports"),
     icon_url: null,
     connector_type: "import",
     category: "migration",
@@ -136,7 +138,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "4",
     slug: "arketa-import",
     name: "Arketa",
-    description: "Import studio data from Arketa exports",
+    description: t("pages.dataConnectors.importStudioDataFromArketaExports"),
     icon_url: null,
     connector_type: "import",
     category: "migration",
@@ -158,7 +160,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "5",
     slug: "wellnessliving-import",
     name: "WellnessLiving",
-    description: "Import studio data from WellnessLiving exports",
+    description: t("pages.dataConnectors.importStudioDataFromWellnesslivingExports"),
     icon_url: null,
     connector_type: "import",
     category: "migration",
@@ -180,7 +182,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "6",
     slug: "generic-csv",
     name: "Generic CSV",
-    description: "Import data from any CSV file with manual column mapping",
+    description: t("pages.dataConnectors.importDataFromAnyCsvFileWithManual"),
     icon_url: null,
     connector_type: "import",
     category: "migration",
@@ -203,7 +205,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "10",
     slug: "classpass",
     name: "ClassPass",
-    description: "Accept bookings from ClassPass members",
+    description: t("pages.dataConnectors.acceptBookingsFromClasspassMembers"),
     icon_url: null,
     connector_type: "sync_inbound",
     category: "marketplace",
@@ -225,7 +227,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "11",
     slug: "gympass",
     name: "Gympass",
-    description: "Accept bookings from Gympass corporate members",
+    description: t("pages.dataConnectors.acceptBookingsFromGympassCorporateMembers"),
     icon_url: null,
     connector_type: "sync_inbound",
     category: "marketplace",
@@ -248,7 +250,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "20",
     slug: "google-calendar",
     name: "Google Calendar",
-    description: "Sync classes and bookings to Google Calendar",
+    description: t("pages.dataConnectors.syncClassesAndBookingsToGoogleCalendar"),
     icon_url: null,
     connector_type: "sync_bidirectional",
     category: "calendar",
@@ -272,7 +274,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "21",
     slug: "apple-calendar",
     name: "Apple Calendar",
-    description: "Sync classes and bookings via iCal feed",
+    description: t("pages.dataConnectors.syncClassesAndBookingsViaIcalFeed"),
     icon_url: null,
     connector_type: "sync_outbound",
     category: "calendar",
@@ -295,7 +297,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "30",
     slug: "mailchimp",
     name: "Mailchimp",
-    description: "Sync contacts and segments for email marketing",
+    description: t("pages.dataConnectors.syncContactsAndSegmentsForEmailMarketing"),
     icon_url: null,
     connector_type: "sync_bidirectional",
     category: "crm",
@@ -319,7 +321,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "31",
     slug: "klaviyo",
     name: "Klaviyo",
-    description: "Sync customer data for advanced email/SMS marketing",
+    description: t("pages.dataConnectors.syncCustomerDataForAdvancedEmailSmsMarketing"),
     icon_url: null,
     connector_type: "sync_bidirectional",
     category: "crm",
@@ -341,7 +343,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "32",
     slug: "hubspot",
     name: "HubSpot",
-    description: "Sync contacts and deals to HubSpot CRM",
+    description: t("pages.dataConnectors.syncContactsAndDealsToHubspotCrm"),
     icon_url: null,
     connector_type: "sync_bidirectional",
     category: "crm",
@@ -364,7 +366,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "40",
     slug: "quickbooks",
     name: "QuickBooks Online",
-    description: "Export transactions and invoices to QuickBooks",
+    description: t("pages.dataConnectors.exportTransactionsAndInvoicesToQuickbooks"),
     icon_url: null,
     connector_type: "sync_outbound",
     category: "accounting",
@@ -386,7 +388,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "41",
     slug: "xero",
     name: "Xero",
-    description: "Export transactions and invoices to Xero",
+    description: t("pages.dataConnectors.exportTransactionsAndInvoicesToXero"),
     icon_url: null,
     connector_type: "sync_outbound",
     category: "accounting",
@@ -409,7 +411,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "50",
     slug: "zapier",
     name: "Zapier",
-    description: "Connect to 5000+ apps via Zapier",
+    description: t("pages.dataConnectors.connectTo5000AppsViaZapier"),
     icon_url: null,
     connector_type: "sync_bidirectional",
     category: "custom",
@@ -431,7 +433,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "51",
     slug: "custom-webhook",
     name: "Custom Webhook",
-    description: "Send events to your own webhook endpoints",
+    description: t("pages.dataConnectors.sendEventsToYourOwnWebhookEndpoints"),
     icon_url: null,
     connector_type: "sync_outbound",
     category: "custom",
@@ -456,7 +458,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "60",
     slug: "google-analytics",
     name: "Google Analytics",
-    description: "Track website and booking conversions",
+    description: t("pages.dataConnectors.trackWebsiteAndBookingConversions"),
     icon_url: null,
     connector_type: "sync_outbound",
     category: "analytics",
@@ -478,7 +480,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     id: "61",
     slug: "meta-pixel",
     name: "Meta Pixel",
-    description: "Track Facebook/Instagram ad conversions",
+    description: t("pages.dataConnectors.trackFacebookInstagramAdConversions"),
     icon_url: null,
     connector_type: "sync_outbound",
     category: "analytics",
@@ -497,6 +499,7 @@ const CONNECTOR_DEFINITIONS: (ConnectorDefinition & { configured?: boolean; stat
     updated_at: "",
   },
 ];
+}
 
 // Mock recent sync operations
 const RECENT_SYNCS = [
@@ -539,20 +542,6 @@ const getCategoryIcon = (category: ConnectorCategory) => {
   }
 };
 
-const getStatusBadge = (status?: ConnectorStatus) => {
-  switch (status) {
-    case "active":
-      return <Badge className="bg-accent-sage/20 text-accent-sage">Active</Badge>;
-    case "configured":
-      return <Badge className="bg-accent-gold/20 text-accent-gold">Configured</Badge>;
-    case "paused":
-      return <Badge className="bg-secondary text-muted-foreground">Paused</Badge>;
-    case "error":
-      return <Badge className="bg-destructive/20 text-destructive">Error</Badge>;
-    default:
-      return null;
-  }
-};
 
 const getTypeLabel = (type: ConnectorType) => {
   switch (type) {
@@ -575,6 +564,22 @@ interface ConnectorCardProps {
 }
 
 function ConnectorCard({ connector, onConfigure }: ConnectorCardProps) {
+
+  const { t } = useTranslation("manage");
+  const getStatusBadge = (status?: ConnectorStatus) => {
+    switch (status) {
+      case "active":
+        return <Badge className="bg-accent-sage/20 text-accent-sage">{t("pages.campaigns.active")}</Badge>;
+      case "configured":
+        return <Badge className="bg-accent-gold/20 text-accent-gold">{t("adminSettings.configured")}</Badge>;
+      case "paused":
+        return <Badge className="bg-secondary text-muted-foreground">Paused</Badge>;
+      case "error":
+        return <Badge className="bg-destructive/20 text-destructive">Error</Badge>;
+      default:
+        return null;
+    }
+  };
   const Icon = getCategoryIcon(connector.category);
   const isConfigured = connector.configured;
 
@@ -612,9 +617,7 @@ function ConnectorCard({ connector, onConfigure }: ConnectorCardProps) {
           {isConfigured ? (
             <>
               <Button size="sm" variant="outline" className="flex-1">
-                <Settings2 className="h-3.5 w-3.5 me-1.5" />
-                Settings
-              </Button>
+                <Settings2 className="h-3.5 w-3.5 me-1.5" />{t("nav.settings")}</Button>
               {connector.status === "active" ? (
                 <Button size="sm" variant="ghost">
                   <Pause className="h-3.5 w-3.5" />
@@ -645,6 +648,9 @@ function ConnectorCard({ connector, onConfigure }: ConnectorCardProps) {
 // =============================================================================
 
 export default function DataConnectors() {
+
+  const { t } = useTranslation("manage");
+  const CONNECTOR_DEFINITIONS = buildConnectorDefinitions(t);
   const [activeTab, setActiveTab] = useState("overview");
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
@@ -668,10 +674,8 @@ export default function DataConnectors() {
         {/* Header */}
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Data Connectors</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Import, export, and sync your studio data with external platforms
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("pages.dataConnectors.dataConnectors")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.dataConnectors.importExportAndSyncYourStudioDataWith")}</p>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" asChild>
@@ -702,11 +706,11 @@ export default function DataConnectors() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="members">Members / Students</SelectItem>
-                        <SelectItem value="transactions">Transactions</SelectItem>
-                        <SelectItem value="attendance">Attendance History</SelectItem>
-                        <SelectItem value="payroll">Payroll Data</SelectItem>
-                        <SelectItem value="full">Full Backup (All Data)</SelectItem>
+                        <SelectItem value="members">{t("pages.dataConnectors.membersStudents")}</SelectItem>
+                        <SelectItem value="transactions">{t("pages.dataConnectors.transactions")}</SelectItem>
+                        <SelectItem value="attendance">{t("pages.dataConnectors.attendanceHistory")}</SelectItem>
+                        <SelectItem value="payroll">{t("pages.dataConnectors.payrollData")}</SelectItem>
+                        <SelectItem value="full">{t("pages.dataConnectors.fullBackupAllData")}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -717,10 +721,10 @@ export default function DataConnectors() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="csv">CSV</SelectItem>
-                        <SelectItem value="xlsx">Excel (XLSX)</SelectItem>
-                        <SelectItem value="json">JSON</SelectItem>
-                        <SelectItem value="quickbooks">QuickBooks IIF</SelectItem>
+                        <SelectItem value="csv">{t("pages.dataConnectors.csv")}</SelectItem>
+                        <SelectItem value="xlsx">{t("pages.dataConnectors.excelXlsx")}</SelectItem>
+                        <SelectItem value="json">{t("pages.dataConnectors.json")}</SelectItem>
+                        <SelectItem value="quickbooks">{t("pages.dataConnectors.quickbooksIif")}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -751,7 +755,7 @@ export default function DataConnectors() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{activeConnectors.length}</p>
-                  <p className="text-xs text-muted-foreground">Active Connectors</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.dataConnectors.activeConnectors")}</p>
                 </div>
               </div>
             </CardContent>
@@ -764,7 +768,7 @@ export default function DataConnectors() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">64</p>
-                  <p className="text-xs text-muted-foreground">Syncs Today</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.dataConnectors.syncsToday")}</p>
                 </div>
               </div>
             </CardContent>
@@ -776,8 +780,8 @@ export default function DataConnectors() {
                   <Upload className="h-5 w-5 text-accent-gold" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">16.1K</p>
-                  <p className="text-xs text-muted-foreground">Records Imported</p>
+                  <p className="text-2xl font-bold">{t("pages.dataConnectors.s161k")}</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.dataConnectors.recordsImported")}</p>
                 </div>
               </div>
             </CardContent>
@@ -790,7 +794,7 @@ export default function DataConnectors() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">2</p>
-                  <p className="text-xs text-muted-foreground">Scheduled Exports</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.dataConnectors.scheduledExports")}</p>
                 </div>
               </div>
             </CardContent>
@@ -800,11 +804,11 @@ export default function DataConnectors() {
         {/* Main Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="migration">Migration</TabsTrigger>
-            <TabsTrigger value="integrations">Integrations</TabsTrigger>
-            <TabsTrigger value="exports">Exports</TabsTrigger>
-            <TabsTrigger value="compliance">Compliance</TabsTrigger>
+            <TabsTrigger value="overview">{t("pages.dataConnectors.overview")}</TabsTrigger>
+            <TabsTrigger value="migration">{t("pages.dataConnectors.migration")}</TabsTrigger>
+            <TabsTrigger value="integrations">{t("pages.dataConnectors.integrations")}</TabsTrigger>
+            <TabsTrigger value="exports">{t("pages.dataConnectors.exports")}</TabsTrigger>
+            <TabsTrigger value="compliance">{t("pages.dataConnectors.compliance")}</TabsTrigger>
           </TabsList>
 
           {/* Overview Tab */}
@@ -813,14 +817,14 @@ export default function DataConnectors() {
               {/* Active Connections */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg">Active Connections</CardTitle>
-                  <CardDescription>Currently syncing integrations</CardDescription>
+                  <CardTitle className="text-lg">{t("pages.dataConnectors.activeConnections")}</CardTitle>
+                  <CardDescription>{t("pages.dataConnectors.currentlySyncingIntegrations")}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {activeConnectors.length === 0 ? (
                     <div className="text-center py-8 text-muted-foreground">
                       <Unlink className="h-8 w-8 mx-auto mb-2 opacity-50" />
-                      <p className="text-sm">No active connections</p>
+                      <p className="text-sm">{t("pages.dataConnectors.noActiveConnections")}</p>
                       <Button variant="link" size="sm" onClick={() => setActiveTab("integrations")}>
                         Browse integrations
                       </Button>
@@ -855,8 +859,8 @@ export default function DataConnectors() {
               {/* Recent Activity */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg">Recent Sync Activity</CardTitle>
-                  <CardDescription>Latest data synchronizations</CardDescription>
+                  <CardTitle className="text-lg">{t("pages.dataConnectors.recentSyncActivity")}</CardTitle>
+                  <CardDescription>{t("pages.dataConnectors.latestDataSynchronizations")}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {RECENT_SYNCS.map((sync, i) => (
@@ -884,7 +888,7 @@ export default function DataConnectors() {
             {/* Quick Actions */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Quick Actions</CardTitle>
+                <CardTitle className="text-lg">{t("pages.dataConnectors.quickActions")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid sm:grid-cols-3 gap-4">
@@ -893,30 +897,24 @@ export default function DataConnectors() {
                     className="p-4 rounded-xl border border-border hover:border-primary/30 transition-all text-start"
                   >
                     <Upload className="h-6 w-6 text-primary mb-2" />
-                    <h3 className="font-semibold text-sm">Migrate from Another Platform</h3>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Import clients, history, and transactions from MindBody, Walla, Momence, or others
-                    </p>
+                    <h3 className="font-semibold text-sm">{t("pages.dataConnectors.migrateFromAnotherPlatform")}</h3>
+                    <p className="text-xs text-muted-foreground mt-1">{t("pages.dataConnectors.importClientsHistoryAndTransactionsFromMindbodyW")}</p>
                   </button>
                   <button
                     onClick={() => setActiveTab("integrations")}
                     className="p-4 rounded-xl border border-border hover:border-primary/30 transition-all text-start"
                   >
                     <Zap className="h-6 w-6 text-accent-gold mb-2" />
-                    <h3 className="font-semibold text-sm">Connect Marketing Tools</h3>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Sync with Mailchimp, Klaviyo, or HubSpot for automated marketing
-                    </p>
+                    <h3 className="font-semibold text-sm">{t("pages.dataConnectors.connectMarketingTools")}</h3>
+                    <p className="text-xs text-muted-foreground mt-1">{t("pages.dataConnectors.syncWithMailchimpKlaviyoOrHubspotForAutomated")}</p>
                   </button>
                   <button
                     onClick={() => setActiveTab("exports")}
                     className="p-4 rounded-xl border border-border hover:border-primary/30 transition-all text-start"
                   >
                     <CreditCard className="h-6 w-6 text-accent-sage mb-2" />
-                    <h3 className="font-semibold text-sm">Export to Accounting</h3>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Send transactions to QuickBooks or Xero automatically
-                    </p>
+                    <h3 className="font-semibold text-sm">{t("pages.dataConnectors.exportToAccounting")}</h3>
+                    <p className="text-xs text-muted-foreground mt-1">{t("pages.dataConnectors.sendTransactionsToQuickbooksOrXeroAutomatically")}</p>
                   </button>
                 </div>
               </CardContent>
@@ -932,7 +930,7 @@ export default function DataConnectors() {
                     <Upload className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-semibold">Switching to Tandava?</h3>
+                    <h3 className="font-semibold">{t("pages.dataConnectors.switchingToTandava")}</h3>
                     <p className="text-sm text-muted-foreground mt-1">
                       Import your existing data from another platform. We support MindBody, Walla, Momence,
                       Arketa, WellnessLiving, and generic CSV files. Every import includes:
@@ -968,7 +966,7 @@ export default function DataConnectors() {
 
             {/* Migration Connectors */}
             <div>
-              <h2 className="text-lg font-semibold mb-4">Supported Platforms</h2>
+              <h2 className="text-lg font-semibold mb-4">{t("pages.dataConnectors.supportedPlatforms")}</h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {migrationConnectors.map(connector => (
                   <ConnectorCard
@@ -983,7 +981,7 @@ export default function DataConnectors() {
             {/* Import History */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Import History</CardTitle>
+                <CardTitle className="text-lg">{t("pages.dataConnectors.importHistory")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 {IMPORT_HISTORY.map((job, i) => (
@@ -1017,7 +1015,7 @@ export default function DataConnectors() {
               <div className="relative flex-1 max-w-sm">
                 <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Search integrations..."
+                  placeholder={t("pages.dataConnectors.searchIntegrations")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="ps-9"
@@ -1025,16 +1023,16 @@ export default function DataConnectors() {
               </div>
               <Select value={categoryFilter} onValueChange={setCategoryFilter}>
                 <SelectTrigger className="w-[180px]">
-                  <SelectValue placeholder="All Categories" />
+                  <SelectValue placeholder={t("pages.auditLogs.allCategories")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Categories</SelectItem>
-                  <SelectItem value="marketplace">Marketplace</SelectItem>
-                  <SelectItem value="calendar">Calendar</SelectItem>
-                  <SelectItem value="crm">Marketing / CRM</SelectItem>
-                  <SelectItem value="accounting">Accounting</SelectItem>
-                  <SelectItem value="analytics">Analytics</SelectItem>
-                  <SelectItem value="custom">Automation</SelectItem>
+                  <SelectItem value="all">{t("pages.auditLogs.allCategories")}</SelectItem>
+                  <SelectItem value="marketplace">{t("pages.dataConnectors.marketplace")}</SelectItem>
+                  <SelectItem value="calendar">{t("pages.dataConnectors.calendar")}</SelectItem>
+                  <SelectItem value="crm">{t("pages.dataConnectors.marketingCrm")}</SelectItem>
+                  <SelectItem value="accounting">{t("pages.dataConnectors.accounting")}</SelectItem>
+                  <SelectItem value="analytics">{t("pages.analyticsHub.analytics")}</SelectItem>
+                  <SelectItem value="custom">{t("pages.dataConnectors.automation")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -1055,7 +1053,7 @@ export default function DataConnectors() {
             {filteredConnectors.filter(c => c.category !== "migration").length === 0 && (
               <div className="text-center py-12 text-muted-foreground">
                 <Search className="h-8 w-8 mx-auto mb-2 opacity-50" />
-                <p>No integrations found matching your search</p>
+                <p>{t("pages.dataConnectors.noIntegrationsFoundMatchingYourSearch")}</p>
               </div>
             )}
           </TabsContent>
@@ -1066,8 +1064,8 @@ export default function DataConnectors() {
               {/* One-Time Export */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg">One-Time Export</CardTitle>
-                  <CardDescription>Download your data in various formats</CardDescription>
+                  <CardTitle className="text-lg">{t("pages.dataConnectors.oneTimeExport")}</CardTitle>
+                  <CardDescription>{t("pages.dataConnectors.downloadYourDataInVariousFormats")}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-2 gap-3">
@@ -1098,12 +1096,10 @@ export default function DataConnectors() {
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between">
                   <div>
-                    <CardTitle className="text-lg">Scheduled Exports</CardTitle>
-                    <CardDescription>Automated recurring exports</CardDescription>
+                    <CardTitle className="text-lg">{t("pages.dataConnectors.scheduledExports")}</CardTitle>
+                    <CardDescription>{t("pages.dataConnectors.automatedRecurringExports")}</CardDescription>
                   </div>
-                  <Button size="sm">
-                    Add Schedule
-                  </Button>
+                  <Button size="sm">{t("pages.dataConnectors.addSchedule")}</Button>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {SCHEDULED_EXPORTS.map((exp, i) => (
@@ -1130,10 +1126,8 @@ export default function DataConnectors() {
             {/* Accounting Integrations */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Accounting Integrations</CardTitle>
-                <CardDescription>
-                  Automatically sync transactions to your accounting software
-                </CardDescription>
+                <CardTitle className="text-lg">{t("pages.dataConnectors.accountingIntegrations")}</CardTitle>
+                <CardDescription>{t("pages.dataConnectors.automaticallySyncTransactionsToYourAccountingSof")}</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -1160,7 +1154,7 @@ export default function DataConnectors() {
                     <Shield className="h-6 w-6 text-accent-sage" />
                   </div>
                   <div>
-                    <h3 className="font-semibold">Data Privacy & Compliance</h3>
+                    <h3 className="font-semibold">{t("pages.dataConnectors.dataPrivacyCompliance")}</h3>
                     <p className="text-sm text-muted-foreground mt-1">
                       Tandava helps you comply with GDPR, CCPA, and other data privacy regulations.
                       You can export, rectify, or delete individual user data on request.
@@ -1174,8 +1168,8 @@ export default function DataConnectors() {
               {/* GDPR Tools */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-lg">Data Subject Requests</CardTitle>
-                  <CardDescription>Handle GDPR/CCPA requests from members</CardDescription>
+                  <CardTitle className="text-lg">{t("pages.dataConnectors.dataSubjectRequests")}</CardTitle>
+                  <CardDescription>{t("pages.dataConnectors.handleGdprCcpaRequestsFromMembers")}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {[
@@ -1221,8 +1215,8 @@ export default function DataConnectors() {
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between">
                   <div>
-                    <CardTitle className="text-lg">Audit Log</CardTitle>
-                    <CardDescription>Track all data access and changes</CardDescription>
+                    <CardTitle className="text-lg">{t("pages.dataConnectors.auditLog")}</CardTitle>
+                    <CardDescription>{t("pages.dataConnectors.trackAllDataAccessAndChanges")}</CardDescription>
                   </div>
                   <Button variant="outline" size="sm">
                     <Download className="h-3.5 w-3.5 me-1.5" />
@@ -1251,8 +1245,8 @@ export default function DataConnectors() {
             {/* Data Retention */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Data Retention Settings</CardTitle>
-                <CardDescription>Configure how long data is retained before automatic deletion</CardDescription>
+                <CardTitle className="text-lg">{t("pages.dataConnectors.dataRetentionSettings")}</CardTitle>
+                <CardDescription>{t("pages.dataConnectors.configureHowLongDataIsRetainedBeforeAutomatic")}</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">

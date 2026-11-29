@@ -10,9 +10,12 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
+import { useTranslation } from "react-i18next";
 import { Save, Award, BookOpen, Star } from "lucide-react";
 
 export default function TeachProfile() {
+
+  const { t } = useTranslation("common");
   const { toast } = useToast();
   const { profile } = useAuth();
 
@@ -33,8 +36,8 @@ export default function TeachProfile() {
 
   const handleSave = () => {
     toast({
-      title: "Profile updated",
-      description: "Your instructor profile has been saved.",
+      title: t("pages.account.profileUpdated"),
+      description: t("pages.teach.profile.yourInstructorProfileHasBeenSaved"),
     });
   };
 
@@ -51,13 +54,13 @@ export default function TeachProfile() {
 
   return (
     <TeachLayout>
-      <SEOHead title="My Profile" noindex />
+      <SEOHead title={t("pages.teach.profile.myProfile")} noindex />
 
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">My Profile</h1>
-            <p className="text-muted-foreground">Manage your public instructor profile</p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("pages.teach.profile.myProfile")}</h1>
+            <p className="text-muted-foreground">{t("pages.teach.profile.manageYourPublicInstructorProfile")}</p>
           </div>
           <Button onClick={handleSave}>
             <Save className="h-4 w-4 me-2" />
@@ -78,8 +81,8 @@ export default function TeachProfile() {
                 <h3 className="text-lg font-semibold">{profileName}</h3>
                 <div className="flex items-center gap-2 mt-1">
                   <Star className="h-4 w-4 text-yellow-500 fill-yellow-500" />
-                  <span className="text-sm">4.9 rating</span>
-                  <span className="text-sm text-muted-foreground">• 1,240 classes taught</span>
+                  <span className="text-sm">{t("pages.teach.profile.s49Rating")}</span>
+                  <span className="text-sm text-muted-foreground">{t("pages.teach.profile.s1240ClassesTaught")}</span>
                 </div>
               </div>
             </div>
@@ -93,14 +96,14 @@ export default function TeachProfile() {
               <BookOpen className="h-5 w-5" />
               About Me
             </CardTitle>
-            <CardDescription>This appears on your public profile</CardDescription>
+            <CardDescription>{t("pages.teach.profile.thisAppearsOnYourPublicProfile")}</CardDescription>
           </CardHeader>
           <CardContent>
             <Textarea
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               rows={4}
-              placeholder="Tell students about yourself, your teaching style, and what to expect..."
+              placeholder={t("pages.teach.profile.tellStudentsAboutYourselfYourTeachingStyleAnd")}
             />
             <p className="text-xs text-muted-foreground mt-2">{bio.length}/500 characters</p>
           </CardContent>
@@ -109,8 +112,8 @@ export default function TeachProfile() {
         {/* Specialties */}
         <Card>
           <CardHeader>
-            <CardTitle>Specialties</CardTitle>
-            <CardDescription>Styles and focus areas you teach</CardDescription>
+            <CardTitle>{t("pages.teach.profile.specialties")}</CardTitle>
+            <CardDescription>{t("pages.teach.profile.stylesAndFocusAreasYouTeach")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="flex flex-wrap gap-2">
@@ -130,10 +133,10 @@ export default function TeachProfile() {
               <Input
                 value={newSpecialty}
                 onChange={(e) => setNewSpecialty(e.target.value)}
-                placeholder="Add specialty..."
+                placeholder={t("pages.teach.profile.addSpecialty")}
                 onKeyDown={(e) => e.key === "Enter" && addSpecialty()}
               />
-              <Button variant="outline" onClick={addSpecialty}>Add</Button>
+              <Button variant="outline" onClick={addSpecialty}>{t("pages.teach.profile.add")}</Button>
             </div>
           </CardContent>
         </Card>

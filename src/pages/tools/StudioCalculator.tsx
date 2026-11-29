@@ -56,12 +56,15 @@ import { MobileStatsBar } from "@/components/studioCalc/MobileStatsBar";
 import { useDebounced, usePrefersReducedMotion } from "@/components/studioCalc/useAnimatedNumber";
 import { ToolLayout } from "@/components/tools/ToolLayout";
 import { SEOHead } from "@/components/seo/SEOHead";
+import { useTranslation } from "react-i18next";
 import { CALC_META_DESCRIPTION, CALC_KEYWORDS, calcStructuredData } from "@/content/studioCalculator";
 
 const ENGINE_SOURCE_URL =
   "https://github.com/TaylorONeal/tandava/blob/main/src/lib/studioEcon.ts";
 
 export default function StudioCalculator() {
+
+  const { t } = useTranslation("common");
   // Initial state comes from the URL when a scenario was shared, otherwise from
   // the default preset. Reading it once on mount keeps the page deterministic.
   const initial = useMemo(
@@ -170,7 +173,7 @@ export default function StudioCalculator() {
   return (
     <ToolLayout>
       <SEOHead
-        title="Yoga Studio Profitability Calculator: Break-Even, Costs, and Cash Flow"
+        title={t("pages.tools.studioCalculator.yogaStudioProfitabilityCalculatorBreakEvenCostsA")}
         description={CALC_META_DESCRIPTION}
         canonical="/tools/studio-calculator"
         ogType="article"
@@ -186,9 +189,7 @@ export default function StudioCalculator() {
             <Calculator className="h-3.5 w-3.5" aria-hidden />
             Studio economics
           </p>
-          <h1 className="mt-2 font-display text-3xl leading-tight text-foreground sm:text-4xl">
-            Yoga Studio Profitability Calculator
-          </h1>
+          <h1 className="mt-2 font-display text-3xl leading-tight text-foreground sm:text-4xl">{t("pages.tools.studioCalculator.yogaStudioProfitabilityCalculator")}</h1>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground">
             {CALC_HERO_PROMISE}
           </p>
@@ -278,9 +279,7 @@ export default function StudioCalculator() {
 
         {/* ── Article ──────────────────────────────────────────────────── */}
         <article className="mt-14 max-w-3xl">
-          <h2 className="font-display text-2xl text-foreground">
-            How yoga studio economics actually work
-          </h2>
+          <h2 className="font-display text-2xl text-foreground">{t("pages.tools.studioCalculator.howYogaStudioEconomicsActuallyWork")}</h2>
           {CALC_ARTICLE.map((section) => (
             <section key={section.heading} className="mt-8">
               <h2 className="font-display text-xl leading-snug text-foreground">
@@ -296,7 +295,7 @@ export default function StudioCalculator() {
 
           {/* ── FAQ ────────────────────────────────────────────────────── */}
           <section className="mt-12">
-            <h2 className="font-display text-2xl text-foreground">Frequently asked questions</h2>
+            <h2 className="font-display text-2xl text-foreground">{t("pages.tools.studioCalculator.frequentlyAskedQuestions")}</h2>
             <dl className="mt-4 space-y-5">
               {CALC_FAQ.map((item) => (
                 <div key={item.q}>
@@ -345,9 +344,7 @@ export default function StudioCalculator() {
             <a href={ENGINE_SOURCE_URL} className="text-primary hover:underline" rel="noreferrer">
               Read the model
             </a>
-            <Link to="/for-studios" className="text-primary hover:underline">
-              Run your studio on Tandava
-            </Link>
+            <Link to="/for-studios" className="text-primary hover:underline">{t("pages.blog.runYourStudioOnTandava")}</Link>
             <Link to="/open-source" className="text-primary hover:underline">
               Open source
             </Link>
@@ -373,6 +370,7 @@ export default function StudioCalculator() {
 
 /** A compact numeric read-out of the scenario, for anyone who wants the table. */
 function ScenarioSummary({ results }: { results: ReturnType<typeof computeStudio> }) {
+  const { t } = useTranslation("common");
   const rows: Array<[string, string]> = [
     ["Revenue", money(results.revenue)],
     ["Total cost", money(results.totalCost)],
@@ -389,7 +387,7 @@ function ScenarioSummary({ results }: { results: ReturnType<typeof computeStudio
 
   return (
     <section className="rounded-xl border border-border bg-card p-4">
-      <h3 className="text-sm font-medium text-foreground">The whole scenario, in numbers</h3>
+      <h3 className="text-sm font-medium text-foreground">{t("pages.tools.studioCalculator.theWholeScenarioInNumbers")}</h3>
       <dl className="mt-2 divide-y divide-border">
         {rows.map(([label, value]) => (
           <div key={label} className="flex items-baseline justify-between gap-4 py-1.5">

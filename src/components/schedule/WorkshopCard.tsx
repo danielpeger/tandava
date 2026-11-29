@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Clock, MapPin, Users, DollarSign } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 export interface WorkshopCardProps {
   id: string;
@@ -40,6 +41,7 @@ export function WorkshopCard({
   tags,
   onBook,
 }: WorkshopCardProps) {
+  const { t } = useTranslation("schedule");
   const isFull = spotsLeft === 0;
 
   return (
@@ -50,9 +52,9 @@ export function WorkshopCard({
       <div className="p-5">
         {/* Badges row */}
         <div className="flex flex-wrap items-center gap-2 mb-3">
-          <Badge variant="workshop">Workshop</Badge>
+          <Badge variant="workshop">{t("workshopDetail")}</Badge>
           {isSeries && (
-            <Badge variant="peach">{seriesParts}-Part Series</Badge>
+            <Badge variant="peach">{t("partSeries", { count: seriesParts ?? 0 })}</Badge>
           )}
           {tags?.slice(0, 2).map((tag) => (
             <Badge key={tag} variant="outline" className="text-xs">
@@ -82,7 +84,7 @@ export function WorkshopCard({
             <Clock className="h-4 w-4" />
             <span>{startTime}</span>
             <span className="text-muted-foreground/50">•</span>
-            <span>{duration} min</span>
+            <span>{t("common:units.min", { count: duration })}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <MapPin className="h-4 w-4" />
@@ -104,7 +106,7 @@ export function WorkshopCard({
                 "font-medium",
                 isFull ? "text-destructive" : spotsLeft <= 3 ? "text-warning" : ""
               )}>
-                {isFull ? "Full" : `${spotsLeft} spots`}
+                {isFull ? t("booking:full") : t("common:units.spot_other", { count: spotsLeft })}
               </span>
             </div>
           </div>
@@ -113,7 +115,7 @@ export function WorkshopCard({
             variant={isFull ? "secondary" : "default"}
             onClick={() => onBook(id)}
           >
-            {isFull ? "Join Waitlist" : "Book Workshop"}
+            {isFull ? t("booking:joinWaitlist") : t("bookWorkshop")}
           </Button>
         </div>
       </div>

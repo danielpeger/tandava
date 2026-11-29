@@ -16,6 +16,14 @@
     "whatToBringText": "Sila tiba 10-15 minit lebih awal untuk daftar masuk. Bawa air dan tuala, serta pakai pakaian yang selesa. Tikar disediakan, tetapi anda dialu-alukan membawa sendiri.",
     "cancellationPolicy": "Polisi Pembatalan:",
     "manageBooking": "Urus tempahan anda",
-    "needChanges": "Perlu membuat perubahan?"
+    "needChanges": "Perlu membuat perubahan?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

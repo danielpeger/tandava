@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useMyAdminStudio, useAutomationSettings, useSaveAutomationSettings } from "@/hooks/useAttribution";
 import { isBackendConfigured } from "@/lib/backend";
 import { safeUrl } from "@/lib/marketing/automationEmails";
+import { useTranslation } from "react-i18next";
 import { Loader2, Mail } from "lucide-react";
 
 interface FormState {
@@ -32,28 +33,33 @@ const DEFAULTS: FormState = {
   introOfferUrl: "",
 };
 
-const AUTOMATIONS = [
+function buildAUTOMATIONS(t: (key: string) => string) {
+  return [
   {
     key: "guestToMember" as const,
     help: "automation-guest-to-member",
-    title: "Guest follow-up",
+    title: t("pages.automations.guestFollowUp"),
     summary: "A day after a guest books: save your details. Two days later: your intro offer.",
   },
   {
     key: "firstVisit" as const,
     help: "automation-first-visit",
-    title: "First-visit welcome",
+    title: t("pages.automations.firstVisitWelcome"),
     summary: "A few hours after a first class: a short welcome. Three days later: your intro offer.",
   },
   {
     key: "lapsed" as const,
     help: "automation-lapsed",
-    title: "Lapsed check-in",
+    title: t("pages.automations.lapsedCheckIn"),
     summary: "One email when a regular stops coming. Once per lapse, not a series.",
   },
 ];
+}
 
 export default function Automations() {
+
+  const { t } = useTranslation("manage");
+  const AUTOMATIONS = buildAUTOMATIONS(t);
   const live = isBackendConfigured();
   const { toast } = useToast();
   const { data: studio } = useMyAdminStudio();
@@ -88,9 +94,9 @@ export default function Automations() {
         lapsed_days_override: form.lapsedMode === "fixed" ? days : null,
         intro_offer_url: form.introOfferUrl.trim() || null,
       });
-      toast({ title: "Saved", description: "Automations will use these settings from the next hourly run." });
+      toast({ title: t("shared.saved"), description: t("pages.automations.automationsWillUseTheseSettingsFromTheNext") });
     } catch (e) {
-      toast({ title: "Couldn't save", description: (e as Error).message, variant: "destructive" });
+      toast({ title: t("pages.automations.couldnTSave"), description: (e as Error).message, variant: "destructive" });
     }
   };
 
@@ -99,12 +105,10 @@ export default function Automations() {
       <div className="space-y-6 max-w-3xl">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold">Automations</h1>
+            <h1 className="text-2xl font-semibold">{t("nav.automations")}</h1>
             <HelpTip id="marketing-automation" />
           </div>
-          <p className="text-sm text-muted-foreground mt-1">
-            Three emails that send themselves, in your studio's name. The defaults work without changes.
-          </p>
+          <p className="text-sm text-muted-foreground mt-1">{t("pages.automations.threeEmailsThatSendThemselvesInYourStudio")}</p>
           {!live && <Badge variant="secondary" className="mt-2">Preview: nothing is saved or sent</Badge>}
         </div>
 
@@ -113,8 +117,8 @@ export default function Automations() {
             <p className="flex items-center gap-2 text-foreground font-medium">
               <Mail className="h-4 w-4" aria-hidden="true" /> Rules every automation follows
             </p>
-            <p>Only people who said yes to your emails and confirmed it from their inbox. Never between 9pm and 8am your time. At most one a day per person.</p>
-            <p>Every email has a one-click unsubscribe, and replies go to the email on your studio profile.</p>
+            <p>{t("pages.automations.onlyPeopleWhoSaidYesToYourEmails")}</p>
+            <p>{t("pages.automations.everyEmailHasAOneClickUnsubscribeAnd")}</p>
             <p>Each email carries your studio's postal address, as the law requires for marketing email. Nothing sends until your location has a street address and city.</p>
           </CardContent>
         </Card>
@@ -145,16 +149,14 @@ export default function Automations() {
                   <div className="flex items-start gap-2">
                     <RadioGroupItem value="smart" id="lapsed-smart" className="mt-1" />
                     <Label htmlFor="lapsed-smart" className="font-normal leading-snug">
-                      <span className="font-medium">Smart default (recommended)</span>
-                      <span className="block text-muted-foreground text-sm">
-                        Twice each person's usual gap between classes, 14 to 45 days.
-                      </span>
+                      <span className="font-medium">{t("pages.automations.smartDefaultRecommended")}</span>
+                      <span className="block text-muted-foreground text-sm">{t("pages.automations.twiceEachPersonSUsualGapBetweenClasses")}</span>
                     </Label>
                   </div>
                   <div className="flex items-start gap-2">
                     <RadioGroupItem value="fixed" id="lapsed-fixed" className="mt-1" />
                     <Label htmlFor="lapsed-fixed" className="font-normal leading-snug">
-                      <span className="font-medium">Same number of days for everyone</span>
+                      <span className="font-medium">{t("pages.automations.sameNumberOfDaysForEveryone")}</span>
                     </Label>
                   </div>
                 </RadioGroup>
@@ -168,13 +170,13 @@ export default function Automations() {
                       className="w-24"
                       value={form.lapsedDays}
                       onChange={(e) => setForm((f) => ({ ...f, lapsedDays: e.target.value }))}
-                      aria-label="Days without a visit"
+                      aria-label={t("pages.automations.daysWithoutAVisit")}
                       aria-invalid={!daysValid}
                     />
-                    <span className="text-sm text-muted-foreground">days without a visit</span>
+                    <span className="text-sm text-muted-foreground">{t("pages.automations.daysWithoutAVisit2")}</span>
                   </div>
                 )}
-                {!daysValid && <p className="text-xs text-destructive pl-6">Pick a number from 7 to 120.</p>}
+                {!daysValid && <p className="text-xs text-destructive pl-6">{t("pages.automations.pickANumberFrom7To120")}</p>}
               </CardContent>
             )}
           </Card>
@@ -182,10 +184,9 @@ export default function Automations() {
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-base flex items-center gap-1">
-              Intro offer link <HelpTip id="automation-intro-offer" />
+            <CardTitle className="text-base flex items-center gap-1">{t("pages.automations.introOfferLink")}<HelpTip id="automation-intro-offer" />
             </CardTitle>
-            <CardDescription>Optional. Used by the guest follow-up and the first-visit welcome.</CardDescription>
+            <CardDescription>{t("pages.automations.optionalUsedByTheGuestFollowUpAnd")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-1">
             <Input
@@ -194,10 +195,10 @@ export default function Automations() {
               placeholder="https://"
               value={form.introOfferUrl}
               onChange={(e) => setForm((f) => ({ ...f, introOfferUrl: e.target.value }))}
-              aria-label="Intro offer link"
+              aria-label={t("pages.automations.introOfferLink")}
               aria-invalid={!urlValid}
             />
-            {!urlValid && <p className="text-xs text-destructive">Use a full link starting with https://</p>}
+            {!urlValid && <p className="text-xs text-destructive">{t("pages.automations.useAFullLinkStartingWithHttps")}</p>}
           </CardContent>
         </Card>
 
@@ -207,11 +208,9 @@ export default function Automations() {
             {save.isPending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : "Save"}
           </Button>
           {isError ? (
-            <span role="alert" className="text-xs text-destructive">
-              Couldn't load your current settings. Reload the page before changing anything.
-            </span>
+            <span role="alert" className="text-xs text-destructive">{t("pages.automations.couldnTLoadYourCurrentSettingsReloadThe")}</span>
           ) : (
-            <span className="text-xs text-muted-foreground">Owners and admins can change these.</span>
+            <span className="text-xs text-muted-foreground">{t("pages.automations.ownersAndAdminsCanChangeThese")}</span>
           )}
         </div>
       </div>

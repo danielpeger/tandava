@@ -2,18 +2,20 @@ import { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { ClipboardCheck, ListOrdered } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 interface StaffLayoutProps {
   children: ReactNode;
 }
 
 const navigation = [
-  { name: "Check-in", href: "/staff/checkin", icon: ClipboardCheck },
-  { name: "Waitlist", href: "/staff/waitlist", icon: ListOrdered },
-];
+  { nameKey: "checkIn", href: "/staff/checkin", icon: ClipboardCheck },
+  { nameKey: "waitlist", href: "/staff/waitlist", icon: ListOrdered },
+] as const;
 
 export function StaffLayout({ children }: StaffLayoutProps) {
   const location = useLocation();
+  const { t } = useTranslation("common");
 
   const isActive = (href: string) => location.pathname.startsWith(href);
 
@@ -22,12 +24,12 @@ export function StaffLayout({ children }: StaffLayoutProps) {
       {/* Top bar (staff gets a simpler horizontal nav) */}
       <header className="sticky top-0 z-50 w-full border-b border-border bg-card/95 backdrop-blur-md">
         <div className="container flex h-14 items-center gap-6">
-          <h2 className="text-sm font-bold tracking-tight">Front Desk</h2>
+          <h2 className="text-sm font-bold tracking-tight">{t("staffNav.title")}</h2>
 
           <nav className="flex items-center gap-1 ms-4">
             {navigation.map((item) => (
               <Link
-                key={item.name}
+                key={item.nameKey}
                 to={item.href}
                 className={cn(
                   "flex items-center gap-2 px-4 py-1.5 text-sm font-medium rounded-full transition-all",
@@ -37,7 +39,7 @@ export function StaffLayout({ children }: StaffLayoutProps) {
                 )}
               >
                 <item.icon className="h-4 w-4" />
-                {item.name}
+                {t(`staffNav.${item.nameKey}`)}
               </Link>
             ))}
           </nav>

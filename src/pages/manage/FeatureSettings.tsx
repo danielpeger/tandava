@@ -6,6 +6,7 @@
  */
 
 import { useState, useMemo } from 'react';
+import { useTranslation } from "react-i18next";
 import { useToast } from '@/hooks/use-toast';
 import {
   FEATURE_DEFINITIONS,
@@ -121,6 +122,8 @@ const AlertIcon = ({ className }: { className?: string }) => (
 // ============================================================================
 
 function TierBadge({ tier }: { tier?: 'free' | 'pro' | 'enterprise' }) {
+
+  const { t } = useTranslation("manage");
   if (!tier || tier === 'free') return null;
 
   const colors = {
@@ -146,6 +149,8 @@ interface ToggleSwitchProps {
 }
 
 function ToggleSwitch({ enabled, disabled, onChange }: ToggleSwitchProps) {
+
+  const { t } = useTranslation("manage");
   return (
     <button
       type="button"
@@ -188,6 +193,8 @@ function FeatureCard({
   onToggle,
   onShowDependencyWarning,
 }: FeatureCardProps) {
+
+  const { t } = useTranslation("manage");
   const { canEnable, missingDependencies } = canEnableFeature(feature.id, enabledFeatures);
   const dependentFeatures = getDependentFeatures(feature.id);
   const hasEnabledDependents = dependentFeatures.some(f => enabledFeatures.has(f.id));
@@ -293,6 +300,8 @@ function CategorySection({
   onToggle,
   onShowDependencyWarning,
 }: CategorySectionProps) {
+
+  const { t } = useTranslation("manage");
   const info = FEATURE_CATEGORY_INFO[category];
   const IconComponent = CategoryIcons[info.icon] || CategoryIcons.settings;
   const enabledCount = features.filter(f => enabledFeatures.has(f.id)).length;
@@ -351,6 +360,8 @@ function DependencyWarningModal({
   onConfirm,
   onCancel,
 }: DependencyWarningModalProps) {
+
+  const { t } = useTranslation("manage");
   if (!isOpen || !feature) return null;
 
   return (
@@ -375,9 +386,7 @@ function DependencyWarningModal({
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Settings for these features will be preserved and can be re-enabled later.
-            </p>
+            <p className="mt-3 text-sm text-muted-foreground">{t("pages.featureSettings.settingsForTheseFeaturesWillBePreservedAnd")}</p>
           </div>
         </div>
 
@@ -409,6 +418,8 @@ interface StatsOverviewProps {
 }
 
 function StatsOverview({ enabledFeatures }: StatsOverviewProps) {
+
+  const { t } = useTranslation("manage");
   const optionalFeatures = getOptionalFeatures();
   const enabledOptional = optionalFeatures.filter(f => enabledFeatures.has(f.id)).length;
 
@@ -456,6 +467,8 @@ function StatsOverview({ enabledFeatures }: StatsOverviewProps) {
 // ============================================================================
 
 export default function FeatureSettings() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const [enabledFeatures, setEnabledFeatures] = useState<Set<FeatureId>>(mockEnabledFeatures);
   const [warningModal, setWarningModal] = useState<{
@@ -516,7 +529,7 @@ export default function FeatureSettings() {
   };
 
   const handleSave = () => {
-    toast({ title: "Settings saved", description: "Feature settings have been updated." });
+    toast({ title: t("pages.featureSettings.settingsSaved"), description: t("pages.featureSettings.featureSettingsHaveBeenUpdated") });
     setHasChanges(false);
   };
 
@@ -531,7 +544,7 @@ export default function FeatureSettings() {
                 <div className="w-10 h-10 rounded-lg bg-accent text-accent-foreground flex items-center justify-center">
                   <SparkleIcon className="w-5 h-5" />
                 </div>
-                <h1 className="text-3xl font-bold tracking-tight">Feature Settings</h1>
+                <h1 className="text-3xl font-bold tracking-tight">{t("pages.featureSettings.featureSettings")}</h1>
               </div>
               <p className="text-muted-foreground max-w-xl">
                 Enable or disable optional features for your studio. Core features are always available.
@@ -562,7 +575,7 @@ export default function FeatureSettings() {
         <div className="bg-muted/50 border border-border rounded-xl p-4 flex items-start gap-3">
           <InfoIcon className="w-5 h-5 text-muted-foreground flex-shrink-0 mt-0.5" />
           <div className="text-sm text-muted-foreground">
-            <p className="font-medium text-foreground">How feature toggles work</p>
+            <p className="font-medium text-foreground">{t("pages.featureSettings.howFeatureTogglesWork")}</p>
             <p className="mt-1">
               When you disable a feature, all its settings and data are preserved.
               The feature will appear grayed out in your navigation, and you can

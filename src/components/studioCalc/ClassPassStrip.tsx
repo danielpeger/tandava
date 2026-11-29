@@ -5,6 +5,7 @@
  * visits constant and asks what the same traffic would be worth through your
  * own channels, which is the honest version of the question.
  */
+import { useTranslation } from "react-i18next";
 import type { StudioInputs } from "@/lib/studioEcon";
 import { CLASSPASS_DILUTION_THRESHOLD } from "@/lib/studioEcon";
 import { money, pct } from "@/lib/studioNarrative";
@@ -17,6 +18,7 @@ interface Props {
 }
 
 export function ClassPassStrip({ inputs, dilution }: Props) {
+  const { t } = useTranslation("common");
   const reduced = usePrefersReducedMotion();
   if (!inputs.classPass.enabled) return null;
 
@@ -25,28 +27,31 @@ export function ClassPassStrip({ inputs, dilution }: Props) {
 
   return (
     <section className="rounded-xl border border-border bg-card p-4">
-      <h3 className="text-sm font-medium text-foreground">Aggregator dilution</h3>
+      <h3 className="text-sm font-medium text-foreground">{t("tools.studioCalc.classPass.title")}</h3>
       <p className="mt-0.5 text-[11px] text-muted-foreground">
-        Revenue per visit at {pct(inputs.classPass.shareOfVisits, 0)} of visits through the
-        marketplace.
+        {t("tools.studioCalc.classPass.subtitle", {
+          share: pct(inputs.classPass.shareOfVisits, 0),
+        })}
       </p>
 
       <p className="sr-only">
-        Revenue per visit is {money(dilution.withoutAggregator, 2)} without aggregator visits and{" "}
-        {money(dilution.withAggregator, 2)} with them, a difference of{" "}
-        {money(dilution.delta, 2)} per visit.
+        {t("tools.studioCalc.classPass.srOnly", {
+          without: money(dilution.withoutAggregator, 2),
+          with: money(dilution.withAggregator, 2),
+          delta: money(dilution.delta, 2),
+        })}
       </p>
 
       <div className="mt-3 space-y-2.5">
         <Row
-          label="Your own channels only"
+          label={t("tools.studioCalc.classPass.ownChannels")}
           value={dilution.withoutAggregator}
           max={max}
           color={CHART.positive}
           reduced={reduced}
         />
         <Row
-          label="Blended with aggregator"
+          label={t("tools.studioCalc.classPass.blended")}
           value={dilution.withAggregator}
           max={max}
           color={material ? CHART.negative : CHART.amber}
@@ -55,15 +60,15 @@ export function ClassPassStrip({ inputs, dilution }: Props) {
       </div>
 
       <p className="mt-3 text-xs tabular-nums text-foreground">
-        {money(dilution.delta, 2)} per visit
+        {t("tools.studioCalc.classPass.perVisit", { delta: money(dilution.delta, 2) })}
         <span className="ms-1.5 text-muted-foreground">
           ({pct(dilution.delta / (dilution.withoutAggregator || 1), 1)})
         </span>
       </p>
       <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
         {material
-          ? "Above roughly 15% of visits, the studio is effectively repricing itself. The question worth answering is whether these visits fill off-peak seats or displace full-price students at peak."
-          : "At this share the dilution is manageable, and off-peak seats that would otherwise be empty are worth more filled than empty."}
+          ? t("tools.studioCalc.classPass.materialNote")
+          : t("tools.studioCalc.classPass.lowShareNote")}
       </p>
     </section>
   );

@@ -45,15 +45,17 @@ import {
   Lightbulb,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 import type { UtmTemplate, LinkClick } from "@/types/database";
 
 // Mock data for saved templates
-const mockTemplates: UtmTemplate[] = [
+function buildMockTemplates(t: (key: string) => string): UtmTemplate[] {
+  return [
   {
     id: "t1",
     studio_id: "studio-1",
     name: "Newsletter Campaign",
-    description: "Default template for weekly newsletters",
+    description: t("pages.utmBuilder.defaultTemplateForWeeklyNewsletters"),
     utm_source: "newsletter",
     utm_medium: "email",
     utm_campaign: "weekly-digest",
@@ -67,7 +69,7 @@ const mockTemplates: UtmTemplate[] = [
     id: "t2",
     studio_id: "studio-1",
     name: "Facebook Ads",
-    description: "For paid Facebook campaigns",
+    description: t("pages.utmBuilder.forPaidFacebookCampaigns"),
     utm_source: "facebook",
     utm_medium: "cpc",
     utm_campaign: null,
@@ -81,7 +83,7 @@ const mockTemplates: UtmTemplate[] = [
     id: "t3",
     studio_id: "studio-1",
     name: "Instagram Bio",
-    description: "Link in bio tracking",
+    description: t("pages.utmBuilder.linkInBioTracking"),
     utm_source: "instagram",
     utm_medium: "social",
     utm_campaign: "bio-link",
@@ -95,7 +97,7 @@ const mockTemplates: UtmTemplate[] = [
     id: "t4",
     studio_id: "studio-1",
     name: "Google Ads",
-    description: "For paid search campaigns",
+    description: t("pages.utmBuilder.forPaidSearchCampaigns"),
     utm_source: "google",
     utm_medium: "cpc",
     utm_campaign: null,
@@ -106,6 +108,7 @@ const mockTemplates: UtmTemplate[] = [
     updated_at: "2025-01-02T10:00:00Z",
   },
 ];
+}
 
 // Mock data for recent links
 const mockRecentLinks: (LinkClick & { short_url: string; click_count: number })[] = [
@@ -217,18 +220,24 @@ const mockRecentLinks: (LinkClick & { short_url: string; click_count: number })[
 ];
 
 // Common source/medium combinations for best practices
-const commonCombinations = [
-  { source: "newsletter", medium: "email", description: "Email newsletters" },
-  { source: "facebook", medium: "cpc", description: "Facebook paid ads" },
-  { source: "facebook", medium: "social", description: "Facebook organic posts" },
-  { source: "google", medium: "cpc", description: "Google Ads" },
-  { source: "google", medium: "organic", description: "Google search (for reference)" },
-  { source: "instagram", medium: "social", description: "Instagram posts/stories" },
-  { source: "twitter", medium: "social", description: "Twitter/X posts" },
-  { source: "partner", medium: "referral", description: "Partner referrals" },
+function buildCommonCombinations(t: (key: string) => string) {
+  return [
+  { source: "newsletter", medium: "email", description: t("pages.utmBuilder.emailNewsletters") },
+  { source: "facebook", medium: "cpc", description: t("pages.utmBuilder.facebookPaidAds") },
+  { source: "facebook", medium: "social", description: t("pages.utmBuilder.facebookOrganicPosts") },
+  { source: "google", medium: "cpc", description: t("pages.utmBuilder.googleAds") },
+  { source: "google", medium: "organic", description: t("pages.utmBuilder.googleSearchForReference") },
+  { source: "instagram", medium: "social", description: t("pages.utmBuilder.instagramPostsStories") },
+  { source: "twitter", medium: "social", description: t("pages.utmBuilder.twitterXPosts") },
+  { source: "partner", medium: "referral", description: t("pages.utmBuilder.partnerReferrals") },
 ];
+}
 
 export default function UtmBuilder() {
+
+  const { t } = useTranslation("manage");
+  const commonCombinations = buildCommonCombinations(t);
+  const mockTemplates = buildMockTemplates(t);
   const { toast } = useToast();
 
   // Form state
@@ -277,13 +286,13 @@ export default function UtmBuilder() {
   const handleCopyUrl = () => {
     if (generatedUrl) {
       navigator.clipboard?.writeText(generatedUrl);
-      toast({ title: "Copied!", description: "URL copied to clipboard." });
+      toast({ title: t("pages.utmBuilder.copied"), description: t("pages.utmBuilder.urlCopiedToClipboard") });
     }
   };
 
   const handleCopyShortUrl = (url: string) => {
     navigator.clipboard?.writeText(url);
-    toast({ title: "Copied!", description: "Short URL copied to clipboard." });
+    toast({ title: t("pages.utmBuilder.copied"), description: t("pages.utmBuilder.shortUrlCopiedToClipboard") });
   };
 
   const handleApplyTemplate = (template: UtmTemplate) => {
@@ -292,7 +301,7 @@ export default function UtmBuilder() {
     setUtmCampaign(template.utm_campaign || "");
     setUtmTerm(template.utm_term || "");
     setUtmContent(template.utm_content || "");
-    toast({ title: "Template applied", description: `${template.name} settings loaded.` });
+    toast({ title: t("pages.utmBuilder.templateApplied"), description: `${template.name} settings loaded.` });
   };
 
   const handleSaveTemplate = () => {
@@ -313,7 +322,7 @@ export default function UtmBuilder() {
             }
           : t
       ));
-      toast({ title: "Template updated", description: `${newTemplateName} has been updated.` });
+      toast({ title: t("pages.utmBuilder.templateUpdated"), description: `${newTemplateName} has been updated.` });
     } else {
       // Create new template
       const newTemplate: UtmTemplate = {
@@ -331,7 +340,7 @@ export default function UtmBuilder() {
         updated_at: new Date().toISOString(),
       };
       setTemplates([newTemplate, ...templates]);
-      toast({ title: "Template saved", description: `${newTemplateName} has been created.` });
+      toast({ title: t("pages.utmBuilder.templateSaved"), description: `${newTemplateName} has been created.` });
     }
     setTemplateDialogOpen(false);
     setEditingTemplate(null);
@@ -341,13 +350,13 @@ export default function UtmBuilder() {
 
   const handleDeleteTemplate = (id: string) => {
     setTemplates(templates.filter(t => t.id !== id));
-    toast({ title: "Template deleted", description: "The template has been removed." });
+    toast({ title: t("pages.utmBuilder.templateDeleted"), description: t("pages.utmBuilder.theTemplateHasBeenRemoved") });
   };
 
   const handleSetDefault = (id: string) => {
     setTemplates(templates.map(t => ({ ...t, is_default: t.id === id })));
     const template = templates.find(t => t.id === id);
-    toast({ title: "Default updated", description: `${template?.name} is now your default template.` });
+    toast({ title: t("pages.utmBuilder.defaultUpdated"), description: `${template?.name} is now your default template.` });
   };
 
   const handleEditTemplate = (template: UtmTemplate) => {
@@ -410,10 +419,8 @@ export default function UtmBuilder() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">UTM Builder</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Create tracked links to measure your marketing campaigns
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.utmBuilder")}</h1>
+            <p className="text-sm text-muted-foreground mt-1">{t("pages.utmBuilder.createTrackedLinksToMeasureYourMarketingCampaign")}</p>
           </div>
         </div>
 
@@ -449,14 +456,12 @@ export default function UtmBuilder() {
                   <Link className="h-4 w-4" />
                   UTM Link Generator
                 </CardTitle>
-                <CardDescription>
-                  Add UTM parameters to track where your traffic comes from
-                </CardDescription>
+                <CardDescription>{t("pages.utmBuilder.addUtmParametersToTrackWhereYourTraffic")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 {/* Destination URL */}
                 <div className="space-y-2">
-                  <Label htmlFor="destinationUrl">Destination URL</Label>
+                  <Label htmlFor="destinationUrl">{t("pages.utmBuilder.destinationUrl")}</Label>
                   <Input
                     id="destinationUrl"
                     placeholder="https://yourstudio.com/schedule"
@@ -473,11 +478,11 @@ export default function UtmBuilder() {
                     </Label>
                     <Input
                       id="utmSource"
-                      placeholder="e.g. newsletter, facebook, google"
+                      placeholder={t("pages.utmBuilder.eGNewsletterFacebookGoogle")}
                       value={utmSource}
                       onChange={(e) => setUtmSource(e.target.value.toLowerCase().replace(/\s/g, "_"))}
                     />
-                    <p className="text-[10px] text-muted-foreground">Where the traffic comes from</p>
+                    <p className="text-[10px] text-muted-foreground">{t("pages.utmBuilder.whereTheTrafficComesFrom")}</p>
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="utmMedium">
@@ -485,53 +490,53 @@ export default function UtmBuilder() {
                     </Label>
                     <Input
                       id="utmMedium"
-                      placeholder="e.g. email, cpc, social"
+                      placeholder={t("pages.utmBuilder.eGEmailCpcSocial")}
                       value={utmMedium}
                       onChange={(e) => setUtmMedium(e.target.value.toLowerCase().replace(/\s/g, "_"))}
                     />
-                    <p className="text-[10px] text-muted-foreground">Marketing channel type</p>
+                    <p className="text-[10px] text-muted-foreground">{t("pages.utmBuilder.marketingChannelType")}</p>
                   </div>
                 </div>
 
                 {/* Optional UTM Parameters */}
                 <div className="space-y-2">
-                  <Label htmlFor="utmCampaign">utm_campaign (optional)</Label>
+                  <Label htmlFor="utmCampaign">{t("pages.utmBuilder.utmCampaignOptional")}</Label>
                   <Input
                     id="utmCampaign"
-                    placeholder="e.g. spring-sale, new-student-promo"
+                    placeholder={t("pages.utmBuilder.eGSpringSaleNewStudentPromo")}
                     value={utmCampaign}
                     onChange={(e) => setUtmCampaign(e.target.value.toLowerCase().replace(/\s/g, "-"))}
                   />
-                  <p className="text-[10px] text-muted-foreground">Campaign name or promotion</p>
+                  <p className="text-[10px] text-muted-foreground">{t("pages.utmBuilder.campaignNameOrPromotion")}</p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="utmTerm">utm_term (optional)</Label>
+                    <Label htmlFor="utmTerm">{t("pages.utmBuilder.utmTermOptional")}</Label>
                     <Input
                       id="utmTerm"
-                      placeholder="e.g. yoga classes, hot yoga"
+                      placeholder={t("pages.utmBuilder.eGYogaClassesHotYoga")}
                       value={utmTerm}
                       onChange={(e) => setUtmTerm(e.target.value)}
                     />
-                    <p className="text-[10px] text-muted-foreground">Paid search keywords</p>
+                    <p className="text-[10px] text-muted-foreground">{t("pages.utmBuilder.paidSearchKeywords")}</p>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="utmContent">utm_content (optional)</Label>
+                    <Label htmlFor="utmContent">{t("pages.utmBuilder.utmContentOptional")}</Label>
                     <Input
                       id="utmContent"
-                      placeholder="e.g. header-cta, sidebar-banner"
+                      placeholder={t("pages.utmBuilder.eGHeaderCtaSidebarBanner")}
                       value={utmContent}
                       onChange={(e) => setUtmContent(e.target.value.toLowerCase().replace(/\s/g, "-"))}
                     />
-                    <p className="text-[10px] text-muted-foreground">A/B test or ad variation</p>
+                    <p className="text-[10px] text-muted-foreground">{t("pages.utmBuilder.aBTestOrAdVariation")}</p>
                   </div>
                 </div>
 
                 {/* Generated URL Preview */}
                 {generatedUrl && (
                   <div className="space-y-2 pt-2">
-                    <Label>Generated URL</Label>
+                    <Label>{t("pages.utmBuilder.generatedUrl")}</Label>
                     <div className="p-3 bg-secondary/50 rounded-lg break-all">
                       <code className="text-xs">{generatedUrl}</code>
                     </div>
@@ -560,9 +565,7 @@ export default function UtmBuilder() {
                     <Bookmark className="h-4 w-4 me-2" />
                     Save Template
                   </Button>
-                  <Button variant="ghost" onClick={handleClearForm}>
-                    Clear
-                  </Button>
+                  <Button variant="ghost" onClick={handleClearForm}>{t("pages.utmBuilder.clear")}</Button>
                 </div>
               </CardContent>
             </Card>
@@ -570,8 +573,8 @@ export default function UtmBuilder() {
             {/* Tabs for Templates and Recent Links */}
             <Tabs defaultValue="templates" className="w-full">
               <TabsList>
-                <TabsTrigger value="templates">Saved Templates</TabsTrigger>
-                <TabsTrigger value="recent">Recent Links</TabsTrigger>
+                <TabsTrigger value="templates">{t("pages.utmBuilder.savedTemplates")}</TabsTrigger>
+                <TabsTrigger value="recent">{t("pages.utmBuilder.recentLinks")}</TabsTrigger>
               </TabsList>
 
               {/* Saved Templates */}
@@ -579,15 +582,13 @@ export default function UtmBuilder() {
                 <Card>
                   <CardHeader className="pb-3">
                     <div className="flex items-center justify-between">
-                      <CardTitle className="text-base">Saved Templates</CardTitle>
+                      <CardTitle className="text-base">{t("pages.utmBuilder.savedTemplates")}</CardTitle>
                       <Button size="sm" onClick={handleOpenSaveDialog}>
                         <Plus className="h-4 w-4 me-1" />
                         New Template
                       </Button>
                     </div>
-                    <CardDescription>
-                      Quick-apply templates to speed up link creation
-                    </CardDescription>
+                    <CardDescription>{t("pages.utmBuilder.quickApplyTemplatesToSpeedUpLinkCreation")}</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-3">
@@ -636,7 +637,7 @@ export default function UtmBuilder() {
                                 size="icon"
                                 variant="ghost"
                                 className="h-8 w-8"
-                                title="Set as default"
+                                title={t("pages.utmBuilder.setAsDefault")}
                                 onClick={() => handleSetDefault(template.id)}
                               >
                                 <Star className="h-3.5 w-3.5" />
@@ -646,7 +647,7 @@ export default function UtmBuilder() {
                               size="icon"
                               variant="ghost"
                               className="h-8 w-8"
-                              title="Edit"
+                              title={t("shared.edit")}
                               onClick={() => handleEditTemplate(template)}
                             >
                               <Edit className="h-3.5 w-3.5" />
@@ -655,7 +656,7 @@ export default function UtmBuilder() {
                               size="icon"
                               variant="ghost"
                               className="h-8 w-8"
-                              title="Delete"
+                              title={t("shared.delete")}
                               onClick={() => handleDeleteTemplate(template.id)}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -664,9 +665,7 @@ export default function UtmBuilder() {
                         </div>
                       ))}
                       {templates.length === 0 && (
-                        <p className="text-sm text-muted-foreground text-center py-6">
-                          No saved templates yet. Create one to speed up link building.
-                        </p>
+                        <p className="text-sm text-muted-foreground text-center py-6">{t("pages.utmBuilder.noSavedTemplatesYetCreateOneToSpeed")}</p>
                       )}
                     </div>
                   </CardContent>
@@ -678,22 +677,20 @@ export default function UtmBuilder() {
                 <Card>
                   <CardHeader className="pb-3">
                     <div className="flex items-center justify-between">
-                      <CardTitle className="text-base">Recent Links</CardTitle>
+                      <CardTitle className="text-base">{t("pages.utmBuilder.recentLinks")}</CardTitle>
                       <Select value={dateFilter} onValueChange={setDateFilter}>
                         <SelectTrigger className="w-32">
-                          <SelectValue placeholder="Filter" />
+                          <SelectValue placeholder={t("pages.utmBuilder.filter")} />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="all">All time</SelectItem>
-                          <SelectItem value="7d">Last 7 days</SelectItem>
-                          <SelectItem value="30d">Last 30 days</SelectItem>
-                          <SelectItem value="90d">Last 90 days</SelectItem>
+                          <SelectItem value="all">{t("pages.auditLogs.allTime")}</SelectItem>
+                          <SelectItem value="7d">{t("pages.auditLogs.last7Days")}</SelectItem>
+                          <SelectItem value="30d">{t("pages.auditLogs.last30Days")}</SelectItem>
+                          <SelectItem value="90d">{t("pages.auditLogs.last90Days")}</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
-                    <CardDescription>
-                      Track performance of your generated links
-                    </CardDescription>
+                    <CardDescription>{t("pages.utmBuilder.trackPerformanceOfYourGeneratedLinks")}</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <Table>
@@ -703,7 +700,7 @@ export default function UtmBuilder() {
                           <TableHead>Destination</TableHead>
                           <TableHead>Source / Medium</TableHead>
                           <TableHead className="text-end">Clicks</TableHead>
-                          <TableHead>Created</TableHead>
+                          <TableHead>{t("pages.purchaseOrders.created")}</TableHead>
                           <TableHead></TableHead>
                         </TableRow>
                       </TableHeader>
@@ -872,25 +869,25 @@ export default function UtmBuilder() {
             </DialogHeader>
             <div className="space-y-4 py-2">
               <div className="space-y-2">
-                <Label htmlFor="templateName">Template Name</Label>
+                <Label htmlFor="templateName">{t("pages.utmBuilder.templateName")}</Label>
                 <Input
                   id="templateName"
-                  placeholder="e.g. Newsletter Campaign"
+                  placeholder={t("pages.utmBuilder.eGNewsletterCampaign")}
                   value={newTemplateName}
                   onChange={(e) => setNewTemplateName(e.target.value)}
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="templateDesc">Description (optional)</Label>
+                <Label htmlFor="templateDesc">{t("pages.utmBuilder.descriptionOptional")}</Label>
                 <Input
                   id="templateDesc"
-                  placeholder="e.g. For weekly email newsletters"
+                  placeholder={t("pages.utmBuilder.eGForWeeklyEmailNewsletters")}
                   value={newTemplateDescription}
                   onChange={(e) => setNewTemplateDescription(e.target.value)}
                 />
               </div>
               <div className="p-3 bg-secondary/50 rounded-lg">
-                <p className="text-xs font-medium mb-2">Settings to save:</p>
+                <p className="text-xs font-medium mb-2">{t("pages.utmBuilder.settingsToSave")}</p>
                 <div className="flex flex-wrap gap-1">
                   {utmSource && (
                     <code className="text-[10px] px-1.5 py-0.5 bg-background rounded">
@@ -921,9 +918,7 @@ export default function UtmBuilder() {
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setTemplateDialogOpen(false)}>
-                Cancel
-              </Button>
+              <Button variant="outline" onClick={() => setTemplateDialogOpen(false)}>{t("shared.cancel")}</Button>
               <Button
                 onClick={handleSaveTemplate}
                 disabled={!newTemplateName || !utmSource || !utmMedium}
@@ -948,10 +943,8 @@ export default function UtmBuilder() {
               <div className="w-48 h-48 bg-secondary rounded-xl flex items-center justify-center border-2 border-dashed border-border">
                 <div className="text-center">
                   <QrCode className="h-12 w-12 text-muted-foreground mx-auto mb-2" />
-                  <p className="text-xs text-muted-foreground">QR Code Preview</p>
-                  <p className="text-[10px] text-muted-foreground mt-1">
-                    (Integration pending)
-                  </p>
+                  <p className="text-xs text-muted-foreground">{t("pages.utmBuilder.qrCodePreview")}</p>
+                  <p className="text-[10px] text-muted-foreground mt-1">{t("pages.utmBuilder.integrationPending")}</p>
                 </div>
               </div>
               <p className="text-xs text-muted-foreground mt-4 text-center max-w-[200px] break-all">
@@ -959,12 +952,8 @@ export default function UtmBuilder() {
               </p>
             </div>
             <DialogFooter className="flex-col sm:flex-row gap-2">
-              <Button variant="outline" className="flex-1" disabled>
-                Download PNG
-              </Button>
-              <Button variant="outline" className="flex-1" disabled>
-                Download SVG
-              </Button>
+              <Button variant="outline" className="flex-1" disabled>{t("pages.utmBuilder.downloadPng")}</Button>
+              <Button variant="outline" className="flex-1" disabled>{t("pages.utmBuilder.downloadSvg")}</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>

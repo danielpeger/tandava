@@ -16,6 +16,14 @@
     "whatToBringText": "Bitte komm 10-15 Minuten früher zum Check-in. Bring Wasser und ein Handtuch mit und trag bequeme Kleidung. Matten sind vorhanden, du kannst aber gern deine eigene mitbringen.",
     "cancellationPolicy": "Stornierungsrichtlinie:",
     "manageBooking": "Buchung verwalten",
-    "needChanges": "Möchtest du etwas ändern?"
+    "needChanges": "Möchtest du etwas ändern?",
+    "previewBooked": "You're booked for {{title}} on {{dateTime}}"
+  },
+  "layout": {
+    "defaultStudioName": "Your Studio",
+    "viewInBrowser": "View in browser",
+    "unsubscribe": "Unsubscribe",
+    "needHelp": "Need help?",
+    "contactStudio": "Contact {{studioName}}"
   }
 }

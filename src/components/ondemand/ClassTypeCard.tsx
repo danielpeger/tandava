@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { LucideIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 interface ClassTypeCardProps {
   title: string;
@@ -36,6 +37,7 @@ export function ClassTypeCard({
   onClick,
   isSelected,
 }: ClassTypeCardProps) {
+  const { t } = useTranslation("common");
   return (
     <button
       onClick={onClick}
@@ -76,7 +78,7 @@ export function ClassTypeCard({
 
         {/* Class count */}
         <div className="inline-flex items-center px-3 py-1 rounded-full bg-background/80 text-sm font-medium">
-          {classCount} classes
+          {t("units.class", { count: classCount })}
         </div>
       </div>
     </button>

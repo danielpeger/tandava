@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import {
@@ -32,6 +33,7 @@ export function VideoPlayer({
   onProgressUpdate,
   initialProgress = 0,
 }: VideoPlayerProps) {
+  const { t } = useTranslation("common");
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -220,6 +222,7 @@ export function VideoPlayer({
               variant="ghost"
               size="icon"
               onClick={togglePlay}
+              aria-label={isPlaying ? t("videoPlayer.pause") : t("videoPlayer.play")}
               className="text-background hover:text-background hover:bg-background/20"
             >
               {isPlaying ? (
@@ -245,6 +248,7 @@ export function VideoPlayer({
                 variant="ghost"
                 size="icon-sm"
                 onClick={toggleMute}
+                aria-label={isMuted || volume === 0 ? t("videoPlayer.unmute") : t("videoPlayer.mute")}
                 className="text-background hover:text-background hover:bg-background/20"
               >
                 {isMuted || volume === 0 ? (
@@ -274,6 +278,7 @@ export function VideoPlayer({
             <Button
               variant="ghost"
               size="icon-sm"
+              aria-label={t("videoPlayer.settings")}
               className="text-background hover:text-background hover:bg-background/20"
             >
               <Settings className="h-4 w-4" />
@@ -284,6 +289,7 @@ export function VideoPlayer({
               variant="ghost"
               size="icon-sm"
               onClick={toggleFullscreen}
+              aria-label={isFullscreen ? t("videoPlayer.exitFullscreen") : t("videoPlayer.fullscreen")}
               className="text-background hover:text-background hover:bg-background/20"
             >
               <Maximize className="h-4 w-4" />

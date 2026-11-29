@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { useMyStudio } from "@/hooks/useBooking";
 import { isBackendConfigured } from "@/lib/backend";
 import { DEMO_STUDIO } from "@/contexts/DemoContext";
+import { useTranslation } from "react-i18next";
 import { nativeApp, publicWebOrigin } from "@/lib/native/platform";
 
 /** Demo mode has no backend; show the page against the demo studio. */
@@ -83,6 +84,8 @@ function Snippet({ code, onCopy }: { code: string; onCopy: () => void }) {
 }
 
 export default function EmbedSettings() {
+
+  const { t } = useTranslation("manage");
   const { toast } = useToast();
   const live = isBackendConfigured();
   const { data: myStudio } = useMyStudio();
@@ -115,16 +118,16 @@ export default function EmbedSettings() {
 
   const copy = (code: string) => {
     navigator.clipboard?.writeText(code);
-    toast({ title: "Copied", description: "Paste it into your website's HTML." });
+    toast({ title: t("pages.embedSettings.copied"), description: t("pages.embedSettings.pasteItIntoYourWebsiteSHtml") });
   };
 
   // The three an owner should ever need. The web-component variant is a
   // developer escape hatch (it requires a Supabase URL and publishable key) and
   // lives behind a disclosure below rather than as a fourth peer option.
   const cards = [
-    { key: "schedule", icon: Calendar, title: "Class schedule", desc: "Your upcoming classes, with a Book button on each. Start here." },
-    { key: "button", icon: MousePointerClick, title: "Book Now button", desc: "One button that opens your schedule in a popup. Good for a header or hero." },
-    { key: "event", icon: CalendarDays, title: "Single event", desc: "Promotes one workshop or training." },
+    { key: "schedule", icon: Calendar, title: t("pages.embedSettings.classSchedule"), desc: "Your upcoming classes, with a Book button on each. Start here." },
+    { key: "button", icon: MousePointerClick, title: t("pages.embedSettings.bookNowButton"), desc: "One button that opens your schedule in a popup. Good for a header or hero." },
+    { key: "event", icon: CalendarDays, title: t("pages.embedSettings.singleEvent"), desc: "Promotes one workshop or training." },
   ] as const;
 
   return (
@@ -132,8 +135,7 @@ export default function EmbedSettings() {
       <div className="max-w-3xl space-y-6">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-            <Code2 className="h-6 w-6" /> Website Embed
-          </h1>
+            <Code2 className="h-6 w-6" />{t("nav.websiteEmbed")}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Put your booking on your own website. Paste one line; it stays in sync and matches your
             brand.
@@ -146,7 +148,7 @@ export default function EmbedSettings() {
         <Card className="border-border bg-muted/40">
           <CardContent className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-sm">
-              <p className="font-medium">Don't have a website, or can't edit it?</p>
+              <p className="font-medium">{t("pages.embedSettings.donTHaveAWebsiteOrCanT")}</p>
               <p className="text-muted-foreground">
                 You can share a link straight to your branded booking page instead. Nothing to
                 install.
@@ -162,7 +164,7 @@ export default function EmbedSettings() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">1. Check your details</CardTitle>
+            <CardTitle className="text-base">{t("pages.embedSettings.s1CheckYourDetails")}</CardTitle>
             <CardDescription>
               Filled in from your studio settings. You only need to change these if you want the
               widget to look different from your brand.
@@ -170,11 +172,11 @@ export default function EmbedSettings() {
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="slug">Studio slug</Label>
+              <Label htmlFor="slug">{t("pages.embedSettings.studioSlug")}</Label>
               <Input id="slug" value={slug} onChange={(e) => setSlug(e.target.value)} />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="primary">Brand color (hex)</Label>
+              <Label htmlFor="primary">{t("pages.embedSettings.brandColorHex")}</Label>
               <div className="flex items-center gap-2">
                 <Input type="color" value={`#${p}`} onChange={(e) => setPrimary(e.target.value)} className="h-10 w-12 p-1" />
                 <Input id="primary" value={p} onChange={(e) => setPrimary(e.target.value)} />
@@ -185,8 +187,8 @@ export default function EmbedSettings() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">2. Copy a snippet</CardTitle>
-            <CardDescription>Pick the widget you want and paste it where it should appear.</CardDescription>
+            <CardTitle className="text-base">{t("pages.embedSettings.s2CopyASnippet")}</CardTitle>
+            <CardDescription>{t("pages.embedSettings.pickTheWidgetYouWantAndPasteIt")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             {cards.map((c) => (
@@ -204,8 +206,8 @@ export default function EmbedSettings() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">3. Paste it into your site</CardTitle>
-            <CardDescription>Steps for the platform your website is built on.</CardDescription>
+            <CardTitle className="text-base">{t("pages.embedSettings.s3PasteItIntoYourSite")}</CardTitle>
+            <CardDescription>{t("pages.embedSettings.stepsForThePlatformYourWebsiteIsBuilt")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {PLATFORM_STEPS.map((platform) => (
@@ -238,12 +240,12 @@ export default function EmbedSettings() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">4. Preview</CardTitle>
-            <CardDescription>The live widget for this studio and color (uses sample data in demo mode).</CardDescription>
+            <CardTitle className="text-base">{t("pages.embedSettings.s4Preview")}</CardTitle>
+            <CardDescription>{t("pages.embedSettings.theLiveWidgetForThisStudioAndColor")}</CardDescription>
           </CardHeader>
           <CardContent>
             <iframe
-              title="Widget preview"
+              title={t("pages.embedSettings.widgetPreview")}
               src={`${origin}/embed/schedule/${encodeURIComponent(slug)}?primary=${p}`}
               className="w-full rounded-lg border border-border"
               style={{ minHeight: 320 }}
@@ -256,7 +258,7 @@ export default function EmbedSettings() {
             <CardContent className="flex items-start gap-3 py-4">
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
               <div className="space-y-1 text-sm">
-                <p className="font-medium">Your schedule isn't public yet</p>
+                <p className="font-medium">{t("pages.embedSettings.yourScheduleIsnTPublicYet")}</p>
                 <p className="text-muted-foreground">
                   The widget will load empty until your booking page is live. Turn on Booking page live
                   in Settings, then reload your site.
@@ -293,7 +295,7 @@ export default function EmbedSettings() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">How it works</CardTitle>
+            <CardTitle className="text-base">{t("pages.embedSettings.howItWorks")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm text-muted-foreground">
             <p>The snippet loads a small script that injects a secure, auto-resizing frame showing your live schedule. Booking and payment open on your Tandava site in a new tab, so checkout and login are never trapped inside the widget.</p>

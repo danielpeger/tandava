@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -78,10 +79,10 @@ interface EventRegistrationPanelProps {
   onRegister: (selection: RegistrationSelection) => void;
 }
 
-const LABEL_BADGE: Record<ResolvedPrice["label"], string | null> = {
-  early_bird: "Early bird",
-  member: "Member price",
-  tier_member: "Member price",
+const LABEL_BADGE_KEYS: Record<ResolvedPrice["label"], string | null> = {
+  early_bird: "earlyBird",
+  member: "memberPrice",
+  tier_member: "memberPrice",
   tier: null,
   regular: null,
 };
@@ -106,6 +107,7 @@ export function EventRegistrationPanel({
   now,
   onRegister,
 }: EventRegistrationPanelProps) {
+  const { t } = useTranslation("booking");
   const { formatPrice: localeFormatPrice } = useLocale();
   const fmt = (cents: number) => localeFormatPrice(cents, currency);
 
@@ -161,16 +163,21 @@ export function EventRegistrationPanel({
   const filled = capacity > 0 ? Math.round(((capacity - spotsLeft) / capacity) * 100) : 0;
 
   const ctaConfig: Record<RegistrationState, { label: string; disabled: boolean }> = {
-    open: { label: "Register Now", disabled: false },
-    waitlist: { label: "Join Waitlist", disabled: false },
+    open: { label: t("eventRegistration.registerNow"), disabled: false },
+    waitlist: { label: t("eventRegistration.joinWaitlist"), disabled: false },
     not_open_yet: {
       label: registrationOpensAt
-        ? `Opens ${new Date(registrationOpensAt).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
-        : "Not open yet",
+        ? t("eventRegistration.opensOn", {
+            date: new Date(registrationOpensAt).toLocaleDateString(undefined, {
+              month: "short",
+              day: "numeric",
+            }),
+          })
+        : t("eventRegistration.notOpenYet"),
       disabled: true,
     },
-    closed: { label: "Registration Closed", disabled: true },
-    sold_out: { label: "Sold Out", disabled: true },
+    closed: { label: t("eventRegistration.registrationClosed"), disabled: true },
+    sold_out: { label: t("eventRegistration.soldOut"), disabled: true },
   };
   const cta = ctaConfig[state];
 
@@ -186,7 +193,8 @@ export function EventRegistrationPanel({
     });
   };
 
-  const labelBadge = LABEL_BADGE[price.label];
+  const labelBadgeKey = LABEL_BADGE_KEYS[price.label];
+  const labelBadge = labelBadgeKey ? t(`eventRegistration.${labelBadgeKey}`) : null;
 
   return (
     <Card className="sticky top-24">

@@ -55,6 +55,7 @@ import {
   Filter,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 interface Product {
   id: string;
@@ -75,11 +76,12 @@ interface Product {
   createdAt: string;
 }
 
-const mockProducts: Product[] = [
+function buildMockProducts(t: (key: string) => string): Product[] {
+  return [
   {
     id: "p1",
     name: "Manduka PRO Yoga Mat",
-    description: "Professional-grade 6mm yoga mat with superior cushioning and grip",
+    description: t("pages.products.professionalGrade6mmYogaMatWithSuperiorCushionin"),
     sku: "MAT-MAND-PRO",
     barcode: "810013460001",
     type: "physical",
@@ -97,7 +99,7 @@ const mockProducts: Product[] = [
   {
     id: "p2",
     name: "Cork Yoga Block (Set of 2)",
-    description: "Eco-friendly cork blocks for support and alignment",
+    description: t("pages.products.ecoFriendlyCorkBlocksForSupportAndAlignment"),
     sku: "BLK-CORK-2PK",
     barcode: "810013460002",
     type: "physical",
@@ -115,7 +117,7 @@ const mockProducts: Product[] = [
   {
     id: "p3",
     name: "Essential Oil Blend - Calm",
-    description: "Lavender and chamomile blend for relaxation",
+    description: t("pages.products.lavenderAndChamomileBlendForRelaxation"),
     sku: "OIL-ESS-CALM",
     barcode: "810013460003",
     type: "consumable",
@@ -133,7 +135,7 @@ const mockProducts: Product[] = [
   {
     id: "p4",
     name: "Yoga Strap - 8ft Cotton",
-    description: "Durable cotton strap with metal D-ring buckle",
+    description: t("pages.products.durableCottonStrapWithMetalDRingBuckle"),
     sku: "STRP-COT-8FT",
     barcode: "810013460004",
     type: "physical",
@@ -151,7 +153,7 @@ const mockProducts: Product[] = [
   {
     id: "p5",
     name: "Studio Mat Rental",
-    description: "Clean mat rental for drop-in students",
+    description: t("pages.products.cleanMatRentalForDropInStudents"),
     sku: "RENT-MAT-STD",
     barcode: null,
     type: "rental",
@@ -169,7 +171,7 @@ const mockProducts: Product[] = [
   {
     id: "p6",
     name: "Online Workshop Recording Access",
-    description: "Lifetime access to workshop recording library",
+    description: t("pages.products.lifetimeAccessToWorkshopRecordingLibrary"),
     sku: "DIG-WKSHP-LIB",
     barcode: null,
     type: "digital",
@@ -187,7 +189,7 @@ const mockProducts: Product[] = [
   {
     id: "p7",
     name: "Meditation Cushion - Zafu",
-    description: "Traditional round meditation cushion with buckwheat hull filling",
+    description: t("pages.products.traditionalRoundMeditationCushionWithBuckwheatHu"),
     sku: "CUSH-ZAFU-RND",
     barcode: "810013460007",
     type: "physical",
@@ -205,7 +207,7 @@ const mockProducts: Product[] = [
   {
     id: "p8",
     name: "Organic Herbal Tea - Yoga Blend",
-    description: "Caffeine-free blend with tulsi, ginger, and lemongrass",
+    description: t("pages.products.caffeineFreeBlendWithTulsiGingerAndLemongrass"),
     sku: "TEA-ORG-YOGA",
     barcode: "810013460008",
     type: "consumable",
@@ -221,6 +223,7 @@ const mockProducts: Product[] = [
     createdAt: "2024-07-20",
   },
 ];
+}
 
 const categories = ["All", "Mats", "Props", "Wellness", "Rentals", "Digital", "Apparel"];
 
@@ -242,6 +245,9 @@ function formatPrice(cents: number): string {
 }
 
 export default function ProductsManage() {
+
+  const { t } = useTranslation("manage");
+  const mockProducts = buildMockProducts(t);
   const { toast } = useToast();
   const [products, setProducts] = useState(mockProducts);
   const [searchQuery, setSearchQuery] = useState("");
@@ -297,7 +303,7 @@ export default function ProductsManage() {
         )
       );
       toast({
-        title: "Stock adjusted",
+        title: t("pages.inventory.stockAdjusted"),
         description: `${selectedProduct.name} stock updated by ${stockAdjustment > 0 ? "+" : ""}${stockAdjustment}`,
       });
       setAdjustStockOpen(false);
@@ -324,16 +330,14 @@ export default function ProductsManage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Products</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{t("nav.products")}</h1>
             <p className="text-sm text-muted-foreground mt-1">
               {products.length} products, {formatPrice(totalRetailValue)} retail value
             </p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={() => toast({ title: "Exported", description: "Product data exported to CSV." })}>
-              <DownloadIcon className="h-4 w-4 me-2" />
-              Export
-            </Button>
+            <Button variant="outline" size="sm" onClick={() => toast({ title: t("pages.auditLogs.exported"), description: t("pages.products.productDataExportedToCsv") })}>
+              <DownloadIcon className="h-4 w-4 me-2" />{t("shared.export")}</Button>
             <Button size="sm" onClick={() => setCreateOpen(true)}>
               <Plus className="h-4 w-4 me-2" />
               Add Product
@@ -347,7 +351,7 @@ export default function ProductsManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Active Products</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.products.activeProducts")}</p>
                   <p className="text-xl font-bold mt-0.5">
                     {products.filter((p) => p.status === "active").length}
                   </p>
@@ -360,7 +364,7 @@ export default function ProductsManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Low Stock</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.products.lowStock")}</p>
                   <p className="text-xl font-bold mt-0.5 text-accent-gold">
                     {lowStockProducts.length}
                   </p>
@@ -373,7 +377,7 @@ export default function ProductsManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Out of Stock</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.inventory.outOfStock")}</p>
                   <p className="text-xl font-bold mt-0.5 text-destructive">
                     {outOfStockProducts.length}
                   </p>
@@ -386,7 +390,7 @@ export default function ProductsManage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-muted-foreground">Inventory Value</p>
+                  <p className="text-xs text-muted-foreground">{t("pages.products.inventoryValue")}</p>
                   <p className="text-xl font-bold mt-0.5">{formatPrice(totalInventoryValue)}</p>
                 </div>
                 <DollarSign className="h-5 w-5 text-muted-foreground" />
@@ -400,7 +404,7 @@ export default function ProductsManage() {
           <div className="relative flex-1 max-w-md">
             <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search by name, SKU, or barcode..."
+              placeholder={t("pages.products.searchByNameSkuOrBarcode")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="ps-10"
@@ -408,7 +412,7 @@ export default function ProductsManage() {
           </div>
           <Select value={categoryFilter} onValueChange={setCategoryFilter}>
             <SelectTrigger className="w-36">
-              <SelectValue placeholder="Category" />
+              <SelectValue placeholder={t("pages.products.category")} />
             </SelectTrigger>
             <SelectContent>
               {categories.map((cat) => (
@@ -420,25 +424,25 @@ export default function ProductsManage() {
           </Select>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
             <SelectTrigger className="w-36">
-              <SelectValue placeholder="Type" />
+              <SelectValue placeholder={t("pages.campaigns.type")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Types</SelectItem>
-              <SelectItem value="physical">Physical</SelectItem>
-              <SelectItem value="consumable">Consumable</SelectItem>
-              <SelectItem value="rental">Rental</SelectItem>
-              <SelectItem value="digital">Digital</SelectItem>
+              <SelectItem value="all">{t("pages.campaigns.allTypes")}</SelectItem>
+              <SelectItem value="physical">{t("pages.products.physical")}</SelectItem>
+              <SelectItem value="consumable">{t("pages.products.consumable")}</SelectItem>
+              <SelectItem value="rental">{t("pages.products.rental")}</SelectItem>
+              <SelectItem value="digital">{t("pages.products.digital")}</SelectItem>
             </SelectContent>
           </Select>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="w-36">
-              <SelectValue placeholder="Status" />
+              <SelectValue placeholder={t("pages.financials.status")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Status</SelectItem>
-              <SelectItem value="active">Active</SelectItem>
-              <SelectItem value="inactive">Inactive</SelectItem>
-              <SelectItem value="out_of_stock">Out of Stock</SelectItem>
+              <SelectItem value="all">{t("pages.onDemand.allStatus")}</SelectItem>
+              <SelectItem value="active">{t("pages.campaigns.active")}</SelectItem>
+              <SelectItem value="inactive">{t("pages.offerings.inactive")}</SelectItem>
+              <SelectItem value="out_of_stock">{t("pages.inventory.outOfStock")}</SelectItem>
             </SelectContent>
           </Select>
           <div className="flex border border-border rounded-lg p-0.5">
@@ -535,10 +539,8 @@ export default function ProductsManage() {
                       </div>
                     )}
                     <div className="flex gap-1 mt-3 pt-3 border-t border-border">
-                      <Button variant="outline" size="sm" className="flex-1 h-8 text-xs" onClick={() => toast({ title: "Edit mode", description: "Product editor opened." })}>
-                        <Edit className="h-3 w-3 me-1" />
-                        Edit
-                      </Button>
+                      <Button variant="outline" size="sm" className="flex-1 h-8 text-xs" onClick={() => toast({ title: t("pages.campaigns.editMode"), description: t("pages.products.productEditorOpened") })}>
+                        <Edit className="h-3 w-3 me-1" />{t("shared.edit")}</Button>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="outline" size="sm" className="h-8 w-8 p-0">
@@ -555,7 +557,7 @@ export default function ProductsManage() {
                               Adjust Stock
                             </DropdownMenuItem>
                           )}
-                          <DropdownMenuItem className="rounded-lg cursor-pointer" onClick={() => toast({ title: "Edit tags", description: "Tag editor opened." })}>
+                          <DropdownMenuItem className="rounded-lg cursor-pointer" onClick={() => toast({ title: t("pages.products.editTags"), description: t("pages.products.tagEditorOpened") })}>
                             <Tag className="h-4 w-4 me-2" />
                             Edit Tags
                           </DropdownMenuItem>
@@ -580,11 +582,11 @@ export default function ProductsManage() {
             <CardContent className="p-0">
               {/* Table Header */}
               <div className="hidden md:grid grid-cols-[2fr,1fr,1fr,1fr,1fr,auto] gap-4 px-4 py-3 border-b border-border text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                <span>Product</span>
-                <span>Type</span>
-                <span>Price</span>
-                <span>Stock</span>
-                <span>Status</span>
+                <span>{t("pages.inventory.product")}</span>
+                <span>{t("pages.campaigns.type")}</span>
+                <span>{t("pages.products.price")}</span>
+                <span>{t("pages.products.stock")}</span>
+                <span>{t("pages.financials.status")}</span>
                 <span></span>
               </div>
               {filteredProducts.map((product) => {
@@ -640,7 +642,7 @@ export default function ProductsManage() {
                           {product.stockOnHand} units
                         </p>
                       ) : (
-                        <p className="text-sm text-muted-foreground">Not tracked</p>
+                        <p className="text-sm text-muted-foreground">{t("pages.products.notTracked")}</p>
                       )}
                     </div>
                     <div className="hidden md:block">
@@ -656,7 +658,7 @@ export default function ProductsManage() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-44 rounded-xl">
-                          <DropdownMenuItem className="rounded-lg cursor-pointer" onClick={() => toast({ title: "Edit mode", description: "Product editor opened." })}>
+                          <DropdownMenuItem className="rounded-lg cursor-pointer" onClick={() => toast({ title: t("pages.campaigns.editMode"), description: t("pages.products.productEditorOpened") })}>
                             <Edit className="h-4 w-4 me-2" />
                             Edit Product
                           </DropdownMenuItem>
@@ -698,80 +700,78 @@ export default function ProductsManage() {
             </DialogHeader>
             <Tabs defaultValue="basic" className="mt-2">
               <TabsList className="grid grid-cols-3 w-full">
-                <TabsTrigger value="basic">Basic Info</TabsTrigger>
-                <TabsTrigger value="pricing">Pricing</TabsTrigger>
-                <TabsTrigger value="inventory">Inventory</TabsTrigger>
+                <TabsTrigger value="basic">{t("pages.products.basicInfo")}</TabsTrigger>
+                <TabsTrigger value="pricing">{t("pages.products.pricing")}</TabsTrigger>
+                <TabsTrigger value="inventory">{t("nav.inventory")}</TabsTrigger>
               </TabsList>
               <TabsContent value="basic" className="space-y-4 pt-4">
                 <div className="space-y-2">
-                  <Label htmlFor="productName">Product Name</Label>
-                  <Input id="productName" placeholder="e.g. Manduka PRO Yoga Mat" />
+                  <Label htmlFor="productName">{t("pages.products.productName")}</Label>
+                  <Input id="productName" placeholder={t("pages.products.eGMandukaProYogaMat")} />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="productDesc">Description</Label>
+                  <Label htmlFor="productDesc">{t("pages.audienceSegments.description")}</Label>
                   <Textarea
                     id="productDesc"
-                    placeholder="Describe the product..."
+                    placeholder={t("pages.products.describeTheProduct")}
                     className="min-h-[80px]"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="productSku">SKU</Label>
-                    <Input id="productSku" placeholder="MAT-MAND-PRO" />
+                    <Label htmlFor="productSku">{t("pages.products.sku")}</Label>
+                    <Input id="productSku" placeholder={t("pages.products.matMandPro")} />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="productBarcode">Barcode (optional)</Label>
+                    <Label htmlFor="productBarcode">{t("pages.products.barcodeOptional")}</Label>
                     <div className="relative">
                       <Barcode className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input id="productBarcode" placeholder="UPC or EAN" className="ps-10" />
+                      <Input id="productBarcode" placeholder={t("pages.products.upcOrEan")} className="ps-10" />
                     </div>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Product Type</Label>
+                    <Label>{t("pages.products.productType")}</Label>
                     <Select defaultValue="physical">
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="physical">Physical Product</SelectItem>
-                        <SelectItem value="consumable">Consumable</SelectItem>
-                        <SelectItem value="rental">Rental Item</SelectItem>
-                        <SelectItem value="digital">Digital Product</SelectItem>
+                        <SelectItem value="physical">{t("pages.products.physicalProduct")}</SelectItem>
+                        <SelectItem value="consumable">{t("pages.products.consumable")}</SelectItem>
+                        <SelectItem value="rental">{t("pages.products.rentalItem")}</SelectItem>
+                        <SelectItem value="digital">{t("pages.products.digitalProduct")}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                   <div className="space-y-2">
-                    <Label>Category</Label>
+                    <Label>{t("pages.products.category")}</Label>
                     <Select defaultValue="props">
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="mats">Mats</SelectItem>
-                        <SelectItem value="props">Props</SelectItem>
-                        <SelectItem value="wellness">Wellness</SelectItem>
-                        <SelectItem value="apparel">Apparel</SelectItem>
-                        <SelectItem value="rentals">Rentals</SelectItem>
-                        <SelectItem value="digital">Digital</SelectItem>
+                        <SelectItem value="mats">{t("pages.products.mats")}</SelectItem>
+                        <SelectItem value="props">{t("pages.products.props")}</SelectItem>
+                        <SelectItem value="wellness">{t("pages.products.wellness")}</SelectItem>
+                        <SelectItem value="apparel">{t("pages.products.apparel")}</SelectItem>
+                        <SelectItem value="rentals">{t("pages.products.rentals")}</SelectItem>
+                        <SelectItem value="digital">{t("pages.products.digital")}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="productTags">Tags (comma-separated)</Label>
-                  <Input id="productTags" placeholder="Premium, Best Seller, Eco-Friendly" />
+                  <Label htmlFor="productTags">{t("pages.campaigns.tagsCommaSeparated")}</Label>
+                  <Input id="productTags" placeholder={t("pages.products.premiumBestSellerEcoFriendly")} />
                 </div>
                 <div className="space-y-2">
-                  <Label>Product Images</Label>
+                  <Label>{t("pages.products.productImages")}</Label>
                   <div className="border-2 border-dashed border-border rounded-xl p-6 text-center hover:border-primary/50 transition-colors cursor-pointer">
                     <ImagePlus className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
-                    <p className="text-sm text-muted-foreground">
-                      Click to upload or drag and drop
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-1">PNG, JPG up to 5MB</p>
+                    <p className="text-sm text-muted-foreground">{t("pages.products.clickToUploadOrDragAndDrop")}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{t("pages.products.pngJpgUpTo5mb")}</p>
                   </div>
                 </div>
               </TabsContent>
@@ -802,14 +802,14 @@ export default function ProductsManage() {
                         className="ps-10"
                       />
                     </div>
-                    <p className="text-xs text-muted-foreground">Used to calculate margin</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.products.usedToCalculateMargin")}</p>
                   </div>
                 </div>
                 <Card className="bg-secondary/30">
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Calculated Margin</span>
-                      <span className="text-lg font-semibold">-- %</span>
+                      <span className="text-sm text-muted-foreground">{t("pages.products.calculatedMargin")}</span>
+                      <span className="text-lg font-semibold">{t("pages.products.text")}</span>
                     </div>
                   </CardContent>
                 </Card>
@@ -817,38 +817,32 @@ export default function ProductsManage() {
               <TabsContent value="inventory" className="space-y-4 pt-4">
                 <div className="flex items-center justify-between p-4 rounded-xl bg-secondary/30">
                   <div>
-                    <p className="text-sm font-medium">Track Inventory</p>
-                    <p className="text-xs text-muted-foreground">
-                      Monitor stock levels and get low stock alerts
-                    </p>
+                    <p className="text-sm font-medium">{t("pages.products.trackInventory")}</p>
+                    <p className="text-xs text-muted-foreground">{t("pages.products.monitorStockLevelsAndGetLowStockAlerts")}</p>
                   </div>
                   <Switch defaultChecked />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="initialStock">Initial Stock Quantity</Label>
+                    <Label htmlFor="initialStock">{t("pages.products.initialStockQuantity")}</Label>
                     <Input id="initialStock" type="number" placeholder="0" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="lowStockThreshold">Low Stock Threshold</Label>
+                    <Label htmlFor="lowStockThreshold">{t("pages.products.lowStockThreshold")}</Label>
                     <Input id="lowStockThreshold" type="number" placeholder="10" />
-                    <p className="text-xs text-muted-foreground">
-                      Alert when stock falls below this level
-                    </p>
+                    <p className="text-xs text-muted-foreground">{t("pages.products.alertWhenStockFallsBelowThisLevel")}</p>
                   </div>
                 </div>
               </TabsContent>
             </Tabs>
             <DialogFooter className="mt-4">
-              <Button variant="outline" onClick={() => setCreateOpen(false)}>
-                Cancel
-              </Button>
+              <Button variant="outline" onClick={() => setCreateOpen(false)}>{t("shared.cancel")}</Button>
               <Button
                 onClick={() => {
                   setCreateOpen(false);
                   toast({
-                    title: "Product created",
-                    description: "Your new product has been added to the catalog.",
+                    title: t("pages.products.productCreated"),
+                    description: t("pages.products.yourNewProductHasBeenAddedToThe"),
                   });
                 }}
               >
@@ -870,19 +864,19 @@ export default function ProductsManage() {
             <div className="space-y-4 py-4">
               <div className="flex items-center justify-center gap-6">
                 <div className="text-center">
-                  <p className="text-xs text-muted-foreground mb-1">Current Stock</p>
+                  <p className="text-xs text-muted-foreground mb-1">{t("pages.products.currentStock")}</p>
                   <p className="text-2xl font-bold">{selectedProduct?.stockOnHand ?? 0}</p>
                 </div>
                 <div className="text-2xl text-muted-foreground">→</div>
                 <div className="text-center">
-                  <p className="text-xs text-muted-foreground mb-1">New Stock</p>
+                  <p className="text-xs text-muted-foreground mb-1">{t("pages.products.newStock")}</p>
                   <p className="text-2xl font-bold">
                     {Math.max(0, (selectedProduct?.stockOnHand ?? 0) + stockAdjustment)}
                   </p>
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>Adjustment Amount</Label>
+                <Label>{t("pages.products.adjustmentAmount")}</Label>
                 <div className="flex items-center gap-2">
                   <Button
                     variant="outline"
@@ -905,32 +899,28 @@ export default function ProductsManage() {
                     +
                   </Button>
                 </div>
-                <p className="text-xs text-muted-foreground text-center">
-                  Use positive numbers to add stock, negative to remove
-                </p>
+                <p className="text-xs text-muted-foreground text-center">{t("pages.products.usePositiveNumbersToAddStockNegativeTo")}</p>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="adjustReason">Reason (optional)</Label>
+                <Label htmlFor="adjustReason">{t("pages.memberDetail.reasonOptional")}</Label>
                 <Select>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select reason..." />
+                    <SelectValue placeholder={t("pages.inventory.selectReason")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="received">Received from supplier</SelectItem>
-                    <SelectItem value="sold">Sold</SelectItem>
-                    <SelectItem value="damaged">Damaged/Defective</SelectItem>
-                    <SelectItem value="returned">Customer return</SelectItem>
-                    <SelectItem value="correction">Inventory correction</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
+                    <SelectItem value="received">{t("pages.products.receivedFromSupplier")}</SelectItem>
+                    <SelectItem value="sold">{t("pages.products.sold")}</SelectItem>
+                    <SelectItem value="damaged">{t("pages.inventory.damagedDefective")}</SelectItem>
+                    <SelectItem value="returned">{t("pages.inventory.customerReturn")}</SelectItem>
+                    <SelectItem value="correction">{t("pages.products.inventoryCorrection")}</SelectItem>
+                    <SelectItem value="other">{t("pages.inventory.other")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setAdjustStockOpen(false)}>
-                Cancel
-              </Button>
-              <Button onClick={confirmStockAdjustment}>Confirm Adjustment</Button>
+              <Button variant="outline" onClick={() => setAdjustStockOpen(false)}>{t("shared.cancel")}</Button>
+              <Button onClick={confirmStockAdjustment}>{t("pages.products.confirmAdjustment")}</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
