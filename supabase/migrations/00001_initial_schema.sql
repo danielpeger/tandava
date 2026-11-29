@@ -3,9 +3,39 @@
 -- Supports: multi-location studios, role-based staff, scheduling, bookings,
 --           memberships, class packs, transactions, and importer infrastructure
 
--- Enable required extensions
+-- Enable required extensions.
+-- Hosted Supabase installs these into the `extensions` schema, which is not
+-- on the migration role's search_path. Unqualified uuid_generate_v4() then
+-- fails during `supabase db push`. Local Postgres installs them into public,
+-- so the wrappers below are skipped there.
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+DO $expose$
+BEGIN
+  IF to_regprocedure('public.uuid_generate_v4()') IS NULL
+     AND to_regprocedure('extensions.uuid_generate_v4()') IS NOT NULL THEN
+    EXECUTE $fn$
+      CREATE FUNCTION public.uuid_generate_v4()
+      RETURNS uuid
+      LANGUAGE sql
+      VOLATILE
+      AS $$ SELECT extensions.uuid_generate_v4() $$
+    $fn$;
+  END IF;
+
+  IF to_regprocedure('public.gen_random_bytes(integer)') IS NULL
+     AND to_regprocedure('extensions.gen_random_bytes(integer)') IS NOT NULL THEN
+    EXECUTE $fn$
+      CREATE FUNCTION public.gen_random_bytes(integer)
+      RETURNS bytea
+      LANGUAGE sql
+      VOLATILE
+      AS $$ SELECT extensions.gen_random_bytes($1) $$
+    $fn$;
+  END IF;
+END
+$expose$;
 
 -- ============================================================================
 -- ENUMS
