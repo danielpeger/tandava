@@ -33,8 +33,8 @@ so they are the visual motifs, not abstract shapes.
 
 - Paper background, ink text. Lime is a highlighter behind words, never text.
 - Teal means "checked in" or "confirmed". Coral means "needs attention".
-- One grotesque (Bricolage Grotesque) for everything, IBM Plex Mono for labels,
-  times and counts. No serif.
+- Edensor for headings, Lato for everything else, IBM Plex Mono for labels,
+  times and counts.
 - Real things over illustrations: real app captures, real schedule rows.
 - Rules and spacing before boxes. A card only when it is an object (a pass, a
   class, a phone).
@@ -62,8 +62,8 @@ sets no overrides, so the tokens apply as written.
 
 ## Type
 
-- Display: Bricolage Grotesque 800, tracking `-0.04em`, leading `0.95` to `1`.
-- Body: Bricolage Grotesque 400 to 500, 16px on the web, 14 to 15px in the app.
+- Display: Edensor (`--font-heading`, `font-heading`) on h1 and h2, tracking `-0.04em`, leading `0.95` to `1`.
+- Body: Lato 400 to 700 (`--font-sans`) for text and for h3–h6, 16px on the web, 14 to 15px in the app.
 - Labels: IBM Plex Mono 500 to 600, uppercase, tracking `0.2em` (eyebrows), or
   normal case for times and counts.
 

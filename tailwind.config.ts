@@ -15,14 +15,15 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Bricolage Grotesque", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
-        display: ["Bricolage Grotesque", "system-ui", "sans-serif"],
-        sanskrit: ["Cinzel", "serif"],
-        body: ["Bricolage Grotesque", "system-ui", "sans-serif"],
-        mono: ["IBM Plex Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
-        // Marketing site (studio front door look, from the Tandava Studio store art)
-        brand: ["Bricolage Grotesque", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-        "brand-mono": ["IBM Plex Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+        sans: ["var(--font-sans)"],
+        heading: ["var(--font-heading)"],
+        display: ["var(--font-heading)"],
+        sanskrit: ["var(--font-sanskrit)"],
+        body: ["var(--font-body)"],
+        mono: ["var(--font-mono)"],
+        // Marketing display face. Same role as font-heading.
+        brand: ["var(--font-heading)"],
+        "brand-mono": ["var(--font-mono)"],
       },
       colors: {
         // Fixed brand colors for the marketing site. Same values as the store art.

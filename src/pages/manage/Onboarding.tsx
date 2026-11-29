@@ -15,7 +15,7 @@ import { api, isBackendConfigured } from "@/lib/backend";
 import { Textarea } from "@/components/ui/textarea";
 import { TimeZoneSelect } from "@/components/time/TimeZoneSelect";
 import { localTimeZone } from "@/lib/time/timeZones";
-import { STUDIO_CURRENCIES } from "@/lib/currency";
+import { STUDIO_CURRENCIES, currencyMark } from "@/lib/currency";
 import { Link } from "react-router-dom";
 import {
   Building2, MapPin, Palette, Tag, CalendarClock, DollarSign, Users,
@@ -388,6 +388,7 @@ export default function Onboarding() {
     setStaffList((rows) => rows.map((r, idx) => (idx === i ? { ...r, [key]: value } : r)));
 
   // Schedule-step choices: real records in production, samples in demo.
+  const priceMark = currencyMark(f.currency);
   const offeringOptions: [string, string][] = production
     ? offerings.map((o) => [o.id, o.name])
     : [["morning-vinyasa", "Morning Vinyasa"], ["gentle-flow", "Gentle Flow"], ["power-yoga", "Power Yoga"]];
@@ -449,7 +450,7 @@ export default function Onboarding() {
           <div className="grid grid-cols-3 gap-4">
             <Field label="Duration (min)" id="classDuration" type="number" value={f.classDuration ?? ""} onChange={set("classDuration")} />
             <Field label="Capacity" id="classCapacity" type="number" value={f.classCapacity ?? ""} onChange={set("classCapacity")} />
-            <Field label="Drop-in Price ($)" id="classPrice" type="number" value={f.classPrice ?? ""} onChange={set("classPrice")} />
+            <Field label={`Drop-in Price (${priceMark})`} id="classPrice" type="number" value={f.classPrice ?? ""} onChange={set("classPrice")} />
           </div>
         </StepCard>
       );
@@ -477,7 +478,7 @@ export default function Onboarding() {
             <Sel label="Billing Cycle" value={f.memberCycle ?? ""} onChange={sel("memberCycle")} options={[["monthly","Monthly"],["quarterly","Quarterly"],["annual","Annual"]]} />
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <Field label="Price ($)" id="memberPrice" type="number" placeholder="149" value={f.memberPrice ?? ""} onChange={set("memberPrice")} />
+            <Field label={`Price (${priceMark})`} id="memberPrice" type="number" placeholder="149" value={f.memberPrice ?? ""} onChange={set("memberPrice")} />
             <div className="flex items-center gap-3 pt-6">
               <Switch checked={memberUnlimited} onCheckedChange={setMemberUnlimited} />
               <Label>Unlimited classes</Label>
@@ -488,7 +489,7 @@ export default function Onboarding() {
           <div className="grid grid-cols-3 gap-4">
             <Field label="Pack Name" id="packName" placeholder="e.g. 10-Class Pack" value={f.packName ?? ""} onChange={set("packName")} />
             <Field label="Classes" id="packClasses" type="number" value={f.packClasses ?? ""} onChange={set("packClasses")} />
-            <Field label="Price ($)" id="packPrice" type="number" placeholder="200" value={f.packPrice ?? ""} onChange={set("packPrice")} />
+            <Field label={`Price (${priceMark})`} id="packPrice" type="number" placeholder="200" value={f.packPrice ?? ""} onChange={set("packPrice")} />
           </div>
         </StepCard>
       );
@@ -512,7 +513,7 @@ export default function Onboarding() {
                 <div className="grid grid-cols-3 gap-4">
                   <Sel label="Role" value={member.role} onChange={(v) => updateStaff(i, "role", v)} options={[["teacher","Teacher"],["sub","Substitute"],["admin","Admin"],["front_desk","Front Desk"]]} />
                   <Sel label="Pay Type" value={member.payType} onChange={(v) => updateStaff(i, "payType", v)} options={[["per_class","Per Class"],["hourly","Hourly"],["salary","Salary"]]} />
-                  <Field label="Pay Rate ($)" id={`staffRate-${i}`} type="number" placeholder="75" value={member.payRate} onChange={(e) => updateStaff(i, "payRate", e.target.value)} />
+                  <Field label={`Pay Rate (${priceMark})`} id={`staffRate-${i}`} type="number" placeholder="75" value={member.payRate} onChange={(e) => updateStaff(i, "payRate", e.target.value)} />
                 </div>
               </div>
             ))}

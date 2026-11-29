@@ -1,7 +1,18 @@
-@import "@fontsource/dm-sans/400.css";
-@import "@fontsource/dm-sans/500.css";
-@import "@fontsource/dm-sans/600.css";
-@import "@fontsource/dm-sans/700.css";
+/* Body: Lato, self-hosted. Headings load Edensor below. */
+@import "@fontsource/lato/400.css";
+@import "@fontsource/lato/400-italic.css";
+@import "@fontsource/lato/700.css";
+@import "@fontsource/lato/900.css";
+
+/* Edensor Free is one regular cut. Covering 100–900 keeps bold headings
+   on the real outlines instead of a browser-synthesized bold. */
+@font-face {
+  font-family: "Edensor";
+  src: url("./fonts/edensor-regular.otf") format("opentype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
@@ -48,9 +59,11 @@
     --glow-teal: none;
     --glow-coral: none;
 
-    /* Type: one grotesque for display and body, a mono for labels */
-    --font-display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-body: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* shadcn font roles. --font-sans is the page face, --font-heading is h1 and h2. */
+    --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Edensor", ui-serif, Georgia, serif;
+    --font-display: var(--font-heading);
+    --font-body: var(--font-sans);
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --font-sanskrit: 'Cinzel', serif;
 
@@ -248,12 +261,12 @@
   }
 
   html {
-    font-family: var(--font-body);
+    @apply font-sans;
     scroll-behavior: smooth;
   }
 
   body {
-    @apply antialiased;
+    @apply font-sans antialiased;
     background: var(--bg-primary);
     color: var(--text-primary);
     font-family: var(--font-body);
@@ -267,8 +280,17 @@
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
+  h1,
+  h2 {
+    @apply font-heading font-semibold tracking-tight;
+    letter-spacing: -0.01em;
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-body font-semibold tracking-tight;
     letter-spacing: -0.01em;
   }
 }
@@ -920,7 +942,7 @@
 
 /* ---------------------------------------------------------------------------
  * Marketing site theme: the studio front door look from the Tandava Studio
- * store art (ink, paper, acid lime, teal, coral; Bricolage Grotesque with
+ * store art (ink, paper, acid lime, teal, coral; Edensor headings, Lato body,
  * IBM Plex Mono labels). Light only. Scoped so the app's own themes are
  * untouched. `.mkt-page` goes on <html> (prerendered pages and
  * MarketingShell) so the page and overscroll are paper from first paint.
@@ -950,11 +972,10 @@ html.mkt-page,
 html.mkt-page body {
   background: hsl(35 100% 97%);
   color: hsl(270 29% 5%);
-  font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
 }
 .mkt {
-  font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-optical-sizing: auto;
+  font-family: var(--font-sans);
 }
 /* Faint drafting grid behind hero areas, as in the store frames. */
 .mkt-grid {

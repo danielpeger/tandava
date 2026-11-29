@@ -41,7 +41,7 @@ class AppErrorBoundary extends Component<
   render() {
     if (this.state.error) {
       return (
-        <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#FFF8EE", color: "#0E0A12", fontFamily: "'Bricolage Grotesque', system-ui, sans-serif", padding: "2rem" }}>
+        <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#FFF8EE", color: "#0E0A12", fontFamily: "Lato, system-ui, sans-serif", padding: "2rem" }}>
           <div style={{ maxWidth: "32rem", textAlign: "center" }}>
             <h1 style={{ fontWeight: 800, letterSpacing: "-0.04em", fontSize: "2rem", marginBottom: "1rem" }}>Something went wrong</h1>
             <p style={{ opacity: 0.7, marginBottom: "1.5rem" }}>Tandava encountered an error during startup.</p>

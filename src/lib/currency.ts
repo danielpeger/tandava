@@ -12,3 +12,30 @@ export const STUDIO_CURRENCIES: [string, string][] = [
   ["AUD", "AUD"],
   ["HUF", "HUF (Ft)"],
 ];
+
+function currencyPart(code: string, display: "narrowSymbol" | "symbol"): string | undefined {
+  return new Intl.NumberFormat("en", {
+    style: "currency",
+    currency: code,
+    currencyDisplay: display,
+  }).formatToParts(0).find((part) => part.type === "currency")?.value;
+}
+
+/**
+ * Mark for a price field: $, €, £, Ft. CAD and AUD use CA$ and A$, because
+ * their short symbol is also $.
+ */
+export function currencyMark(code: string | null | undefined): string {
+  const currency = (code || "USD").trim().toUpperCase() || "USD";
+  try {
+    const narrow = currencyPart(currency, "narrowSymbol");
+    if (!narrow || narrow === "¤") return currency;
+    if (currency !== "USD" && narrow === "$") {
+      const wide = currencyPart(currency, "symbol");
+      if (wide && wide !== "$" && wide !== "¤") return wide;
+    }
+    return narrow;
+  } catch {
+    return currency;
+  }
+}
