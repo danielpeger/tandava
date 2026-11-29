@@ -4,12 +4,27 @@
 @import "@fontsource/lato/700.css";
 @import "@fontsource/lato/900.css";
 
-/* Edensor Free is one regular cut. Covering 100–900 keeps bold headings
-   on the real outlines instead of a browser-synthesized bold. */
+/* Edensor. h1 and h2 use the semibold cut. Bold is available at weight 700. */
 @font-face {
   font-family: "Edensor";
   src: url("./fonts/edensor-regular.otf") format("opentype");
-  font-weight: 100 900;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Edensor";
+  src: url("./fonts/edensor-semibold.woff2") format("woff2"),
+    url("./fonts/edensor-semibold.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Edensor";
+  src: url("./fonts/edensor-bold.woff2") format("woff2"),
+    url("./fonts/edensor-bold.woff") format("woff");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -293,6 +308,13 @@
     @apply font-body font-semibold tracking-tight;
     letter-spacing: -0.01em;
   }
+}
+
+/* font-bold and font-extrabold live in the utilities layer, so they would
+   select Edensor Bold. Keep every h1 and h2 on the semibold file. */
+h1,
+h2 {
+  font-weight: 600;
 }
 
 @layer components {
