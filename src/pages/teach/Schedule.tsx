@@ -353,7 +353,7 @@ function DemoTeachSchedule() {
                   classesByDay[day].map((cls) => (
                     <Card
                       key={cls.id}
-                      className={`cursor-pointer hover:shadow-md transition-shadow border ${getStatusColor(
+                      className={`cursor-pointer border ${getStatusColor(
                         cls.status
                       )}`}
                       onClick={() => {
@@ -395,7 +395,7 @@ function DemoTeachSchedule() {
             {filteredClasses.map((cls) => (
               <Card
                 key={cls.id}
-                className={`cursor-pointer hover:shadow-md transition-shadow border ${getStatusColor(
+                className={`cursor-pointer border ${getStatusColor(
                   cls.status
                 )}`}
                 onClick={() => {

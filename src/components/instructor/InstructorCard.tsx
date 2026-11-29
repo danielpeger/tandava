@@ -29,7 +29,7 @@ export function InstructorCard({
   return (
     <Link
       to={`/instructors/${id}`}
-      className="group block rounded-xl border bg-card p-4 shadow-card transition-all duration-200 hover:shadow-card-hover"
+      className="group block rounded-xl border bg-card p-4 shadow-card"
     >
       <div className="flex gap-4">
         <Avatar className="h-16 w-16 flex-shrink-0">

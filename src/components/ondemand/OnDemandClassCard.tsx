@@ -80,7 +80,7 @@ export function OnDemandClassCard({
   return (
     <button
       onClick={onClick}
-      className="group relative rounded-2xl overflow-hidden bg-card border text-start transition-all hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]"
+      className="group relative rounded-2xl overflow-hidden bg-card border text-start transition-transform active:scale-[0.98]"
     >
       {/* Thumbnail */}
       <div className="relative aspect-video">

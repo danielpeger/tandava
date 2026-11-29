@@ -43,7 +43,7 @@ export function WorkshopCard({
   const isFull = spotsLeft === 0;
 
   return (
-    <div className="group rounded-2xl border border-border bg-card overflow-hidden shadow-card transition-all duration-200 hover:shadow-card-hover hover:scale-[1.01]">
+    <div className="group rounded-2xl border border-border bg-card overflow-hidden shadow-card">
       {/* Top gradient banner */}
       <div className="h-2 gradient-primary" />
 

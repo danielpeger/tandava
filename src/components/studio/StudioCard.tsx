@@ -33,7 +33,7 @@ export function StudioCard({
   return (
     <Link
       to={`/studios/${id}`}
-      className="group block rounded-xl border bg-card overflow-hidden shadow-card transition-all duration-200 hover:shadow-card-hover"
+      className="group block rounded-xl border bg-card overflow-hidden shadow-card"
     >
       {/* Image */}
       <div className="relative aspect-[16/9] overflow-hidden bg-muted">

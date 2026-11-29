@@ -128,7 +128,7 @@ export function ExpiredPageHandler({
         <h2 className="text-lg font-semibold mb-4">Current Offerings</h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {displayAlternatives.slice(0, 6).map((program) => (
-            <Card key={program.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+            <Card key={program.id} className="overflow-hidden">
               {program.imageUrl && (
                 <div className="h-32 bg-gradient-to-br from-primary/20 to-primary/5" />
               )}

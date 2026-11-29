@@ -302,9 +302,9 @@ export default function TeachSubs() {
                 {mockOpportunities.map((opp) => (
                   <Card
                     key={opp.id}
-                    className={`transition-all ${
+                    className={`transition-colors ${
                       opp.matchesQualification
-                        ? "hover:border-foreground/30 hover:shadow-md"
+                        ? "hover:border-foreground/30"
                         : "opacity-60"
                     }`}
                   >

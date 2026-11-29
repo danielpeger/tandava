@@ -24,8 +24,8 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl p-5 transition-all duration-200 hover:scale-[1.02]",
-        variant === "default" && "bg-card border border-border shadow-card hover:shadow-card-hover",
+        "relative overflow-hidden rounded-2xl p-5",
+        variant === "default" && "bg-card border border-border shadow-card",
         variant === "primary" && "bg-primary text-primary-foreground shadow-card",
         variant === "lilac" && "bg-accent-lilac text-foreground shadow-card",
         variant === "mint" && "bg-accent-mint text-foreground shadow-card",

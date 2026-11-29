@@ -34,7 +34,7 @@ export function SubscriptionCard({
   return (
     <div
       className={cn(
-        "relative rounded-3xl border-2 p-6 transition-all hover:shadow-lg",
+        "relative rounded-3xl border-2 p-6",
         typeStyles[type]
       )}
     >

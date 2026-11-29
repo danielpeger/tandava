@@ -522,15 +522,10 @@
   }
 
   .card-elevated {
-    @apply rounded-2xl transition-all duration-200;
+    @apply rounded-2xl;
     background: var(--bg-card);
     border: 1px solid var(--glass-border);
     box-shadow: var(--shadow-card);
-  }
-
-  .card-elevated:hover {
-    box-shadow: var(--shadow-card-hover);
-    transform: scale(1.01);
   }
 
   .badge-level {

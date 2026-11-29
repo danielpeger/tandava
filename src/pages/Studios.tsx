@@ -317,7 +317,7 @@ function EventCard({ event, featured }: { event: StudioEvent; featured?: boolean
 
   return (
     <Link to={`/events/${event.id}`}>
-      <Card className={`group overflow-hidden transition-all duration-200 hover:shadow-card-hover ${featured ? "border-accent-gold/30" : ""}`}>
+      <Card className={`group overflow-hidden ${featured ? "border-accent-gold/30" : ""}`}>
         {/* Image */}
         <div className="relative aspect-[16/10] overflow-hidden bg-muted">
           <img

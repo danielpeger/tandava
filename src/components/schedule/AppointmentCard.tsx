@@ -32,7 +32,7 @@ export function AppointmentCard({
   onBook,
 }: AppointmentCardProps) {
   return (
-    <div className="group flex rounded-2xl border border-border bg-card overflow-hidden shadow-card transition-all duration-200 hover:shadow-card-hover hover:scale-[1.01]">
+    <div className="group flex rounded-2xl border border-border bg-card overflow-hidden shadow-card">
       {/* Left color bar - Mint for appointments */}
       <div className="w-1.5 bg-accent-mint flex-shrink-0" />
       

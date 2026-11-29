@@ -505,7 +505,7 @@ const Schedule = () => {
                       <Link
                         key={classItem.id}
                         to="/on-demand"
-                        className="block rounded-2xl border bg-card p-4 shadow-card transition-all hover:shadow-card-hover"
+                        className="block rounded-2xl border bg-card p-4 shadow-card"
                       >
                         <div className="flex items-center gap-4">
                           <div className="relative w-24 h-16 rounded-xl overflow-hidden bg-muted flex-shrink-0">

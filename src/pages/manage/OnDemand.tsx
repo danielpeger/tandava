@@ -424,7 +424,7 @@ export default function OnDemand() {
               {filteredVideos.map((video) => (
                 <div
                   key={video.id}
-                  className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg hover:border-border-strong transition-all duration-300"
+                  className="group bg-card rounded-xl border border-border overflow-hidden hover:border-border-strong transition-colors duration-300"
                 >
                   {/* Thumbnail */}
                   <div className="relative aspect-video bg-muted overflow-hidden">
@@ -622,7 +622,7 @@ export default function OnDemand() {
             {MOCK_SERIES.map((series) => (
               <div
                 key={series.id}
-                className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg hover:border-border-strong transition-all duration-300"
+                className="group bg-card rounded-xl border border-border overflow-hidden hover:border-border-strong transition-colors duration-300"
               >
                 <div className="relative aspect-video bg-muted overflow-hidden">
                   <img

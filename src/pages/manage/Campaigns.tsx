@@ -666,7 +666,7 @@ export default function CampaignsManage() {
               const deliveryRate = formatRate(campaign.totalDelivered, campaign.totalSent);
 
               return (
-                <Card key={campaign.id} className="overflow-hidden hover:shadow-md transition-shadow">
+                <Card key={campaign.id} className="overflow-hidden">
                   <CardContent className="p-4">
                     <div className="flex items-start gap-4">
                       {/* Type Icon */}

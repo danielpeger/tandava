@@ -21,7 +21,7 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
     <article className={cn("group h-full", className)}>
       <Link
         to={`/blog/${post.slug}`}
-        className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
         {post.image && (
           <div
