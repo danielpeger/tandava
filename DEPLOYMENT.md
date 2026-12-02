@@ -104,6 +104,9 @@ VITE_SENTRY_DSN=https://...@sentry.io/...
 VITE_APP_URL=https://yourstudio.com
 VITE_APP_NAME=Your Studio Name
 
+# Optional: single-studio mode — your studio's `studios.slug` (see .env.example)
+# VITE_APEX_STUDIO_SLUG=your-studio-slug
+
 # Demo mode (set to "true" ONLY for demo/preview deployments)
 # VITE_DEMO_MODE=true
 ```

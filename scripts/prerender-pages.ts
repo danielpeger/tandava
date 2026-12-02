@@ -29,6 +29,7 @@ import {
 import { homeLd, landingLd, REPO_URL, SUPPORT_EMAIL } from "../src/content/marketing/schema";
 import { helpFor } from "../src/content/help";
 import { parseHomeMode } from "../src/lib/homeMode";
+import { apexStudioSlugFromEnv } from "../src/lib/singleStudio";
 
 const SITE_URL = process.env.VITE_APP_URL || "https://tandavastudio.com";
 const SITE_NAME = process.env.VITE_APP_NAME || "Tandava";
@@ -44,6 +45,7 @@ export function isHostedPlatformBuild(env: Record<string, string | undefined>): 
   return (
     Boolean(env.VITE_SUPABASE_URL) &&
     env.VITE_DEMO_MODE !== "true" &&
+    !apexStudioSlugFromEnv(env) &&
     parseHomeMode(env.VITE_HOME_MODE) === "platform"
   );
 }

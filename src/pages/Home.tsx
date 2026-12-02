@@ -4,7 +4,8 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { hasPermission } from "@/types/roles";
 import { resolveStudioSlug } from "@/lib/studio-host";
-import { parseHomeMode, resolveHomeTarget, workspacePath } from "@/lib/homeMode";
+import { parseHomeMode, resolveHomeTarget, resolvePublicStudioSlug, workspacePath } from "@/lib/homeMode";
+import { apexStudioSlugFromEnv, isSingleStudioDeployment } from "@/lib/singleStudio";
 import { useTranslation } from "react-i18next";
 
 const Demo = lazy(() => import("./Demo"));
@@ -31,7 +32,7 @@ export default function Home() {
   // Per-studio subdomain (e.g. oxatl.tandavastudio.com) → that studio's public
   // storefront. Off unless VITE_ROOT_DOMAIN is configured, so this never fires
   // on the apex, previews, localhost, or self-hosted single-domain setups.
-  const studioSlug = resolveStudioSlug();
+  const studioSlug = resolvePublicStudioSlug(resolveStudioSlug(), apexStudioSlugFromEnv());
 
   // Decision lives in lib/homeMode.ts (pure, unit-tested). `isDemoMode` is true
   // when VITE_DEMO_MODE is set OR no backend is configured. Anonymous visitors
@@ -67,6 +68,6 @@ export default function Home() {
       return <ForStudios />;
     case "workspace-manage":
     case "workspace-member":
-      return <Navigate to={workspacePath(target)} replace />;
+      return <Navigate to={workspacePath(target, isSingleStudioDeployment())} replace />;
   }
 }

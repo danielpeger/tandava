@@ -8,6 +8,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { offersSignUp } from "@/lib/native/platform";
+import { PlatformSurfaceOnly, ParamStudioSlugGate } from "@/components/routing/SingleStudioRouting";
+import { isSingleStudioDeployment } from "@/lib/singleStudio";
 import { HelmetProvider } from "react-helmet-async";
 import { StudioAppSmartBanner } from "@/components/marketing/StudioAppSmartBanner";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
@@ -69,7 +71,9 @@ class AppErrorBoundary extends Component<
  */
 function DemoDataPage({ children }: { children: ReactNode }) {
   const { isDemoMode } = useAuth();
-  if (!isDemoMode) return <Navigate to="/discover" replace />;
+  if (!isDemoMode) {
+    return <Navigate to={isSingleStudioDeployment() ? "/" : "/discover"} replace />;
+  }
   return (
     <>
       <SEOHead noindex />
@@ -263,45 +267,66 @@ const App = () => (
                        real platform landing / user's workspace in production
                        (see pages/Home.tsx). The demo role picker stays at /demo. ---- */}
                   <Route path="/" element={<Home />} />
-                  <Route path="/demo" element={<Demo />} />
-                  <Route path="/open-source" element={<OpenSource />} />
+                  <Route path="/demo" element={<PlatformSurfaceOnly><Demo /></PlatformSurfaceOnly>} />
+                  <Route path="/open-source" element={<PlatformSurfaceOnly><OpenSource /></PlatformSurfaceOnly>} />
                   <Route path="/terms" element={<TermsPage />} />
                   <Route path="/checkout/return" element={<CheckoutReturn />} />
                   <Route path="/checkout/status" element={<ProtectedRoute><CheckoutStatus /></ProtectedRoute>} />
                   <Route path="/privacy" element={<PrivacyPage />} />
                   <Route path="/refunds" element={<RefundsPage />} />
-                  <Route path="/support" element={<SupportPage />} />
-                  <Route path="/for-studios" element={<ForStudios />} />
-                  <Route path="/studio-app" element={<LandingPage route="/studio-app" />} />
-                  <Route path="/yoga-studio-software" element={<LandingPage route="/yoga-studio-software" />} />
-                  <Route path="/class-booking-software" element={<LandingPage route="/class-booking-software" />} />
-                  <Route path="/tools/studio-calculator" element={<StudioCalculator />} />
+                  <Route path="/support" element={<PlatformSurfaceOnly><SupportPage /></PlatformSurfaceOnly>} />
+                  <Route path="/for-studios" element={<PlatformSurfaceOnly><ForStudios /></PlatformSurfaceOnly>} />
+                  <Route path="/studio-app" element={<PlatformSurfaceOnly><LandingPage route="/studio-app" /></PlatformSurfaceOnly>} />
+                  <Route path="/yoga-studio-software" element={<PlatformSurfaceOnly><LandingPage route="/yoga-studio-software" /></PlatformSurfaceOnly>} />
+                  <Route path="/class-booking-software" element={<PlatformSurfaceOnly><LandingPage route="/class-booking-software" /></PlatformSurfaceOnly>} />
+                  <Route path="/tools/studio-calculator" element={<PlatformSurfaceOnly><StudioCalculator /></PlatformSurfaceOnly>} />
 
                   {/* ---- Public studio storefront (slug-driven; what per-studio
                        subdomains will render). Gated on studios.discoverable. ---- */}
-                  <Route path="/discover" element={<Discover />} />
-                  <Route path="/s/:slug" element={<StudioStorefront />} />
+                  <Route path="/discover" element={<PlatformSurfaceOnly><Discover /></PlatformSurfaceOnly>} />
+                  <Route
+                    path="/s/:slug"
+                    element={(
+                      <ParamStudioSlugGate>
+                        <StudioStorefront />
+                      </ParamStudioSlugGate>
+                    )}
+                  />
 
                   {/* ---- Public yoga studio directory (PRD-028). Static data built
                        from public map data by scripts/directory/. ---- */}
-                  <Route path="/studios" element={<StudioDirectory />} />
-                  <Route path="/studios/about" element={<StudioDirectoryAbout />} />
-                  <Route path="/studios/:slug" element={<StudioDirectoryDetail />} />
-                  <Route path="/directory" element={<Navigate to="/studios" replace />} />
+                  <Route path="/studios" element={<PlatformSurfaceOnly><StudioDirectory /></PlatformSurfaceOnly>} />
+                  <Route path="/studios/about" element={<PlatformSurfaceOnly><StudioDirectoryAbout /></PlatformSurfaceOnly>} />
+                  <Route path="/studios/:slug" element={<PlatformSurfaceOnly><StudioDirectoryDetail /></PlatformSurfaceOnly>} />
+                  <Route path="/directory" element={<PlatformSurfaceOnly><Navigate to="/studios" replace /></PlatformSurfaceOnly>} />
 
                   {/* ---- Express Booking: login-free booking of one class
                        (PRD-020). Public by design — no ProtectedRoute. The
                        express-book Edge Function owns every write. ---- */}
-                  <Route path="/s/:slug/book/:occurrenceId" element={<ExpressBooking />} />
-                  <Route path="/s/:slug/save-details" element={<SaveDetails />} />
+                  <Route
+                    path="/s/:slug/book/:occurrenceId"
+                    element={(
+                      <ParamStudioSlugGate>
+                        <ExpressBooking />
+                      </ParamStudioSlugGate>
+                    )}
+                  />
+                  <Route
+                    path="/s/:slug/save-details"
+                    element={(
+                      <ParamStudioSlugGate>
+                        <SaveDetails />
+                      </ParamStudioSlugGate>
+                    )}
+                  />
                   <Route path="/unsubscribe" element={<Unsubscribe />} />
                   <Route path="/email-updates" element={<EmailUpdatesConfirm />} />
 
                   {/* ---- Blog (built but not yet linked in nav; noindex until
                        BLOG_PUBLISHED is flipped on in src/config/blog.ts) ---- */}
-                  <Route path="/blog" element={<Blog />} />
-                  <Route path="/blog/category/:category" element={<BlogCategory />} />
-                  <Route path="/blog/:slug" element={<BlogPost />} />
+                  <Route path="/blog" element={<PlatformSurfaceOnly><Blog /></PlatformSurfaceOnly>} />
+                  <Route path="/blog/category/:category" element={<PlatformSurfaceOnly><BlogCategory /></PlatformSurfaceOnly>} />
+                  <Route path="/blog/:slug" element={<PlatformSurfaceOnly><BlogPost /></PlatformSurfaceOnly>} />
 
                   {/* ---- Student-facing routes ---- */}
                   <Route path="/home" element={<DemoDataPage><Index /></DemoDataPage>} />
@@ -350,7 +375,20 @@ const App = () => (
                   {/* No permission gate: this is where a new owner *creates* their
                        studio, before they hold any studio role. Authenticated-only;
                        the onboarding edge function authorizes each write. */}
-                  <Route path="/manage/onboarding" element={<ProtectedRoute><StudioFeatureBoundary><OnboardingManage /></StudioFeatureBoundary></ProtectedRoute>} />
+                  <Route
+                    path="/manage/onboarding"
+                    element={(
+                      <ProtectedRoute>
+                        {isSingleStudioDeployment() ? (
+                          <Navigate to="/manage" replace />
+                        ) : (
+                          <StudioFeatureBoundary>
+                            <OnboardingManage />
+                          </StudioFeatureBoundary>
+                        )}
+                      </ProtectedRoute>
+                    )}
+                  />
                   <Route path="/manage/members/:id" element={<ProtectedRoute permission="studio.manage_schedule"><StudioFeatureBoundary><MemberDetailManage /></StudioFeatureBoundary></ProtectedRoute>} />
                   <Route path="/manage/promo-codes" element={<ProtectedRoute permission="studio.manage_settings"><StudioFeatureBoundary><PromoCodesManage /></StudioFeatureBoundary></ProtectedRoute>} />
                   <Route path="/manage/events" element={<ProtectedRoute permission="studio.manage_schedule"><StudioFeatureBoundary><EventsManage /></StudioFeatureBoundary></ProtectedRoute>} />
@@ -393,7 +431,14 @@ const App = () => (
                   <Route path="/staff/waitlist" element={<ProtectedRoute permission="studio.manage_waitlist"><StaffWaitlist /></ProtectedRoute>} />
 
                   {/* ---- Embeddable widget (chrome-less, public) ---- */}
-                  <Route path="/embed/schedule/:slug" element={<EmbedSchedule />} />
+                  <Route
+                    path="/embed/schedule/:slug"
+                    element={(
+                      <ParamStudioSlugGate>
+                        <EmbedSchedule />
+                      </ParamStudioSlugGate>
+                    )}
+                  />
                   <Route path="/embed/event/:id" element={<EmbedEvent />} />
 
                   {/* ---- Kiosk mode ---- */}

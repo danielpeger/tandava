@@ -147,7 +147,7 @@ Rules learned the hard way (full list in `docs/ai-agents/LESSONS_LEARNED.md`):
 - Prod DB changes: see "Production database changes" in LESSONS_LEARNED. Prod has no migration tracking table, so inspect the schema with read-only SQL before proposing a change.
 - Merging main: renumber our migrations after main's, rehearse in prod order locally (`pg_ctlcluster 16 main start`), run all four verify commands before pushing.
 - Prove a new test fails without the fix before trusting it.
-- Update docs and `.env.example` in the same PR. Home page mode is `VITE_HOME_MODE` (platform|discover).
+- Update docs and `.env.example` in the same PR. Home page mode is `VITE_HOME_MODE` (platform|discover). Single-studio self-host: `VITE_APEX_STUDIO_SLUG` (see `.env.example`).
 
 ## Database
 

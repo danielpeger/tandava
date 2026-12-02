@@ -26,6 +26,9 @@ describe("resolveHomeTarget (HOME-01)", () => {
   it("studio subdomain always wins", () => {
     expect(resolveHomeTarget({ ...base, studioSlug: "oxatl", isDemoMode: true, homeMode: "discover" })).toBe("storefront");
   });
+  it("apex slug config shows storefront instead of platform landing", () => {
+    expect(resolveHomeTarget({ ...base, studioSlug: "yoga-loft-y6ar" })).toBe("storefront");
+  });
   it("demo mode shows the demo, never Discover", () => {
     expect(resolveHomeTarget({ ...base, isDemoMode: true, homeMode: "discover" })).toBe("demo");
   });
@@ -50,6 +53,9 @@ describe("workspacePath", () => {
   });
   it("sends students to Discover, not the sample-data schedule", () => {
     expect(workspacePath("workspace-member")).toBe("/discover");
+  });
+  it("sends students to my-schedule on single-studio deploys", () => {
+    expect(workspacePath("workspace-member", true)).toBe("/my-schedule");
   });
 });
 

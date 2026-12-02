@@ -44,7 +44,7 @@ export function ManageLayout({ children }: ManageLayoutProps) {
   };
 
   return (
-    <div className="min-h-screen bg-background flex">
+    <div className="flex min-h-[100vh] bg-background">
       <aside className="w-64 border-e border-border bg-card/50 p-4 flex flex-col">
         <div className="mb-6">
           <h2 className="text-lg font-bold tracking-tight">{t("nav.studioManager")}</h2>

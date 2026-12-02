@@ -1397,13 +1397,13 @@
             "hint": "Próbálj stílus szerint szűrni, vagy keress oktatót."
           },
           "2": {
-            "route": "/my-schedule",
+            "route": "/my-menetrend",
             "title": "Saját órarend",
             "body": "Minden közelgő és korábbi foglalásod egy helyen. Lemondhatod vagy módosíthatod a foglalásokat, látod a várólistás státuszodat, és áttekintheted az óratörténetedet.",
             "hint": "Nézd meg a közelgő foglalásaidat és a korábbi részvételedet."
           },
           "3": {
-            "route": "/account",
+            "route": "/fiók",
             "title": "Fiókod",
             "body": "Tagság adatai, órabérlet-egyenleg, számlázási előzmények és értesítési beállítások – minden a fiókodról egy helyen.",
             "hint": "Nézd át a tagsági státuszodat és a számlázási előzményeidet."

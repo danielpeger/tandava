@@ -16,7 +16,12 @@
 import { ClassTime } from "@/components/time/ClassTime";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { useEffect } from "react";
+import { useAuth } from "@/contexts/AuthContext";
 import { trackVisit } from "@/lib/analytics/session";
+import { hasPermission } from "@/types/roles";
+import { workspacePath } from "@/lib/homeMode";
+import { isSingleStudioDeployment } from "@/lib/singleStudio";
+import { offersSignUp } from "@/lib/native/platform";
 import { useStudioStorefront, usePublicSchedule } from "@/hooks/useBooking";
 import { isBackendConfigured } from "@/lib/backend";
 import { formatPrice } from "@/lib/reference-data";
@@ -38,9 +43,22 @@ const CYCLE_LABEL: Record<string, string> = {
   annual: "year",
 };
 
+/** Signed-in visitors get their workspace link instead of auth CTAs. */
+function useStorefrontSession() {
+  const { user, profile, isLoading, permissions } = useAuth();
+  const signedIn = Boolean(user && profile);
+  const canManage = hasPermission(permissions, "studio.manage_schedule");
+  const workspaceHref = canManage
+    ? "/manage"
+    : workspacePath("workspace-member", isSingleStudioDeployment());
+  const workspaceLabel = canManage ? "userMenu.studioManager" : "nav.mySchedule";
+  return { signedIn, isLoading, workspaceHref, workspaceLabel };
+}
+
 export default function StudioStorefront({ slug: slugProp }: { slug?: string } = {}) {
 
   const { t } = useTranslation("common");
+  const session = useStorefrontSession();
   const params = useParams<{ slug: string }>();
   const [searchParams] = useSearchParams();
   // Slug comes from the route (/s/:slug) or, on a studio subdomain, the host.
@@ -106,7 +124,13 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
     : all.slice(0, 6);
 
   return (
-    <Shell studioName={studio.name} accent={accent} registerHref={registerHref} loginHref={loginHref}>
+    <Shell
+      studioName={studio.name}
+      accent={accent}
+      registerHref={registerHref}
+      loginHref={loginHref}
+      session={session}
+    >
       <SEOHead
         title={`${studio.name} | Classes & Membership`}
         description={studio.description ?? `Book classes and memberships at ${studio.name}.`}
@@ -123,12 +147,24 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
           <p className="mt-3 max-w-2xl text-muted-foreground leading-relaxed">{studio.description}</p>
         )}
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button asChild size="lg" style={accent ? { backgroundColor: accent } : undefined}>
-            <Link to={authHref("/auth/register", returnTo)}>Sign up to book<ArrowRight className="ms-2 h-4 w-4" /></Link>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <Link to={authHref("/auth/login", returnTo)}>Sign in</Link>
-          </Button>
+          {session.signedIn ? (
+            <Button asChild size="lg" style={accent ? { backgroundColor: accent } : undefined}>
+              <Link to={session.workspaceHref}>
+                {t(session.workspaceLabel)}<ArrowRight className="ms-2 h-4 w-4" />
+              </Link>
+            </Button>
+          ) : (
+            <>
+              {offersSignUp() && (
+                <Button asChild size="lg" style={accent ? { backgroundColor: accent } : undefined}>
+                  <Link to={authHref("/auth/register", returnTo)}>Sign up to book<ArrowRight className="ms-2 h-4 w-4" /></Link>
+                </Button>
+              )}
+              <Button asChild variant="outline" size="lg">
+                <Link to={authHref("/auth/login", returnTo)}>Sign in</Link>
+              </Button>
+            </>
+          )}
         </div>
       </section>
 
@@ -271,21 +307,27 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
   );
 }
 
+type StorefrontSession = ReturnType<typeof useStorefrontSession>;
+
 function Shell({
   children,
   studioName,
   accent,
   registerHref = "/auth/register",
   loginHref = "/auth/login",
+  session,
 }: {
   children: React.ReactNode;
   studioName?: string;
   accent?: string;
   registerHref?: string;
   loginHref?: string;
+  session?: StorefrontSession;
 }) {
 
   const { t } = useTranslation("common");
+  const fallbackSession = useStorefrontSession();
+  const headerSession = session ?? fallbackSession;
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border">
@@ -299,11 +341,21 @@ function Shell({
             </span>
             <span className="font-semibold tracking-tight">{studioName ?? "Tandava"}</span>
           </Link>
-          <div className="flex items-center gap-2">
-            <Button asChild variant="ghost" size="sm"><Link to={loginHref}>Sign in</Link></Button>
-            <Button asChild size="sm" style={accent ? { backgroundColor: accent } : undefined}>
-              <Link to={registerHref}>Sign up</Link>
-            </Button>
+          <div className="flex items-center gap-2 min-h-9">
+            {headerSession.isLoading ? null : headerSession.signedIn ? (
+              <Button asChild size="sm" style={accent ? { backgroundColor: accent } : undefined}>
+                <Link to={headerSession.workspaceHref}>{t(headerSession.workspaceLabel)}</Link>
+              </Button>
+            ) : (
+              <>
+                <Button asChild variant="ghost" size="sm"><Link to={loginHref}>Sign in</Link></Button>
+                {offersSignUp() && (
+                  <Button asChild size="sm" style={accent ? { backgroundColor: accent } : undefined}>
+                    <Link to={registerHref}>Sign up</Link>
+                  </Button>
+                )}
+              </>
+            )}
           </div>
         </div>
       </header>

@@ -7,7 +7,8 @@ import { consumeFirstOpen, superPropertiesFor } from "./lib/analytics/appContext
 import { analyticsOptedOut, applySelfExclusion, initWebAnalytics } from "./lib/analytics/web";
 import { WEB_ANALYTICS } from "./config/analytics";
 import { resolveStudioSlug } from "./lib/studio-host";
-import { parseHomeMode } from "./lib/homeMode";
+import { parseHomeMode, resolvePublicStudioSlug } from "./lib/homeMode";
+import { apexStudioSlugFromEnv } from "./lib/singleStudio";
 import "./i18n"; // Initialize i18n before rendering
 import App from "./App.tsx";
 import "./index.css";
@@ -30,7 +31,9 @@ if (funnelSink) {
 // unless configured; see src/config/analytics.ts and docs/ANALYTICS.md.
 initWebAnalytics({
   config: WEB_ANALYTICS,
-  rootIsMarketing: !resolveStudioSlug() && parseHomeMode(env.VITE_HOME_MODE) === "platform",
+  rootIsMarketing:
+    !resolvePublicStudioSlug(resolveStudioSlug(), apexStudioSlugFromEnv(env)) &&
+    parseHomeMode(env.VITE_HOME_MODE) === "platform",
 });
 
 createRoot(document.getElementById("root")!).render(<App />);

@@ -138,7 +138,7 @@ export function ManageLayout({ children }: ManageLayoutProps) {
 
   return (
     <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
-    <div className="min-h-screen bg-background">
+    <div className="flex min-h-[100vh] flex-col bg-background">
       {/* Top Header */}
       <header className="sticky top-0 z-50 w-full border-b border-border bg-card/95 backdrop-blur-md">
         <div className="flex h-14 items-center justify-between px-4 lg:px-6">
@@ -207,7 +207,7 @@ export function ManageLayout({ children }: ManageLayoutProps) {
         </div>
       </header>
 
-      <div className="flex">
+      <div className="flex flex-1">
         {/* Sidebar */}
         <aside className="hidden w-60 shrink-0 border-e border-border bg-card/95 lg:block">
           {navigation}

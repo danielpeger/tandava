@@ -1,7 +1,7 @@
 import { nativeApp, offersSocialAuth } from '@/lib/native/platform';
 import { useEffect, useState } from "react";
 import { LEGAL_PUBLISHED } from "@/content/legal";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,6 +13,7 @@ import { Eye, EyeOff, Mail, Lock, User, ArrowRight, CheckCircle2, Sparkles, Mail
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 import { parseIntent, STUDIO_ONBOARDING_PATH } from "@/lib/audience";
+import { apexStudioSlugFromEnv, isSingleStudioDeployment } from "@/lib/singleStudio";
 import { authHref, resolveAfterAuth, safeNext, stashReturn } from "@/lib/authReturn";
 import { studioSlugFromPath } from "@/lib/auth/next";
 import { clearSignupConsent, rememberSignupConsent } from "@/lib/analytics/session";
@@ -34,6 +35,8 @@ const Register = () => {
   const next = nextParam ?? "/"; // carried through email confirmation and Google
   // Studio owners arrive from /for-studios with ?intent=studio; everyone else is a student.
   const isOwner = parseIntent(searchParams.get("intent")) === "studio";
+  const apexSlug = apexStudioSlugFromEnv();
+
   useEffect(() => {
     // Survives the Google redirect and a confirmation email opened in another tab.
     if (nextParam) stashReturn(nextParam);
@@ -92,7 +95,7 @@ const Register = () => {
         last_name: formData.lastName,
         marketing_consent: formData.marketingConsent,
         // Consent is to a sender: record it for the studio this sign-up came from.
-        marketing_consent_studio: studioSlugFromPath(next),
+        marketing_consent_studio: studioSlugFromPath(next) ?? apexSlug ?? undefined,
       },
       next
     );
@@ -116,6 +119,11 @@ const Register = () => {
     }
     setStep("complete");
   };
+
+  if (isSingleStudioDeployment() && isOwner) {
+    const studentNext = nextParam ?? (apexSlug ? `/s/${apexSlug}` : "/");
+    return <Navigate to={authHref("/auth/register", studentNext)} replace />;
+  }
 
   // Success screen - mobile-optimized with clear next actions
   if (step === "complete") {
@@ -193,7 +201,7 @@ const Register = () => {
           ) : (
             <div className="space-y-3 pt-4">
               <Button
-                onClick={() => navigate("/discover")}
+                onClick={() => navigate(apexSlug ? `/s/${apexSlug}` : "/")}
                 className="w-full h-14 text-lg"
                 size="lg"
               >
@@ -209,13 +217,15 @@ const Register = () => {
                 {t('register.completeProfile')}
               </Button>
 
-              <Button
-                variant="ghost"
-                onClick={() => navigate("/for-studios")}
-                className="w-full text-muted-foreground"
-              >
-                {t('register.ownAStudio')}
-              </Button>
+              {!isSingleStudioDeployment() && (
+                <Button
+                  variant="ghost"
+                  onClick={() => navigate("/for-studios")}
+                  className="w-full text-muted-foreground"
+                >
+                  {t('register.ownAStudio')}
+                </Button>
+              )}
             </div>
           )}
         </div>
@@ -248,7 +258,7 @@ const Register = () => {
 
     // OAuth carries no sign-up metadata: keep the marketing choice in this
     // browser and apply it for this studio after the redirect signs them in.
-    const consentNonce = rememberSignupConsent(studioSlugFromPath(next), formData.marketingConsent);
+    const consentNonce = rememberSignupConsent(studioSlugFromPath(next) ?? apexSlug, formData.marketingConsent);
     const { error } = await signInWithGoogle(next, consentNonce);
     if (error) {
       toast({

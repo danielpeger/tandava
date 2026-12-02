@@ -2,7 +2,7 @@
  * Root route (`/`) decision, extracted as a pure function so it can be tested.
  *
  * Order matters and is unchanged from the original Home.tsx:
- *   1. studio subdomain       → that studio's storefront
+ *   1. studio subdomain OR VITE_APEX_STUDIO_SLUG → that studio's storefront
  *   2. demo / no backend      → demo landing
  *   3. session still loading  → spinner
  *   4. signed out             → platform landing OR Discover (VITE_HOME_MODE)
@@ -29,12 +29,17 @@ export function parseHomeMode(value: string | undefined | null): HomeMode {
 }
 
 export interface HomeInputs {
+  /** Host subdomain slug, or VITE_APEX_STUDIO_SLUG on the apex — whichever applies. */
   studioSlug: string | null;
   isDemoMode: boolean;
   isLoading: boolean;
   hasProfile: boolean;
   canManage: boolean;
   homeMode: HomeMode;
+}
+
+export function resolvePublicStudioSlug(hostSlug: string | null, apexSlug: string | null): string | null {
+  return hostSlug ?? apexSlug;
 }
 
 export function resolveHomeTarget(i: HomeInputs): HomeTarget {
@@ -50,8 +55,12 @@ export function resolveHomeTarget(i: HomeInputs): HomeTarget {
  * Students go to /discover: /schedule and /my-schedule still show sample
  * data until they are wired to the live backend (LP-4).
  */
-export function workspacePath(target: "workspace-manage" | "workspace-member"): string {
-  return target === "workspace-manage" ? "/manage" : "/discover";
+export function workspacePath(
+  target: "workspace-manage" | "workspace-member",
+  singleStudio = false,
+): string {
+  if (target === "workspace-manage") return "/manage";
+  return singleStudio ? "/my-schedule" : "/discover";
 }
 
 /** Studio name in the manage header: the owner's studio when live, the sample studio in the demo. */
