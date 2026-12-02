@@ -3,7 +3,7 @@
 Written Oct 8 2026. The maintainer: "all of this needs to be in in-app help, FAQs on the page before sign-up and anywhere else", and "we should have suggested smart defaults and info icons to explain choices".
 
 ## The rule
-1. **One source of help text:** `src/content/help.ts`. Each entry has an id, an audience (owner, member, teacher), a question, a plain answer, and `status: "planned"` when the thing is designed but not live. `docs/FAQ.md` is the long-form owner FAQ and must agree with it; when they differ, fix both in the same PR.
+1. **One source of help text:** `src/content/help.ts` holds each entry's id, audience, `status: "planned"`, and `learnMore`. Questions and answers live in `public/locales/{lng}/help.json` under `entries.{id}` (English is the source of truth). `docs/FAQ.md` is the long-form owner FAQ and must agree with it; when they differ, fix both in the same PR.
 2. **Every setting that asks someone to decide has three things:** a smart default (computed from the studio's own data when there is data; a stated fixed value when there isn't), an info icon (`<HelpTip id>`, a tap-to-open popover, never hover-only) that explains the choice in one sentence, and a "why this default" line. A page of settings should work untouched.
 3. **Every answer is true today.** No feature is described as live until it is verified against a real database. "Planned" says planned, on the landing page too; the badge is part of the trust.
 4. **Where help surfaces:**
@@ -22,7 +22,7 @@ Written Oct 8 2026. The maintainer: "all of this needs to be in in-app help, FAQ
 | `docs/FAQ.md`, `docs/FAQ-detailed.md` | Long form for owners and search engines | owner | Exists; updated Oct 8 |
 
 ## Adding an entry
-Add to `HELP` in `src/content/help.ts` with the right audience and status; add or update the matching answer in `docs/FAQ.md`; if it explains a setting, place `<HelpTip id="…" />` next to that setting. Run `npm run build` (the landing renders the owner entries).
+Add metadata to `HELP_META` in `src/content/help.ts` and copy to `public/locales/en/help.json` (run `npm run sync:locales` for other languages); add or update the matching answer in `docs/FAQ.md`; if it explains a setting, place `<HelpTip id="…" />` next to that setting. Run `npm run build` (the landing renders the owner entries from English via `src/lib/help/enCopy.ts`).
 
 ## Related
 PRD-020 to PRD-025 each carry a "Help and FAQ" section listing their entries. `docs/ai-agents/DESIGN_SYSTEM.md` has the settings rule for agents.

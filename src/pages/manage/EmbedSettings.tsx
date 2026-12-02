@@ -14,6 +14,7 @@ import { isBackendConfigured } from "@/lib/backend";
 import { DEMO_STUDIO } from "@/contexts/DemoContext";
 import { useTranslation } from "react-i18next";
 import { nativeApp, publicWebOrigin } from "@/lib/native/platform";
+import { brandedCopy, showPlatformCredit } from "@/lib/brand";
 
 /** Demo mode has no backend; show the page against the demo studio. */
 const DEMO_STUDIO_SUMMARY = {
@@ -113,7 +114,7 @@ export default function EmbedSettings() {
     schedule: `<script src="${origin}/embed.js"\n  data-studio="${slug}"\n  data-view="schedule"\n  data-primary="${p}"></script>`,
     button: `<script src="${origin}/embed.js"\n  data-studio="${slug}"\n  data-view="button"\n  data-label="Book a Class"\n  data-primary="${p}"></script>`,
     event: `<script src="${origin}/embed.js"\n  data-studio="${slug}"\n  data-view="event"\n  data-event="EVENT_ID"\n  data-primary="${p}"></script>`,
-    webComponent: `<script src="${origin}/widget.js" defer></script>\n<tandava-schedule\n  supabase-url="${supabaseUrl}"\n  anon-key="${anonKey}"\n  studio="${slug}"\n  app-url="${origin}"\n  primary="#${p}"></tandava-schedule>`,
+    webComponent: `<script src="${origin}/widget.js" defer></script>\n<tandava-schedule\n  supabase-url="${supabaseUrl}"\n  anon-key="${anonKey}"\n  studio="${slug}"\n  app-url="${origin}"${showPlatformCredit() ? "" : `\n  credit="off"`}\n  primary="#${p}"></tandava-schedule>`,
   }), [origin, slug, p, supabaseUrl, anonKey]);
 
   const copy = (code: string) => {
@@ -298,8 +299,8 @@ export default function EmbedSettings() {
             <CardTitle className="text-base">{t("pages.embedSettings.howItWorks")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm text-muted-foreground">
-            <p>The snippet loads a small script that injects a secure, auto-resizing frame showing your live schedule. Booking and payment open on your Tandava site in a new tab, so checkout and login are never trapped inside the widget.</p>
-            <p>Because it reads public data only, there are no API keys on your website. Update your classes in Tandava and the widget updates everywhere it's embedded.</p>
+            <p>{brandedCopy("The snippet loads a small script that injects a secure, auto-resizing frame showing your live schedule. Booking and payment open on your Tandava site in a new tab, so checkout and login are never trapped inside the widget.")}</p>
+            <p>{brandedCopy("Because it reads public data only, there are no API keys on your website. Update your classes in Tandava and the widget updates everywhere it's embedded.")}</p>
           </CardContent>
         </Card>
       </div>

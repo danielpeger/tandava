@@ -29,7 +29,7 @@ export default {
         // Fixed brand colors for the marketing site. Same values as the store art.
         ink: "#0E0A12",
         paper: "#FFF8EE",
-        lime: "#D7FF3F",
+        lime: "#AEA17E",
         "brand-teal": "#3EE6D2",
         coral: "#FF6B8B",
         plum: "#2A1636",

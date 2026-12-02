@@ -1,7 +1,85 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
+import fs from "node:fs";
 import path from "path";
 import { sentryVitePlugin } from "@sentry/vite-plugin";
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function letterFavicon(letter: string, label: string): string {
+  const safeLetter = escapeHtml(letter);
+  const safeLabel = escapeHtml(label);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="${safeLabel}">
+  <rect width="64" height="64" rx="14" fill="#0F0A14"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="700" fill="#E5B84A">${safeLetter}</text>
+</svg>
+`;
+}
+
+/** Swap the Tandava wordmark, tab title, and icon when VITE_APP_NAME is a studio. */
+function deploymentBrand(mode: string): Plugin {
+  const brand = (loadEnv(mode, process.cwd(), "VITE_").VITE_APP_NAME || "Tandava").trim() || "Tandava";
+  const custom = brand.toLowerCase() !== "tandava";
+  const initial = [...brand][0]?.toLocaleUpperCase() || "T";
+  let outDir = "dist";
+
+  const brandedManifest = () => {
+    const raw = fs.readFileSync(path.resolve("public/manifest.json"), "utf8");
+    const manifest = JSON.parse(raw) as { name: string; short_name: string; icons: unknown };
+    manifest.name = brand;
+    manifest.short_name = brand;
+    manifest.icons = [
+      { src: "/favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+    ];
+    return JSON.stringify(manifest, null, 2) + "\n";
+  };
+
+  return {
+    name: "deployment-brand",
+    configResolved(config) {
+      outDir = config.build.outDir;
+    },
+    transformIndexHtml(html) {
+      if (!custom) return html;
+      return html
+        .replaceAll("Tandava | Studio software for yoga and pilates studios", escapeHtml(brand))
+        .replaceAll('content="Tandava"', `content="${escapeHtml(brand)}"`)
+        .replaceAll(">Tandava<", `>${escapeHtml(brand)}<`)
+        .replaceAll('    <link rel="icon" type="image/x-icon" href="/favicon.ico" />\n', "")
+        .replaceAll('    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />\n', "");
+    },
+    configureServer(server) {
+      if (!custom) return;
+      server.middlewares.use((req, res, next) => {
+        const url = req.url?.split("?")[0];
+        if (url === "/favicon.svg") {
+          res.setHeader("Content-Type", "image/svg+xml");
+          res.end(letterFavicon(initial, brand));
+          return;
+        }
+        if (url === "/manifest.json") {
+          res.setHeader("Content-Type", "application/manifest+json");
+          res.end(brandedManifest());
+          return;
+        }
+        next();
+      });
+    },
+    closeBundle() {
+      if (!custom) return;
+      const dir = path.resolve(outDir);
+      if (!fs.existsSync(dir)) return;
+      fs.writeFileSync(path.join(dir, "favicon.svg"), letterFavicon(initial, brand));
+      const manifestPath = path.join(dir, "manifest.json");
+      if (fs.existsSync(manifestPath)) fs.writeFileSync(manifestPath, brandedManifest());
+    },
+  };
+}
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -64,6 +142,7 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       react(),
+      deploymentBrand(mode),
       blogGames && {
         name: "blog-game-entry",
         configureServer(server) {

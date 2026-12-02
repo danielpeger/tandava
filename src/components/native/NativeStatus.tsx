@@ -4,6 +4,7 @@ import { Share } from '@capacitor/share';
 import { App } from '@capacitor/app';
 import { Network } from '@capacitor/network';
 import { isNativeApp, nativeLink } from '@/lib/native/platform';
+import { productName } from '@/lib/brand';
 import { useTranslation } from 'react-i18next';
 
 // Auth changes remount this component; the OS launch intent belongs to the runtime.
@@ -50,7 +51,7 @@ export function NativeStatus() {
   const sharePath = nativeLink('https://tandavastudio.com' + location.pathname + location.search);
   const share = async () => {
     if (!sharePath) return;
-    try { await Share.share({ title: 'Tandava', url: 'https://tandavastudio.com' + sharePath }); } catch { /* Dismissal does not change booking state. */ }
+    try { await Share.share({ title: productName(), url: 'https://tandavastudio.com' + sharePath }); } catch { /* Dismissal does not change booking state. */ }
   };
   return <>{sharePath && <button type="button" onClick={() => void share()} className="fixed bottom-20 right-4 z-40 rounded-full bg-primary px-4 py-3 text-primary-foreground shadow-lg">{t('native.shareStudio')}</button>}{offline ? <div role="status" className="sticky top-0 z-50 bg-amber-100 p-2 text-center text-sm text-amber-950">{t('native.offlineBanner')}</div> : null}</>;
 }

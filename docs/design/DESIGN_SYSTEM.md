@@ -31,9 +31,9 @@ A studio's front desk on a good morning: paper, ink, one highlighter. The
 check-in pass and the class schedule are the two objects the product is about,
 so they are the visual motifs, not abstract shapes.
 
-- Paper background, ink text. Lime is a highlighter behind words, never text.
+- Paper background, ink text. Sand accent is a highlighter behind words, never text.
 - Teal means "checked in" or "confirmed". Coral means "needs attention".
-- Edensor for headings, Lato for everything else, IBM Plex Mono for labels,
+- Fraunces for h1, Nunito Sans for everything else, IBM Plex Mono for labels,
   times and counts.
 - Real things over illustrations: real app captures, real schedule rows.
 - Rules and spacing before boxes. A card only when it is an object (a pass, a
@@ -47,7 +47,7 @@ so they are the visual motifs, not abstract shapes.
 | `--foreground` / `--primary` | ink `#0E0A12` | text, primary buttons, focus ring |
 | `--card` | white | objects: passes, class cards, panels |
 | `--secondary` / `--muted` | warm paper tints | quiet fills, inputs |
-| `--accent` | lime `#D7FF3F` | highlighter, selected chips |
+| `--accent` | sand `#AEA17E` | highlighter, selected chips |
 | `--accent-mint` | teal `#3EE6D2` | checked in, success fills |
 | `--accent-peach` | coral `#FF6B8B` | attention fills |
 | `--destructive` | `350 72% 46%` | errors (text-safe red) |
@@ -62,8 +62,8 @@ sets no overrides, so the tokens apply as written.
 
 ## Type
 
-- Display: Edensor Semibold (`--font-heading`, weight 600) on h1 only. Edensor Bold is weight 700.
-- Body: Lato 400 to 700 (`--font-sans`) for text and for h2–h6, 16px on the web, 14 to 15px in the app.
+- Display: Fraunces Semibold (`--font-heading`, weight 600, SOFT 70) on h1 only. Lower contrast than a Didone, and the variable font includes Hungarian.
+- Body: Nunito Sans (`--font-sans`) for text and for h2–h6, 16px on the web, 14 to 15px in the app. Wider than Source Sans, and the font includes ő, ű and the rest of Hungarian.
 - Labels: IBM Plex Mono 500 to 600, uppercase, tracking `0.2em` (eyebrows), or
   normal case for times and counts.
 

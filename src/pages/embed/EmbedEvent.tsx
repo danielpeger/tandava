@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { EmbedLayout, openHosted } from "./EmbedLayout";
 import { CalendarDays } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { showPlatformCredit } from "@/lib/brand";
 
 /**
  * Compact single-event embed. Registration (and payment) happens on the hosted
@@ -28,7 +29,9 @@ export default function EmbedEvent() {
         >
           {t("embed.viewDetailsRegister")}
         </button>
-        <p className="text-[10px] text-muted-foreground">{t("embed.poweredBy")}</p>
+        {showPlatformCredit() && (
+          <p className="text-[10px] text-muted-foreground">{t("embed.poweredBy")}</p>
+        )}
       </div>
     </EmbedLayout>
   );

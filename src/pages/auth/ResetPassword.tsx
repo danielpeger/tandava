@@ -7,6 +7,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Turnstile, useCaptchaReady } from "@/components/auth/Turnstile";
 import { AuthCard } from "@/components/auth/AuthCard";
 import { nativeApp } from "@/lib/native/platform";
+import { productName, showPlatformCredit } from "@/lib/brand";
 import { useTranslation } from "react-i18next";
 
 /** /auth/reset: ask for the account email and send a recovery link. */
@@ -20,7 +21,7 @@ export default function ResetPassword() {
   const [busy, setBusy] = useState(false);
   const captchaReady = useCaptchaReady();
 
-  const appName = nativeApp === "studio" ? tc("appNames.studio") : tc("appNames.member");
+  const appName = nativeApp === "studio" && showPlatformCredit() ? tc("appNames.studio") : productName();
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

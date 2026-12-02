@@ -25,7 +25,6 @@ import { nativeApp } from "@/lib/native/platform";
  */
 
 import { LEGAL_PUBLISHED } from "@/content/legal";
-import { cancelWindowLabel } from "@/lib/myBookings";
 import { useEffect, useMemo, useState, useRef } from "react";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { usePublicOccurrence, useExpressBook } from "@/hooks/useBooking";
@@ -41,9 +40,14 @@ import { expressBookingPath, loginHref } from "@/lib/auth/next";
 import { isBackendConfigured } from "@/lib/backend";
 import {
   checkOccurrenceEligibility,
-  rejectMessage,
   type ExpressOccurrence,
 } from "@/lib/booking/express";
+import {
+  expressFieldKey,
+  expressRejectKey,
+  expressResultMessage,
+  formatBookingCancelWindow,
+} from "@/lib/booking/expressI18n";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -288,10 +292,11 @@ export default function ExpressBooking() {
       // Field codes are `first_name_required` etc.; map them back to form keys.
       const next: Record<string, string> = {};
       for (const f of result.fields) {
-        if (f.code.startsWith("first_name")) next.firstName = f.message;
-        else if (f.code.startsWith("last_name")) next.lastName = f.message;
-        else if (f.code.startsWith("email")) next.email = f.message;
-        else if (f.code.startsWith("phone")) next.phone = f.message;
+        const msg = t(expressFieldKey(f.code), { defaultValue: f.message });
+        if (f.code.startsWith("first_name")) next.firstName = msg;
+        else if (f.code.startsWith("last_name")) next.lastName = msg;
+        else if (f.code.startsWith("email")) next.email = msg;
+        else if (f.code.startsWith("phone")) next.phone = msg;
       }
       setFieldErrors(next);
     }
@@ -324,9 +329,12 @@ export default function ExpressBooking() {
         <Notice
           tone="error"
           title={t("pages.expressBooking.weCouldnTLoadThatClass")}
-          body="The link may be out of date, or this studio may not have instant booking turned on. You can still book with an account, or pick another time from the schedule."
-          action={{ to: `/auth/register?next=${encodeURIComponent(bookingPath)}`, label: "Book with an account" }}
-          secondaryAction={slug ? { to: `/s/${slug}`, label: "See the schedule" } : undefined}
+          body={t("express.loadErrorBody")}
+          action={{
+            to: `/auth/register?next=${encodeURIComponent(bookingPath)}`,
+            label: t("express.bookWithAccount"),
+          }}
+          secondaryAction={slug ? { to: `/s/${slug}`, label: t("express.seeSchedule") } : undefined}
         />
       </Shell>
     );
@@ -346,8 +354,14 @@ export default function ExpressBooking() {
         <Notice
           tone="success"
           title={t("bookedTitle")}
-          body={`Your payment went through and your spot in ${row.offering_name} is held. Stripe emails your receipt.`}
-          action={slug ? { to: `/s/${slug}`, label: `Back to ${row.studio_name}` } : undefined}
+          body={t("express.paymentSuccessBody", {
+            className: row.offering_name,
+          })}
+          action={
+            slug
+              ? { to: `/s/${slug}`, label: t("express.backToStudio", { studio: row.studio_name }) }
+              : undefined
+          }
         />
         <Card>
           <CardContent className="pt-6">
@@ -374,20 +388,23 @@ export default function ExpressBooking() {
       <Shell>
         <Notice
           tone="success"
-          title={waitlisted ? "You're on the waitlist" : "You're booked"}
+          title={waitlisted ? t("express.waitlistedTitle") : t("express.bookedTitleGuest")}
           body={
             waitlisted
-              ? `${row.offering_name} is full, so you're on the waitlist${
-                  result?.waitlistPosition ? ` at position ${result.waitlistPosition}` : ""
-                }. We'll email you the moment a spot opens, and you won't be charged unless you get in.`
-              : `Your spot in ${row.offering_name} is confirmed.`
+              ? result?.waitlistPosition
+                ? t("express.waitlistedBodyWithPosition", {
+                    className: row.offering_name,
+                    position: result.waitlistPosition,
+                  })
+                : t("express.waitlistedBody", { className: row.offering_name })
+              : t("express.bookedBody", { className: row.offering_name })
           }
-          action={slug ? { to: `/s/${slug}`, label: `Back to ${row.studio_name}` } : undefined}
-          footnote={
-            demoResult
-              ? "Demo mode: this confirmation is simulated. No booking was created and no email was sent."
+          action={
+            slug
+              ? { to: `/s/${slug}`, label: t("express.backToStudio", { studio: row.studio_name }) }
               : undefined
           }
+          footnote={demoResult ? t("express.demoConfirmFootnote") : undefined}
         />
         {!waitlisted && (
           <Card>
@@ -416,12 +433,13 @@ export default function ExpressBooking() {
           icon={<Mail className="h-5 w-5" aria-hidden="true" />}
           title={t("pages.expressBooking.signInToFinishBooking")}
           body={
-            result.message ??
-            "Check your email for a sign-in link, or sign in directly to finish booking."
+            result.reason
+              ? expressResultMessage(t, result)
+              : (result.message ?? t("express.signInBodyDefault"))
           }
-          action={{ to: signInHref, label: "Sign in and book now" }}
-          secondaryAction={slug ? { to: `/s/${slug}`, label: "See the schedule" } : undefined}
-          footnote="Signing in protects your account and lets you use a membership or class pack. Your booking is not confirmed yet."
+          action={{ to: signInHref, label: t("express.signInAndBook") }}
+          secondaryAction={slug ? { to: `/s/${slug}`, label: t("express.seeSchedule") } : undefined}
+          footnote={t("express.signInFootnote")}
         />
       </Shell>
     );
@@ -444,8 +462,8 @@ export default function ExpressBooking() {
         <Notice
           tone="error"
           title={t("pages.expressBooking.thisClassCanTBeBooked")}
-          body={rejectMessage(eligibility.reason!)}
-          action={slug ? { to: `/s/${slug}`, label: "See other times" } : undefined}
+          body={t(expressRejectKey(eligibility.reason!))}
+          action={slug ? { to: `/s/${slug}`, label: t("express.seeOtherTimes") } : undefined}
         />
       </Shell>
     );
@@ -461,7 +479,7 @@ export default function ExpressBooking() {
           <Notice
             tone="info"
             title={t("pages.expressBooking.paymentCancelled")}
-            body="Nothing was charged and your spot was not held."
+            body={t("express.paymentCancelledBodyShort")}
             inline
           />
         )}
@@ -483,7 +501,9 @@ export default function ExpressBooking() {
       <Card><CardContent className="pt-6 space-y-4">
         <h2 className="text-lg font-semibold">{t("pages.expressBooking.keepYourBookingInOnePlace")}</h2>
         <p className="text-sm text-muted-foreground">{t("pages.expressBooking.signInOrCreateAnAccountToBook")}</p>
-        <Button asChild className="w-full"><Link to={signInHref}>Sign in to book</Link></Button>
+        <Button asChild className="w-full">
+          <Link to={signInHref}>{t("express.nativeSignInToBook")}</Link>
+        </Button>
       </CardContent></Card>
     </Shell>;
   }
@@ -497,8 +517,11 @@ export default function ExpressBooking() {
   return (
     <Shell>
       <SEOHead
-        title={`Book ${row.offering_name} · ${row.studio_name}`}
-        description={`Reserve your spot in ${row.offering_name} at ${row.studio_name}. No account needed.`}
+        title={t("express.seoTitle", { className: row.offering_name, studio: row.studio_name })}
+        description={t("express.seoDescription", {
+          className: row.offering_name,
+          studio: row.studio_name,
+        })}
       />
 
       <ClassSummary row={row} spotsLeft={eligibility?.spotsLeft ?? 0} />
@@ -507,7 +530,7 @@ export default function ExpressBooking() {
         <Notice
           tone="info"
           title={t("pages.expressBooking.paymentCancelled")}
-          body="Nothing was charged and your spot was not held. Fill in the form again when you're ready."
+          body={t("express.paymentCancelledBodyRetry")}
           inline
         />
       )}
@@ -516,19 +539,16 @@ export default function ExpressBooking() {
         <CardContent className="pt-6">
           <div className="mb-5">
             <h2 className="text-lg font-semibold">
-              {waitlisting ? "Join the waitlist" : "Reserve your spot"}
+              {waitlisting ? t("express.waitlistHeading") : t("express.reserveHeading")}
             </h2>
-            <p className="text-sm text-muted-foreground mt-1">
-              No account or password needed. We only need enough to hold your spot and reach you if
-              anything changes.
-            </p>
+            <p className="text-sm text-muted-foreground mt-1">{t("express.formIntro")}</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field
                 id="firstName"
-                label="First name"
+                label={t("express.firstName")}
                 value={form.firstName}
                 onChange={(v) => set("firstName", v)}
                 error={fieldErrors.firstName}
@@ -537,7 +557,7 @@ export default function ExpressBooking() {
               />
               <Field
                 id="lastName"
-                label="Last name"
+                label={t("express.lastName")}
                 value={form.lastName}
                 onChange={(v) => set("lastName", v)}
                 error={fieldErrors.lastName}
@@ -548,25 +568,25 @@ export default function ExpressBooking() {
 
             <Field
               id="email"
-              label="Email"
+              label={t("express.email")}
               type="email"
               value={form.email}
               onChange={(v) => set("email", v)}
               error={fieldErrors.email}
               autoComplete="email"
-              hint="Your confirmation goes here."
+              hint={t("express.emailHint")}
               required
             />
 
             <Field
               id="phone"
-              label="Phone"
+              label={t("express.phone")}
               type="tel"
               value={form.phone}
               onChange={(v) => set("phone", v)}
               error={fieldErrors.phone}
               autoComplete="tel"
-              hint="Optional. Used only if the studio needs to reach you about this class."
+              hint={t("express.phoneHint")}
             />
 
             {row.express_waiver_required && (
@@ -577,7 +597,7 @@ export default function ExpressBooking() {
                   aria-describedby="waiver-text"
                 />
                 <span id="waiver-text">
-                  I accept {row.studio_name}'s liability waiver and studio policies.
+                  {t("express.waiverAccept", { studio: row.studio_name })}
                 </span>
               </label>
             )}
@@ -587,7 +607,7 @@ export default function ExpressBooking() {
                 checked={form.marketingConsent}
                 onCheckedChange={(v) => set("marketingConsent", v === true)}
               />
-              <span>Email me about new classes and offers from {row.studio_name}. We'll send one email to confirm.</span>
+              <span>{t("express.marketingConsent", { studio: row.studio_name })}</span>
             </label>
 
             {live && (
@@ -597,8 +617,7 @@ export default function ExpressBooking() {
                   onCheckedChange={(v) => set("saveAccount", v === true)}
                 />
                 <span>
-                  Save my details for next time. After booking we'll email a link to set a password,
-                  so you can rebook in one tap and use class packs.{" "}
+                  {t("express.saveDetailsCheckbox")}{" "}
                   <HelpTip id="save-your-details" />
                 </span>
               </label>
@@ -607,31 +626,38 @@ export default function ExpressBooking() {
             {/* State the commitment before the button, not after it. */}
             <div className="rounded-md bg-muted/40 p-3 text-sm">
               {waitlisting ? (
-                <p>
-                  This class is full. Joining the waitlist is free, and you'll only be charged if a
-                  spot opens and you take it.
-                </p>
+                <p>{t("express.waitlistCommit")}</p>
               ) : price && price > 0 ? (
                 <p>
-                  You'll pay{" "}
-                  <strong>{formatMoney(price, row.studio_currency || "USD")}</strong> on the next
-                  screen. Already have a membership or class pack?{" "}
+                  {t("express.payNextScreen", {
+                    price: formatMoney(price, row.studio_currency || "USD"),
+                  })}{" "}
+                  {t("express.haveMembershipSignIn")}{" "}
                   <Link to={signInHref} className="underline">
-                    Sign in instead
+                    {t("express.signInInstead")}
                   </Link>
                   .
                 </p>
               ) : (
-                <p>{t("pages.expressBooking.thisClassIsFreeNoPaymentNeeded")}</p>
+                <p>{t("express.classFreeNoPayment")}</p>
               )}
             </div>
 
             {LEGAL_PUBLISHED && (
             <p className="text-xs text-muted-foreground">
-              By booking you agree to the{" "}
-              <Link target="_blank" rel="noopener noreferrer" to="/terms" className="underline">Terms</Link> and{" "}
-              <Link target="_blank" rel="noopener noreferrer" to="/privacy" className="underline">Privacy Policy</Link>. Cancellations and refunds follow the{" "}
-              <Link target="_blank" rel="noopener noreferrer" to="/refunds" className="underline">refund policy</Link>.
+              {t("express.legalIntro")}{" "}
+              <Link target="_blank" rel="noopener noreferrer" to="/terms" className="underline">
+                {t("express.terms")}
+              </Link>{" "}
+              {t("express.legalAnd")}{" "}
+              <Link target="_blank" rel="noopener noreferrer" to="/privacy" className="underline">
+                {t("express.privacy")}
+              </Link>
+              . {t("express.legalRefunds")}{" "}
+              <Link target="_blank" rel="noopener noreferrer" to="/refunds" className="underline">
+                {t("express.refundPolicy")}
+              </Link>
+              .
             </p>
             )}
 
@@ -641,7 +667,7 @@ export default function ExpressBooking() {
                 role="alert"
               >
                 <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" aria-hidden="true" />
-                <span>{rejection.message}</span>
+                <span>{expressResultMessage(t, rejection)}</span>
               </div>
             )}
 
@@ -649,19 +675,21 @@ export default function ExpressBooking() {
               {submitting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />
-                  Holding your spot
+                  {t("express.holdingSpot")}
                 </>
               ) : waitlisting ? (
-                "Join the waitlist"
+                t("express.joinWaitlistButton")
               ) : price && price > 0 ? (
-                `Book and pay ${formatMoney(price, row.studio_currency || "USD")}`
+                t("express.bookAndPay", {
+                  price: formatMoney(price, row.studio_currency || "USD"),
+                })
               ) : (
-                "Book this class"
+                t("express.bookThisClass")
               )}
             </Button>
 
             {!live && (
-              <p className="text-xs text-muted-foreground text-center">{t("pages.expressBooking.demoModeSubmittingSimulatesTheConfirmationNoBook")}</p>
+              <p className="text-xs text-muted-foreground text-center">{t("express.demoSubmitFootnote")}</p>
             )}
           </form>
         </CardContent>
@@ -708,7 +736,7 @@ function SaveAccountCard({
     const to = address.trim();
     if (!to || !to.includes("@")) {
       setState("error");
-      setError("Enter the email you booked with.");
+      setError(t("express.enterBookedEmail"));
       return;
     }
     setState("sending");
@@ -738,8 +766,11 @@ function SaveAccountCard({
         tone="info"
         icon={<Mail className="h-5 w-5" aria-hidden="true" />}
         title={t("pages.expressBooking.checkYourEmail")}
-        body={`We sent a link to ${email.trim()}. Open it to set a password and your booking at ${studioName} stays with your account.`}
-        footnote="The link works once and expires after a short time. Nothing changes if you ignore it."
+        body={t("express.saveEmailSentBody", {
+          email: email.trim(),
+          studio: studioName,
+        })}
+        footnote={t("express.saveEmailFootnote")}
         inline
       />
     );
@@ -751,8 +782,7 @@ function SaveAccountCard({
         <div>
           <h2 className="font-semibold leading-tight">{t("pages.expressBooking.saveYourDetailsForNextTime")}</h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Set a password on the email you booked with. Next time it's one tap, and you can buy
-            a class pack or membership at {studioName}.
+            {t("express.saveDetailsBody", { studio: studioName })}
           </p>
         </div>
         <form
@@ -775,7 +805,7 @@ function SaveAccountCard({
             {state === "sending" ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
             ) : (
-              "Email me a link"
+              t("express.emailMeLink")
             )}
           </Button>
         </form>
@@ -849,7 +879,7 @@ function ClassSummary({
           </div>
           {spotsLeft > 0 ? (
             <Badge variant="secondary" className="shrink-0">
-              {spotsLeft} {spotsLeft === 1 ? "spot" : "spots"} left
+              {t("express.spot_left", { count: spotsLeft })}
             </Badge>
           ) : (
             <Badge variant="outline" className="shrink-0">{t("full")}</Badge>
@@ -876,7 +906,8 @@ function ClassSummary({
           )}
           {/* Shown before any booking or payment; the late-cancel rule depends on it. */}
           <p className="text-muted-foreground">
-            {cancelWindowLabel(row.cancellation_minutes)} Later than that, the class counts as used.
+            {formatBookingCancelWindow(t, row.cancellation_minutes)}{" "}
+            {t("express.cancelWindow.countsAsUsed")}
           </p>
         </div>
       </CardContent>

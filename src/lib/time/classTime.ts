@@ -28,6 +28,8 @@ export interface ClassTimeInput {
   delivery?: ClassDelivery;
   /** BCP 47 locale for formatting. Defaults to en-US. */
   locale?: string;
+  /** Translated phrases. Omit to keep the English wording. */
+  labels?: ClassTimeLabels;
 }
 
 export interface ClassTimeDisplay {
@@ -41,6 +43,30 @@ export interface ClassTimeDisplay {
   viewerNote: string | null;
   /** True when the viewer is (by offset) in the studio's zone at that instant. */
   sameZoneAsViewer: boolean;
+}
+
+/** Phrases around the clock. English is the default so callers and tests stay stable. */
+export interface ClassTimeLabels {
+  watchAnyTime: string;
+  /** "That's {{time}} your time ({{zone}})" */
+  viewerNote: string;
+  /** "That's {{time}} {{day}} your time ({{zone}})" when the viewer's day differs. */
+  viewerNoteOtherDay: string;
+  /** "{{name}} time" for a zone that has no friendly name. */
+  zoneTime: string;
+  /** Full friendly names keyed by IANA id. Missing ids keep the English name. */
+  zones?: Record<string, string>;
+}
+
+const DEFAULT_LABELS: ClassTimeLabels = {
+  watchAnyTime: "Watch any time",
+  viewerNote: "That's {{time}} your time ({{zone}})",
+  viewerNoteOtherDay: "That's {{time}} {{day}} your time ({{zone}})",
+  zoneTime: "{{name}} time",
+};
+
+function fill(template: string, vars: Record<string, string>): string {
+  return template.replace(/\{\{(\w+)\}\}/g, (_, key: string) => vars[key] ?? "");
 }
 
 /** Friendly names for common zones; everything else falls back to the IANA city. */
@@ -66,13 +92,19 @@ const ZONE_NAMES: Record<string, string> = {
   "Asia/Kolkata": "India time",
   "Asia/Tokyo": "Japan time",
   "Australia/Sydney": "Sydney time",
+  "Europe/Budapest": "Budapest time",
 };
 
+/** IANA ids that have a friendly name, so the UI can translate each one. */
+export const NAMED_TIME_ZONES = Object.keys(ZONE_NAMES);
+
 /** Plain-language name for a zone: "Hawaii time", "Lisbon time". */
-export function zoneName(timeZone: string): string {
+export function zoneName(timeZone: string, labels?: Pick<ClassTimeLabels, "zoneTime" | "zones">): string {
+  const translated = labels?.zones?.[timeZone];
+  if (translated) return translated;
   if (ZONE_NAMES[timeZone]) return ZONE_NAMES[timeZone];
   const city = timeZone.split("/").pop()?.replace(/_/g, " ");
-  return city && city !== timeZone ? `${city} time` : timeZone;
+  return city && city !== timeZone ? fill(labels?.zoneTime ?? DEFAULT_LABELS.zoneTime, { name: city }) : timeZone;
 }
 
 function toDate(value: string | Date): Date {
@@ -124,12 +156,13 @@ const DATE: Intl.DateTimeFormatOptions = { weekday: "short", month: "short", day
 export function describeClassTime(input: ClassTimeInput): ClassTimeDisplay {
   const locale = input.locale ?? "en-US";
   const delivery = input.delivery ?? "in_person";
+  const labels = input.labels ?? DEFAULT_LABELS;
 
   if (delivery === "on_demand") {
     return {
-      primary: "Watch any time",
+      primary: labels.watchAnyTime,
       zoneLabel: null,
-      short: "Watch any time",
+      short: labels.watchAnyTime,
       viewerNote: null,
       sameZoneAsViewer: true,
     };
@@ -156,7 +189,7 @@ export function describeClassTime(input: ClassTimeInput): ClassTimeDisplay {
   const primary = `${date} · ${range}`;
 
   const abbr = zoneAbbreviation(tz, start, locale);
-  const name = zoneName(tz);
+  const name = zoneName(tz, labels);
   const zoneLabel = abbr ? `${name} (${abbr})` : name;
 
   const viewer = input.viewerTimeZone || null;
@@ -166,8 +199,10 @@ export function describeClassTime(input: ClassTimeInput): ClassTimeDisplay {
   if (viewer && !sameZone) {
     const viewerTime = fmt(start, viewer, locale, TIME);
     const otherDay = dayKey(viewer, start) !== dayKey(tz, start);
-    const day = otherDay ? ` ${fmt(start, viewer, locale, { weekday: "short" })}` : "";
-    viewerNote = `That's ${viewerTime}${day} your time (${zoneName(viewer)})`;
+    const zone = zoneName(viewer, labels);
+    viewerNote = otherDay
+      ? fill(labels.viewerNoteOtherDay, { time: viewerTime, day: fmt(start, viewer, locale, { weekday: "short" }), zone })
+      : fill(labels.viewerNote, { time: viewerTime, zone });
   }
 
   return {

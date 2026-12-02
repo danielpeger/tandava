@@ -27,6 +27,7 @@ import { Label } from "@/components/ui/label";
 import { AlertCircle, CheckCircle2, Loader2, Lock } from "lucide-react";
 
 import { STUDIO_APP, STUDIO_APP_LIVE } from "@/config/studioApp";
+import { brandedCopy, productName } from "@/lib/brand";
 import { useTranslation } from "react-i18next";
 
 // Store pages for the Tandava Studio app. The iPhone link shows only once that listing is live.
@@ -119,7 +120,7 @@ export default function ResetConfirm() {
             <span>Password saved for <span className="font-medium">{user?.email}</span>.</span>
           </p>
           <ol className="list-decimal ps-5 space-y-1.5 text-muted-foreground">
-            <li>Get the Tandava Studio app on your phone.</li>
+            <li>{brandedCopy("Get the Tandava Studio app on your phone.")}</li>
             <li>Sign in with this email and the password you just chose.</li>
             <li>Your classes and check-in are on the first screen.</li>
           </ol>
@@ -145,7 +146,7 @@ export default function ResetConfirm() {
     <Shell title={title}>
       <p className="text-sm text-muted-foreground mb-5">
         {invite
-          ? "Your studio added you on Tandava. Choose a password now. You will use it with this email to sign in to the Tandava Studio app."
+          ? brandedCopy("Your studio added you on Tandava. Choose a password now. You will use it with this email to sign in to the Tandava Studio app.")
           : claim
           ? "Set a password and your bookings, receipts and studio stay with this email. Next time you can book in one tap and use a class pack or membership."
           : "Pick a password you haven't used here before."}
@@ -191,11 +192,9 @@ export default function ResetConfirm() {
 }
 
 function Shell({ title, children }: { title: string; children: React.ReactNode }) {
-
-  const { t } = useTranslation("auth");
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead title={title} description="Set a password for your Tandava account." noindex />
+      <SEOHead title={title} description={`Set a password for your ${productName()} account.`} noindex />
       <div className="mx-auto w-full max-w-md px-4 py-16">
         <Card>
           <CardContent className="pt-6">

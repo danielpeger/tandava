@@ -1,5 +1,6 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { helpFor, type HelpAudience } from "@/content/help";
+import type { HelpAudience } from "@/content/help";
+import { useHelpEntries } from "@/hooks/useHelp";
 import { useTranslation } from "react-i18next";
 
 /**
@@ -22,7 +23,7 @@ export function FaqSection({
 }) {
   const { t } = useTranslation("common");
   const resolvedTitle = title ?? t("faq.defaultOwnerTitle");
-  const entries = helpFor(audience, ids);
+  const entries = useHelpEntries(audience, ids);
   if (!entries.length) return null;
   return (
     <section className={className} aria-labelledby={bare ? undefined : "faq-title"} aria-label={bare ? resolvedTitle : undefined}>

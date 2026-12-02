@@ -69,7 +69,7 @@ const DEMO_WAITLISTED_CLASSES: WaitlistedClass[] = [
   {
     id: "wl-2",
     className: "Hot 26",
-    classColor: "#D7FF3F",
+    classColor: "#AEA17E",
     time: "12:00 PM",
     teacher: "Marcus Bell",
     location: "East Side Studio",

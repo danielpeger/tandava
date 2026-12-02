@@ -51,6 +51,15 @@
     ".muted{font-size:13px;color:#6b7280;text-align:center;padding:20px 0}" +
     ".ft{font-size:10px;color:#9ca3af;text-align:center;margin-top:2px}";
 
+  // The hosted product keeps the credit. A studio's own domain (app-url) or
+  // credit="off" drops it, so a renamed deploy does not say "Powered by Tandava".
+  function creditLine(el) {
+    if (el.getAttribute("credit") === "off") return "";
+    var app = el._appUrl || "";
+    if (app && !/tandavastudio\.com/i.test(app)) return "";
+    return '<p class="ft">Powered by Tandava</p>';
+  }
+
   class TandavaSchedule extends HTMLElement {
     connectedCallback() {
       // Reuse the shadow root if the element is re-parented (connectedCallback
@@ -68,7 +77,8 @@
         '<div class="w">' +
         '<h2 class="hd">' + esc(title || "Class Schedule") + "</h2>" +
         inner +
-        '<p class="ft">Powered by Tandava</p></div>';
+        creditLine(this) +
+        "</div>";
     }
 
     async load() {

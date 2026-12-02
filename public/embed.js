@@ -37,7 +37,7 @@
   function makeIframe() {
     var iframe = document.createElement("iframe");
     iframe.src = embedSrc();
-    iframe.title = "Tandava booking";
+    iframe.title = script.getAttribute("data-title") || "Class booking";
     iframe.setAttribute("loading", "lazy");
     // Sandbox: allow the app to run (same-origin to Tandava, scripts, forms) and
     // to open booking/checkout in a new tab, while isolating it from the host page.

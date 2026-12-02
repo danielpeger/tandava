@@ -7,6 +7,7 @@ import { usePublicSchedule } from "@/hooks/useBooking";
 import { isBackendConfigured } from "@/lib/backend";
 import { Clock, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { showPlatformCredit } from "@/lib/brand";
 import { describeClassTime, deviceTimeZone } from "@/lib/time/classTime";
 
 interface Row {
@@ -135,7 +136,9 @@ export default function EmbedSchedule() {
           );
         })}
 
-        <p className="pt-1 text-center text-[10px] text-muted-foreground">{t("embed.poweredBy")}</p>
+        {showPlatformCredit() && (
+          <p className="pt-1 text-center text-[10px] text-muted-foreground">{t("embed.poweredBy")}</p>
+        )}
       </div>
     </EmbedLayout>
   );

@@ -1,4 +1,5 @@
 import { canOpenLiveStudioRoute } from "@/lib/hosted/studioRoutes";
+import { productName } from "@/lib/brand";
 import { ReactNode, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -155,7 +156,7 @@ export function ManageLayout({ children }: ManageLayoutProps) {
             <div className="h-5 w-px bg-border mx-1" />
             <Link to="/manage" aria-label={studioName || t('studioManagement')} className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-                <span className="text-sm font-bold text-primary-foreground">{(studioName || "T").charAt(0).toUpperCase()}</span>
+                <span className="text-sm font-bold text-primary-foreground">{(studioName || productName()).charAt(0).toUpperCase()}</span>
               </div>
               <div className="hidden sm:block">
                 <p className="text-sm font-semibold leading-none">{studioName}</p>

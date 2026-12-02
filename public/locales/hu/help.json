@@ -1,0 +1,116 @@
+{
+  "entries": {
+    "where-to-sign-up": {
+      "question": "Hol regisztrálok: a weben vagy az appban?",
+      "answer": "A weben. A stúdiódat a tandavastudio.com-on hozod létre, aztán e-mailben meghívod az oktatókat és a recepciót — a beállítás során vagy bármikor a Kezelés → Csapat menüben. A Tandava Studio appban nincs regisztráció: a személyzet a meghívott e-mail címmel jelentkezik be, és azzal check-inel az ajtóban."
+    },
+    "add-team": {
+      "question": "Hogyan adok hozzá oktatókat és recepcióst?",
+      "answer": "A weben nyisd meg a Kezelést, majd a Csapatot, és koppints a Csapattag hozzáadása gombra. Add meg a nevét, e-mailjét és szerepkörét. Kap egy Tandava e-mailt, elfogadja a meghívót, és jelszót állít. Ezután megnyitja a Tandava Studio appot, és ezzel az e-mail címmel és jelszóval jelentkezik be. A beállítás során a „Csapat hozzáadása” lépésben is megteheted. Csak azok léphetnek be a stúdiódba, akiket hozzáadsz — az appban nincs regisztrációs képernyő."
+    },
+    "team-roles": {
+      "question": "Milyen szerepkört adjak kinek?",
+      "answer": "Oktató: a saját óráit látja, és a saját vendégeit check-ineli. Recepció: az ajtóban check-inel és tagokat keres. Admin: veled együtt kezeli a menetrendet, a tagokat és a beállításokat. Helyettes: oktató, aki órákat vehet át. Te maradsz a tulajdonos."
+    },
+    "team-invite-missing": {
+      "question": "Az oktatóm nem kapta meg a meghívót, vagy nem tud bejelentkezni",
+      "answer": "Először nézd meg a spam mappát a Tandava e-mailért. A tulajdonos újraküldheti: Kezelés → Csapat → Meghívó újraküldése a neve mellett. A meghívó link egyszer használható. Ha már felhasználták, a munkatárs a bejelentkezésnél a Elfelejtett jelszóra koppint, megadja a meghívott e-mail címet, és az e-mailben kapott linkkel új jelszót állít. Ha valaki elhagyta a stúdiót, a tulajdonos a Kikapcsolás gombbal megvonja a hozzáférést."
+    },
+    "team-offboarding": {
+      "question": "Valaki elment a stúdióból, vagy más munkát váltott. Mit tegyek?",
+      "answer": "Nyisd meg a Kezelést, majd a Csapatot. Eltávolításhoz koppints a Kikapcsolás gombra a neve mellett. Azonnal elveszíti a hozzáférést a weben és az appban, a közelgő óráin „Nincs oktató” jelenik meg, hogy a Menetrendben újat válassz — a korábbi órák és check-inek megmaradnak. Szerepkör váltáshoz válassz újat a legördülőből. Minden felvétel, szerepkör-változás és eltávolítás a Csapat előzményekben látszik, ki és mikor csinálta."
+    },
+    "need-to-host": {
+      "question": "Kell saját szervert telepítenem vagy üzemeltetnem valamit?",
+      "answer": "Nem. A hostolt változatot mi futtatjuk, te böngészőben használod. A Tandava kódja AGPL-3.0 alatt nyilvános, tehát fejlesztővel rendelkező stúdió saját példányt is futtathat. A legtöbb stúdiónak nem éri meg: saját üzemeltetésnél te intézed a mentéseket, a frissítéseket és a supportot."
+    },
+    "discovery-availability": {
+      "question": "Miért nem találom a stúdiómat vagy egy órát?",
+      "answer": "A Felfedezés az Austinban a Tandaván nyilvánosan listázott közelgő órákat mutatja. Az üres lista nem azt jelenti, hogy a stúdió bezárt, vagy a meglévő foglalásod törlődött. A regisztráció sem nyit meg több listát.\nKérd a stúdiótól a szokásos foglalási linket. Ha az órák nem töltődnek be, ellenőrizd a kapcsolatot, és használd a Próbáld újra gombot. Ha nincs találat, töröld a szűrőket."
+    },
+    "express-booking": {
+      "question": "Lehet fiók nélkül foglalni?",
+      "answer": "Igen, ha a stúdió bekapcsolta az azonnali foglalást. Az új vendég névvel és e-maillel foglal egy alkalmi vagy ingyenes órát, fizetős óránál a következő lépésben fizet, és kész. A tagságokhoz és bérletekhez továbbra is kell fiók, mert az ismétlődő számlázás ellenőrizetlen e-mailre más kockázat.\nStúdiónként kapcsolható; alapból ki van kapcsolva."
+    },
+    "save-your-details": {
+      "question": "Mit jelent a „Mentsd el az adataimat legközelebbre”?",
+      "answer": "Foglalás után linket küldünk e-mailben, ugyanarra a címre jelszó beállításához. Ha megnyitod, a foglalásaid a fiókodhoz tartoznak, legközelebb egy érintés, és vehetsz bérletet vagy tagságot. Ha figyelmen kívül hagyod az e-mailt, semmi nem változik."
+    },
+    "existing-account-booking": {
+      "question": "Miért kérte a bejelentkezést a foglalás helyett?",
+      "answer": "A megadott e-mailhez már van fiók. Bárki beírhat bárki e-mailjét egy nyilvános űrlapra, ezért meglévő fiókba nem foglalunk bejelentkezés nélkül — bizonyítanod kell, hogy a tied. A bejelentkezés a leggyorsabb út, és így a tagságod vagy bérleted is érvényesül."
+    },
+    "class-time-zone": {
+      "question": "Melyik időzónában látszanak az óra időpontjai?",
+      "answer": "Mindig a stúdióéban, szó szerinti megnevezéssel: pl. „6:00 Hawaii idő”. Ha a telefonod más zónában van, második sorban a helyi idő is látszik, és a nap is, ha eltér. Az igény szerinti videóknak nincs órája."
+    },
+    "add-to-calendar": {
+      "question": "Működik a „Hozzáadás a naptárhoz” iPhone-on és Androidon?",
+      "answer": "Igen. iPhone-on az első gomb az Apple Naptárat nyitja; Androidon a Google Naptárat (Chrome Androidon gyakran letölti a naptárfájlt helyett, hogy hozzáadja, ezért a Google link megbízhatóbb). Outlook és sima naptárfájl mindig elérhető. Az eseményben benne van a stúdió címe, az oktató, a lemondási határidő stúdió időben, és egy emlékeztető órával korábban."
+    },
+    "studio-network-vs-classpass": {
+      "question": "Ugyanaz a Stúdióhálózat, mint a ClassPass?",
+      "answer": "Nem. A ClassPass egy piactér, a saját feltételeivel listázza az óráidat: kifizetés, limitek, tagok. A Stúdióhálózat a Tandava saját rendszere, Tandaván lévő stúdiók között, és te állítod a feltételeket: mely órák, hány hely, mettől, legalacsonyabb ár, kiket zárunk ki. A vendég a te tagrekordod lesz, tagsággá alakítani semmit sem költ.\nHasználhatod mindkettőt. A hálózat ki van kapcsolva, amíg be nem kapcsolod."
+    },
+    "studio-network-cannibalisation": {
+      "question": "A tagjaim a hálózaton keresztül jönnek, és nem fizetnek nekem?",
+      "answer": "Nem tudják. Aki az utolsó 90 napban tőled vásárolt (az ablak állítható), nem használhat hálózati kreditet a stúdiódban. A helyek csak az óra előtti ablakban szabadulnak fel, és csak ha még eladatlanok, tehát el nem adott helyet nem adsz oda."
+    },
+    "explore-on-studio-page": {
+      "question": "A foglalási oldalam más stúdiókat is mutat?",
+      "answer": "Nem. Az oldalad, a beágyazott menetrend, a foglalási űrlap, a visszaigazolások és e-mailek csak a te stúdiódat mutatják. A tagok a Tandava többi részét az app saját menüjében érik el, soha a te oldaladról."
+    },
+    "privates-requests": {
+      "question": "Hogyan foglalnak magánórát?",
+      "answer": "Kétféleképpen. Ha az oktató közzétesz szabad időpontokat, a vendég választ és foglal. Különben a vendég kérést küld legfeljebb három preferált idővel; az oktató elfogad egyet, más időket javasol, vagy a stúdióhoz adja. Nincs elutasítás gomb: minden kérés foglalásban, javaslatban vagy emberben végződik. A kártyát csak elfogadott időpontnál terheljük."
+    },
+    "offsite-and-events": {
+      "question": "Mehet az oktató a vendég otthonába, vagy tarthatok céges órát, bulit?",
+      "answer": "Tervezett. A magánóráknál lesz hely (termünk, vendég címe, online), utazási díjjal és utazási idővel az oktató naptárában; a helyszíni munka kérés alapú, oktatónként opcionális. Csoportos foglalásoknál (céges óra, buli, terembérlet) az árlistádból készül ajánlat, előleg, minden résztvevő kap linket a felelősségvállaláshoz, számlázható cégnek is."
+    },
+    "attribution": {
+      "question": "Látom, melyik poszt, link vagy hirdetés hozott fizető tagot?",
+      "answer": "Igen, ha a Tandava foglalási oldaladon, beágyazott menetrendeden vagy azonnali foglalási linkeden kezdődik a látogatás: minden látogatásnál rögzítjük a link kampánycímkéit, honnan jött, és milyen eszközzel; minden foglalást, tagságot, bérletet vagy eseményvásárlást ahhoz a látogatáshoz kötjük, amely elindította az utat, és ahhoz, amely lezárta. Az Elemzés, Honnan jönnek a vendégek nézetben csatorna, forrás és kampány szerint látod.\nMég nem: landing oldalak, Tandavából küldött e-mailek, mobil appok. A követés előtt csatlakozottak „Követés indítása előtt” felirattal jelennek meg."
+    },
+    "attribution-model": {
+      "question": "Első vagy utolsó látogatás: melyiket nézzem?",
+      "answer": "Az első látogatás (alapértelmezett) azt jutalmazza, ami először odahozott, tehát mely posztok és linkek hoznak új vendéget. Az utolsó látogatás azt, ahol tényleg foglalt vagy vásárolt — gyakran e-mail vagy közvetlen látogatás.\nA legtöbb stúdió az elsővel dönt, hova posztoljon, az utolsóval ellenőriz, ha kampány vagy ajánlat ment ki."
+    },
+    "attribution-tags": {
+      "question": "Hogyan jelenjenek meg a saját linkjeim név szerint?",
+      "answer": "Adj kampánycímkéket a megosztott linkekhez. A stúdiómenü UTM-építője segít: a forrás az, hol él a link (instagram, hírlevél, szórólap), a kampány arra való (őszi_bevezető). Címke nélküli látogatások is forrás szerint látszanak, de az Instagram app gyakran elrejti, ezért címkézd a bio linkedet."
+    },
+    "tracking-privacy": {
+      "question": "Mit követ a Tandava a vendégekről?",
+      "answer": "Csak first-party: melyik oldal, honnan jött a link, kampánycímkék, eszköztípus. Nincs reklámpixel, hacsak a stúdió szándékosan nem ad hozzá; IP-t nem tárolunk, nincs fingerprinting. A stúdió látja, hogy a saját Instagram linkjéről jött valaki — amit a recepción úgyis észrevenne."
+    },
+    "marketing-automation": {
+      "question": "Küld a Tandava marketinget helyettem?",
+      "answer": "Három automatikus e-mail, alapból bekapcsolva, kikapcsolható a Kezelés → Automatizmusok menüben: vendég fiók nélküli foglalás után emlékeztető az adatok mentésére, majd a bevezető ajánlatod; első alkalom után üdvözlő, majd bevezető ajánlat; a vissza nem jövő rendszeres vendégnek egy check-in.\nCsak azoknak, akik igent mondtak az e-mailekre (a foglalási űrlap jelölése az első megerősítő e-mail után számít), soha 21:00 és 8:00 között a stúdió időzónájában, naponta legfeljebb egy, egy kattintásos leiratkozással és a stúdió postacímével (a marketing e-mail törvény kötelezi) — nem mennek ki, amíg a telephelynek nincs utcája és városa. Születésnap, mérföldkő, fogyó bérlet, SMS: tervezett."
+    },
+    "automation-guest-to-member": {
+      "question": "Mit küld a vendég utánkövető?",
+      "answer": "Aki vendégként foglalt, egy nappal később e-mailt kap, hogy mentse el az adatait (ne kelljen legközelebb újra begépelni), két nappal később a bevezető ajánlatodat, vagy meghívót a menetrendre, ha nincs beállítva ajánlat. Megáll, ha létrehoz fiókot, vesz bérletet vagy tagságot, vagy leiratkozik."
+    },
+    "automation-first-visit": {
+      "question": "Mit küld az első látogatás üdvözlő?",
+      "answer": "Néhány órával az első check-in után: rövid üdvözlés a stúdiódtól. Három nappal az óra után: a bevezető ajánlatod, vagy meghívó a menetrendre, ha nincs ajánlat. Megáll, ha vesz bérletet, tagságot, vagy újra foglal."
+    },
+    "automation-lapsed": {
+      "question": "Mikor számít inaktívnak egy rendszeres vendég?",
+      "answer": "Okos alapértelmezés: kétszeres a szokásos óraköz, legalább 14, legfeljebb 45 nap (21 nap, ha kevés az előzmény). Aki hetente jön, két hét után kap üzenetet; aki havonta egyszer, 45 nap után. Laponként egy e-mail, nem sorozat. Beállíthatsz fix napot is."
+    },
+    "automation-intro-offer": {
+      "question": "Mi legyen a bevezető ajánlat linkje?",
+      "answer": "Az az oldal, ahol az új vendég megveszi a bevezető ajánlatot — általában a Tandava árlistád bevezető csomagja. Ha üresen hagyod, a follow-up a menetrendre hív vissza, konkrét ajánlat nélkül."
+    },
+    "measure-ads": {
+      "question": "Hogyan mérjem az Instagram- és Google-hirdetéseimet?",
+      "answer": "Tervezett. A saját fiókjaidban futtatod a hirdetéseket. A Beállításokban összekapcsolod, a Tandava a szerverről küldi vissza a valódi foglalásokat és vásárlásokat a Metának és a Google-nek, deduplikálva a pixeleddel, csak beleegyezőknél — így a platformok fizető vendégre optimalizálnak, a riportod pedig a ténylegesen megérkezett pénzt mutatja."
+    },
+    "switching": {
+      "question": "Át tudok váltani Mindbody-ról vagy más rendszerből?",
+      "answer": "Ma: ügyféllisták CSV-ből importálhatók Mindbody, Momence, Walla, Arketa, WellnessLiving vagy bármilyen táblázat exportból. Tervezett: részvétel és tranzakciótörténet, bérletek egyenlege, aktív tagságok megújulási dátumokkal, marketing hozzájárulások, kártyák Stripe kártyaimporttal, dátumozott átállási tervvel. A régi szolgáltatód díjat számíthat az exportért, vagy előre kell jelezni a kártyák kiadásához; listázzuk, mit kér mindegyik."
+    }
+  }
+}

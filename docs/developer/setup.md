@@ -104,6 +104,8 @@ VITE_APP_URL=https://yourstudio.com
 VITE_APP_NAME=Your Studio Name
 ```
 
+On a single-studio site, `VITE_APP_NAME` is the wordmark and browser icon. The "Powered by Tandava" line is hidden.
+
 ## Project Structure
 
 ```

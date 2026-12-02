@@ -1,7 +1,7 @@
 import { Info } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { helpById } from "@/content/help";
 import { useTranslation } from "react-i18next";
+import { useHelpEntry } from "@/hooks/useHelp";
 
 /**
  * The info icon next to a setting or a choice. Opens the help entry in a
@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
  */
 export function HelpTip({ id, label }: { id: string; label?: string }) {
   const { t } = useTranslation("common");
-  const entry = helpById(id);
+  const entry = useHelpEntry(id);
   if (!entry) return null;
   return (
     <Popover>

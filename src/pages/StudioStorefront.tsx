@@ -21,6 +21,7 @@ import { trackVisit } from "@/lib/analytics/session";
 import { hasPermission } from "@/types/roles";
 import { workspacePath } from "@/lib/homeMode";
 import { isSingleStudioDeployment } from "@/lib/singleStudio";
+import { productName, showPlatformCredit } from "@/lib/brand";
 import { offersSignUp } from "@/lib/native/platform";
 import { useStudioStorefront, usePublicSchedule } from "@/hooks/useBooking";
 import { isBackendConfigured } from "@/lib/backend";
@@ -36,12 +37,21 @@ import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
 import { Calendar, Clock, Flame, MapPin, ArrowRight, Loader2 } from "lucide-react";
 
-const CYCLE_LABEL: Record<string, string> = {
-  weekly: "week",
-  monthly: "month",
-  quarterly: "quarter",
-  annual: "year",
+const CYCLE_KEYS = new Set(["weekly", "monthly", "quarterly", "annual"]);
+
+const LEVEL_KEYS: Record<string, string> = {
+  beginner: "levels.beginner",
+  all: "levels.allLevels",
+  all_levels: "levels.allLevels",
+  "all levels": "levels.allLevels",
+  intermediate: "levels.intermediate",
+  advanced: "levels.advanced",
 };
+
+function levelLabel(level: string, translate: (key: string) => string): string {
+  const key = LEVEL_KEYS[level.trim().toLowerCase()];
+  return key ? translate(key) : level;
+}
 
 /** Signed-in visitors get their workspace link instead of auth CTAs. */
 function useStorefrontSession() {
@@ -82,7 +92,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
       <Shell>
         <Empty
           title={t("pages.studioStorefront.studioPagesAreLiveOnly")}
-          body="Public studio storefronts load from a connected backend and aren't available in the demo."
+          body={t("pages.studioStorefront.demoOnlyBody")}
         />
       </Shell>
     );
@@ -104,7 +114,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
       <Shell>
         <Empty
           title={t("pages.studioStorefront.studioNotAvailable")}
-          body="This studio doesn't exist or hasn't made its page public yet."
+          body={t("pages.studioStorefront.notPublicBody")}
         />
       </Shell>
     );
@@ -132,8 +142,8 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
       session={session}
     >
       <SEOHead
-        title={`${studio.name} | Classes & Membership`}
-        description={studio.description ?? `Book classes and memberships at ${studio.name}.`}
+        title={t("pages.studioStorefront.seoTitle", { studio: studio.name })}
+        description={studio.description ?? t("pages.studioStorefront.seoDescription", { studio: studio.name })}
         canonical={`/s/${studio.slug}`}
       />
 
@@ -157,11 +167,11 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
             <>
               {offersSignUp() && (
                 <Button asChild size="lg" style={accent ? { backgroundColor: accent } : undefined}>
-                  <Link to={authHref("/auth/register", returnTo)}>Sign up to book<ArrowRight className="ms-2 h-4 w-4" /></Link>
+                  <Link to={authHref("/auth/register", returnTo)}>{t("pages.studioStorefront.signUpToBook")}<ArrowRight className="ms-2 h-4 w-4" /></Link>
                 </Button>
               )}
               <Button asChild variant="outline" size="lg">
-                <Link to={authHref("/auth/login", returnTo)}>Sign in</Link>
+                <Link to={authHref("/auth/login", returnTo)}>{t("pages.studioStorefront.signIn")}</Link>
               </Button>
             </>
           )}
@@ -179,7 +189,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
                     <h3 className="font-medium">{o.name}</h3>
                     {o.is_heated && (
                       <Badge variant="secondary" className="text-[10px] gap-1">
-                        <Flame className="h-3 w-3" />Heated
+                        <Flame className="h-3 w-3" />{t("schedule:heated")}
                       </Badge>
                     )}
                   </div>
@@ -187,11 +197,11 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
                     <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{o.description}</p>
                   )}
                   <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                    {o.level && <span className="capitalize">{o.level}</span>}
-                    <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{o.duration_minutes} min</span>
+                    {o.level && <span>{levelLabel(o.level, t)}</span>}
+                    <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{t("units.min", { count: o.duration_minutes })}</span>
                     {o.drop_in_price_cents != null && (
                       <span className="font-medium text-foreground">
-                        {formatPrice(o.drop_in_price_cents, currency)} drop-in
+                        {t("pages.studioStorefront.dropIn", { price: formatPrice(o.drop_in_price_cents, currency) })}
                       </span>
                     )}
                   </div>
@@ -234,7 +244,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
                         feature exists to remove. The page explains itself when a
                         studio has express booking turned off. */}
                     <Button asChild variant="outline" size="sm" className="shrink-0">
-                      <Link to={`/s/${slug}/book/${c.occurrence_id}`}>Book</Link>
+                      <Link to={`/s/${slug}/book/${c.occurrence_id}`}>{t("booking:book")}</Link>
                     </Button>
                   </CardContent>
                 </Card>
@@ -255,11 +265,13 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
                   <p className="mt-1 text-2xl font-bold">
                     {formatPrice(m.price_cents, currency)}
                     <span className="text-sm font-normal text-muted-foreground">
-                      {" "}/ {CYCLE_LABEL[m.billing_cycle] ?? m.billing_cycle}
+                      {" "}/ {CYCLE_KEYS.has(m.billing_cycle) ? t(`pages.studioStorefront.cycle.${m.billing_cycle}`) : m.billing_cycle}
                     </span>
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    {m.classes_per_cycle == null ? "Unlimited classes" : `${m.classes_per_cycle} classes / cycle`}
+                    {m.classes_per_cycle == null
+                      ? t("pages.studioStorefront.unlimitedClasses")
+                      : t("pages.studioStorefront.classesPerCycle", { count: m.classes_per_cycle })}
                   </p>
                   {m.purchase_scope === "in_person" && <p className="mt-2 text-xs text-muted-foreground">{t("pages.studioStorefront.inPersonClassesOnlyOnlineClassesAndRecordings")}</p>}
                   <PurchaseButton
@@ -268,7 +280,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
                     studioId={studio.id}
                     studioSlug={studio.slug}
                     itemId={m.id}
-                    label="Get started"
+                    label={t("pages.studioStorefront.getStarted")}
                     style={accent ? { backgroundColor: accent } : undefined}
                   />
                 </CardContent>
@@ -280,7 +292,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
                   <p className="text-sm text-muted-foreground">{p.name}</p>
                   <p className="mt-1 text-2xl font-bold">{formatPrice(p.price_cents, currency)}</p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    {p.class_count} classes · valid {p.validity_days} days
+                    {t("pages.studioStorefront.packSummary", { count: p.class_count, days: p.validity_days })}
                   </p>
                   {p.purchase_scope === "in_person" && <p className="mt-2 text-xs text-muted-foreground">{t("pages.studioStorefront.inPersonClassesOnlyOnlineClassesAndRecordings")}</p>}
                   <PurchaseButton
@@ -289,7 +301,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
                     studioId={studio.id}
                     studioSlug={studio.slug}
                     itemId={p.id}
-                    label="Buy pack"
+                    label={t("pages.studioStorefront.buyPack")}
                     variant="outline"
                   />
                 </CardContent>
@@ -301,7 +313,7 @@ export default function StudioStorefront({ slug: slugProp }: { slug?: string } =
       )}
 
       {offerings.length === 0 && upcoming.length === 0 && memberships.length === 0 && packs.length === 0 && (
-        <Empty title={t("pages.studioStorefront.comingSoon")} body={`${studio.name} is still setting up its classes and schedule.`} />
+        <Empty title={t("pages.studioStorefront.comingSoon")} body={t("pages.studioStorefront.comingSoonBody", { studio: studio.name })} />
       )}
     </Shell>
   );
@@ -337,9 +349,9 @@ function Shell({
               className="flex h-8 w-8 items-center justify-center rounded-lg text-primary-foreground font-bold"
               style={{ backgroundColor: accent || "hsl(var(--primary))" }}
             >
-              {(studioName ?? "T").charAt(0)}
+              {(studioName ?? productName()).charAt(0)}
             </span>
-            <span className="font-semibold tracking-tight">{studioName ?? "Tandava"}</span>
+            <span className="font-semibold tracking-tight">{studioName ?? productName()}</span>
           </Link>
           <div className="flex items-center gap-2 min-h-9">
             {headerSession.isLoading ? null : headerSession.signedIn ? (
@@ -348,10 +360,10 @@ function Shell({
               </Button>
             ) : (
               <>
-                <Button asChild variant="ghost" size="sm"><Link to={loginHref}>Sign in</Link></Button>
+                <Button asChild variant="ghost" size="sm"><Link to={loginHref}>{t("pages.studioStorefront.signIn")}</Link></Button>
                 {offersSignUp() && (
                   <Button asChild size="sm" style={accent ? { backgroundColor: accent } : undefined}>
-                    <Link to={registerHref}>Sign up</Link>
+                    <Link to={registerHref}>{t("pages.studioStorefront.signUp")}</Link>
                   </Button>
                 )}
               </>
@@ -362,9 +374,11 @@ function Shell({
       <main className="max-w-5xl mx-auto px-6 py-8">{children}</main>
       <footer className="border-t border-border mt-16">
         <div className="max-w-5xl mx-auto px-6 py-6 text-xs text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" />{t("embed.poweredBy")}</span>
+          {showPlatformCredit() && (
+            <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" />{t("embed.poweredBy")}</span>
+          )}
           {LEGAL_LINKS.map((l) => (
-            <Link key={l.to} to={l.to} className="hover:text-foreground">{l.label}</Link>
+            <Link key={l.to} to={l.to} className="hover:text-foreground">{t(`pages.studioStorefront.legal.${l.to.slice(1)}`, { defaultValue: l.label })}</Link>
           ))}
         </div>
       </footer>
@@ -391,7 +405,7 @@ function Empty({ title, body }: { title: string; body: string }) {
       <MapPin className="h-10 w-10 text-muted-foreground/40 mx-auto" />
       <h1 className="mt-4 text-xl font-semibold">{title}</h1>
       <p className="mt-1 text-sm text-muted-foreground max-w-sm mx-auto">{body}</p>
-      <Button asChild variant="outline" className="mt-6"><Link to="/">Back to Tandava</Link></Button>
+      <Button asChild variant="outline" className="mt-6"><Link to="/">{t("notFound.returnHome")}</Link></Button>
     </div>
   );
 }

@@ -105,7 +105,7 @@ policy before the button. Express Booking (PRD-020) belongs entirely to this sur
 by its rules: fewest possible fields, no account required, no platform voice.
 
 **Do not say:** "Tandava" as the hero. The student is booking at *their studio*, not at us. The
-platform gets a "Powered by Tandava" line and nothing more. Any sentence about open source here is
+platform gets a "Powered by Tandava" line and nothing more. A single-studio deploy (`VITE_APEX_STUDIO_SLUG`, or `VITE_APP_NAME` set to the studio) omits that line and uses `VITE_APP_NAME` as the wordmark. Any sentence about open source here is
 pure noise to this reader.
 
 **Consequence:** express booking copy, storefront copy, and embed copy are written in the studio's

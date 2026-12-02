@@ -1,33 +1,7 @@
-/* Body: Lato, self-hosted. Headings load Edensor below. */
-@import "@fontsource/lato/400.css";
-@import "@fontsource/lato/400-italic.css";
-@import "@fontsource/lato/700.css";
-@import "@fontsource/lato/900.css";
-
-/* Edensor. h1 uses the semibold cut. Bold is available at weight 700. */
-@font-face {
-  font-family: "Edensor";
-  src: url("./fonts/edensor-regular.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Edensor";
-  src: url("./fonts/edensor-semibold.woff2") format("woff2"),
-    url("./fonts/edensor-semibold.woff") format("woff");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Edensor";
-  src: url("./fonts/edensor-bold.woff2") format("woff2"),
-    url("./fonts/edensor-bold.woff") format("woff");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* Body: Nunito Sans, wider than Source Sans, with Hungarian including ő and ű. h1: Fraunces. */
+@import "@fontsource-variable/nunito-sans/wght.css";
+@import "@fontsource-variable/nunito-sans/wght-italic.css";
+@import "@fontsource-variable/fraunces/full.css";
 
 @tailwind base;
 @tailwind components;
@@ -39,10 +13,10 @@
   /*
    * Tandava design tokens: the one source for color, type, radius and depth.
    * Taken from the Tandava Studio store art ("studio front door"): paper
-   * background, ink text, lime highlighter, teal for a confirmed check-in,
+   * background, ink text, sand accent highlighter, teal for a confirmed check-in,
    * coral for a warning. Light by default. See docs/design/DESIGN_SYSTEM.md.
    *
-   * Raw brand values (hex) live in tailwind.config.ts as ink, paper, lime,
+   * Raw brand values (hex) live in tailwind.config.ts as ink, paper, lime (accent #AEA17E),
    * brand-teal, coral and plum. Everything below maps them onto the roles
    * shadcn/ui and the app read.
    */
@@ -52,8 +26,8 @@
     --bg-secondary: #fbf1e3;
     --bg-card: #ffffff;
 
-    --gradient-primary: linear-gradient(135deg, #d7ff3f 0%, #3ee6d2 100%);
-    --gradient-subtle: linear-gradient(135deg, rgba(215, 255, 63, 0.35) 0%, rgba(62, 230, 210, 0.25) 100%);
+    --gradient-primary: linear-gradient(135deg, #aea17e 0%, #3ee6d2 100%);
+    --gradient-subtle: linear-gradient(135deg, rgba(174, 161, 126, 0.35) 0%, rgba(62, 230, 210, 0.25) 100%);
     --gradient-glow: none;
 
     --accent-teal: #0f9e8e;
@@ -75,8 +49,8 @@
     --glow-coral: none;
 
     /* shadcn font roles. --font-sans is the page face, --font-heading is h1. */
-    --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
-    --font-heading: "Edensor", ui-serif, Georgia, serif;
+    --font-sans: "Nunito Sans Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Fraunces Variable", ui-serif, Georgia, serif;
     --font-display: var(--font-heading);
     --font-body: var(--font-sans);
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -92,7 +66,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 280 29% 5%;
 
-    /* Actions: ink buttons, lime is a highlight, never a text color */
+    /* Actions: ink buttons, accent sand is a highlight, never a text color */
     --primary: 280 29% 5%;
     --primary-foreground: 35 100% 97%;
 
@@ -102,13 +76,13 @@
     --muted: 34 45% 93%;
     --muted-foreground: 280 7% 36%;
 
-    --accent: 73 100% 62%;          /* lime #D7FF3F */
+    --accent: 44 22% 59%;           /* sand #AEA17E */
     --accent-foreground: 280 29% 5%;
 
-    --accent-lilac: 73 100% 62%;
+    --accent-lilac: 44 22% 59%;
     --accent-mint: 173 77% 57%;     /* teal #3EE6D2 */
     --accent-peach: 347 100% 71%;   /* coral #FF6B8B */
-    --accent-yellow: 73 100% 62%;
+    --accent-yellow: 44 22% 59%;
 
     --destructive: 350 72% 46%;
     --destructive-foreground: 0 0% 100%;
@@ -142,8 +116,8 @@
     --shadow-card: 0 1px 0 rgba(14, 10, 18, 0.04), 0 10px 30px -18px rgba(14, 10, 18, 0.25);
     --shadow-card-hover: 0 1px 0 rgba(14, 10, 18, 0.05), 0 18px 40px -18px rgba(14, 10, 18, 0.32);
 
-    --gradient-warm: linear-gradient(135deg, #d7ff3f 0%, #ff6b8b 100%);
-    --gradient-cool: linear-gradient(135deg, #3ee6d2 0%, #d7ff3f 100%);
+    --gradient-warm: linear-gradient(135deg, #aea17e 0%, #ff6b8b 100%);
+    --gradient-cool: linear-gradient(135deg, #3ee6d2 0%, #aea17e 100%);
   }
 
   /* Night: same system on ink. Opt-in only (a studio theme or a .dark root). */
@@ -164,26 +138,26 @@
     --card-foreground: 35 100% 97%;
     --popover: 279 23% 11%;
     --popover-foreground: 35 100% 97%;
-    --primary: 73 100% 62%;
+    --primary: 44 22% 59%;
     --primary-foreground: 280 29% 5%;
     --secondary: 279 18% 16%;
     --secondary-foreground: 35 100% 97%;
     --muted: 279 18% 16%;
     --muted-foreground: 35 20% 70%;
-    --accent: 73 100% 62%;
+    --accent: 44 22% 59%;
     --accent-foreground: 280 29% 5%;
     --border: 279 15% 20%;
     --border-strong: 279 12% 32%;
     --input: 279 15% 22%;
-    --ring: 73 100% 62%;
+    --ring: 44 22% 59%;
     --sidebar-background: 280 29% 6%;
     --sidebar-foreground: 35 100% 97%;
-    --sidebar-primary: 73 100% 62%;
+    --sidebar-primary: 44 22% 59%;
     --sidebar-primary-foreground: 280 29% 5%;
     --sidebar-accent: 279 18% 16%;
     --sidebar-accent-foreground: 35 100% 97%;
     --sidebar-border: 279 15% 18%;
-    --sidebar-ring: 73 100% 62%;
+    --sidebar-ring: 44 22% 59%;
     --success: 160 70% 45%;
   }
 
@@ -297,6 +271,9 @@
 
   h1 {
     @apply font-heading font-semibold tracking-tight;
+    /* SOFT 0 is the sharp, high-contrast cut. 70 thickens the hairlines. */
+    font-variation-settings: "SOFT" 70, "WONK" 0;
+    font-optical-sizing: auto;
     letter-spacing: -0.01em;
   }
 
@@ -311,8 +288,8 @@
 }
 
 /* font-bold and font-extrabold live in the utilities layer, so they would
-   select Edensor Bold. Keep every h1 on the semibold file. font-brand on an
-   h2 would otherwise keep Edensor, so h2 stays on the body face. */
+   leave Semibold. Keep every h1 at weight 600. font-brand on an h2 would
+   otherwise use the heading face, so h2 stays on the body face. */
 h1 {
   font-weight: 600;
 }
@@ -968,7 +945,7 @@ h2 {
 
 /* ---------------------------------------------------------------------------
  * Marketing site theme: the studio front door look from the Tandava Studio
- * store art (ink, paper, acid lime, teal, coral; Edensor headings, Lato body,
+ * store art (ink, paper, sand accent, teal, coral; Fraunces h1, Nunito Sans body,
  * IBM Plex Mono labels). Light only. Scoped so the app's own themes are
  * untouched. `.mkt-page` goes on <html> (prerendered pages and
  * MarketingShell) so the page and overscroll are paper from first paint.
@@ -988,7 +965,7 @@ html.mkt-page,
   --secondary-foreground: 270 29% 5%;
   --muted: 35 50% 93%;
   --muted-foreground: 270 10% 34%;
-  --accent: 73 100% 62%;
+  --accent: 44 22% 59%;
   --accent-foreground: 270 29% 5%;
   --border: 270 15% 84%;
   --border-strong: 270 29% 5%;

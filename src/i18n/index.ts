@@ -4,7 +4,7 @@
  * Configures react-i18next with:
  * - Lazy-loaded translation files from /locales/{lng}/{ns}.json
  * - Browser language detection with localStorage persistence
- * - Namespace splitting per UI area (common, booking, schedule, manage, auth, validation, email)
+ * - Namespace splitting per UI area (common, booking, schedule, manage, auth, validation, email, help)
  * - Fallback chain: saved preference → default UI locale (VITE_DEFAULT_LOCALE, default hu) → English for missing keys
  *
  * Developer guide:
@@ -63,6 +63,7 @@ export const NAMESPACES = [
   'auth',        // Login, register, password reset
   'validation',  // Form errors and validation messages
   'email',       // Email template strings
+  'help',        // HelpTip popovers and FAQ copy (entries by id)
 ] as const;
 
 /**

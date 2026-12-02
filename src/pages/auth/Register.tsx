@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 import { parseIntent, STUDIO_ONBOARDING_PATH } from "@/lib/audience";
 import { apexStudioSlugFromEnv, isSingleStudioDeployment } from "@/lib/singleStudio";
+import { productInitial, productName, showPlatformCredit } from "@/lib/brand";
 import { authHref, resolveAfterAuth, safeNext, stashReturn } from "@/lib/authReturn";
 import { studioSlugFromPath } from "@/lib/auth/next";
 import { clearSignupConsent, rememberSignupConsent } from "@/lib/analytics/session";
@@ -142,7 +143,7 @@ const Register = () => {
               <p className="text-muted-foreground">
                 {t('register.confirmEmailBody', { email: formData.email })}
               </p>
-              {nativeApp && <p className="text-sm text-muted-foreground">Open the confirmation link in your browser, then return to {nativeApp === "studio" ? "Tandava Studio" : "Tandava"} and sign in here to continue.</p>}
+              {nativeApp && <p className="text-sm text-muted-foreground">Open the confirmation link in your browser, then return to {nativeApp === "studio" && showPlatformCredit() ? "Tandava Studio" : productName()} and sign in here to continue.</p>}
             </div>
 
             <div className="space-y-3 pt-4">
@@ -278,7 +279,7 @@ const Register = () => {
         <div className="max-w-md text-center">
           <div className="mb-8">
             <div className="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-primary shadow-lg">
-              <span className="text-4xl font-bold text-primary-foreground">T</span>
+              <span className="text-4xl font-bold text-primary-foreground">{productInitial()}</span>
             </div>
           </div>
           <h2 className="text-3xl font-bold mb-4">{isOwner ? t('register.studioTitle') : t('register.title')}</h2>
@@ -295,9 +296,9 @@ const Register = () => {
           <div className="text-center">
             <Link to="/" className="inline-flex items-center gap-2 mb-4 sm:mb-6">
               <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-primary">
-                <span className="text-lg sm:text-xl font-bold text-primary-foreground">T</span>
+                <span className="text-lg sm:text-xl font-bold text-primary-foreground">{productInitial()}</span>
               </div>
-              <span className="text-xl sm:text-2xl font-semibold tracking-tight">Tandava</span>
+              <span className="text-xl sm:text-2xl font-semibold tracking-tight">{productName()}</span>
             </Link>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight">{isOwner ? t('register.studioCreateAccount') : t('register.createAccount')}</h1>
             <p className="text-sm sm:text-base text-muted-foreground mt-1 sm:mt-2">
@@ -436,14 +437,14 @@ const Register = () => {
                 </span>
               </label>
               )}
-              <label className="flex items-start gap-3 p-3 -mx-3 rounded-xl hover:bg-muted/50 cursor-pointer touch-manipulation">
+              <label className="flex items-center gap-3 p-3 -mx-3 rounded-xl hover:bg-muted/50 cursor-pointer touch-manipulation">
                 <Checkbox
                   id="marketing"
                   checked={formData.marketingConsent}
                   onCheckedChange={(checked) =>
                     setFormData({ ...formData, marketingConsent: checked as boolean })
                   }
-                  className="mt-0.5 h-5 w-5"
+                  className="h-5 w-5"
                 />
                 <span className="text-sm leading-tight">
                   {isOwner ? t('register.studioMarketing') : t('register.marketingConsent')}

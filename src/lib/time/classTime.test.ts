@@ -111,6 +111,27 @@ describe("zone helpers", () => {
     expect(zoneName("America/Argentina/Buenos_Aires")).toBe("Buenos Aires time");
   });
 
+  it("uses translated zone names and the viewer-line phrase when labels are supplied", () => {
+    const labels = {
+      watchAnyTime: "Bármikor megnézhető",
+      viewerNote: "Ez nálad {{time}} ({{zone}})",
+      viewerNoteOtherDay: "Ez nálad {{time}}, {{day}} ({{zone}})",
+      zoneTime: "{{name}} ideje",
+      zones: { "Pacific/Honolulu": "hawaii idő", "America/Chicago": "központi idő" },
+    };
+    const t = describeClassTime({
+      startsAt: "2026-10-10T16:00:00Z",
+      studioTimeZone: "Pacific/Honolulu",
+      viewerTimeZone: "America/Chicago",
+      locale: "en-US",
+      labels,
+    });
+    expect(t.zoneLabel).toBe("hawaii idő (HST)");
+    expect(t.short).toBe("Sat, Oct 10 · 6:00 AM hawaii idő");
+    expect(t.viewerNote).toBe("Ez nálad 11:00 AM (központi idő)");
+    expect(zoneName("Europe/Lisbon", labels)).toBe("Lisbon ideje");
+  });
+
   it("drops GMT-style abbreviations rather than show 'GMT+8'", () => {
     expect(zoneAbbreviation("Asia/Makassar", new Date("2026-10-10T00:00:00Z"))).toBeNull();
     expect(zoneAbbreviation("America/Chicago", new Date("2026-10-10T00:00:00Z"))).toBe("CDT");

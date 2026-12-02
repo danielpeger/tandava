@@ -35,6 +35,7 @@ import {
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 import { LEGAL_LINKS } from "@/content/legal";
+import { productInitial, productName, showPlatformCredit } from "@/lib/brand";
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -112,10 +113,10 @@ export function AppLayout({ children }: AppLayoutProps) {
             className="me-4 flex items-center gap-2.5 rounded-xl px-1 py-1 transition-colors hover:bg-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary shadow-md">
-              <span className="text-lg font-bold text-primary-foreground">{isDemoMode ? "O" : "T"}</span>
+              <span className="text-lg font-bold text-primary-foreground">{isDemoMode ? "O" : productInitial()}</span>
             </div>
             <span className="text-xl font-display font-bold tracking-tight">
-              {isDemoMode ? "Oxatl Yoga" : "Tandava"}
+              {isDemoMode ? "Oxatl Yoga" : productName()}
             </span>
           </Link>
 
@@ -310,7 +311,7 @@ export function AppLayout({ children }: AppLayoutProps) {
         <div className="container flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
           <span>
             {/* The sample studio's name belongs to the demo only. */}
-            &copy; {new Date().getFullYear()} {isDemoMode ? "Oxatl Yoga" : "Tandava"}.{" "}
+            &copy; {new Date().getFullYear()} {isDemoMode ? "Oxatl Yoga" : productName()}.{" "}
             {t("footer.allRightsReserved")}
           </span>
           <span className="flex flex-wrap justify-center gap-3">
@@ -318,16 +319,18 @@ export function AppLayout({ children }: AppLayoutProps) {
               <Link key={l.to} to={l.to} className="hover:text-foreground">{l.label}</Link>
             ))}
           </span>
-          <span>
-            {t("footer.poweredBy")}{" "}
-            <Link
-              to="/"
-              className="font-medium text-accent-teal transition-colors hover:text-accent-teal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            >
-              Tandava
-            </Link>{" "}
-            &mdash; {t("footer.openSourceStudio")}
-          </span>
+          {showPlatformCredit() && (
+            <span>
+              {t("footer.poweredBy")}{" "}
+              <Link
+                to="/"
+                className="font-medium text-accent-teal transition-colors hover:text-accent-teal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                Tandava
+              </Link>{" "}
+              &mdash; {t("footer.openSourceStudio")}
+            </span>
+          )}
         </div>
       </footer>
     </div>

@@ -310,7 +310,7 @@ Phase 1 is built and waiting to be deployed and checked against a live database:
 
 ### Does Tandava send marketing emails for me?
 
-Planned for the pilot, and built: three automatic emails in your studio's name, on by default and switchable under **Automations**. A guest who booked without an account gets a nudge to save their details and then your intro offer; a first-timer gets a welcome and then the intro offer; a regular who stops coming gets one check-in, timed from their own usual gap between classes (14 to 45 days). Only to people who said yes to your emails, never between 9pm and 8am your time, at most one a day, and every email has a one-click unsubscribe. Birthdays, milestones, pack-running-low and text messages come later. See [PRD-027](prd/PRD-027-crm-marketing-ads-and-migration.md).
+Built: three automatic emails in your studio's name, on by default and switchable under **Automations**. A guest who booked without an account gets a nudge to save their details and then your intro offer; a first-timer gets a welcome and then the intro offer; a regular who stops coming gets one check-in, timed from their own usual gap between classes (14 to 45 days). Only to people who said yes to your emails, never between 9pm and 8am your time, at most one a day, and every email has a one-click unsubscribe. Birthdays, milestones, pack-running-low and text messages come later. See [PRD-027](prd/PRD-027-crm-marketing-ads-and-migration.md).
 
 ### How do referral programs work?
 

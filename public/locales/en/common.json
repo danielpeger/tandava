@@ -85,6 +85,36 @@
     "spot_other": "{{count}} spots",
     "remaining": "{{count}} remaining"
   },
+  "classTime": {
+    "watchAnyTime": "Watch any time",
+    "viewerNote": "That's {{time}} your time ({{zone}})",
+    "viewerNoteOtherDay": "That's {{time}} {{day}} your time ({{zone}})",
+    "zoneTime": "{{name}} time",
+    "zones": {
+      "Pacific/Honolulu": "Hawaii time",
+      "America/Anchorage": "Alaska time",
+      "America/Los_Angeles": "Pacific time",
+      "America/Vancouver": "Pacific time",
+      "America/Phoenix": "Arizona time",
+      "America/Denver": "Mountain time",
+      "America/Boise": "Mountain time",
+      "America/Chicago": "Central time",
+      "America/Mexico_City": "Mexico City time",
+      "America/New_York": "Eastern time",
+      "America/Detroit": "Eastern time",
+      "America/Toronto": "Eastern time",
+      "America/Puerto_Rico": "Atlantic time",
+      "Europe/London": "UK time",
+      "Europe/Dublin": "Ireland time",
+      "Europe/Budapest": "Budapest time",
+      "Asia/Makassar": "Bali time",
+      "Asia/Jakarta": "Jakarta time",
+      "Asia/Bangkok": "Thailand time",
+      "Asia/Kolkata": "India time",
+      "Asia/Tokyo": "Japan time",
+      "Australia/Sydney": "Sydney time"
+    }
+  },
   "language": {
     "label": "Language",
     "changeLanguage": "Change language"
@@ -983,8 +1013,34 @@
       "upcomingClasses": "Upcoming classes",
       "membershipPricing": "Membership & pricing",
       "comingSoon": "Coming soon",
+      "signIn": "Sign in",
+      "signUp": "Sign up",
+      "signUpToBook": "Sign up to book",
       "cOfferingName": "c.offering_name",
       "inPersonClassesOnlyOnlineClassesAndRecordings": "In-person classes only. Online classes and recordings are not included.",
+      "demoOnlyBody": "Public studio storefronts load from a connected backend and aren't available in the demo.",
+      "notPublicBody": "This studio doesn't exist or hasn't made its page public yet.",
+      "comingSoonBody": "{{studio}} is still setting up its classes and schedule.",
+      "seoTitle": "{{studio}} | Classes & Membership",
+      "seoDescription": "Book classes and memberships at {{studio}}.",
+      "dropIn": "{{price}} drop-in",
+      "unlimitedClasses": "Unlimited classes",
+      "classesPerCycle_one": "{{count}} class / cycle",
+      "classesPerCycle_other": "{{count}} classes / cycle",
+      "getStarted": "Get started",
+      "buyPack": "Buy pack",
+      "packSummary": "{{count}} classes · valid {{days}} days",
+      "cycle": {
+        "weekly": "week",
+        "monthly": "month",
+        "quarterly": "quarter",
+        "annual": "year"
+      },
+      "legal": {
+        "terms": "Terms",
+        "privacy": "Privacy",
+        "refunds": "Refunds"
+      },
       "formatpricePPriceCentsCurrency": "formatPrice(p.price_cents, currency)",
       "studionameTCharat0": "(studioName ?? \"T\").charAt(0)",
       "studionameTandava": "studioName ?? \"Tandava"

@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import { Link, NavLink } from "react-router-dom";
 import { LEGAL_LINKS } from "@/content/legal";
 import { STUDIO_SIGNUP_HREF } from "@/lib/audience";
+import { productInitial, productName, showPlatformCredit } from "@/lib/brand";
 
 const NAV_ROUTES = [
   { to: "/", key: "forStudios", end: true },
@@ -34,9 +35,9 @@ function Logo({ dark = false }: { dark?: boolean }) {
           dark ? "bg-lime text-ink" : "bg-ink text-lime"
         }`}
       >
-        t
+        {productInitial()}
       </span>
-      <span className="font-brand text-xl font-extrabold tracking-tight">Tandava</span>
+      <span className="whitespace-nowrap font-brand text-xl font-extrabold tracking-tight">{productName()}</span>
     </span>
   );
 }
@@ -85,7 +86,7 @@ export function MarketingShell({
       </a>
       <header className={classic ? "border-b border-border" : "border-b border-ink/10"}>
         <div className={`${maxWidth} mx-auto flex items-center justify-between gap-4 px-6 py-4`}>
-          <Link to="/">
+          <Link to="/" className="shrink-0">
             <Logo />
             <span className="sr-only"> {t("marketingShell.homeSrOnly")}</span>
           </Link>
@@ -135,9 +136,11 @@ export function MarketingShell({
               <Link key={l.to} to={l.to} className="hover:text-paper">{l.label}</Link>
             ))}
           </div>
-          <p className="mt-6 font-brand-mono text-xs uppercase tracking-[0.2em] text-paper/60">
-            {t("marketingShell.footerLocation")}
-          </p>
+          {showPlatformCredit() && (
+            <p className="mt-6 font-brand-mono text-xs uppercase tracking-[0.2em] text-paper/60">
+              {t("marketingShell.footerLocation")}
+            </p>
+          )}
         </div>
       </footer>
     </div>

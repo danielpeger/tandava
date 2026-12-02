@@ -23,12 +23,11 @@ import { useTranslation } from "react-i18next";
 import { Loader2, Mail } from "lucide-react";
 
 export default function SaveDetails() {
-
   const { t } = useTranslation("booking");
   const { slug = "" } = useParams<{ slug: string }>();
   const { resetPassword, user } = useAuth();
   const { data: storefront } = useStudioStorefront(slug);
-  const studioName = storefront?.studio.name ?? "the studio";
+  const studioName = storefront?.studio.name ?? t("express.studioFallback");
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -43,7 +42,7 @@ export default function SaveDetails() {
     const to = email.trim();
     if (!to.includes("@")) {
       setState("error");
-      setError("Enter the email you booked with.");
+      setError(t("express.enterBookedEmail"));
       return;
     }
     setState("sending");
@@ -59,15 +58,19 @@ export default function SaveDetails() {
 
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead title={`Save your details · ${studioName}`} description="Set a password so booking is one tap next time." noindex />
+      <SEOHead
+        title={t("pages.saveDetails.seoTitle", { studio: studioName })}
+        description={t("pages.saveDetails.seoDescription")}
+        noindex
+      />
       <main className="mx-auto max-w-md px-4 py-12 space-y-4">
         {user ? (
           <Card>
             <CardContent className="pt-6 space-y-3">
-              <h1 className="text-xl font-semibold">You're already signed in</h1>
+              <h1 className="text-xl font-semibold">{t("pages.saveDetails.youReAlreadySignedIn")}</h1>
               <p className="text-sm text-muted-foreground">{t("pages.saveDetails.yourDetailsAreSavedBookYourNextClass")}</p>
               <Button asChild>
-                <Link to={next}>See the schedule</Link>
+                <Link to={next}>{t("pages.saveDetails.seeSchedule")}</Link>
               </Button>
             </CardContent>
           </Card>
@@ -77,11 +80,10 @@ export default function SaveDetails() {
               <Mail className="h-5 w-5" aria-hidden="true" />
               <h1 className="text-xl font-semibold">{t("pages.expressBooking.checkYourEmail")}</h1>
               <p className="text-sm text-muted-foreground">
-                If {email.trim()} has booked at {studioName}, a link is on its way. Open it to set a password. It works
-                once and expires after a short time.
+                {t("pages.saveDetails.sentBody", { email: email.trim(), studio: studioName })}
               </p>
               <Link to={next} className="text-sm text-primary hover:underline">
-                Back to {studioName}
+                {t("express.backToStudio", { studio: studioName })}
               </Link>
             </CardContent>
           </Card>
@@ -93,8 +95,7 @@ export default function SaveDetails() {
                 <HelpTip id="save-your-details" />
               </div>
               <p className="text-sm text-muted-foreground">
-                Set a password on the email you booked {studioName} with. Next time booking is one tap, and you can buy a
-                class pack or membership.
+                {t("pages.saveDetails.introBody", { studio: studioName })}
               </p>
               <form
                 className="flex flex-col gap-2"
@@ -113,7 +114,11 @@ export default function SaveDetails() {
                   placeholder={t("pages.expressBooking.youExampleCom")}
                 />
                 <Button type="submit" disabled={state === "sending"}>
-                  {state === "sending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : "Email me a link"}
+                  {state === "sending" ? (
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    t("express.emailMeLink")
+                  )}
                 </Button>
               </form>
               {error && (
@@ -121,9 +126,6 @@ export default function SaveDetails() {
                   {error}
                 </p>
               )}
-              <Link to={next} className="text-sm text-muted-foreground hover:underline">
-                No thanks, take me to the schedule
-              </Link>
             </CardContent>
           </Card>
         )}

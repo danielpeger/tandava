@@ -1,6 +1,7 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { productInitial } from "@/lib/brand";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -95,7 +96,7 @@ export function TeachLayout({ children }: TeachLayoutProps) {
             </Button>
             <Link to="/teach" className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-                <span className="text-sm font-bold text-primary-foreground">T</span>
+                <span className="text-sm font-bold text-primary-foreground">{productInitial()}</span>
               </div>
               <div className="hidden sm:block">
                 <p className="text-sm font-semibold leading-none">

@@ -9,6 +9,7 @@ import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
 import { SEOHead } from "@/components/seo/SEOHead";
+import { productInitial, productName } from "@/lib/brand";
 import { Eye, EyeOff, Mail, Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { authHref, resolveAfterAuth, safeNext, stashReturn } from "@/lib/authReturn";
@@ -87,7 +88,7 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex">
-      <SEOHead title="Sign In" description="Sign in to your Tandava account to book classes, track your practice, and connect with your yoga community." canonical="/auth/login" noindex />
+      <SEOHead title="Sign In" description={`Sign in to your ${productName()} account to book classes, track your practice, and connect with your yoga community.`} canonical="/auth/login" noindex />
       {/* Left side - Form */}
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-md space-y-8">
@@ -95,9 +96,9 @@ const Login = () => {
           <div className="text-center">
             <Link to="/" className="inline-flex items-center gap-2 mb-8">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-                <span className="text-xl font-bold text-primary-foreground">T</span>
+                <span className="text-xl font-bold text-primary-foreground">{productInitial()}</span>
               </div>
-              <span className="text-2xl font-semibold tracking-tight">Tandava</span>
+              <span className="text-2xl font-semibold tracking-tight">{productName()}</span>
             </Link>
             <h1 className="text-2xl font-bold tracking-tight">{t('welcomeBack')}</h1>
             <p className="text-muted-foreground mt-2">
@@ -249,7 +250,7 @@ const Login = () => {
         <div className="max-w-md text-center">
           <div className="mb-8">
             <div className="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-primary shadow-lg">
-              <span className="text-4xl font-bold text-primary-foreground">T</span>
+              <span className="text-4xl font-bold text-primary-foreground">{productInitial()}</span>
             </div>
           </div>
           <h2 className="text-3xl font-bold mb-4">{isOwnerFlow ? t('studioPracticeTitle') : t('practiceAwaits')}</h2>

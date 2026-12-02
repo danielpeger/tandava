@@ -6,6 +6,7 @@ import { SEOHead } from '@/components/seo/SEOHead';
 import { checkoutReturnScheme } from '@/lib/native/checkout';
 import { parseNativeApp } from '@/lib/native/platform';
 import { useTranslation } from 'react-i18next';
+import { brandedCopy, productName } from '@/lib/brand';
 
 export function CheckoutReturn() {
   const [params] = useSearchParams();
@@ -17,7 +18,7 @@ export function CheckoutReturn() {
     <main className="min-h-dvh bg-background px-6 flex items-center justify-center">
       <SEOHead noindex />
       <div className="max-w-sm text-center space-y-5">
-        <p className="text-sm text-muted-foreground">{t('checkoutReturn.brand')}</p>
+        <p className="text-sm text-muted-foreground">{productName()}</p>
         <h1 className="text-3xl font-semibold">
           {billing ? t('checkoutReturn.billingTitle') : t('checkoutReturn.practiceTitle')}
         </h1>
@@ -27,7 +28,7 @@ export function CheckoutReturn() {
         {app && (
           <Button asChild className="w-full">
             <a href={checkoutReturnScheme(app, billing)}>
-              {app === 'studio' ? t('checkoutReturn.returnToStudio') : t('checkoutReturn.returnToApp')}
+              {brandedCopy(app === 'studio' ? t('checkoutReturn.returnToStudio') : t('checkoutReturn.returnToApp'))}
             </a>
           </Button>
         )}

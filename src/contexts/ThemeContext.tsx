@@ -34,8 +34,8 @@ export const STARTER_THEMES: StudioTheme[] = [
     // The default: no overrides, so the tokens in src/index.css apply as written.
     id: 'tandava-paper',
     name: 'Tandava Paper',
-    description: 'Light paper, ink text and a lime highlight. The default Tandava look.',
-    previewColors: ['#fff8ee', '#0e0a12', '#d7ff3f', '#3ee6d2'],
+    description: 'Light paper, ink text and a warm sand highlight. The default Tandava look.',
+    previewColors: ['#fff8ee', '#0e0a12', '#aea17e', '#3ee6d2'],
     cssVariables: {},
   },
   {

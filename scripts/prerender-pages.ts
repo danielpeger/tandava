@@ -27,7 +27,7 @@ import {
   type MarketingPage,
 } from "../src/content/marketing/pages";
 import { homeLd, landingLd, REPO_URL, SUPPORT_EMAIL } from "../src/content/marketing/schema";
-import { helpFor } from "../src/content/help";
+import { helpFor } from "../src/lib/help/enCopy";
 import { parseHomeMode } from "../src/lib/homeMode";
 import { apexStudioSlugFromEnv } from "../src/lib/singleStudio";
 
