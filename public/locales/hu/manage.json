@@ -865,7 +865,7 @@
       "thatDidnTWork": "Ez nem működött.",
       "teachersAndFrontDeskWhoSignInTo": "Oktatók és recepciósok, akik a Tandava Studio appba lépnek be.",
       "howYourTeamGetsIn": "Hogyan jut be a csapatod?",
-      "noEmailAskThemToCheckSpamOr": "Nem jött e-mail? Nézzék meg a spamet, vagy koppints a Meghívó újraküldésére. Az appban nincs regisztráció: csak az léphet be, akit ide felveszel.",
+      "noEmailAskThemToCheckSpamOr": "Nem jött e-mail? Nézzék meg a spamet, vagy kattints a Meghívó újraküldésére. Az appban nincs regisztráció: csak az léphet be, akit ide felveszel.",
       "itSJustYouSoFarAddYour": "Egyelőre csak te vagy. Add hozzá fent az első oktatót vagy recepcióst.",
       "everyAddRoleChangeAndRemovalIsRecorded": "Minden hozzáadás, szerepkörváltás és eltávolítás ide kerül, és nem szerkeszthető.",
       "fullName": "Teljes név",
@@ -898,7 +898,7 @@
       "toastInviteEmailed": "Meghívót küldtünk: {{email}}.",
       "toastExistingAccount": "A(z) {{email}} címhez már van Tandava-fiók, ezért nem kellett meghívót küldeni. A szokásos jelszavával lép be.",
       "steps": {
-        "addMember": "Koppints a Csapattag hozzáadása gombra. Add meg a nevét, e-mail címét és szerepét.",
+        "addMember": "Kattints a Csapattag hozzáadása gombra. Add meg a nevét, e-mail címét és szerepét.",
         "acceptInvite": "Kap egy e-mailt a Tandavától, elfogadja a meghívót, és választ egy jelszót.",
         "signInApp": "Megnyitja a Tandava Studio appot, és ugyanazzal az e-mail címmel és jelszóval belép."
       },

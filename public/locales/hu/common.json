@@ -1163,7 +1163,7 @@
     "studio": {
       "scanCheckin": {
         "scanPasses": "Belépők beolvasása",
-        "membersOpenMyScheduleAndTapCheckIn": "A tagok megnyitják a Saját órarendet, és a Bejelentkezési kártyára koppintanak. Olvasd be, és már bent is vannak.",
+        "membersOpenMyScheduleAndTapCheckIn": "A tagok megnyitják a Saját órarendet, és a Bejelentkezési kártyára kattintanak. Olvasd be, és már bent is vannak.",
         "scanningIsForStudioStaffAskTheStudio": "A beolvasás a stúdió munkatársainak szól. Kérd meg a tulajdonost, hogy vegyen fel recepciósnak vagy oktatónak.",
         "scanningWorksInTheTandavaStudioAppOn": "A beolvasás iPhone-on a Tandava Studio appban működik. A weben az óra névsorából jelentkeztetheted be a tagokat."
       }
@@ -1278,7 +1278,7 @@
             "route": "/manage",
             "title": "Tulajdonosi műszerfal",
             "body": "Ez a műszerfalad: a mai órarend, a fő számok, a legutóbbi mozgások és a figyelmeztetések. Itt van a bevétel, a részvételi trend és a nyitott teendők is.",
-            "hint": "Koppints más időszakokra a diagramokon, vagy nézd meg a figyelmeztetéseket."
+            "hint": "Kattints más időszakokra a diagramokon, vagy nézd meg a figyelmeztetéseket."
           },
           {
             "route": "/manage/schedule",

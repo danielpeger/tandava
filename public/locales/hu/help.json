@@ -6,7 +6,7 @@
     },
     "add-team": {
       "question": "Hogyan adok hozzá oktatókat és recepcióst?",
-      "answer": "A weben nyisd meg a Kezelést, majd a Csapatot, és koppints a Csapattag hozzáadása gombra. Add meg a nevét, az e-mailjét és a szerepkörét. Kap egy levelet a Tandavától, elfogadja a meghívót, és választ egy jelszót. Utána megnyitja a Tandava Studio appot, és ezzel az e-mail címmel meg jelszóval belép. A beállítás „Csapat hozzáadása” lépésében is megteheted. Csak az léphet be a stúdiódba, akit hozzáadsz — az appban nincs regisztrációs képernyő."
+      "answer": "A weben nyisd meg a Kezelést, majd a Csapatot, és kattints a Csapattag hozzáadása gombra. Add meg a nevét, az e-mailjét és a szerepkörét. Kap egy levelet a Tandavától, elfogadja a meghívót, és választ egy jelszót. Utána megnyitja a Tandava Studio appot, és ezzel az e-mail címmel meg jelszóval belép. A beállítás „Csapat hozzáadása” lépésében is megteheted. Csak az léphet be a stúdiódba, akit hozzáadsz — az appban nincs regisztrációs képernyő."
     },
     "team-roles": {
       "question": "Milyen szerepkört adjak kinek?",
@@ -14,11 +14,11 @@
     },
     "team-invite-missing": {
       "question": "Az oktatóm nem kapta meg a meghívót, vagy nem tud bejelentkezni",
-      "answer": "Először nézd meg a spam mappát, hátha oda ment a Tandava levele. A tulajdonos újraküldheti: Kezelés → Csapat → Meghívó újraküldése a név mellett. A meghívó linkje egyszer használható. Ha már felhasználták, a munkatárs a bejelentkezésnél az Elfelejtett jelszóra koppint, megadja a meghívott e-mail címet, és a levélben kapott linkkel új jelszót állít. Ha valaki elment a stúdióból, a tulajdonos a Kikapcsolás gombbal elveszi a hozzáférését."
+      "answer": "Először nézd meg a spam mappát, hátha oda ment a Tandava levele. A tulajdonos újraküldheti: Kezelés → Csapat → Meghívó újraküldése a név mellett. A meghívó linkje egyszer használható. Ha már felhasználták, a munkatárs a bejelentkezésnél az Elfelejtett jelszóra kattint, megadja a meghívott e-mail címet, és a levélben kapott linkkel új jelszót állít. Ha valaki elment a stúdióból, a tulajdonos a Kikapcsolás gombbal elveszi a hozzáférését."
     },
     "team-offboarding": {
       "question": "Valaki elment a stúdióból, vagy más munkát váltott. Mit tegyek?",
-      "answer": "Nyisd meg a Kezelést, majd a Csapatot. Eltávolításhoz koppints a Kikapcsolás gombra a név mellett. Azonnal elveszíti a hozzáférést a weben és az appban is. A közelgő óráin „Nincs oktató” jelenik meg, hogy az Órarendben új oktatót válassz — a korábbi órák és bejelentkezések megmaradnak. Szerepkörváltáshoz válassz újat a név melletti listából. Minden hozzáadás, szerepkörváltás és eltávolítás ott van a Csapat előzményeiben: ki csinálta, és mikor."
+      "answer": "Nyisd meg a Kezelést, majd a Csapatot. Eltávolításhoz kattints a Kikapcsolás gombra a név mellett. Azonnal elveszíti a hozzáférést a weben és az appban is. A közelgő óráin „Nincs oktató” jelenik meg, hogy az Órarendben új oktatót válassz — a korábbi órák és bejelentkezések megmaradnak. Szerepkörváltáshoz válassz újat a név melletti listából. Minden hozzáadás, szerepkörváltás és eltávolítás ott van a Csapat előzményeiben: ki csinálta, és mikor."
     },
     "need-to-host": {
       "question": "Kell saját szervert telepítenem vagy üzemeltetnem valamit?",

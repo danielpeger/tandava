@@ -142,7 +142,7 @@
     "bookThisClass": "Óra foglalása",
     "saveEmailSentBody": "Linket küldtünk a(z) {{email}} címre. Állíts be jelszót, és a(z) {{studio}} foglalásaid a fiókodhoz tartoznak.",
     "saveEmailFootnote": "A link egyszer használható, és hamar lejár. Ha nem nyitod meg, semmi nem változik.",
-    "saveDetailsBody": "Állíts jelszót arra az e-mail címre, amellyel foglaltál. Legközelebb egy koppintás, és vehetsz bérletet vagy tagságot a(z) {{studio}} stúdióban.",
+    "saveDetailsBody": "Állíts jelszót arra az e-mail címre, amellyel foglaltál. Legközelebb egy kattintás, és vehetsz bérletet vagy tagságot a(z) {{studio}} stúdióban.",
     "emailMeLink": "Link kérése e-mailben",
     "enterBookedEmail": "Add meg azt az e-mail címet, amellyel foglaltál.",
     "seoTitle": "{{className}} foglalása · {{studio}}",
@@ -177,7 +177,7 @@
     "practiceDesc": "A foglalás és a vásárlás állapota az appban van. A fizetés megerősítése eltarthat egy pillanatig.",
     "returnToStudio": "Vissza a Tandava Studio appba",
     "returnToApp": "Vissza a Tandavába",
-    "tapDone": "A Kész gombra koppintva is bezárhatod ezt az ablakot.",
+    "tapDone": "A Kész gombra kattintva is bezárhatod ezt az ablakot.",
     "statusTitle": "Ellenőrizd a vásárlást",
     "statusDesc": "A megerősített foglalások a Saját órarenden látszanak. A bérletek és tagságok a fiókodban jelennek meg, amint a fizetés átment.",
     "viewSchedule": "Saját órarend",
@@ -227,12 +227,12 @@
     },
     "saveDetails": {
       "youReAlreadySignedIn": "Már be vagy jelentkezve",
-      "yourDetailsAreSavedBookYourNextClass": "Az adataid mentve vannak. A következő órát egy koppintással foglalhatod.",
+      "yourDetailsAreSavedBookYourNextClass": "Az adataid mentve vannak. A következő órát egy kattintással foglalhatod.",
       "seoTitle": "Adatok mentése · {{studio}}",
-      "seoDescription": "Állíts jelszót, hogy legközelebb egy koppintással foglalhass.",
+      "seoDescription": "Állíts jelszót, hogy legközelebb egy kattintással foglalhass.",
       "seeSchedule": "Órarend megtekintése",
       "sentBody": "Ha a(z) {{email}} címmel foglaltál a(z) {{studio}} stúdióban, küldtünk egy linket. Nyisd meg a jelszó beállításához. Egyszer használható, és hamar lejár.",
-      "introBody": "Állíts jelszót arra az e-mail címre, amellyel a(z) {{studio}} stúdióban foglaltál. Legközelebb egy koppintás, és vehetsz bérletet vagy tagságot."
+      "introBody": "Állíts jelszót arra az e-mail címre, amellyel a(z) {{studio}} stúdióban foglaltál. Legközelebb egy kattintás, és vehetsz bérletet vagy tagságot."
     }
   },
   "memberPanel": {
