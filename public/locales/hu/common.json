@@ -2,7 +2,7 @@
   "nav": {
     "home": "Kezdőlap",
     "schedule": "Órarend",
-    "onDemand": "Igény szerinti",
+    "onDemand": "Videók",
     "events": "Események",
     "instructors": "Oktatók",
     "mySchedule": "Saját órarend",
@@ -17,7 +17,7 @@
   },
   "roles": {
     "owner": "Tulajdonos",
-    "admin": "Rendszergazda",
+    "admin": "Admin",
     "teacher": "Oktató",
     "front_desk": "Recepció",
     "student": "Tag",
@@ -27,7 +27,7 @@
     "active": "Aktív",
     "inactive": "Inaktív",
     "pending": "Függőben",
-    "cancelled": "Törölve",
+    "cancelled": "Lemondva",
     "expired": "Lejárt",
     "paused": "Szüneteltetve"
   },
@@ -44,9 +44,9 @@
     "reset": "Visszaállítás",
     "back": "Vissza",
     "next": "Következő",
-    "loading": "Loading...",
-    "sending": "Sending...",
-    "processing": "Processing..."
+    "loading": "Betöltés...",
+    "sending": "Küldés...",
+    "processing": "Feldolgozás..."
   },
   "levels": {
     "beginner": "Kezdő",
@@ -127,7 +127,7 @@
   "type": {
     "class": "Óra",
     "workshop": "Workshop",
-    "retreat": "Tábor",
+    "retreat": "Elvonulás",
     "appointment": "Időpont"
   },
   "guest": "Vendég",
@@ -139,229 +139,229 @@
   "demo": {
     "title": "Tandava demó stúdió",
     "switchRole": "Váltás:",
-    "studioOwner": "Stúdió tulajdonos",
+    "studioOwner": "Stúdiótulajdonos",
     "demoMode": "(Demó mód)",
     "pages": {
       "root": {
         "title": "Demó kezdőlap",
-        "description": "Válasszon szerepet a platform különböző nézőpontokból való felfedezéséhez.",
-        "techNote": "Ez a demo belépési pont. A gyártás során ez lenne a stúdió nyilvános weboldala."
+        "description": "Válassz szerepet, és nézd meg a platformot más szemszögből.",
+        "techNote": "Ez a demó belépője. Élesben ez lenne a stúdió nyilvános oldala."
       },
       "home": {
-        "title": "Stúdió Otthon",
-        "description": "A fő céloldal: a mai órák, ajánlatok, tanárok, árak és helyszínek.",
-        "techNote": "Az Oxatl Yoga bemutató adatait használja. Létrehozva: OXATL_SCHEDULE, OXATL_CLASS_TYPES, OXATL_TEACHERS és OXATL_LOCATIONS."
+        "title": "Stúdió kezdőlap",
+        "description": "A főoldal: mai órák, kínálat, oktatók, árak és helyszínek.",
+        "techNote": "Az Oxatl Yoga demóadatait használja. Forrás: OXATL_SCHEDULE, OXATL_CLASS_TYPES, OXATL_TEACHERS és OXATL_LOCATIONS."
       },
       "schedule": {
         "title": "Órarend",
-        "description": "Böngésszen, szűrjön és foglaljon le órákat. Megmutatja az órákat, műhelyeket, elvonulásokat és privát foglalkozásokat.",
-        "techNote": "Ütemezési adatok a menetrend_szabályaiból (ismétlődő) és a class_occurrences táblából (egyedi). A BookingModal kezeli a fizetési folyamatot."
+        "description": "Böngéssz, szűrj és foglalj órát. Órák, workshopok, elvonulások és magánórák.",
+        "techNote": "Az órarend a schedule_rules (ismétlődő) és a class_occurrences (egyedi órák) táblából jön. A fizetést a BookingModal viszi."
       },
       "my-schedule": {
-        "title": "Saját ütemterv",
-        "description": "Tekintse meg a közelgő és korábbi foglalásokat. Törölje a foglalásokat, értékelje az elmúlt órákat.",
-        "techNote": "Foglalási táblázat státuszával: ELFOGLALVA, BELÉPTETT, TÖRÖLT, NINCS_MEGJELENÍTÉS, VÁRAKOZTATVA."
+        "title": "Saját órarend",
+        "description": "Közelgő és korábbi foglalások. Foglalás lemondása, elmúlt órák értékelése.",
+        "techNote": "Foglalások tábla állapottal: BOOKED, CHECKED_IN, CANCELED, NO_SHOW, WAITLISTED."
       },
       "community": {
         "title": "Közösség és statisztika",
-        "description": "Statisztikák, sorozatok, ranglisták, baráti kapcsolatok gyakorlása. Gamification réteg a megőrzéshez.",
-        "techNote": "Az elkötelezettség_profiles tábla működteti. A csíkok, mérföldkövek és baráti tevékenység szerveroldalon számítva."
+        "description": "Gyakorlási statisztikák, sorozatok, ranglisták, barátok. Játékos réteg a megtartáshoz.",
+        "techNote": "Az engagement_profiles tábla hajtja. A sorozatok, mérföldkövek és a barátok aktivitása szerveroldalon számolódik."
       },
       "account": {
         "title": "Fiókbeállítások",
         "description": "Profiladatok, tagságok, fizetési módok, számlázási előzmények, értesítési beállítások.",
-        "techNote": "A profiltáblázatban tárolt profil. A tagság a Member_memberships-en keresztül kapcsolódik a jogosultság nyomon követéséhez."
+        "techNote": "A profil a profiles táblában van. A tagság a member_memberships táblán keresztül kapcsolódik a jogosultsághoz."
       },
       "on-demand": {
-        "title": "Igény szerinti könyvtár",
-        "description": "Böngésszen a rögzített órák között stílus, időtartam és nehézségi fok szerint. Streamelj vagy tölts le offline módban.",
-        "techNote": "A Supabase Storage-ban tárolt videotartalom aláírt URL-címeken keresztül történő streameléssel. Haladás követése felhasználónként."
+        "title": "Videótár",
+        "description": "Felvételek böngészése stílus, hossz és nehézség szerint. Stream vagy letöltés offline nézéshez.",
+        "techNote": "A videók a Supabase Storage-ban vannak, aláírt URL-en streamelve. A haladás felhasználónként követett."
       },
       "studios": {
         "title": "Stúdiók",
-        "description": "Böngésszen a stúdióhelyek között a részletekkel, fényképekkel és helyszínenkénti órarendekkel.",
+        "description": "Stúdióhelyszínek böngészése részletekkel, fotókkal és helyszínenkénti órarenddel.",
         "techNote": "Stúdiók és helyszínek táblái RLS-sel. Minden helyszínhez termek tartoznak."
       },
       "instructors": {
         "title": "Oktatók",
-        "description": "Ismerje meg a tanári csapatot: életrajzok, szakterületek, minősítések és menetrendek.",
-        "techNote": "Tanári profilok szakterületekkel. A class_occurrences-ből történő lehívások ütemezése a tanári_azonosító alapján."
+        "description": "Ismerd meg az oktatókat: bemutatkozás, szakterület, képesítés és órarend.",
+        "techNote": "Oktatói profilok szakterületekkel. Az órarend a class_occurrences táblából jön teacher_id szerint."
       },
       "manage": {
-        "title": "Menedzsment műszerfal",
-        "description": "A tulajdonos irányítópultja: a mai ütemterv, a KPI-k, a figyelmeztetések és a legutóbbi tevékenységek egy pillantással.",
-        "techNote": "KPI-k az analytics_daly függvényből. A foglalásokból, tagságokból és class_occurrencesből számított figyelmeztetések."
+        "title": "Kezelő műszerfal",
+        "description": "A tulajdonos műszerfala: mai órarend, fő számok, figyelmeztetések és a legutóbbi mozgások egy helyen.",
+        "techNote": "A fő számok az analytics_daily-ből jönnek. A figyelmeztetések a foglalásokból, tagságokból és a class_occurrences-ből számolódnak."
       },
       "manage_schedule": {
-        "title": "Menetrendkezelés",
-        "description": "Kezelje a heti órarendet. Előfizetések keresése, órák lemondása, hallgatók értesítése.",
-        "techNote": "Az ütemezési_szabályokat használja az ismétlődő mintákhoz, a class_occurrences pedig a példányokhoz. A felülírások nem változtatják meg a szabályt."
+        "title": "Órarend kezelése",
+        "description": "Heti órarend kezelése. Helyettes keresése, óra lemondása, tagok értesítése.",
+        "techNote": "A schedule_rules az ismétlődő mintákhoz, a class_occurrences az egyes órákhoz. A felülírás nem változtatja meg a szabályt."
       },
       "manage_students": {
-        "title": "Diákmenedzsment",
-        "description": "Keresés az összes hallgatóban: profilok, tagságok, látogatási előzmények, elköteleződési állapot, lemondások.",
-        "techNote": "A tanulólista studio_id alapján RLS-en keresztül szűrve. Az elköteleződési profilok biztosítják a lemorzsolódás kockázatát."
+        "title": "Tagok kezelése",
+        "description": "Keresés a tagok között: profil, tagság, látogatások, aktivitás, nyilatkozatok.",
+        "techNote": "A taglista studio_id szerint, RLS-sel szűrve. Az engagement profilok adják a lemorzsolódási kockázatot."
       },
       "manage_teachers": {
-        "title": "Tanármenedzsment",
-        "description": "Kezelheti az oktatói profilokat, a fizetési arányokat, a rendelkezésre állást, a minősítéseket és a teljesítményt.",
-        "techNote": "Tanári profilok fizetési rátával, szakterületekkel, bizonyítványkövetéssel. Az ütemezéshez a tanár_azonosítón keresztül kapcsolódik."
+        "title": "Oktatók kezelése",
+        "description": "Oktatói profilok, óradíjak, tanítási idő, képesítések és teljesítmény.",
+        "techNote": "Oktatói profilok óradíjjal, szakterülettel, képesítéskövetéssel. Az órarendhez teacher_id köti."
       },
       "manage_offerings": {
-        "title": "Óráajánlatok",
-        "description": "Órátípusok meghatározása: nevek, leírások, időtartamok, szintek, kapacitás és színek.",
-        "techNote": "Az ajánlatok táblázata sablonokat határoz meg. class_occurrences referencia ajánlatazonosítója minden ütemezett órához."
+        "title": "Óratípusok",
+        "description": "Óratípusok: név, leírás, hossz, szint, férőhely és szín.",
+        "techNote": "Az offerings tábla a sablon. Minden kiírt óra offering_id-vel hivatkozik rá."
       },
       "manage_events": {
         "title": "Rendezvények és workshopok",
-        "description": "Hozzon létre műhelyeket, képzéseket, elvonulásokat és sorozatokat lépcsőzetes árképzéssel és regisztrációval.",
-        "techNote": "Az események elkülönülnek a normál óráktól, saját munkamenetekkel, árképzési szintekkel és regisztrációs folyamattal rendelkeznek."
+        "description": "Workshopok, képzések, elvonulások és sorozatok lépcsős árazással és jelentkezéssel.",
+        "techNote": "Az események külön élnek a rendes óráktól: saját alkalmak, árszintek és jelentkezés."
       },
       "manage_financials": {
         "title": "Pénzügyek",
-        "description": "Tagsági típusok, órácsomagok, tranzakciós előzmények. A stúdió pénzügyi gerince.",
-        "techNote": "A Tranzakciós táblázat nyomon követi az összes fizetést. A Stripe Connect kezeli a fizetések feldolgozását."
+        "description": "Tagságtípusok, órabérletek, tranzakciók. A stúdió pénzügyi gerince.",
+        "techNote": "A transactions tábla minden fizetést követ. A feldolgozást a Stripe Connect viszi."
       },
       "manage_analytics": {
         "title": "Elemzési központ",
-        "description": "Studio állapotpontszám, benchmark-összehasonlítások és útvonalak a részletes elemzési irányítópultokhoz.",
+        "description": "Stúdió-állapotpontszám, összevetések, és ugrás a részletes elemző oldalakra.",
         "techNote": "Összesítések az analytics_daily, engagement_profiles, mrr_snapshots és clv_cohorts értékekből."
       },
       "manage_settings": {
         "title": "Stúdió beállításai",
-        "description": "Konfigurálhatja a stúdió adatait, helyeit, helyiségeit, házirendjeit, márkaépítését és integrációit.",
-        "techNote": "A stúdióasztalon tárolt beállítások. A téma testreszabása egyéni CSS-tulajdonságokat használ."
+        "description": "Stúdióadatok, helyszínek, termek, szabályzatok, arculat és összekötések.",
+        "techNote": "A beállítások a studios táblán vannak. Az arculat CSS-változókat használ."
       },
       "manage_import": {
         "title": "Adatimportálás",
-        "description": "Lépjen át másik platformról CSV-fájllal. A rendszer az oszlopokat leképezi, és ellenőrzi az adatokat, hogy nincs-e probléma.",
-        "techNote": "Az importcsatlakozók felismerik a MindBody, Momence, Walla elrendezéseket. Először a szárazonfutás mód érvényesül."
+        "description": "Átköltözés másik platformról CSV-vel. Az oszlopokat párosítjuk, az adatokat ellenőrizzük.",
+        "techNote": "Az import felismeri a MindBody, Momence és Walla exportot. Először próbaimport fut."
       },
       "manage_onboarding": {
         "title": "Stúdió bevezető",
-        "description": "Irányított beállítás: Fresh Start, Import & Setup vagy Quick Launch útvonalak.",
-        "techNote": "Haladás a studio_onboarding táblázatban. Minden lépés átugorható és újra megtekinthető."
+        "description": "Vezetett beállítás: tiszta lap, import, vagy gyors indulás.",
+        "techNote": "A haladás a studio_onboarding táblában van. Minden lépés kihagyható és újranézhető."
       },
       "manage_products": {
         "title": "Termékek",
-        "description": "Kiskereskedelmi termékek: szőnyegek, kellékek, áruk. Kövesse nyomon a készletet és az értékesítést.",
-        "techNote": "Termékek táblázat változatokkal, árakkal és készletszintekkel helyenként."
+        "description": "Bolti termékek: szőnyegek, eszközök, ajándéktárgyak. Készlet és eladás követése.",
+        "techNote": "A products tábla változatokkal, árakkal és helyszínenkénti készlettel."
       },
       "manage_inventory": {
         "title": "Leltár",
-        "description": "Kövesse nyomon a termékek készletszintjét a különböző helyszíneken. Alacsony készletű riasztások és átrendelési pontok.",
-        "techNote": "Helyenként nyomon követett készlet. A beszerzési rendelések a szállítókra hivatkoznak a készletek feltöltéséhez."
+        "description": "Készletszintek követése helyszínenként. Alacsony készlet jelzése és utánrendelési pontok.",
+        "techNote": "A készlet helyszínenként követett. A beszerzési rendelések a beszállítókhoz kötődnek."
       },
       "manage_reports": {
         "title": "Jelentések",
-        "description": "Jelentések a részvételről, a bevételekről, a tanári teljesítményről és a megtartásról.",
-        "techNote": "A jelentések lekérdezik az analytics_daily és a tranzakciós táblákat dátumtartomány-szűréssel."
+        "description": "Jelentések részvételről, bevételről, oktatói teljesítményről és megtartásról.",
+        "techNote": "A jelentések az analytics_daily és a tranzakciós táblákat kérdezik dátumtartománnyal."
       },
       "manage_promo-codes": {
-        "title": "Promóciós kódok",
-        "description": "Hozzon létre és kezeljen promóciós kódokat a tagságok és az órácsomagok kedvezményeihez.",
-        "techNote": "Promóciós kódok felhasználási korlátokkal, lejárati dátumokkal és százalékos vagy fix összegű kedvezményekkel."
+        "title": "Kedvezménykódok",
+        "description": "Kedvezménykódok tagság- és bérletkedvezményekhez.",
+        "techNote": "Kedvezménykódok felhasználási korlátokkal, lejárattal, százalékos vagy fix összegű kedvezménnyel."
       },
       "manage_campaigns": {
         "title": "Kampányok",
-        "description": "E-mailes és SMS-es marketingkampányok, amelyekkel a hallgatókat hirdetményekkel és promóciókkal érheti el.",
-        "techNote": "Kampányépítő közönségszegmentálással, ütemezéssel és megjelenítéskövetéssel."
+        "description": "E-mailes és SMS-es kampányok, hogy hírekkel és akciókkal elérd a tagokat.",
+        "techNote": "Kampányszerkesztő közönségszegmensekkel, időzítéssel és kézbesítéskövetéssel."
       },
       "manage_tasks": {
         "title": "Feladatok",
-        "description": "Stúdiófeladatok: rendeljen hozzá és kövesse nyomon a műveleti feladatokat a csapat számára.",
-        "techNote": "Egyszerű feladatrendszer hozzárendeléssel, határidőkkel és a teljesítések nyomon követésével."
+        "description": "Stúdiófeladatok: kiosztás és követés a csapatnak.",
+        "techNote": "Egyszerű feladatrendszer felelőssel, határidővel és készre jelöléssel."
       },
       "manage_sms-inbox": {
         "title": "SMS bejövő üzenetek",
-        "description": "Kétirányú SMS üzenetküldés diákokkal. Emlékeztetők küldése, kérdések megválaszolása.",
-        "techNote": "SMS Twilio integráción keresztül. Beszélgetési szálkezeléssel tárolt üzenetek."
+        "description": "Kétirányú SMS a tagokkal. Emlékeztető küldése, kérdések megválaszolása.",
+        "techNote": "SMS Twilio-n keresztül. Az üzenetek beszélgetésenként tárolódnak."
       },
       "manage_landing-pages": {
         "title": "Céloldalak",
-        "description": "Hozzon létre egyéni céloldalakat promóciókhoz, eseményekhez és szezonális kampányokhoz.",
-        "techNote": "Egyszerű oldalkészítő konfigurálható szakaszokkal, képekkel és CTA-kkal."
+        "description": "Egyedi céloldalak akciókhoz, eseményekhez és szezonális kampányokhoz.",
+        "techNote": "Egyszerű oldalszerkesztő állítható szekciókkal, képekkel és gombokkal."
       },
       "manage_utm-builder": {
         "title": "UTM-építő",
-        "description": "UTM-címkével ellátott hivatkozások létrehozása a marketingkampányok hatékonyságának nyomon követéséhez.",
-        "techNote": "UTM-paramétereket generál a Google Analytics nyomon követéséhez. Tárolja a linkelőzményeket."
+        "description": "UTM-címkés linkek a marketingkampányok méréséhez.",
+        "techNote": "UTM-paramétereket gyárt a Google Analyticshez. Tárolja a linkelőzményeket."
       },
       "manage_notification-settings": {
         "title": "Értesítési beállítások",
-        "description": "Konfigurálja, hogy mely értesítéseket és hogyan kapja meg: e-mailben, SMS-ben vagy alkalmazáson belül.",
-        "techNote": "Értesítési beállítások felhasználónként. Szolgáltató-agnosztikus: Újraküldés, SendGrid, SMTP vagy konzol."
+        "description": "Milyen értesítést kapsz, és hogyan: e-mail, SMS vagy az appban.",
+        "techNote": "Értesítési beállítások felhasználónként. Szolgáltatótól független: Resend, SendGrid, SMTP vagy konzol."
       },
       "teach": {
-        "title": "Tanári irányítópult",
-        "description": "Az Ön tanítási áttekintése: mai órák bejelentkezésekkel, közelgő órarend, tippek és alkérések.",
-        "techNote": "A tanári profil_azonosítója szerint szűrve. Csak az óráikat és a bevételeiket jeleníti meg."
+        "title": "Oktatói műszerfal",
+        "description": "Tanítási áttekintő: mai órák bejelentkezéssel, közelgő órarend, borravalók és helyettesítési kérések.",
+        "techNote": "Az oktató profile_id-ja szerint szűrve. Csak a saját óráit és bevételeit mutatja."
       },
       "teach_schedule": {
-        "title": "Tanítási ütemterv",
-        "description": "Az Ön teljes órarendje: közelgő és múltbeli órák a beiratkozási számokkal.",
-        "techNote": "class_occurrences tanári_azonosító alapján szűrve. Megmutatja az egyes órák lefoglalt/kapacitásait."
+        "title": "Tanítási órarend",
+        "description": "A teljes órarended: közelgő és korábbi órák a jelentkezők számával.",
+        "techNote": "class_occurrences teacher_id szerint szűrve. Minden óránál látszik a foglalt/férőhely."
       },
       "teach_subs": {
         "title": "Helyettesítések",
-        "description": "Kérjen előfizetéseket óráihoz, vagy vegyen fel nyitott allehetőségeket más tanároktól.",
-        "techNote": "Alkérések táblázata állapotkövetéssel. Rendelkezésre álló subok szakterületenként."
+        "description": "Kérj helyettest az óráidra, vagy vállalj nyitott helyettesítést más oktatóktól.",
+        "techNote": "Helyettesítési kérések állapottal. A szabad oktatók szakterület szerint párosítva."
       },
       "teach_earnings": {
         "title": "Kereset",
-        "description": "Kövesse nyomon fizetését: alapkamat, borravalók, helyettes órák. Fizetési időszak összefoglalók és előzmények.",
-        "techNote": "A class_occurrences alapján kiszámított bevételek a tanári fizetések és a borravalók összegével."
+        "description": "Kövesd a fizetésed: alapdíj, borravaló, helyettesített órák. Időszaki összesítők és előzmények.",
+        "techNote": "A bevétel a class_occurrences-ből számolódik az oktatói díjjal és a borravalóval."
       },
       "teach_availability": {
-        "title": "Elérhetőség",
-        "description": "Az ütemezéshez állítsa be heti rendelkezésre állási és szabadidő-igényeit.",
-        "techNote": "A rendelkezésre állás ismétlődő mintákként tárolva. A szabadságra vonatkozó kérések a stúdió tulajdonosához mennek jóváhagyásra."
+        "title": "Tanítási idő",
+        "description": "Állítsd be, mikor érsz rá tanítani, és jelezd a szabadnapjaidat.",
+        "techNote": "A ráérés ismétlődő mintaként tárolódik. A szabadságkérés a tulajdonoshoz megy jóváhagyásra."
       },
       "teach_profile": {
-        "title": "Tanári profil",
-        "description": "Szerkessze nyilvános tanári profilját: életrajz, szakkörök, képesítések és fénykép.",
-        "techNote": "A nyilvános Oktatók oldalon látható tanári profiladatok."
+        "title": "Oktatói profil",
+        "description": "Nyilvános oktatói profil: bemutatkozás, szakterület, képesítés és fotó.",
+        "techNote": "A nyilvános Oktatók oldalon látszó profiladatok."
       },
       "staff_checkin": {
         "title": "Bejelentkezés a recepción",
         "description": "Jelentkeztess tagokat a mai órákra. Keresés név szerint, névsor megtekintése, jelenlét követése.",
-        "techNote": "A recepció személyzete egyszerűsített elrendezést lát, amely a napi műveletekre összpontosít."
+        "techNote": "A recepció egyszerűsített nézetet lát, a napi munkára szabva."
       },
       "staff_waitlist": {
         "title": "Várólista kezelése",
-        "description": "Tanfolyam várólistáinak megtekintése és kezelése. A tagok előléptetése, amikor helyek nyílnak.",
-        "techNote": "A várólista automatikus promócióját a Funkcióbeállításokban lehet engedélyezni."
+        "description": "Órák várólistáinak kezelése. Tagok előreléptetése, ha felszabadul hely.",
+        "techNote": "Az automatikus előreléptetés a Funkcióbeállításokban kapcsolható."
       },
       "admin": {
         "title": "Platform admin",
-        "description": "Platformszintű adminisztráció: a stúdiók, a felhasználók, a számlázás és a rendszerbeállítások kezelése.",
-        "techNote": "A platform adminisztrátora megkerüli a stúdió RLS-t az összes adat eléréséhez. Elkülönítve a stúdióvezetéstől."
+        "description": "Platformszintű adminisztráció: stúdiók, felhasználók, számlázás és rendszerbeállítások.",
+        "techNote": "A platformadmin megkerüli a stúdió RLS-t. Elkülönül a stúdiókezeléstől."
       }
     },
     "fallback": {
-      "title": "oldal",
-      "description": "Fedezze fel a platform ezen részét.",
-      "techNote": "Ellenőrizze a forráskódot a megvalósítás részleteiért."
+      "title": "Oldal",
+      "description": "Nézd meg a platformnak ezt a részét.",
+      "techNote": "A részletek a forráskódban vannak."
     },
     "panel": {
-      "openTitle": "Nyissa meg a bemutató panelt",
+      "openTitle": "Demópanel megnyitása",
       "labelVertical": "DEMÓ",
       "brandTitle": "Tandava demó",
       "interactiveBadge": "Interaktív előnézet",
-      "viewingAs": "Megtekintés mint",
+      "viewingAs": "Most így nézed:",
       "active": "Aktív",
       "whatYoureSeeing": "Amit látsz",
-      "studentAccessNote": "A diákok látják a nyilvánosság elé táruló élményt",
+      "studentAccessNote": "A tagok a nyilvános felületet látják",
       "roleAccessNote": "{{role}}s elérheti ezt az oldalt",
-      "showTech": "Műszaki adatok megjelenítése",
-      "hideTech": "Technikai részletek elrejtése",
+      "showTech": "Műszaki adatok",
+      "hideTech": "Műszaki adatok elrejtése",
       "roleCanAccess": "{{role}} hozzáférhet",
       "yourStudio": "Saját stúdió",
-      "yourStudioBody": "Ezek mintaadatok. Állítsa be stúdióját, és mi fogadjuk: adjon hozzá órákat és árakat, csatlakoztassa a Stripe-ot, tegye közzé foglalási oldalát.",
-      "setUpStudio": "Állítsa be a stúdióját",
-      "selfHostPrompt": "Önálló házigazdát szeretne?",
+      "yourStudioBody": "Ez mintaadat. Állítsd be a stúdiódat, mi hosztoljuk: órák és árak, Stripe, foglalási oldal.",
+      "setUpStudio": "Stúdió beállítása",
+      "selfHostPrompt": "Saját szerveren futtatnád?",
       "openSource": "Nyílt forráskódú",
-      "restartTour": "{{role}} körút újraindítása",
+      "restartTour": "{{role}} bemutató újraindítása",
       "viewGithub": "Megtekintés a GitHubon",
       "documentation": "Dokumentáció",
       "footer": "AGPL-3.0 licenc. A te stúdiód, az adataid, a te szabadságod."
@@ -380,7 +380,7 @@
     "messageSent": "Üzenet elküldve!",
     "thankYou": "Köszönjük, hogy írtál nekünk.",
     "missingFields": "Hiányzó mezők",
-    "fillRequired": "Kérjük, töltsd ki a tárgyat és az üzenetet.",
+    "fillRequired": "Töltsd ki a tárgyat és az üzenetet.",
     "failedToSend": "Küldés sikertelen",
     "somethingWentWrong": "Valami hiba történt. Próbáld újra."
   },
@@ -394,7 +394,7 @@
   "teachNav": {
     "dashboard": "Műszerfal",
     "mySchedule": "Saját órarend",
-    "availability": "Elérhetőség",
+    "availability": "Tanítási idő",
     "subs": "Helyettesítések",
     "earnings": "Bevételek",
     "profile": "Profil",
@@ -406,7 +406,7 @@
     "waitlist": "Várólista"
   },
   "adminNav": {
-    "backToApp": "Vissza az alkalmazáshoz",
+    "backToApp": "Vissza az appba",
     "title": "Platform admin",
     "subtitle": "A Tandava példány kezelése",
     "dashboard": "Műszerfal",
@@ -426,7 +426,7 @@
   },
   "accountDeletion": {
     "title": "Fiók törlése",
-    "intro": "Kérheted Tandava fiókod és személyes adataid törlését. A pénzügyi és jogilag kötelező adatok megőrzése szükséges lehet. A kérés nem mondja le azonnal az előfizetéseket vagy közelgő foglalásokat.",
+    "intro": "Kérheted a Tandava-fiókod és a személyes adataid törlését. A pénzügyi és jogilag kötelező adatokat meg kell tartanunk. A kérés nem mondja le azonnal az előfizetéseket vagy a közelgő foglalásokat.",
     "statusPending": "Kérés fogadva",
     "statusProcessing": "Törlés folyamatban",
     "statusCompleted": "Törlés kész",
@@ -434,7 +434,7 @@
     "submitted": "Beküldve: {{date}}.",
     "expectedBy": "Várható legkésőbb: {{date}}. Elmagyarázzuk, mely adatokat kell jogilag megőrizni.",
     "confirmHint": "Jelentkezz be újra a megerősítés előtt.",
-    "unavailable": "A törlési kérelmek jelenleg nem érhetők el. Próbáld később.",
+    "unavailable": "A törlési kérések most nem mennek. Próbáld később.",
     "typeDelete": "Írd be: DELETE a fiók törlésének kéréséhez",
     "submitting": "Küldés…",
     "requestDeletion": "Fióktörlés kérése",
@@ -459,7 +459,7 @@
     }
   },
   "newsletter": {
-    "defaultHeading": "Maradj naprakész",
+    "defaultHeading": "Maradj képben",
     "defaultDescription": "Órafrissítések, workshopok és közösségi hírek. Nincs spam.",
     "subscribedConfirm": "Feliratkoztál! Erősítsd meg e-mailben.",
     "subscribedShort": "Feliratkozva! Nézd meg az e-mailedet.",
@@ -478,7 +478,7 @@
   },
   "native": {
     "shareStudio": "Stúdió megosztása",
-    "offlineBanner": "Offline vagy. Csatlakozz újra foglalás vagy jelenlét rögzítése előtt."
+    "offlineBanner": "Nincs net. Csatlakozz újra, mielőtt foglalsz vagy jelenlétet rögzítesz."
   },
   "checkoutLegal": {
     "prefix": "Fizetéssel elfogadod a",
@@ -499,7 +499,7 @@
     "classPassLabel": "Bérlet"
   },
   "faq": {
-    "defaultOwnerTitle": "Kérdések, amit a tulajdonosok feltesznek",
+    "defaultOwnerTitle": "Amit a tulajdonosok először kérdeznek",
     "plannedBadge": "tervezett"
   },
   "tools": {
@@ -512,76 +512,76 @@
     "github": "GitHub",
     "studioCalc": {
       "glossary": {
-        "ebitda": "Kamat, adó, értékcsökkenés és amortizáció előtti eredmény. Körülbelül: amit a stúdió egy hónap alatt produkál a hiteled kifizetése előtt, a kiépítés előtt, amit még fizetsz, és adózás előtt. Ez nem hazavihető fizetés.",
-        "breakEvenMembers": "A tagok száma, amikor a stúdió abbahagyja a pénzveszteséget, állandóan tartja az árát, az ütemezését és a látogatási gyakoriságát. Alatta máshonnan fedezi a hiányt.",
-        "marginOfSafety": "Milyen messzire csökkenhet a látogatottság, mielőtt a stúdió nem fizet többé. 10 százalék alatt a banki egyenlegből irányítja az üzletet, nem pedig a tervből.",
-        "rentPct": "A bérleti díj osztva a teljes bevétellel. 12 százalék alatt egészséges, 12-15 százalékra érdemes figyelni, 15 százalék felett a bérlet határozza meg a napirendet. Minden négyzetláb 4 dollár a bérleti szerződésben körülbelül 10 fedezeti tagot jelent.",
-        "rentPerSf": "Teljes bérleti díj négyzetlábként évente: alapbérleti díj plusz a háromszoros nettó átutalás kedvezménye, mint például az adók, a biztosítás és a közös terület. A hirdetett bérleti díjak alacsonyabbak, és nem azt, amit fizetsz. A piaci szint határozza meg, itt szerkeszthető.",
-        "utilities": "Áram, gáz és víz egy 2700 négyzetméteres fűtetlen stúdióhoz. A modell ezt az Ön tényleges méretéhez igazítja, és fűtött helyiségekre emeli, így a költséglebontásban szereplő szám eltér az itt megadottól.",
-        "heated": "Ezt a szobát meleg szobaként jelöli meg. A fűtés nagyjából harmadával növeli a közműveket, és megnöveli a törölköző és a ruhanemű mennyiségét, mindkettőt újraszámolja a modell. Csak a költségeket változtatja meg, a bevételt nem.",
-        "utilization": "A látogatások száma elosztva a menetrendben szereplő összes ülőhellyel. Egy 60 szőnyeges teremben 10 diák fér el, óránként 50 üres szőnyeg után fizetnek bérleti díjat. Az alacsony kihasználtság általában azt jelenti, hogy a helyiséget a januári csúcsra méretezték, nem pedig kedd délutánra.",
-        "contributionPerVisit": "Amit még egy diák szőnyegen ér, a náluk mérséklődő költségek, főleg a kártyafeldolgozás és a bevételhez kötött marketing után. Ez az a szám, amelyet fix költségekre osztanak a nullszaldós eredmény eléréséhez.",
-        "revenuePerVisit": "Átlagos bevétel minden látogatáson, a tagok keverése, a csomagok, a beugróhelyek és az összesítő forgalom esetén. Az összesítő látogatások lehúzzák.",
-        "breakEvenHeads": "Átlagos tanulókra van szükség óránként a teljes órarendben a költségek fedezéséhez. Az egyéni órák mindkét oldalán ülnek; ez a menetrend szerinti átlag.",
-        "seasonalReserve": "Készpénz a negatív hónapokkal szemben, 2,5-szerese az adott hónapok teljes mélységének. Egy évente nyereséges stúdió még mindig megbukhat, mert nem tudta kifizetni az augusztusi bérleti számlát.",
-        "visitFreq": "Egy átlagos tag ténylegesen hányszor jön be havonta. Az egyetlen legérzékenyebb adat ezen az oldalon a bérlés után, és amelyet a legtöbb tulajdonos túlbecsül.",
-        "memberCount": "Ismétlődő tagsággal rendelkező emberek. A csomagtartókat és a bedobókat külön modellezzük, a látogatási keverékből.",
-        "aggregator": "Külső órápiacterek. Látogatásonként kevesebbet keresnek, mint a saját csatornái, de betöltik az egyébként üres helyeket. A kérdés az, hogy a csúcsidőn kívül töltik-e be, vagy csúcsidőben kiszorítják a teljes árú hallgatókat."
+        "ebitda": "Kamat, adó, értékcsökkenés és amortizáció előtti eredmény. Nagyjából: amit a stúdió egy hónap alatt megtermel a hiteltörlesztés, a még fizetett kialakítás és az adó előtt. Ez nem a hazavihető pénz.",
+        "breakEvenMembers": "Ennyi tagnál áll meg a stúdió a veszteségben, ha az ár, az órarend és a látogatási gyakoriság nem változik. Alatta máshonnan kell fedezni a hiányt.",
+        "marginOfSafety": "Mennyit eshet a látogatottság, mielőtt a stúdió már nem tartja el magát. 10 százalék alatt a bankszámla viszi az üzletet, nem a terv.",
+        "rentPct": "Bérleti díj osztva a teljes bevétellel. 12 százalék alatt egészséges, 12–15 között érdemes figyelni, 15 fölött a bérleti szerződés diktál. Minden 4 dollár négyzetlábanként nagyjából 10 tagnyi nullszaldót jelent.",
+        "rentPerSf": "Teljes bérleti díj négyzetlábanként évente: alapdíj plusz a ráterhelt tételek, például adó, biztosítás, közös terület. A hirdetett árak alacsonyabbak, és nem azt fizeted. A piaci szint adja, itt átírható.",
+        "utilities": "Áram, gáz és víz egy 2700 négyzetlábnyi, fűtetlen stúdióhoz. A modell ezt a te méretedhez igazítja, fűtött teremre megemeli, ezért a bontásban más szám jön ki, mint amit ide beírsz.",
+        "heated": "Ez a terem fűtött. A fűtés nagyjából harmadával viszi fel a rezsit, és több törülköző meg mosás kell, mindkettőt újraszámolja a modell. Csak a költséget változtatja, a bevételt nem.",
+        "utilization": "Látogatások osztva az órarenden lévő összes hellyel. Egy 60 szőnyeges teremben 10 tag mellett óránként 50 üres szőnyeg bérleti díját fizeted. Az alacsony kihasználtság gyakran azt jelenti, hogy a termet a januári csúcsra méretezték, nem egy kedd délutánra.",
+        "contributionPerVisit": "Mennyit ér még egy tag a szőnyegen azok után a költségek után, amelyek vele együtt nőnek: főleg a kártyás díj és a bevételhez kötött marketing. Ezzel a számmal osztod a fix költséget, és kijön a nullszaldó.",
+        "revenuePerVisit": "Átlagos bevétel látogatásonként, tagság, bérlet, alkalmi óra és piactéri forgalom együtt. A piactéri látogatások lehúzzák.",
+        "breakEvenHeads": "Átlagosan ennyi tag kell óránként a teljes órarenden, hogy kijöjjön a költség. Az egyes órák ettől eltérhetnek; ez az órarend átlaga.",
+        "seasonalReserve": "Ennyi készpénzt tarts a mínuszos hónapokra: azok mélységének 2,5-szerese. Egy éves szinten nyereséges stúdió is bedőlhet, ha augusztusban nem tudja kifizetni a bérleti díjat.",
+        "visitFreq": "Egy átlagos tag havonta ténylegesen hányszor jön. A bérleti díj után ez a legérzékenyebb adat az oldalon, és a legtöbb tulajdonos túlbecsüli.",
+        "memberCount": "Akiknek ismétlődő tagságuk van. A bérleteseket és az alkalmi vendégeket külön számoljuk, a látogatási mix alapján.",
+        "aggregator": "Külső órapiacterek. Látogatásonként kevesebbet hoznak, mint a saját csatornáid, de feltöltik az egyébként üres helyeket. A kérdés az, hogy a holtidőt töltik-e, vagy csúcsidőben kiszorítják a teljes áras tagokat."
       },
       "infoTipAria": "Mit jelent a {{label}}?",
       "narrativeTitle": "Amit a modell mond",
-      "presetHeading": "Kezdje egy stúdióból",
+      "presetHeading": "Indulj egy stúdióból",
       "editorsPick": "A szerkesztő választása",
       "editorsPickAria": "A szerkesztő választása. {{reason}}",
       "edited": "szerkesztette",
       "costGroups": {
-        "occupancy": "Foglaltság",
+        "occupancy": "Helyiség",
         "labor": "Munkaerő",
         "opex": "Üzemeltetési",
         "variable": "Változó"
       },
       "mobileStats": {
         "ebitda": "EBITDA / hó",
-        "breakEven": "Kiegyenlítő",
-        "rent": "Bérlés",
+        "breakEven": "Nullszaldó",
+        "rent": "Bérleti díj",
         "unreachable": "elérhetetlen",
-        "jumpAria": "Ugrás az eredményekhez. EBITDA {{ebitda}} egy hónap, nullszaldós {{breakEven}} tagjai ellen {{members}} most bérelni {{rentPct}} bevételből."
+        "jumpAria": "Ugrás az eredményekhez. EBITDA {{ebitda}} havonta, nullszaldó {{breakEven}} tag a mostani {{members}} mellett, bérleti díj a bevétel {{rentPct}} százaléka."
       },
       "classPass": {
-        "title": "Aggregátor hígítás",
-        "subtitle": "Bevétel látogatásonként: {{share}} látogatások száma a piactéren keresztül.",
-        "srOnly": "A látogatásonkénti bevétel a {{without}} aggregátor látogatások nélkül és {{with}} velük, a különbség {{delta}} látogatásonként.",
+        "title": "Piactéri hígulás",
+        "subtitle": "Bevétel látogatásonként, ha a látogatások {{share}} része piactérről jön.",
+        "srOnly": "A látogatásonkénti bevétel {{without}} piactér nélkül és {{with}} vele, a különbség {{delta}} látogatásonként.",
         "ownChannels": "Csak a saját csatornáid",
-        "blended": "Aggregátorral keverve",
+        "blended": "Piactérrel együtt",
         "perVisit": "{{delta}} látogatásonként",
-        "materialNote": "A látogatások nagyjából 15%-a felett a stúdió gyakorlatilag átárazza magát. A megválaszolásra érdemes kérdés az, hogy ezek a látogatások betöltik-e a csúcsidőn kívüli helyeket, vagy csúcsidőben kiszorítják a teljes árú hallgatókat.",
-        "lowShareNote": "Ennél a megosztásnál a hígulás kezelhető, és a csúcsidőn kívüli ülések, amelyek egyébként üresek lennének, többet érnek megtöltve, mint üresen."
+        "materialNote": "Nagyjából 15% fölött a stúdió gyakorlatilag átárazza magát. Azt érdemes eldönteni, hogy ezek a látogatások a holtidős helyeket töltik-e, vagy csúcsidőben kiszorítják a teljes áras tagokat.",
+        "lowShareNote": "Ekkora aránynál a hígulás kezelhető, és a holtidős, egyébként üres helyek többet érnek foglaltan, mint üresen."
       },
       "costDonut": {
         "title": "Hová megy a pénz",
         "subtitle": "{{cost}} havi költségből",
         "srOnly": "Havi költséglebontás: {{summary}}. A fix és a lépcsőzetesen fix költségek a teljes összeg {{share}} részét teszik ki.",
-        "fixedShareCaption": "az a költségrész, amely nem számít, hány diák jelenik meg"
+        "fixedShareCaption": "az a költség, amelynek mindegy, hány tag jön el"
       },
       "tierSelect": {
         "market": "Piac",
         "tiersAria": "A bérleti díjakról ezen piaci szinteken",
-        "tiersTooltip": "A bérleti díj teljes összegben van megadva: alapbérleti díj plusz a hármas nettó áthidalási juttatás. A hirdetett bérleti díjak alacsonyabbak, és nem azt jelentik, amit fizet. Ezek modellezett becslések, nem egy adott térre vonatkozó számítások.",
+        "tiersTooltip": "A bérleti díj teljes összegben van: alapdíj plusz a ráterhelt tételek. A hirdetett árak alacsonyabbak, és nem azt fizeted. Ezek modellbecslések, nem egy konkrét helyiség összevetései.",
         "tierLabel": "Szint {{tier}}",
-        "rentPerSf": "${{rent}}/négyzetláb/év minden költséget beleértve"
+        "rentPerSf": "${{rent}}/négyzetláb/év, mindennel együtt"
       },
       "softwareSelect": {
         "label": "Stúdió szoftver",
         "estimateAria": "Hogyan becsülték meg ezeket a szoftverköltségeket",
         "monthlyCostAria": "Havi szoftverköltség dollárban",
         "fiveYear": "Szoftver 5 év felett: {{chosen}}.",
-        "selfHostedLess": "A(z) {{baseline}} címen saját tárhelyen üzemeltetve {{difference}}-gyel kevesebb lenne.",
+        "selfHostedLess": "Saját szerveren, {{baseline}} mellett {{difference}}-rel kevesebb lenne.",
         "lowestTier": "Ez már a legalacsonyabb szint ezen a listán."
       },
       "seasonality": {
-        "title": "Tizenkét hónap készpénz",
-        "noNegative": "Ebben a forgatókönyvben nincsenek készpénz-negatív hónapok.",
-        "negativeSummary": "{{monthCount}} készpénz-negatív {{monthsLabel}}, a legmélyebb {{month}}-ben {{amount}}-kor.",
+        "title": "Tizenkét hónap készpénzben",
+        "noNegative": "Ebben a forgatókönyvben nincs készpénzben mínuszos hónap.",
+        "negativeSummary": "{{monthCount}} készpénzben mínuszos {{monthsLabel}}, a legmélyebb {{month}}: {{amount}}.",
         "month": "hónap",
         "months": "hónap",
         "srMonthly": "Havi nettó készpénz: {{summary}}."
@@ -590,12 +590,12 @@
         "title": "Nettó készpénz taglétszám szerint"
       },
       "roomEconomics": {
-        "title": "Szobagazdaságtan"
+        "title": "A terem gazdaságtana"
       },
       "advancedDrawer": {
         "title": "Minden feltételezés, szerkeszthető",
         "changedFromPreset": "{{count}} változott az előre beállított értékről",
-        "openIfDisagree": "Csak akkor nyissa meg, ha nem ért egyet az alapértelmezéssel"
+        "openIfDisagree": "Csak akkor nyisd meg, ha valamelyik alapértékkel nem értesz egyet"
       }
     }
   },
@@ -609,7 +609,7 @@
   "pageShared": {
     "save": "Mentés",
     "cancel": "Mégse",
-    "loading": "Loading...",
+    "loading": "Betöltés...",
     "tryAgain": "Próbáld újra",
     "close": "Bezárás",
     "back": "Vissza",
@@ -617,124 +617,124 @@
   },
   "pages": {
     "account": {
-      "eGSheHerHeHimTheyThem": "e.g., she/her, he/him, they/them",
+      "eGSheHerHeHimTheyThem": "pl. ő, vagy she/her",
       "yourusername": "a felhasználóneved",
       "contactName": "Kapcsolattartó neve",
       "contactPhone": "Kapcsolattartó telefonszám",
-      "anyInjuriesConditionsOrPreferencesYouDLike": "Bármilyen sérülés, állapot vagy preferencia, amelyről a tanároknak tudnia kell",
+      "anyInjuriesConditionsOrPreferencesYouDLike": "Sérülés, panasz vagy kérés, amiről az oktatóknak tudniuk kell",
       "optional": "Választható",
-      "eGAerialYttRestorativeTraumaInformedModules": "pl. légi YTT, helyreállító, traumainformált modulok, szülés előtti tanúsítás...",
-      "eGOxatlYoga": "e.g., Oxatl Yoga",
+      "eGAerialYttRestorativeTraumaInformedModules": "pl. légjóga oktatóképzés, restorative, traumaérzékeny modulok, várandós képesítés...",
+      "eGOxatlYoga": "pl. Oxatl Yoga",
       "cityCountryEGSeattleWaUsa": "Város, ország (pl. Seattle, WA, USA)",
-      "selectYear": "Válassza ki az évet",
+      "selectYear": "Válassz évet",
       "profileUpdated": "Profil frissítve",
       "yourProfileInformationHasBeenSaved": "A profiladatokat elmentettük.",
       "preferencesUpdated": "A beállítások frissítve",
-      "yourNotificationPreferencesHaveBeenSaved": "Értesítési beállításait elmentettük.",
+      "yourNotificationPreferencesHaveBeenSaved": "Elmentettük az értesítési beállításaidat.",
       "uploadPhoto": "Fénykép feltöltése",
-      "photoUploadRequiresBackendStorageConnection": "A fényképek feltöltéséhez háttértárkapcsolat szükséges.",
+      "photoUploadRequiresBackendStorageConnection": "Fényképet akkor lehet feltölteni, ha a tárhely össze van kötve.",
       "manageMembership": "Tagság kezelése",
-      "membershipManagementRequiresStripeIntegration": "A tagságkezeléshez Stripe integráció szükséges.",
-      "browsePacks": "Böngésszen a csomagok között",
-      "redirectingToAvailableClassPacksAndPasses": "Átirányítás az elérhető órácsomagokhoz és bérletekhez.",
+      "membershipManagementRequiresStripeIntegration": "A tagság kezeléséhez Stripe kell.",
+      "browsePacks": "Bérletek böngészése",
+      "redirectingToAvailableClassPacksAndPasses": "Átirányítás a bérletekhez.",
       "addPaymentMethod": "Fizetési mód hozzáadása",
-      "paymentMethodsRequireStripeIntegration": "A fizetési módokhoz Stripe integráció szükséges.",
-      "manageYourProfileMembershipsAndPreferences": "Kezelheti profilját, tagságait és beállításait",
+      "paymentMethodsRequireStripeIntegration": "Fizetési módot akkor lehet hozzáadni, ha a Stripe össze van kötve.",
+      "manageYourProfileMembershipsAndPreferences": "Profil, tagságok és beállítások kezelése",
       "personalInformation": "Személyes adatok",
-      "updateYourPersonalDetailsAndContactInformation": "Frissítse személyes adatait és elérhetőségeit",
+      "updateYourPersonalDetailsAndContactInformation": "Személyes adatok és elérhetőségek frissítése",
       "firstName": "Keresztnév",
       "lastName": "Vezetéknév",
       "phone": "Telefon",
       "pronouns": "Névmások",
       "dateOfBirth": "Születési idő",
-      "connectWithYourYogaCommunityOnInstagram": "Lépjen kapcsolatba jóga közösségével az Instagramon",
-      "emergencyContact": "Vészhelyzeti kapcsolat",
-      "notesForTeachers": "Megjegyzések tanároknak",
+      "connectWithYourYogaCommunityOnInstagram": "Kapcsolódj a jógaközösségedhez Instagramon",
+      "emergencyContact": "Vészhelyzeti kapcsolattartó",
+      "notesForTeachers": "Jegyzet az oktatóknak",
       "saveChanges": "Módosítások mentése",
-      "practiceTrainings": "Gyakorlatok és képzések",
-      "addYourTrainingAndCertifications": "Adja hozzá képzését és bizonyítványait",
-      "workshopsAttended": "Workshopokon vettek részt",
-      "trainingsCompleted": "A képzések befejeződtek",
-      "otherTrainingsOrCertifications": "Egyéb képzések vagy minősítések",
-      "iHaveCompletedAYogaTeacherTrainingYtt": "Elvégeztem egy jógatanári képzést (YTT)",
-      "shareYourYogaAllianceCertificationLevelsAndTrain": "Ossza meg Yoga Alliance minősítési szintjeit és képzési adatait",
-      "yogaAllianceLevels": "Jóga Szövetségi szintek",
-      "primaryYttSchoolProgram": "Általános YTT Iskola / Program",
+      "practiceTrainings": "Gyakorlás és képzések",
+      "addYourTrainingAndCertifications": "Add hozzá a képzéseidet és képesítéseidet",
+      "workshopsAttended": "Workshopok, amelyeken részt vettél",
+      "trainingsCompleted": "Elvégzett képzések",
+      "otherTrainingsOrCertifications": "Egyéb képzések vagy képesítések",
+      "iHaveCompletedAYogaTeacherTrainingYtt": "Elvégeztem egy jógoktatói képzést (YTT)",
+      "shareYourYogaAllianceCertificationLevelsAndTrain": "Oszd meg a Yoga Alliance szintjeidet és a képzési adataidat",
+      "yogaAllianceLevels": "Yoga Alliance szintek",
+      "primaryYttSchoolProgram": "Fő oktatóképző iskola / program",
       "trainingLocation": "Képzési hely",
       "yearCompleted": "Befejezés éve",
       "year": "év",
       "saveTrainings": "Képzések mentése",
       "currentMembership": "Jelenlegi tagság",
-      "yourActiveMembershipAndBenefits": "Az Ön aktív tagsága és előnyei",
-      "classPacksPasses": "Órácsomagok és bérletek",
-      "yourActivePacksAndPasses": "Aktív csomagjai és bérletei",
+      "yourActiveMembershipAndBenefits": "Az aktív tagságod és az előnyeid",
+      "classPacksPasses": "Órabérletek",
+      "yourActivePacksAndPasses": "Az aktív bérleteid",
       "paymentMethods": "Fizetési módok",
       "manageYourPaymentMethods": "Fizetési módok kezelése",
-      "expires1227": "12/27-én lejár",
+      "expires1227": "Lejár: 12. 27.",
       "billingHistory": "Számlázási előzmények",
-      "viewYourPastInvoicesAndPayments": "Tekintse meg korábbi számláit és befizetéseit",
-      "classNotifications": "Óráértesítések",
+      "viewYourPastInvoicesAndPayments": "Korábbi számlák és fizetések",
+      "classNotifications": "Óraértesítések",
       "remindersForYourBookedClasses": "Emlékeztetők a lefoglalt órákhoz",
       "emailReminders": "E-mail emlékeztetők",
-      "receiveEmailReminders24hAnd1hBeforeClasses": "E-mailes emlékeztetők fogadása 24 órával és 1 órával az órák előtt",
+      "receiveEmailReminders24hAnd1hBeforeClasses": "E-mail 24 órával és 1 órával az óra előtt",
       "smsReminders": "SMS emlékeztetők",
-      "receiveTextMessageRemindersBeforeClasses": "Szöveges emlékeztetők fogadása az órák előtt",
+      "receiveTextMessageRemindersBeforeClasses": "SMS az órák előtt",
       "newsletterUpdates": "Hírlevél és frissítések",
-      "stayInTheLoopWithStudiosAndEvents": "Maradjon naprakész a stúdiókkal és az eseményekkel",
+      "stayInTheLoopWithStudiosAndEvents": "Maradj képben a stúdiókkal és az eseményekkel",
       "newsletter": "Hírlevél",
-      "weeklyDigestWithNewStudiosFeaturedClassesAnd": "Heti kivonat új stúdiókkal, kiemelt órákkal és wellness-tippekkel",
-      "marketingEmails": "Marketing e-mailek",
-      "specialOffersNewWorkshopsAndStudioPromotions": "Különleges ajánlatok, új workshopok és stúdióakciók",
-      "privacy": "Magánélet",
-      "controlYourPrivacySettings": "Vezérelje adatvédelmi beállításait",
+      "weeklyDigestWithNewStudiosFeaturedClassesAnd": "Heti összefoglaló új stúdiókkal, kiemelt órákkal és wellness tippekkel",
+      "marketingEmails": "Akciós e-mailek",
+      "specialOffersNewWorkshopsAndStudioPromotions": "Ajánlatok, új workshopok és stúdióakciók",
+      "privacy": "Adatvédelem",
+      "controlYourPrivacySettings": "Adatvédelmi beállítások",
       "leaderboardVisibility": "A ranglista láthatósága",
       "publicAnyoneCanSeeMyStats": "Nyilvános – Bárki láthatja a statisztikáimat",
       "friendsOnlyOnlyFriendsCanSee": "Csak barátok – Csak barátok láthatják",
-      "hiddenDonTShowMeOnLeaderboard": "Rejtett – Ne jelenjen meg a ranglistán",
-      "controlsWhoCanSeeYourStatsOnThe": "Szabályozza, hogy ki láthatja statisztikáit a stúdió ranglistáján",
-      "savePreferences": "Mentse a Beállításokat",
+      "hiddenDonTShowMeOnLeaderboard": "Rejtett – Ne jelenjek meg a ranglistán",
+      "controlsWhoCanSeeYourStatsOnThe": "Ki láthatja a statisztikáidat a stúdió ranglistáján",
+      "savePreferences": "Beállítások mentése",
       "liveAccount": {
-        "checkYourDetails": "Ellenőrizze adatait",
+        "checkYourDetails": "Ellenőrizd az adataidat",
         "notSaved": "Nincs mentve",
         "profileSaved": "Profil mentve",
-        "billingPageUnavailable": "A számlázási oldal nem érhető el",
-        "yourProfileMembershipsAndClassPacks": "Az Ön profilja, tagságai és órácsomagjai",
-        "teachersAndFrontDesk": "Tanárok és recepció:",
-        "studioOwners": "Stúdió tulajdonosok:",
-        "studiosYouBookWithSeeTheseDetails": "Az Ön által lefoglalt stúdiók megtekinthetik ezeket a részleteket.",
-        "membershipsAndClassPacks": "Tagságok és órácsomagok",
-        "acrossEveryStudioYouBookWith": "Minden stúdióban, ahol foglal.",
+        "billingPageUnavailable": "A számlázási oldal most nem elérhető",
+        "yourProfileMembershipsAndClassPacks": "A profilod, tagságaid és bérleteid",
+        "teachersAndFrontDesk": "Oktatók és recepció:",
+        "studioOwners": "Stúdiótulajdonosok:",
+        "studiosYouBookWithSeeTheseDetails": "Azok a stúdiók látják ezeket az adatokat, ahol foglalsz.",
+        "membershipsAndClassPacks": "Tagságok és bérletek",
+        "acrossEveryStudioYouBookWith": "Minden stúdióban, ahol foglalsz.",
         "loading": "Betöltés…",
-        "theseCouldNotBeLoadedRefreshToTry": "Ezeket nem lehetett betölteni. Frissítse az újbóli próbálkozáshoz.",
-        "noMembershipsOrClassPacksYet": "Még nincs tagság vagy órácsomag."
+        "theseCouldNotBeLoadedRefreshToTry": "Ezeket nem sikerült betölteni. Frissíts, és próbáld újra.",
+        "noMembershipsOrClassPacksYet": "Még nincs tagságod vagy bérleted."
       },
       "notificationPreferences": {
-        "whenYouBookOrCancelAClass": "Amikor lefoglal vagy lemond egy kurzust",
-        "remindersBeforeYourScheduledClasses": "Emlékeztetők a tervezett órák előtt",
-        "whenASpotOpensUpInAFull": "Amikor megnyílik egy hely egy betelt órán",
-        "whenAClassYouReBookedForIs": "Ha egy tanfolyamot, amelyre foglaltak, lemondják",
-        "whenASubstituteTeacherIsAssigned": "Amikor helyettesítő tanárt rendelnek ki",
+        "whenYouBookOrCancelAClass": "Ha órát foglalsz vagy lemondasz",
+        "remindersBeforeYourScheduledClasses": "Emlékeztetők a lefoglalt óráid előtt",
+        "whenASpotOpensUpInAFull": "Ha felszabadul egy hely egy telt órán",
+        "whenAClassYouReBookedForIs": "Ha lemondják az órát, amire foglaltál",
+        "whenASubstituteTeacherIsAssigned": "Ha helyettes oktatót állítanak be",
         "remindersBeforeYourMembershipExpires": "Emlékeztetők a tagság lejárta előtt",
-        "whenYourClassPackIsRunningLow": "Amikor az órácsomag fogy",
-        "announcementsForSpecialWorkshopsAndEvents": "Hirdetmények speciális workshopokhoz és rendezvényekhez",
+        "whenYourClassPackIsRunningLow": "Ha fogytán a bérleted",
+        "announcementsForSpecialWorkshopsAndEvents": "Hírek különleges workshopokról és eseményekről",
         "preferencesSaved": "A beállítások mentve",
-        "yourNotificationPreferencesHaveBeenUpdated": "Értesítési beállításai frissültek.",
+        "yourNotificationPreferencesHaveBeenUpdated": "Frissítettük az értesítési beállításaidat.",
         "notificationPreferences": "Értesítési beállítások",
-        "chooseHowAndWhenYouWantToBe": "Válassza ki, hogyan és mikor szeretne értesítést kapni",
+        "chooseHowAndWhenYouWantToBe": "Válaszd ki, hogyan és mikor kérsz értesítést",
         "notificationChannels": "Értesítési csatornák",
-        "enableOrDisableNotificationChannelsYouCanFine": "Értesítési csatornák engedélyezése vagy letiltása. Az alábbiakban finomhangolhatja az egyes értesítési típusokat.",
-        "receiveNotificationsViaEmail": "Értesítések fogadása e-mailben",
+        "enableOrDisableNotificationChannelsYouCanFine": "Kapcsold be vagy ki a csatornákat. Lentebb típusonként is állíthatod.",
+        "receiveNotificationsViaEmail": "Értesítések e-mailben",
         "sms": "SMS",
-        "receiveTextMessageNotifications": "SMS-értesítések fogadása",
+        "receiveTextMessageNotifications": "Értesítések SMS-ben",
         "pushNotifications": "Push értesítések",
         "browserAndMobilePushAlerts": "Böngésző és mobil push figyelmeztetések",
-        "notificationsRelatedToYourClassBookingsAndSchedu": "Értesítések az Ön óráfoglalásaival és órarendjével kapcsolatban",
+        "notificationsRelatedToYourClassBookingsAndSchedu": "Értesítések a foglalásaidról és az órarendedről",
         "accountNotifications": "Fiókértesítések",
         "updatesAboutYourMembershipAndAccountStatus": "Frissítések a tagságról és a fiók állapotáról",
         "promotionsEvents": "Promóciók és események",
-        "stayUpdatedOnNewWorkshopsEventsAndSpecial": "Legyen naprakész az új workshopokról, eseményekről és különleges ajánlatokról",
-        "chooseWhenYouWantToReceiveClassReminders": "Válassza ki, hogy mikor szeretne emlékeztetőket kapni",
-        "remindMeBeforeClass": "Emlékeztessen az óra előtt",
+        "stayUpdatedOnNewWorkshopsEventsAndSpecial": "Szólunk az új workshopokról, eseményekről és ajánlatokról",
+        "chooseWhenYouWantToReceiveClassReminders": "Mikor kérsz emlékeztetőt az óra előtt",
+        "remindMeBeforeClass": "Emlékeztess az óra előtt",
         "s30MinutesBefore": "30 perccel előtte",
         "s1HourBefore": "1 órával előtte",
         "s2HoursBefore": "2 órával előtte",
@@ -743,50 +743,50 @@
         "pauseNotificationsDuringSpecificHours": "Az értesítések szüneteltetése meghatározott órákban",
         "startTime": "Kezdés időpontja",
         "endTime": "Vége",
-        "pushAndSmsNotificationsWillBeHeldDuring": "A push és SMS-értesítések csendes órákban lesznek megtartva. A sürgős értesítéseket (például az órálemondásokat) továbbra is kézbesítjük.",
-        "controlMarketingAndPromotionalCommunications": "A marketing és promóciós kommunikáció irányítása",
-        "weeklyDigestWithStudioNewsAndWellnessTips": "Heti kivonat stúdióhírekkel és wellness-tippekkel",
-        "promotionalOffers": "Promóciós ajánlatok",
-        "specialDiscountsAndPromotionalCampaigns": "Különleges kedvezmények és promóciós kampányok"
+        "pushAndSmsNotificationsWillBeHeldDuring": "Csendes órákban a push és az SMS vár. A sürgőseket, például az óralemondást, akkor is megkapod.",
+        "controlMarketingAndPromotionalCommunications": "Marketing- és akciós üzenetek",
+        "weeklyDigestWithStudioNewsAndWellnessTips": "Heti összefoglaló stúdióhírekkel és wellness tippekkel",
+        "promotionalOffers": "Akciós ajánlatok",
+        "specialDiscountsAndPromotionalCampaigns": "Kedvezmények és akciók"
       }
     },
     "blog": {
-      "blogStudioGrowthGuidesProductUpdates": "Blog | Studio növekedés, útmutatók és termékfrissítések",
+      "blogStudioGrowthGuidesProductUpdates": "Blog | Stúdiónövekedés, útmutatók és termékfrissítések",
       "theTandavaBlog": "A Tandava Blog",
-      "description": "leírás",
+      "description": "description",
       "featuredPost": "Kiemelt bejegyzés",
-      "browseByTopic": "Böngésszen téma szerint",
+      "browseByTopic": "Böngészés téma szerint",
       "latestArticles": "Legújabb cikkek",
-      "runYourStudioOnTandava": "Futtassa a stúdióját a Tandaván",
+      "runYourStudioOnTandava": "Vidd a stúdiódat a Tandaván",
       "blogCategory": {
-        "breadcrumb": "Zsemlemorzsa"
+        "breadcrumb": "Útvonal"
       },
       "blogPost": {
         "postNotFound": "A bejegyzés nem található",
-        "thisArticleMayHaveMovedOrIsnT": "Lehet, hogy ez a cikk elköltözött, vagy még nem tették közzé.",
+        "thisArticleMayHaveMovedOrIsnT": "Lehet, hogy a cikk átkerült, vagy még nincs közzétéve.",
         "tags": "Címkék:",
         "keepReading": "Olvass tovább"
       }
     },
     "community": {
-      "searchByNameOrEmail": "Keresés név vagy email cím alapján...",
+      "searchByNameOrEmail": "Keresés név vagy e-mail szerint...",
       "yourFriendsArePracticing": "A barátaid gyakorolnak",
-      "yearInReview": "Év áttekintése",
-      "yourPracticeWrappedIsBeingGenerated": "A gyakorlatcsomagod létrehozása folyamatban van...",
+      "yearInReview": "Az év összefoglalója",
+      "yourPracticeWrappedIsBeingGenerated": "Készül az éves gyakorlási összefoglalód...",
       "inviteSent": "Meghívó elküldve",
       "friendRequestSentTheyLlAppearHereOnce": "Ismerős felkérés elküldve! Amint elfogadják, megjelennek itt.",
-      "trackYourProgressConnectWithFriendsAndSee": "Kövesse nyomon fejlődését, lépjen kapcsolatba barátaival, és nézze meg, hogyan helyezi el Önt",
+      "trackYourProgressConnectWithFriendsAndSee": "Kövesd a haladásod, kapcsolódj a barátaidhoz, és nézd meg, hol állsz",
       "stats": "Statisztika",
       "friends": "Barátok",
       "leaderboard": "Ranglista",
       "thisWeek": "Ezen a héten",
       "thisMonth": "Ebben a hónapban",
       "thisYear": "Ebben az évben",
-      "allTime": "Minden idők",
+      "allTime": "Teljes időszak",
       "i1": "i + 1",
       "style": "stílus",
-      "teacher": "tanár",
-      "mostActiveTime": "A legaktívabb idő",
+      "teacher": "oktató",
+      "mostActiveTime": "Mikor vagy a legaktívabb",
       "rankedByClassesAttendedInTheLast30": "Az elmúlt 30 napban látogatott órák szerint rangsorolva",
       "classes": "órák",
       "formatminutesEntryMinutes": "formatMinutes(entry.minutes)",
@@ -794,57 +794,57 @@
     },
     "demo": {
       "liveDemo": "Élő demó",
-      "whoDoYouWantToBe": "Ki akarsz lenni?",
-      "orJumpToOneScreen": "Vagy ugorjon egy képernyőre.",
-      "whoItSuitsToday": "Kihez illik ma.",
+      "whoDoYouWantToBe": "Melyik szerepet nézed meg?",
+      "orJumpToOneScreen": "Vagy ugorj egy képernyőre.",
+      "whoItSuitsToday": "Kinek szól ma.",
       "beforeYouAsk": "Mielőtt megkérdeznéd.",
       "theWholeStudioFromOneDashboard": "Az egész stúdió egyetlen műszerfalról.",
       "todaySClassesAndWhoSWalkingIn": "A mai órák és kik lépnek be.",
       "whatYouTeachWhoSComingWhatYou": "Mit tanítasz, ki jön, mit kerestél.",
-      "whatAStudentSeesWhenTheyBook": "Amit egy diák lát, amikor foglal.",
+      "whatAStudentSeesWhenTheyBook": "Amit egy tag lát foglaláskor.",
       "classes": "Órák",
       "weeklyClassesOneOffChangesThreeLocations": "Heti órák, egyszeri változások, három helyszínen.",
-      "aTeacherAsksForCoverQualifiedTeachersHear": "Egy tanár fedezetet kér; szakképzett tanárok hallanak róla.",
-      "whenASpotOpensTheNextPersonMoves": "Amikor egy hely megnyílik, a következő személy beköltözik.",
-      "recordedClassesMembersCanStream": "A rögzített órák tagjai streamelhetnek.",
+      "aTeacherAsksForCoverQualifiedTeachersHear": "Egy oktató helyettest kér; a megfelelő oktatók megkapják a hírt.",
+      "whenASpotOpensTheNextPersonMoves": "Ha felszabadul egy hely, a következő ember bekerül.",
+      "recordedClassesMembersCanStream": "Felvételek, amiket a tagok bármikor megnézhetnek.",
       "peopleAndCheckIn": "Emberek és bejelentkezés",
-      "scanAPassSearchANameOrRun": "Olvasson be egy bérletet, keressen egy nevet vagy futtassa a kioszkot.",
-      "visitsWaiversAndNotesForEachStudent": "Látogatások, lemondások és feljegyzések minden tanuló számára.",
-      "practiceStreaksAndMilestonesForMembers": "Gyakorlati sorozatok és mérföldkövek a tagok számára.",
+      "scanAPassSearchANameOrRun": "Olvass be egy belépőt, keress névre, vagy indítsd a kioszkot.",
+      "visitsWaiversAndNotesForEachStudent": "Látogatások, nyilatkozatok és jegyzetek tagonként.",
+      "practiceStreaksAndMilestonesForMembers": "Gyakorlási sorozatok és mérföldkövek a tagoknak.",
       "whichRemindersAndConfirmationsGoOutAndWhen": "Milyen emlékeztetők és megerősítések mennek ki, és mikor.",
       "money": "Pénz",
-      "membershipsPacksDropInsAndWorkshopsThroughStripe": "Tagságok, csomagok, beugróhelyek és workshopok a Stripe-on keresztül.",
-      "revenueAttendanceAndRetentionByClassAndTeacher": "Bevétel, részvétel és megtartás óránként és tanáronként.",
-      "pickADateRangeFilterExportToCsv": "Válasszon dátumtartományt, szűrést, exportálást CSV-fájlba.",
-      "yourDataAndYourSite": "Az Ön adatai és a webhelye",
-      "bringStudentsAndHistoryOverFromYourOld": "Hozd át a diákokat és a történelmet a régi rendszeredből.",
-      "emailAGroupOfYourStudents": "Küldjön e-mailt tanulói csoportjának.",
-      "yourScheduleOnYourOwnSiteWithOne": "Az ütemezés a saját webhelyén egy kódsorral.",
+      "membershipsPacksDropInsAndWorkshopsThroughStripe": "Tagságok, bérletek, alkalmi órák és workshopok Stripe-on keresztül.",
+      "revenueAttendanceAndRetentionByClassAndTeacher": "Bevétel, részvétel és megtartás óránként és oktatónként.",
+      "pickADateRangeFilterExportToCsv": "Válassz időszakot, szűrj, exportálj CSV-be.",
+      "yourDataAndYourSite": "A te adataid és a te oldalad",
+      "bringStudentsAndHistoryOverFromYourOld": "Hozd át a tagokat és az előzményeket a régi rendszeredből.",
+      "emailAGroupOfYourStudents": "Írj egy csoport tagnak.",
+      "yourScheduleOnYourOwnSiteWithOne": "Az órarended a saját oldaladon, egy sor kóddal.",
       "takeEverythingWithYouAnyTime": "Vigyél magaddal mindent, bármikor.",
-      "clickAroundAWorkingStudio": "Kattintson egy működő stúdió körül",
-      "beforeYouSetUpYours": "mielőtt beállítja a sajátját.",
-      "stringI1Padstart20": "Karakterlánc(i + 1).padStart(2; \"0\")",
-      "tagSRole": "TAG [s.role]",
+      "clickAroundAWorkingStudio": "Nézz körbe egy működő stúdióban",
+      "beforeYouSetUpYours": "mielőtt beállítod a sajátodat.",
+      "stringI1Padstart20": "String(i + 1).padStart(2, \"0\")",
+      "tagSRole": "TAG[s.role]",
       "notYet": "Még nem",
-      "weReOnboardingOurFirstStudiosInAustin": "Beépítjük első stúdióinkat Austinban, és minden tulajdonossal közvetlenül együttműködünk.",
-      "readyForYourOwnStudio": "Készen áll a saját stúdiójára?",
-      "addYourClassesPricesAndStripeYourBooking": "Adja hozzá óráit, árait és a Stripe-ot. Foglalási oldala az ütemterv közzétételekor lép életbe."
+      "weReOnboardingOurFirstStudiosInAustin": "Az első stúdióinkat Austinban vesszük fel, és minden tulajdonossal közvetlenül dolgozunk.",
+      "readyForYourOwnStudio": "Készen állsz a saját stúdiódra?",
+      "addYourClassesPricesAndStripeYourBooking": "Add hozzá az óráidat, az áraidat és a Stripe-ot. A foglalási oldalad akkor indul, amikor közzéteszed az órarendet."
     },
     "discover": {
-      "classDiscoveryIsUnavailable": "Az órákeresés nem érhető el",
+      "classDiscoveryIsUnavailable": "Az órakereső most nem elérhető",
       "loadingClasses": "Órák betöltése",
       "weCouldnTLoadClasses": "Nem tudtuk betölteni az órákat",
-      "searchClassStudioTeacher": "Keresés órá, stúdió, tanár",
-      "searchClasses": "Keresés órák",
+      "searchClassStudioTeacher": "Óra, stúdió vagy oktató keresése",
+      "searchClasses": "Órák keresése",
       "filterByStyle": "Szűrés stílus szerint",
-      "showingAvailableClasses": "Rendelkezésre álló órák megjelenítése",
+      "showingAvailableClasses": "Szabad órák",
       "formatdayGDay": "formatDay(g.day)",
       "spotslabelCSpotsLeft": "spotsLabel(c.spots_left)",
-      "title": "cím",
-      "body": "test"
+      "title": "title",
+      "body": "body"
     },
     "emailUpdatesConfirm": {
-      "confirmEmailUpdates": "Erősítse meg az e-mailes frissítéseket",
+      "confirmEmailUpdates": "E-mailes hírek megerősítése",
       "loading": "Betöltés",
       "thisLinkDoesnTWork": "Ez a link nem működik",
       "youUnsubscribedAfterThisEmail": "Leiratkoztál erről a levélről",
@@ -853,41 +853,41 @@
       "youReIn": "Feliratkozva"
     },
     "forStudios": {
-      "threeStepsAllOnTheWeb": "Három lépés, mindez az interneten.",
+      "threeStepsAllOnTheWeb": "Három lépés, mind a weben.",
       "whatOwnersAskFirst": "Mit kérdeznek először a tulajdonosok.",
       "guides": "Útmutatók",
-      "whatMembersSeeOnYourBookingPageExample": "Mit látnak a tagok a foglalási oldalon. Példa ütemterv.",
+      "whatMembersSeeOnYourBookingPageExample": "Amit a tagok látnak a foglalási oldaladon. Mintaórarend.",
       "cPilotHeading": "c.pilot.heading",
       "cPilotBody": "c.pilot.body",
       "cOpensourceBody": "c.openSource.body"
     },
     "index": {
       "style": "Stílus",
-      "oxatlStudioName": "OXATL _ STUDIO.name",
-      "oxatlStudioDescription": "OXATL_STUDIO.leírás",
+      "oxatlStudioName": "OXATL_STUDIO.name",
+      "oxatlStudioDescription": "OXATL_STUDIO.description",
       "s8ClassStreak": "8 órás sorozat",
       "todaySClasses": "A mai órák",
       "allStyles": "Minden stílus",
       "formattimeClsTime": "formatTime(cls.time)",
-      "linkToScheduleBook": "<Link to=\"/schedule\">Foglaljon",
-      "classStyles": "Órástílusok",
-      "ourTeachers": "Tanáraink",
+      "linkToScheduleBook": "<Link to=\"/schedule\">Foglalás",
+      "classStyles": "Órastílusok",
+      "ourTeachers": "Oktatóink",
       "teacherProfileDisplayName": "teacher.profile.display_name",
-      "pricing": "Árképzés",
-      "dropIn": "beugrás",
+      "pricing": "Árak",
+      "dropIn": "Alkalmi óra",
       "perClass": "óránként",
-      "linkToScheduleBookAClass": "<Link to=\"/schedule\">Foglaljon le egy kurzust",
+      "linkToScheduleBookAClass": "<Link to=\"/schedule\">Óra foglalása",
       "unlimitedMonthly": "Korlátlan havi",
       "perMonth": "havonta",
-      "s10ClassPack": "10 órás csomag",
+      "s10ClassPack": "10 órás bérlet",
       "ourLocations": "Helyszíneink",
-      "readyToStartYourPractice": "Készen állsz a gyakorlat megkezdésére?",
-      "joinOurCommunityOfPractitionersYourFirstClass": "Csatlakozzon gyakorló közösségünkhöz. Az első órád rajtunk áll.",
-      "questionsWeDLoveToHearFromYou": "Kérdések? Szeretnénk hallani önről."
+      "readyToStartYourPractice": "Kezdenéd a gyakorlást?",
+      "joinOurCommunityOfPractitionersYourFirstClass": "Csatlakozz a közösségünkhöz. Az első órád a miénk.",
+      "questionsWeDLoveToHearFromYou": "Kérdésed van? Írj nyugodtan."
     },
     "instructorDetail": {
-      "powerVinyasaFlow": "Erő vinyasa flow",
-      "armBalanceWorkshop": "Karegyensúly műhely",
+      "powerVinyasaFlow": "Power Vinyasa Flow",
+      "armBalanceWorkshop": "Karegyensúly workshop",
       "vinyasaAndYinClassesInASecondFloor": "Vinyasa és yin órák a belváros második emeleti stúdiójában.",
       "heatedClassesInAModernIndustrialSpace": "Fűtött órák modern ipari térben.",
       "classSelected": "Óra kiválasztva",
@@ -900,118 +900,118 @@
       "upcomingClasses": "Közelgő órák",
       "about": "Bemutatkozás",
       "reviews": "Vélemények",
-      "bio": "Életrajz",
+      "bio": "Bemutatkozás",
       "reviewsComingSoon": "Vélemények hamarosan"
     },
     "instructors": {
       "searchInstructors": "Oktatók keresése...",
       "specialty": "Szakterület",
       "studio": "Stúdió",
-      "meetTheTeachersGuidingYourPractice": "Ismerkedjen meg a gyakorlatot irányító tanárokkal",
-      "allSpecialties": "Minden specialitás",
-      "vinyasa": "vinjásza",
-      "yin": "Jin",
-      "hotYoga": "Forró jóga",
+      "meetTheTeachersGuidingYourPractice": "Ismerd meg az oktatókat, akik a gyakorlásodban segítenek",
+      "allSpecialties": "Minden szakterület",
+      "vinyasa": "Vinyasa",
+      "yin": "Yin",
+      "hotYoga": "Hot jóga",
       "meditation": "Meditáció",
-      "ashtanga": "astanga",
+      "ashtanga": "Ashtanga",
       "allStudios": "Minden stúdió",
       "oxatlYoga": "Oxatl jóga",
-      "hotYogaCollective": "Forró jóga kollekció",
+      "hotYogaCollective": "Hot Yoga Collective",
       "zenGardenYoga": "Zen Garden jóga",
       "noInstructorsMatchYourFilters": "Egyetlen oktató sem felel meg a szűrőknek."
     },
     "onDemand": {
-      "searchClasses": "Tanfolyamok keresése...",
+      "searchClasses": "Órák keresése...",
       "vinyasaFlow": "Vinyasa flow",
-      "dynamicBreathLinkedMovementToBuildHeatAnd": "Dinamikus, lélegzethez kötött mozgás a hő és az erő növeléséhez",
-      "yinRestore": "Yin és visszaállítás",
+      "dynamicBreathLinkedMovementToBuildHeatAnd": "Dinamikus, légzésre épülő mozgás, amitől beindul a hő és az erő",
+      "yinRestore": "Yin és regenerálódás",
       "deepStretchesAndRelaxationForFlexibilityAndCalm": "Mély nyújtások és lazítás a rugalmasság és a nyugalom érdekében",
-      "powerYoga": "Erős jóga",
+      "powerYoga": "Power jóga",
       "challengingSequencesToBuildMuscleAndEndurance": "Kihívó sorozatok az izomépítéshez és az állóképességhez",
       "guidedPracticesForMindfulnessAndInnerPeace": "Irányított gyakorlatok az éberségért és a belső békéért",
-      "breathwork": "Légzés",
+      "breathwork": "Légzőgyakorlat",
       "pranayamaTechniquesForEnergyAndStressRelief": "Pranayama technikák az energia és a stressz enyhítésére",
       "selfCare": "Öngondoskodás",
-      "gentlePracticesForRecoveryAndSelfCompassion": "Gyengéd gyakorlatok a felépüléshez és az önérzethez",
+      "gentlePracticesForRecoveryAndSelfCompassion": "Lágy gyakorlás regenerálódáshoz és egy kis önmagaddal való törődéshez",
       "singleClass": "Egyetlen óra",
-      "purchaseIndividualOnDemandClasses": "Vásároljon egyéni igény szerinti órákat",
+      "purchaseIndividualOnDemandClasses": "Egy-egy videóóra megvétele",
       "studioPass": "Stúdióbérlet",
       "unlimitedAccessToOneStudioSLibrary": "Korlátlan hozzáférés egy stúdió könyvtárához",
       "seriesBundle": "Sorozatcsomag",
-      "completeMultiClassPrograms": "Teljesíts több órás programokat",
+      "completeMultiClassPrograms": "Többórás programok",
       "unlimited": "Korlátlan",
-      "everythingEverywhereAlways": "Mindent, mindenhol, mindig",
-      "morningEnergyFlow": "Reggeli energiaáramlás",
+      "everythingEverywhereAlways": "Minden, mindenhol, mindig",
+      "morningEnergyFlow": "Morning Energy Flow",
       "deepHipOpening": "Mély csípőnyitás",
       "powerHourChallenge": "Power Hour kihívás",
       "stressReliefMeditation": "Stresszoldó meditáció",
-      "eveningWindDown": "Esti lefújás",
-      "coreStrengthFlow": "Törzsizomerősítő gyakorlatsor",
-      "chooseAPlan": "Válassz egy tervet",
+      "eveningWindDown": "Esti lecsendesedés",
+      "coreStrengthFlow": "Törzserősítő flow",
+      "chooseAPlan": "Válassz csomagot",
       "selectAMembershipOrPassToAccessThis": "Válassz tagságot vagy bérletet az óra eléréséhez.",
-      "classPassUsed": "Használt órábérlet",
+      "classPassUsed": "Bérlet felhasználva",
       "purchaseComplete": "A vásárlás befejeződött",
-      "selected": "Kiválasztott",
-      "practiceAnytimeAnywhere": "Gyakoroljon bármikor, bárhol",
-      "hundredsOfClassesFromWorldClassTeachersYour": "Több száz órá világszínvonalú tanároktól. A folyamat szinkronizálódik az összes eszközén.",
-      "exploreByStyle": "Fedezze fel stílus szerint",
-      "browseAll": "Tallózás az összesben",
-      "continueWatching": "Folytassa a nézést",
+      "selected": "Kiválasztva",
+      "practiceAnytimeAnywhere": "Gyakorolj bármikor, bárhol",
+      "hundredsOfClassesFromWorldClassTeachersYour": "Több száz óra kiváló oktatóktól. A haladásod minden eszközödön megmarad.",
+      "exploreByStyle": "Böngészés stílus szerint",
+      "browseAll": "Összes megtekintése",
+      "continueWatching": "Nézés folytatása",
       "myLibrary": "Saját könyvtár",
-      "noClassesInProgress": "Nincsenek tanfolyamok folyamatban",
-      "chooseYourAccess": "Válassza ki a hozzáférését",
-      "buyASingleClassOrGetUnlimitedAccess": "Vásároljon egyetlen órát, vagy szerezzen korlátlan hozzáférést.",
+      "noClassesInProgress": "Nincs folyamatban lévő óra",
+      "chooseYourAccess": "Válaszd ki, hogyan férsz hozzá",
+      "buyASingleClassOrGetUnlimitedAccess": "Vegyél egy órát, vagy kérj korlátlan hozzáférést.",
       "freeToWatch": "Ingyenesen nézhető",
-      "noMembershipOrPurchaseRequired": "Nem szükséges tagság vagy vásárlás.",
+      "noMembershipOrPurchaseRequired": "Nem kell hozzá tagság vagy vásárlás.",
       "includedWithYourMembership": "A tagsághoz tartozik",
-      "watchAsManyTimesAsYouLike": "Nézze meg annyiszor, ahányszor csak akarja.",
+      "watchAsManyTimesAsYouLike": "Nézd meg annyiszor, ahányszor csak szeretnéd.",
       "membersOnly": "Csak tagoknak",
-      "subscribeToAStudioPassOrUnlimitedPlan": "Iratkozzon fel stúdióbérletre vagy korlátlan hozzáférési csomagra.",
-      "use1ClassFromYourPack": "Használj 1 órát a csomagodból",
-      "requiresAClassPack": "Órácsomag szükséges",
-      "purchaseAClassPackToAccessThisVideo": "Vásároljon órácsomagot a videó eléréséhez.",
-      "buyOnceAndAccessForeverDownloadForOffline": "Vásároljon egyszer, és örökre hozzáférjen. Letöltés offline megtekintéshez.",
+      "subscribeToAStudioPassOrUnlimitedPlan": "Fizess elő stúdióbérletre vagy korlátlan csomagra a hozzáféréshez.",
+      "use1ClassFromYourPack": "Használj 1 órát a bérletedből",
+      "requiresAClassPack": "Órabérlet kell hozzá",
+      "purchaseAClassPackToAccessThisVideo": "Vegyél órabérletet, hogy megnézhesd ezt a videót.",
+      "buyOnceAndAccessForeverDownloadForOffline": "Egyszer megveszed, és örökre a tiéd. Letöltheted offline nézéshez.",
       "accessFor48HoursAfterPurchase": "Hozzáférés a vásárlás után 48 óráig.",
-      "useAClassPass": "Használ egy órábérletet?",
+      "useAClassPass": "Felhasználsz egy órát a bérletedből?",
       "s48HourRental": "/ 48 órás kölcsönzés",
-      "ownForever": "/ örökké a saját",
+      "ownForever": "/ örökre a tiéd",
       "s1Class": "1 óra"
     },
     "openSource": {
-      "openSourceYogaStudioSoftwareYouCanSelf": "Nyílt forráskódú jógastúdiószoftver, amelyet önállóan is tárolhat",
+      "openSourceYogaStudioSoftwareYouCanSelf": "Nyílt forráskódú jógastúdió-szoftver, amit saját szerveren is futtathatsz",
       "howItIsBuilt": "Hogyan épül fel",
-      "runItLocally": "Futtassa helyben",
-      "whatYouNeed": "Amire szüksége van",
+      "runItLocally": "Futtasd helyben",
+      "whatYouNeed": "Amire szükséged van",
       "licenseAndContributing": "Licenc és hozzájárulás",
-      "stack": "Verem",
-      "tenancy": "Bérleti jog",
-      "sameCodeAsHosted": "Ugyanaz a kód, mint a hosztolt",
-      "studioSoftwareYouCanBandToneTealRead": "A Studio szoftver <Band tone=\"teal\">olvasható, futtatható és módosítható."
+      "stack": "Technológia",
+      "tenancy": "Többstúdiós működés",
+      "sameCodeAsHosted": "Ugyanaz a kód, mint a hosztolt változat",
+      "studioSoftwareYouCanBandToneTealRead": "Stúdiószoftver, amit <Band tone=\"teal\">elolvashatsz, futtathatsz és átírhatsz."
     },
     "studioDetail": {
-      "armBalanceInversionWorkshop": "Kar Balance & Inversion Workshop",
-      "buildConfidenceInArmBalancesAndInversionsWith": "Építsen magabiztosságot a karok kiegyensúlyozásában és megfordításában progresszív gyakorlatokkal, partner-asszisztokkal és falmunkával.",
-      "s200HourYogaTeacherTraining": "200 órás jógatanári képzés",
-      "comprehensiveYogaAllianceCertifiedTeacherTrainin": "Átfogó Yoga Alliance minősített tanárképzés.",
+      "armBalanceInversionWorkshop": "Karegyensúly és inverzió workshop",
+      "buildConfidenceInArmBalancesAndInversionsWith": "Szerezz magabiztosságot a karegyensúlyokban és az inverziókban fokozatos gyakorlatokkal, páros segítséggel és falas munkával.",
+      "s200HourYogaTeacherTraining": "200 órás jógoktatói képzés",
+      "comprehensiveYogaAllianceCertifiedTeacherTrainin": "Átfogó, Yoga Alliance által elismert oktatóképzés.",
       "all12WeekendsRyt200Eligible": "Mind a 12 hétvége · RYT-200 jogosult",
       "first3WeekendsNoCertification": "Az első 3 hétvége · nincs igazolás",
       "soundBathMeditationEvening": "Hangfürdő és meditációs est",
-      "immerseYourselfInCrystalSingingBowlsGongsAnd": "Merüljön el a kristály énekes tálak, gongok és harangjátékok között.",
+      "immerseYourselfInCrystalSingingBowlsGongsAnd": "Merülj el a kristálytálak, gongok és csengők hangjában.",
       "addedToWaitlist": "Hozzáadva a várólistához",
-      "weLlNotifyYouIfASpotOpens": "Értesítünk, ha szabad hely.",
+      "weLlNotifyYouIfASpotOpens": "Értesítünk, ha felszabadul egy hely.",
       "registrationStarted": "Elindult a regisztráció",
       "eventLinkCopiedToClipboard": "Az esemény linkje a vágólapra másolva.",
-      "para": "bek",
+      "para": "para",
       "eventTeacherName": "event.teacher.name",
       "eventTeacherBio": "event.teacher.bio",
-      "whatToBring": "Mit vigyen",
+      "whatToBring": "Mit hozz magaddal",
       "requirements": "Követelmények"
     },
     "studioStorefront": {
-      "studioPagesAreLiveOnly": "A stúdió oldalai csak élőben érhetők el",
-      "studioNotAvailable": "Stúdió nem elérhető",
+      "studioPagesAreLiveOnly": "A stúdióoldalak csak élő háttérrel mennek",
+      "studioNotAvailable": "Ez a stúdió most nem elérhető",
       "upcomingClasses": "Közelgő órák",
-      "membershipPricing": "Tagság és árképzés",
+      "membershipPricing": "Tagság és árak",
       "comingSoon": "Hamarosan",
       "signIn": "Bejelentkezés",
       "signUp": "Regisztráció",
@@ -1024,7 +1024,7 @@
       "seoTitle": "{{studio}} | Órák és tagság",
       "seoDescription": "Foglalj órát és vegyél tagságot itt: {{studio}}.",
       "dropIn": "{{price}} egyszeri óra",
-      "unlimitedClasses": "Korlátlan órák",
+      "unlimitedClasses": "Korlátlan óraszám",
       "classesPerCycle_one": "{{count}} óra / ciklus",
       "classesPerCycle_other": "{{count}} óra / ciklus",
       "getStarted": "Csatlakozás",
@@ -1041,22 +1041,22 @@
         "privacy": "Adatvédelem",
         "refunds": "Visszatérítés"
       },
-      "formatpricePPriceCentsCurrency": "formÁr(p.ár_centek, pénznem)",
-      "studionameTCharat0": "(stúdiónév ?? \"T\").charAt(0)",
-      "studionameTandava": "stúdiónév?? \"Tandava"
+      "formatpricePPriceCentsCurrency": "formatPrice(p.price_cents, currency)",
+      "studionameTCharat0": "(studioName ?? \"T\").charAt(0)",
+      "studionameTandava": "studioName ?? \"Tandava"
     },
     "studios": {
-      "searchEventsTeachersTopics": "Események, tanárok, témák keresése...",
+      "searchEventsTeachersTopics": "Események, oktatók, témák keresése...",
       "allTypes": "Minden típus",
-      "buildConfidenceInArmBalancesAndInversionsWith": "Építsen magabiztosságot a karok kiegyensúlyozásában és megfordításában progresszív gyakorlatokkal, partner-asszisztokkal és falmunkával. Minden szintet szívesen látunk, minden test számára elérhető választási lehetőséggel.",
-      "comprehensiveYogaAllianceCertifiedTeacherTrainin": "Átfogó Yoga Alliance minősített tanárképzés. 12 hétvége ászanáról, anatómiáról, filozófiáról, szekvenálásról és tanítási módszertanról.",
-      "immerseYourselfInCrystalSingingBowlsGongsAnd": "Merüljön el a kristály énekes tálak, gongok és harangjátékok között. Vezetett meditáció, majd 45 perces helyreállító hanggyógyítás.",
-      "yinYogaDeepDiveSeries": "Yin Yoga Deep Dive sorozat",
+      "buildConfidenceInArmBalancesAndInversionsWith": "Szerezz magabiztosságot a karegyensúlyokban és az inverziókban fokozatos gyakorlatokkal, páros segítséggel és falas munkával. Minden szintet várunk.",
+      "comprehensiveYogaAllianceCertifiedTeacherTrainin": "Átfogó, Yoga Alliance által elismert oktatóképzés. 12 hétvége: ászana, anatómia, filozófia, óraépítés és tanítási módszertan.",
+      "immerseYourselfInCrystalSingingBowlsGongsAnd": "Merülj el a kristálytálak, gongok és csengők hangjában. Vezetett meditáció, utána 45 perc regeneráló hangfürdő.",
+      "yinYogaDeepDiveSeries": "Yin jóga elmélyítő sorozat",
       "aFourWeekExplorationOfYinYogaTargeting": "A yin jóga négyhetes felfedezése minden héten más-más meridiánvonalat megcélozva. Tanulj meg szándékosan tartani, lélegezni és elengedni.",
-      "springEquinoxRetreat": "Tavaszi napéjegyenlőségi lelkigyakorlat",
-      "twoDayImmersiveRetreatInTheHillsNorth": "Kétnapos magával ragadó elvonulás a várostól északra fekvő dombok között. Reggeli gyakorlatok, természetjárások, műhelyek, farmtól asztalig étkezések és esti szertartások.",
-      "prenatalYogaWorkshop": "Szülés előtti jóga workshop",
-      "gentleYogaAndBreathingTechniquesForExpectingMoth": "Gyengéd jóga és légzéstechnikák várandós anyáknak. Összpontosítson a kényelemre, az erőre és a relaxációra minden trimeszterben.",
+      "springEquinoxRetreat": "Tavaszi napéjegyenlőségi elvonulás",
+      "twoDayImmersiveRetreatInTheHillsNorth": "Kétnapos elvonulás a várostól északra fekvő dombok között. Reggeli gyakorlás, séták, workshopok, helyi alapanyagú ételek és esti szertartások.",
+      "prenatalYogaWorkshop": "Várandós jóga workshop",
+      "gentleYogaAndBreathingTechniquesForExpectingMoth": "Lágy jóga és légzés várandós anyukáknak. Kényelem, erő és ellazulás minden trimeszterben.",
       "workshopsTrainingsRetreatsAndSpecialEventsAtOxat": "Workshopok, képzések, elvonulások és különleges események az Oxatl Yoga-ban",
       "workshops": "Workshopok",
       "trainings": "Képzések",
@@ -1065,40 +1065,40 @@
       "series": "Sorozat",
       "upcoming": "Közelgő",
       "noEventsFoundMatchingYourSearch": "Nem található a keresésnek megfelelő esemény.",
-      "formatpriceEventPricecents": "formátumÁr(esemény.árCents)"
+      "formatpriceEventPricecents": "formatPrice(event.priceCents)"
     },
     "unsubscribe": {
       "unsubscribe": "Leiratkozás",
-      "youReUnsubscribed": "Leiratkozott"
+      "youReUnsubscribed": "Leiratkoztál"
     },
     "directory": {
       "directoryAbout": {
         "howTheStudioDirectoryWorks": "Hogyan működik a stúdiókatalógus",
         "whatThisIs": "Mi ez",
-        "whereListingsComeFrom": "Honnan származnak a listák",
+        "whereListingsComeFrom": "Honnan jönnek a listák",
         "accuracy": "Pontosság",
         "updateOrRemoveAListing": "Adatlap frissítése vagy eltávolítása",
         "ourSiteChecker": "Webhely-ellenőrzőnk",
-        "howThe": "Hogyan a",
-        "directoryWorks": "könyvtár működik.",
-        "toOptOutBlockThatUserAgentIn": "A leiratkozáshoz blokkolja az adott felhasználói ügynököt a robots.txt fájlban, vagy írjon nekünk e-mailt, és leállítjuk webhelye ellenőrzését."
+        "howThe": "Hogyan",
+        "directoryWorks": "működik a katalógus.",
+        "toOptOutBlockThatUserAgentIn": "Ha nem kéred, tiltsd le ezt a user agentet a robots.txt-ben, vagy írj nekünk, és nem nézzük tovább az oldaladat."
       },
       "directoryNotice": {
-        "aboutThisDirectory": "Erről a könyvtárról"
+        "aboutThisDirectory": "Erről a katalógusról"
       },
       "studioDirectory": {
-        "searchStudioNeighborhoodStyle": "Keresés stúdióban, környéken, stílusban",
+        "searchStudioNeighborhoodStyle": "Stúdió, környék vagy stílus keresése",
         "searchStudios": "Stúdiók keresése",
-        "findA": "Keresse meg a",
+        "findA": "Keress",
         "yogaStudio": "jóga stúdió.",
         "noStudiosMatchTheseFilters": "Egyetlen stúdió sem felel meg ezeknek a szűrőknek.",
-        "statusLabelSStatus": "ÁLLAPOT_CÍMKE[s.status]",
+        "statusLabelSStatus": "STATUS_LABEL[s.status]",
         "temporarilyClosed": "Átmenetileg zárva",
         "all": "Minden"
       },
       "studioDirectoryDetail": {
         "studioNotFound": "A stúdió nem található",
-        "weDonTListThatStudio": "Nem soroljuk fel azt a stúdiót",
+        "weDonTListThatStudio": "Ez a stúdió nincs a listánkon",
         "itMayHaveBeenRemovedAtTheStudio": "Lehet, hogy a stúdió kérésére távolították el, vagy rossz a link.",
         "sStatusNote": "s.status_note"
       }
@@ -1112,23 +1112,23 @@
     },
     "legal": {
       "legalPage": {
-        "policies": "Irányelvek",
-        "offAnalyticsIsOffInThisBrowserAnalytics": "kikapcsolva ? \"Az Analytics ki van kapcsolva ebben a böngészőben.\" : \"Az Analytics be van kapcsolva ebben a böngészőben.",
-        "text": "szöveg"
+        "policies": "Szabályzatok",
+        "offAnalyticsIsOffInThisBrowserAnalytics": "off ? \"Analytics is off in this browser.\" : \"Analytics is on in this browser.",
+        "text": "text"
       },
       "supportPage": {
         "support": "Támogatás",
-        "contactTheStudioThatRunsThisSite": "Lépjen kapcsolatba az oldalt üzemeltető stúdióval.",
-        "supportSummary": "TÁMOGATÁS_ÖSSZEFOGLALÁS"
+        "contactTheStudioThatRunsThisSite": "Írj annak a stúdiónak, amelyik ezt az oldalt üzemelteti.",
+        "supportSummary": "SUPPORT_SUMMARY"
       }
     },
     "marketing": {
       "landingPage": {
         "whatPeopleAsk": "Amit az emberek kérdeznek.",
-        "related": "Összefüggő",
+        "related": "Kapcsolódó",
         "pageH1": "page.h1",
-        "readyWhenYouAre": "Készen állsz, ha vagy",
-        "studiosSignUpOnTheWebSetupTakes": "A stúdiók regisztráljanak az interneten. A beállításhoz nem szükséges kártya, és az árakat az egyszeri fizetés előtt egyeztetjük Önnel."
+        "readyWhenYouAre": "Akkor vágj bele, amikor készen állsz",
+        "studiosSignUpOnTheWebSetupTakes": "A stúdiók a weben regisztrálnak. A beállításhoz nem kell kártya, az árat pedig egyeztetjük veled, mielőtt egyetlen fizetést is fogadnál."
       }
     },
     "staff": {
@@ -1137,23 +1137,23 @@
         "searchByName": "Keresés név szerint...",
         "checkedIn": "Bejelentkezett",
         "classCheckIn": "Bejelentkezés",
-        "searchTheSampleRosterByNameToSimulate": "A bejelentkezés szimulálásához keressen a mintalistában név szerint.",
-        "searchqueryNoMembersMatchYourSearchNoMembers": "Egyetlen tag sem felel meg a keresésnek."
+        "searchTheSampleRosterByNameToSimulate": "A bejelentkezés kipróbálásához keress névre a mintalistában.",
+        "searchqueryNoMembersMatchYourSearchNoMembers": "searchQuery ? \"No members match your search.\" : \"No members booked for this class yet."
       },
       "staffWaitlist": {
-        "memberPromoted": "Tag előléptetése",
+        "memberPromoted": "Tag előrelépett",
         "bookingConfirmed": "A foglalás megerősítve",
         "removedFromWaitlist": "Eltávolítva a várólistáról",
         "memberHasBeenRemovedAndNotified": "A tagot eltávolították és értesítették.",
-        "autoPromotionTriggered": "Automatikus promóció aktiválva",
+        "autoPromotionTriggered": "Automatikus előreléptetés elindult",
         "nextPersonOnEachWaitlistHasBeenNotified": "Minden várólistán következő személy értesítést kapott.",
-        "configureHowWaitlistPromotionsAreHandled": "A várólistás promóciók kezelésének konfigurálása",
+        "configureHowWaitlistPromotionsAreHandled": "Állítsd be, hogyan lépjenek előre a várólistáról",
         "responseDeadline": "Válaszadási határidő",
         "notificationChannels": "Értesítési csatornák",
         "pushNotification": "Push értesítés",
-        "full": "Tele",
+        "full": "Betelt",
         "waitlistIsEmpty": "A várólista üres.",
-        "classesAtCapacity": "Órák kapacitással",
+        "classesAtCapacity": "Telt házas órák",
         "membersWaiting": "Várnak a tagok",
         "pendingResponse": "Válasz függőben",
         "confirmedToday": "Ma megerősítve"
@@ -1161,107 +1161,107 @@
     },
     "studio": {
       "scanCheckin": {
-        "scanPasses": "A bérletek szkennelése",
-        "membersOpenMyScheduleAndTapCheckIn": "A tagok megnyitják a Saját menetrendet, és érintsék meg a Bejelentkezési kártyát. Szkenneld be, és már be is jönnek.",
-        "scanningIsForStudioStaffAskTheStudio": "A szkennelés a stúdió személyzetére vonatkozik. Kérje meg a stúdió tulajdonosát, hogy vegye fel Önt recepciósnak vagy tanárnak.",
-        "scanningWorksInTheTandavaStudioAppOn": "A szkennelés az iPhone Tandava Studio alkalmazásában működik. Az interneten ellenőrizze az embereket az óránévsorból."
+        "scanPasses": "Belépők beolvasása",
+        "membersOpenMyScheduleAndTapCheckIn": "A tagok megnyitják a Saját órarendet, és a Bejelentkezési kártyára koppintanak. Olvasd be, és már bent is vannak.",
+        "scanningIsForStudioStaffAskTheStudio": "A beolvasás a stúdió munkatársainak szól. Kérd meg a tulajdonost, hogy vegyen fel recepciósnak vagy oktatónak.",
+        "scanningWorksInTheTandavaStudioAppOn": "A beolvasás iPhone-on a Tandava Studio appban működik. A weben az óra névsorából jelentkeztetheted be a tagokat."
       }
     },
     "teach": {
       "availability": {
-        "availabilitySaved": "Elérhetőség mentve",
-        "yourWeeklyAvailabilityHasBeenUpdated": "Az Ön heti elérhetősége frissült.",
-        "setYourWeeklyTeachingAvailability": "Állítsa be a heti tanítási elérhetőségét",
+        "availabilitySaved": "Tanítási idő mentve",
+        "yourWeeklyAvailabilityHasBeenUpdated": "Frissítettük a heti tanítási idődet.",
+        "setYourWeeklyTeachingAvailability": "Állítsd be, mikor érsz rá tanítani a héten",
         "day": "nap",
-        "to": "hogy",
-        "unavailable": "Nem elérhető",
-        "availableForSubs": "Elérhető helyettesítésre",
+        "to": "–",
+        "unavailable": "Nem érek rá",
+        "availableForSubs": "Vállalok helyettesítést",
         "otherTeachersCanSeeYouAsAvailableFor": "Más oktatók látják, hogy vállalsz helyettesítést",
-        "subRadius": "Alsugár"
+        "subRadius": "Helyettesítési körzet"
       },
       "dashboard": {
-        "searchStudents": "Diákok keresése...",
+        "searchStudents": "Tagok keresése...",
         "teachingDashboard": "Oktatási műszerfal",
-        "allStudentsCheckedIn": "Minden diák bejelentkezett",
+        "allStudentsCheckedIn": "Minden tag bejelentkezett",
         "streamStarting": "Stream indul",
-        "virtualClassStreamIsBeingPrepared": "Készül a virtuális tanfolyam...",
-        "noStudentsMatchYourSearch": "Egyetlen tanuló sem felel meg a keresésnek.",
+        "virtualClassStreamIsBeingPrepared": "Készül az online óra közvetítése...",
+        "noStudentsMatchYourSearch": "Egyetlen tag sem felel meg a keresésnek.",
         "classesThisWeek": "Órák ezen a héten",
         "periodEarnings": "Időszaki bevételek",
         "openSubOpps": "Nyitott helyettesítések",
         "opensubopportunitiesLength": "openSubOpportunities.length",
-        "availableToClaim": "Igényelhető",
-        "tipsThisPeriod": "Tippek erre az időszakra",
-        "s3TipsReceived": "3 tipp érkezett",
+        "availableToClaim": "Vállalható",
+        "tipsThisPeriod": "Borravaló ebben az időszakban",
+        "s3TipsReceived": "3 borravaló érkezett",
         "currentPeriod": "Jelenlegi időszak",
         "basePay": "Alapfizetés",
-        "tips": "Tippek",
+        "tips": "Borravaló",
         "subClasses": "Helyettes órák",
         "total": "Teljes"
       },
       "earnings": {
-        "selectPeriod": "Válassza ki az időszakot",
+        "selectPeriod": "Válassz időszakot",
         "exportComplete": "Az exportálás befejeződött",
-        "yourEarningsReportHasBeenDownloaded": "Bevételi jelentését letöltötte.",
-        "trackYourTeachingIncomeAndTips": "Kövesse nyomon tanítási bevételeit és tippjeit",
+        "yourEarningsReportHasBeenDownloaded": "Letöltöttük a bevételi jelentésedet.",
+        "trackYourTeachingIncomeAndTips": "Kövesd a tanítási bevételedet és a borravalókat",
         "current": "(Jelenlegi)",
         "currentperiodLabel": "currentPeriod.label",
         "currentperiodClasscount": "currentPeriod.classCount",
-        "classBreakdown": "Órábontás",
+        "classBreakdown": "Óránkénti bontás",
         "dateTime": "Dátum/Idő",
-        "type": "Írja be",
+        "type": "Típus",
         "attendance": "Részvétel",
         "earningsTrend": "Bevételi trend"
       },
       "profile": {
         "myProfile": "Saját profil",
-        "tellStudentsAboutYourselfYourTeachingStyleAnd": "Mesélj a tanulóknak magadról, tanítási stílusodról és arról, hogy mire számíthatsz...",
+        "tellStudentsAboutYourselfYourTeachingStyleAnd": "Mesélj a tagoknak magadról, a tanítási stílusodról, és arról, mire számíthatnak...",
         "addSpecialty": "Szakterület hozzáadása...",
-        "yourInstructorProfileHasBeenSaved": "Oktatói profilja el lett mentve.",
-        "manageYourPublicInstructorProfile": "Kezelje nyilvános oktatói profilját",
+        "yourInstructorProfileHasBeenSaved": "Elmentettük az oktatói profilodat.",
+        "manageYourPublicInstructorProfile": "Nyilvános oktatói profil kezelése",
         "s49Rating": "4,9 értékelés",
-        "s1240ClassesTaught": "• 1240 órát tanítottak",
+        "s1240ClassesTaught": "• 1240 megtartott óra",
         "thisAppearsOnYourPublicProfile": "Ez megjelenik a nyilvános profilodon",
-        "specialties": "Specialitások",
+        "specialties": "Szakterületek",
         "stylesAndFocusAreasYouTeach": "Az általad tanított stílusok és fókuszterületek",
         "add": "Hozzáadás"
       },
       "schedule": {
-        "letTheTeamKnowWhyYouNeedCoverage": "Tudassa a csapattal, miért van szüksége fedezetre...",
+        "letTheTeamKnowWhyYouNeedCoverage": "Írd meg a csapatnak, miért kell helyettes...",
         "myTeachingSchedule": "A tanítási órarendem",
         "subRequestSent": "Helyettesítési kérés elküldve",
-        "viewAndManageYourTeachingSchedule": "Tekintse meg és kezelje tanítási ütemtervét",
-        "regularClass": "Rendszeres órá",
-        "subbingForSomeone": "Valaki helyett",
-        "subRequested": "Helyettesítő kérve",
-        "noClassesScheduled": "Nincsenek ütemezett órák",
-        "requestASub": "Helyettesítő kérése",
+        "viewAndManageYourTeachingSchedule": "Tanítási órarend megtekintése és kezelése",
+        "regularClass": "Saját óra",
+        "subbingForSomeone": "Valakit helyettesítesz",
+        "subRequested": "Helyettest kértél",
+        "noClassesScheduled": "Nincs kiírt óra",
+        "requestASub": "Helyettes kérése",
         "submitRequest": "Kérés benyújtása"
       },
       "subs": {
         "subClaimed": "Helyettesítés elfogadva!",
-        "requestCancelled": "A kérés törölve",
-        "findCoverageOrPickUpExtraClasses": "Keressen lefedettséget, vagy vegyen fel extra órákat",
-        "classesThatNeedCoverageMatchingYourQualification": "Órák, amelyekhez az Ön képesítésének megfelelő lefedettség szükséges",
-        "noOpenSubOpportunitiesRightNow": "Jelenleg nincsenek nyitott alprogramok",
+        "requestCancelled": "Kérés visszavonva",
+        "findCoverageOrPickUpExtraClasses": "Keress helyettest, vagy vállalj extra órát",
+        "classesThatNeedCoverageMatchingYourQualification": "Órák, amelyekhez a képesítésed alapján te tudsz helyettesíteni",
+        "noOpenSubOpportunitiesRightNow": "Most nincs nyitott helyettesítés",
         "checkBackLaterForNewRequests": "Nézz vissza később az új kérésekért",
         "pendingRequests": "Függőben lévő kérések",
         "pastRequests": "Korábbi kérések",
         "noSubRequestsYet": "Még nincs helyettesítési kérés",
-        "requestASubFromYourScheduleWhenYou": "Ha fedezetre van szükséged, kérj helyettesítőt az órarendedből",
+        "requestASubFromYourScheduleWhenYou": "Ha helyettes kell, kérj egyet az órarendedből",
         "claimThisSub": "Helyettesítés vállalása",
         "selectedopportunityTime": "selectedOpportunity.time",
         "selectedopportunityRoom": "selectedOpportunity.room",
-        "compensation": "Kártérítés"
+        "compensation": "Díjazás"
       }
     },
     "tools": {
       "studioCalculator": {
-        "yogaStudioProfitabilityCalculatorBreakEvenCostsA": "Jógastúdió jövedelmezőségi kalkulátora: megtérülés, költségek és pénzáramlás",
-        "yogaStudioProfitabilityCalculator": "Jóga Stúdió jövedelmezőségi kalkulátor",
-        "calcHeroPromise": "CALC _ HERO _ PROMISE",
-        "howYogaStudioEconomicsActuallyWork": "Hogyan működik a jógastúdió gazdaságtan valójában",
-        "paragraph": "bekezdés",
+        "yogaStudioProfitabilityCalculatorBreakEvenCostsA": "Jógastúdió nyereségessége: nullszaldó, költségek és pénzáramlás",
+        "yogaStudioProfitabilityCalculator": "Jógastúdió nyereségességi kalkulátor",
+        "calcHeroPromise": "CALC_HERO_PROMISE",
+        "howYogaStudioEconomicsActuallyWork": "Hogyan működik valójában egy jógastúdió gazdaságtana",
+        "paragraph": "paragraph",
         "frequentlyAskedQuestions": "Gyakran ismételt kérdések",
         "theWholeScenarioInNumbers": "Az egész forgatókönyv, számokban"
       }
@@ -1270,130 +1270,130 @@
   "tour": {
     "configs": {
       "owner": {
-        "id": "túratulajdonos",
-        "name": "Stúdiótulajdonos túra",
-        "steps": {
-          "0": {
+        "id": "tour-owner",
+        "name": "Stúdiótulajdonosi bemutató",
+        "steps": [
+          {
             "route": "/manage",
-            "title": "Tulajdonos irányítópultja",
-            "body": "Ez az Ön irányítópultja: a mai menetrend, kulcsszámok, legutóbbi tevékenységek és figyelmeztetések. A bevételek, a látogatottsági trendek és a nyitott akciók itt is megtalálhatók.",
-            "hint": "Próbáljon meg különböző dátumtartományokra kattintani a diagramokon, vagy tekintse át a figyelmeztető panelt."
+            "title": "Tulajdonosi műszerfal",
+            "body": "Ez a műszerfalad: a mai órarend, a fő számok, a legutóbbi mozgások és a figyelmeztetések. Itt van a bevétel, a részvételi trend és a nyitott teendők is.",
+            "hint": "Koppints más időszakokra a diagramokon, vagy nézd meg a figyelmeztetéseket."
           },
-          "1": {
+          {
             "route": "/manage/schedule",
-            "title": "Menetrendkezelés",
-            "body": "Hozd létre és kezeld az órarendedet ismétlődő szabályokkal, egyszeri módosításokkal és helyettesítésekkel. Minden óra valós időben mutatja a beiratkozást, a kapacitást és a várólista állapotát.",
-            "hint": "Próbáljon meg új kurzust hozzáadni, vagy szerkeszteni egy meglévőt."
+            "title": "Órarend kezelése",
+            "body": "Hozd létre és kezeld az órarendedet ismétlődő szabályokkal, egyszeri módosításokkal és helyettesítésekkel. Minden óra élőben mutatja a jelentkezőket, a férőhelyet és a várólistát.",
+            "hint": "Próbálj új órát hozzáadni, vagy szerkessz egy meglévőt."
           },
-          "2": {
+          {
             "route": "/manage/students",
-            "title": "Tagmenedzsment",
-            "body": "Minden tag profilja, látogatási előzményei, tagsági állapota és lemondásai egy helyen. Szűrjen állapot szerint, keressen név szerint, és kattintson bármelyik tagra a teljes bejegyzésért.",
-            "hint": "Próbáljon meg keresni egy tagot vagy szűrni a tagság típusa szerint."
+            "title": "Tagok kezelése",
+            "body": "Minden tag profilja, látogatásai, tagsága és nyilatkozata egy helyen. Szűrj állapot szerint, keress névre, és nyisd meg a teljes adatlapot.",
+            "hint": "Keress egy tagot, vagy szűrj tagságtípus szerint."
           },
-          "3": {
+          {
             "route": "/manage/financials",
             "title": "Pénzügyi áttekintés",
-            "body": "Tagságok, órácsomagok, tranzakciók és bevételkövetés. Lásd: MRR, lemorzsolódás és fizetés állapota. Jelentések exportálása könyvelője számára.",
-            "hint": "Próbálja ki az exportálás gombot, vagy váltson a tagság és az órácsomag nézetei között."
+            "body": "Tagságok, órabérletek, tranzakciók és bevétel. Itt látod az MRR-t, a lemorzsolódást és a fizetések állapotát. A jelentéseket exportálhatod a könyvelődnek.",
+            "hint": "Próbáld ki az exportot, vagy válts a tagság és a bérlet nézet között."
           },
-          "4": {
+          {
             "route": "/manage/analytics",
             "title": "Elemzések és jelentések",
-            "body": "Részvételi minták, bevételi trendek, tanári teljesítmény és megtartási mutatók. Hozzon adatvezérelt döntéseket ütemtervével és áraival kapcsolatban.",
-            "hint": "Fedezze fel a különböző elemzési lapokat és diagramnézeteket."
+            "body": "Részvételi minták, bevételi trendek, oktatói teljesítmény és megtartás. Ezek alapján dönthetsz az órarendről és az árakról.",
+            "hint": "Nézd végig az elemzési füleket és a diagramokat."
           },
-          "5": {
+          {
             "route": "/manage/settings",
-            "title": "Stúdió beállításai",
-            "body": "Állítsa be stúdióját: helyek, irányelvek, márkaépítés, fizetésfeldolgozás, értesítési beállítások és funkciókapcsolók. Minden testreszabható.",
-            "hint": "Tekintse át a különböző beállítások szakaszokat, hogy megtudja, mi konfigurálható."
+            "title": "Stúdióbeállítások",
+            "body": "Állítsd be a stúdiódat: helyszínek, szabályzatok, arculat, fizetés, értesítések és funkciókapcsolók. Minden testre szabható.",
+            "hint": "Nézd végig a beállítások részeit, hogy lásd, mit lehet állítani."
           }
-        }
+        ]
       },
       "teacher": {
-        "id": "túra-tanár",
-        "name": "Oktatói túra",
-        "steps": {
-          "0": {
+        "id": "tour-teacher",
+        "name": "Oktatói bemutató",
+        "steps": [
+          {
             "route": "/teach",
             "title": "Oktatói műszerfal",
-            "body": "A személyes tanítási központod: közelgő órák, friss tevékenység és fontos számok. Gyors elérés az órarendhez, helyettesítésekhez és bevételekhez.",
+            "body": "A saját tanítási központod: közelgő órák, friss mozgások és a fontos számok. Innen gyorsan eléred az órarendet, a helyettesítéseket és a bevételeket.",
             "hint": "Nézd meg a közelgő óráidat és a függő helyettesítési kéréseket."
           },
-          "1": {
+          {
             "route": "/teach/schedule",
             "title": "Tanítási órarend",
-            "body": "Minden hozzárendelt órád az összes helyszínen. Látod a bejelentkezések számát, kérhetsz helyettesítőt, ha kell, és kezeled a naptáradat.",
-            "hint": "Próbálj helyettesítőt kérni valamelyik közelgő órádhoz."
+            "body": "Minden rád osztott óra, minden helyszínen. Látod a jelentkezőket, kérhetsz helyettest, és kezeled a naptáradat.",
+            "hint": "Próbálj helyettest kérni valamelyik közelgő órádhoz."
           },
-          "2": {
+          {
             "route": "/teach/earnings",
             "title": "Bevételek és fizetés",
-            "body": "Kövesd a bevételed órákból, workshopokból és borravalókból. Időszakonkénti bontás, óránkénti és összesített láthatóság.",
-            "hint": "Válts időszakok között a trendek megtekintéséhez."
+            "body": "Kövesd a fizetésed órákból, workshopokból és borravalókból. Időszakonkénti bontás, óránkénti és összesített nézet.",
+            "hint": "Válts időszakot, és nézd meg a trendet."
           },
-          "3": {
+          {
             "route": "/teach/availability",
-            "title": "Elérhetőség beállítása",
-            "body": "Add meg a stúdiónak, mikor tudsz tanítani. Állíts be heti ismétlődő idősávokat és helyettesítési preferenciákat.",
-            "hint": "Kapcsold be vagy ki a napokat, és állítsd be a preferált időintervallumokat."
+            "title": "Tanítási idő beállítása",
+            "body": "Mondd meg a stúdiónak, mikor tudsz tanítani. Állíts be heti ismétlődő idősávokat és helyettesítési preferenciákat.",
+            "hint": "Kapcsold be vagy ki a napokat, és állítsd be a kedvenc idősávjaidat."
           },
-          "4": {
+          {
             "route": "/teach/profile",
             "title": "Nyilvános profilod",
-            "body": "Kezelheti, hogy a tanulók mit látnak Önről: életrajz, szakterületek, bizonyítványok és tanítási stílus. Az erős profil segít a tanulóknak megtalálni és kapcsolatba lépni Önnel.",
-            "hint": "Frissítse életrajzát, és adjon hozzá különlegességeket."
+            "body": "Itt állítod, mit látnak rólad a tagok: bemutatkozás, szakterület, képesítés és tanítási stílus. Egy jó profil segít, hogy megtaláljanak.",
+            "hint": "Frissítsd a bemutatkozásod, és adj hozzá szakterületeket."
           }
-        }
+        ]
       },
       "front_desk": {
-        "id": "utazási recepció",
-        "name": "Bejárás a recepción",
-        "steps": {
-          "0": {
+        "id": "tour-frontdesk",
+        "name": "Recepciós bemutató",
+        "steps": [
+          {
             "route": "/staff/checkin",
             "title": "Tagok bejelentkeztetése",
-            "body": "A napi bejelentkezési nézet. Tekintse meg a mai órákat, keressen tagokat, és dolgozza fel a bejelentkezéseket. A tagok önállóan is bejelentkezhetnek kioszk módban vagy QR-kóddal.",
-            "hint": "Próbáljon meg egy tagot bejelentkezni a névsorból."
+            "body": "A napi bejelentkezési nézet. Látod a mai órákat, kereshetsz tagokat, és rögzítheted a jelenlétet. A tagok kioszkon vagy QR-kóddal maguk is bejelentkezhetnek.",
+            "hint": "Próbálj bejelentkeztetni egy tagot a névsorból."
           },
-          "1": {
+          {
             "route": "/staff/waitlist",
             "title": "Várólista kezelése",
-            "body": "Amikor az órák elérik a kapacitást, a tagok csatlakoznak a várólistához. Tagok előléptetése helyek megnyílásakor, automatikus promóciós szabályok konfigurálása és a válaszadási határidők követése.",
-            "hint": "Próbáljon meg előléptetni egy várólistán szereplő tagot, és tekintse meg a megerősítés folyamatát."
+            "body": "Ha egy óra betelik, a tagok várólistára kerülnek. Léptesd elő őket, ha felszabadul hely, állítsd be az automatikus előreléptetést, és kövesd a válaszadási határidőt.",
+            "hint": "Próbálj előreléptetni egy várólistás tagot, és nézd meg a megerősítést."
           }
-        }
+        ]
       },
       "student": {
-        "id": "turné-tag",
-        "name": "Tagtúra",
-        "steps": {
-          "0": {
+        "id": "tour-member",
+        "name": "Tagbemutató",
+        "steps": [
+          {
             "route": "/home",
             "title": "Kezdőlap",
-            "body": "A gyakorlás központja: gyors foglalás, közelgő órák, sorozatok és közösség egy helyen.",
-            "hint": "Foglalj órát a gyorsfoglalás részről."
+            "body": "A gyakorlásod központja: gyors foglalás, közelgő órák, sorozatok és a közösség egy helyen.",
+            "hint": "Foglalj órát a gyorsfoglalásból."
           },
-          "1": {
+          {
             "route": "/schedule",
             "title": "Órák böngészése",
             "body": "Keress stílus, oktató, időpont vagy hely szerint. Szűrj, és foglalj helyet bármelyik órára.",
             "hint": "Próbálj stílus szerint szűrni, vagy keress oktatót."
           },
-          "2": {
-            "route": "/my-menetrend",
+          {
+            "route": "/my-schedule",
             "title": "Saját órarend",
-            "body": "Minden közelgő és korábbi foglalásod egy helyen. Lemondhatod vagy módosíthatod a foglalásokat, látod a várólistás státuszodat, és áttekintheted az óratörténetedet.",
+            "body": "Minden közelgő és korábbi foglalásod egy helyen. Lemondhatod vagy módosíthatod őket, látod a várólistás állapotod, és átnézheted a korábbi óráidat.",
             "hint": "Nézd meg a közelgő foglalásaidat és a korábbi részvételedet."
           },
-          "3": {
-            "route": "/fiók",
+          {
+            "route": "/account",
             "title": "Fiókod",
-            "body": "Tagság adatai, órabérlet-egyenleg, számlázási előzmények és értesítési beállítások – minden a fiókodról egy helyen.",
-            "hint": "Nézd át a tagsági státuszodat és a számlázási előzményeidet."
+            "body": "Tagság, bérletegyenleg, számlázási előzmények és értesítések – minden a fiókodról egy helyen.",
+            "hint": "Nézd át a tagságodat és a számlázási előzményeidet."
           }
-        }
+        ]
       }
     },
     "chrome": {
@@ -1402,26 +1402,26 @@
       "next": "Következő",
       "finishTour": "Bemutató befejezése",
       "closeAria": "Bemutató bezárása",
-      "openPageCta": "Nyissa meg ezt az oldalt, hogy felfedezze ezt a funkciót.",
-      "launcherIntro": "Egy gyors idegenvezetés, hogy mi áll rendelkezésre ebben a nézetben. Kiemeljük a legfontosabb elemeket, és megmutatjuk, hol van minden.",
-      "stops": "{{count}} megálló",
+      "openPageCta": "Nyisd meg ezt az oldalt, és nézd meg a funkciót.",
+      "launcherIntro": "Egy rövid kör, hogy lásd, mi van ebben a nézetben. Kiemeljük a fontos részeket, és megmutatjuk, hol van minden.",
+      "stops": "{{count}} állomás",
       "skipTour": "Bemutató kihagyása",
       "startTour": "Bemutató indítása"
     }
   },
   "marketingShell": {
     "skipToMain": "Ugrás a fő tartalomra",
-    "homeSrOnly": "home",
+    "homeSrOnly": "kezdőlap",
     "primaryNavAria": "Elsődleges",
     "nav": {
-      "forStudios": "Stúdió",
-      "studioApp": "Stúdió alkalmazás",
+      "forStudios": "Stúdióknak",
+      "studioApp": "Stúdió app",
       "findClass": "Óra keresése",
       "openSource": "Nyílt forráskódú"
     },
     "signIn": "Bejelentkezés",
     "setUp": "Beállítás",
-    "setUpYourStudio": "a stúdió",
+    "setUpYourStudio": "a stúdiód",
     "blog": "Blog",
     "footerLocation": "Purafield Studio, Austin, Texas"
   },
@@ -1432,28 +1432,28 @@
     "categoriesAria": "Blog kategóriák",
     "allPosts": "Összes bejegyzés",
     "backToBlog": "Vissza a bloghoz",
-    "footerTagline": "Studio szoftver jóga, pilates, és mozgás.",
+    "footerTagline": "Stúdiószoftver jógához, pilateshez és mozgáshoz.",
     "profitCalc": "Nyereségesség számológép",
-    "tryDemo": "Próbáld a demót.",
+    "tryDemo": "Próbáld ki a demót",
     "footerAria": "Blog lábfej",
-    "topics": "Téma",
+    "topics": "Témák",
     "studioProfitCalc": "Stúdió nyereségességi számológép",
-    "footerBlurb": "Stúdió menedzsment jóga, pilates, és mozgás stúdiók. A stúdió tulajdonosai, tanárai és üzemeltetői számára.",
+    "footerBlurb": "Stúdiókezelés jóga-, pilates- és mozgásstúdióknak. Ötletek tulajdonosoknak, oktatóknak és üzemeltetőknek.",
     "copyright": "© {{year}} Tandava. Stúdiószoftver jóga-, pilates- és mozgásstúdióknak.",
-    "forStudios": "Stúdió"
+    "forStudios": "Stúdióknak"
   },
   "checkInQr": {
-    "title": "A check-in kód",
-    "refreshTitle": "QR-kód",
-    "refreshDesc": "A kódját frissítettük.",
+    "title": "A bejelentkezési kódod",
+    "refreshTitle": "QR-kód frissítve",
+    "refreshDesc": "Frissítettük a bejelentkezési kódodat.",
     "copyTitle": "Kód másolva",
-    "copyDesc": "Kézi check-in kód másolva a vágólapra.",
+    "copyDesc": "A kézi bejelentkezési kód a vágólapra került.",
     "walletTitle": "Hozzáadás a(z) {{wallet}} pénztárcához",
-    "walletDesc": "Ez kinyitná a pénztárca belépőt a gyártásban.",
+    "walletDesc": "Élesben ez nyitná meg a tárcás belépőt.",
     "apple": "Apple",
     "google": "Google",
-    "compactTitle": "A check-in kód",
-    "compactHint": "Keresés a stúdió kioszk gyors ellenőrzés",
+    "compactTitle": "A bejelentkezési kódod",
+    "compactHint": "Olvasd be a stúdió kioszkján a gyors bejelentkezéshez",
     "daysLeft": "{{count}} nap van hátra",
     "cardTitle": "Bejelentkezési QR-kód"
   },
@@ -1471,7 +1471,7 @@
     "exitFullscreen": "Teljes képernyő elhagyása"
   },
   "seo": {
-    "defaultDescription": "Stúdiószoftver jóga-, pilates- és mozgásstúdióknak: menetrend, óracsomagok, tagság, online foglalás és bejelentkezés.",
+    "defaultDescription": "Stúdiószoftver jóga-, pilates- és mozgásstúdióknak: órarend, órabérletek, tagság, online foglalás és bejelentkezés.",
     "defaultTitle": "{{siteName}} | Stúdiószoftver jóga- és pilatesstúdióknak",
     "titleSuffix": "{{title}} | {{siteName}}"
   },
@@ -1479,31 +1479,31 @@
     "replay": "Animáció ismétlése"
   },
   "studioApp": {
-    "availabilityLive": "Az App Store iPhone",
-    "availabilitySoon": "Hamarosan az App Store"
+    "availabilityLive": "Elérhető az App Store-ban iPhone-ra",
+    "availabilitySoon": "Hamarosan az App Store-ban"
   },
   "expiredPage": {
-    "promotionEnded": "A promóció véget ért"
+    "promotionEnded": "Ez az akció véget ért"
   },
   "checkInPass": {
     "qrAlt": "Bejelentkezési QR-kód: {{title}}",
-    "drawFailed": "A hágót nem lehetett lerajzolni. A neved a listán még mindig működik.",
-    "drawing": "Megrajzolom a belépődet...",
-    "brightnessTip": "Tekerje fel a képernyő fényerejét, ha a letapogatás lassú."
+    "drawFailed": "A belépőt nem sikerült kirajzolni. A neved a névsorban továbbra is működik.",
+    "drawing": "Készül a belépőd...",
+    "brightnessTip": "Ha lassú a beolvasás, tekerd fel a képernyő fényerejét."
   },
   "attribution": {
-    "title": "Hogyan találtak rád?",
-    "beforeTracking": "A nyomon követés megkezdése előtt",
-    "guestBooking": "Foglalt, mint egy vendég",
+    "title": "Honnan hallottak rólad?",
+    "beforeTracking": "A követés indítása előtt",
+    "guestBooking": "Vendégként foglalt",
     "memberBooking": "Foglalt",
-    "membershipStart": "Tagság indítása",
-    "packPurchase": "Vettem egy órácsomagot.",
-    "eventRegistration": "Egy eseményre regisztrálva",
+    "membershipStart": "Tagságot indított",
+    "packPurchase": "Órabérletet vett",
+    "eventRegistration": "Eseményre jelentkezett",
     "accountClaimed": "Elmentette az adatait"
   },
   "teach": {
     "attendanceRecorded": "Részvétel rögzítve",
-    "attendanceConfirmed": "A névsorolvasásból igazolt megjelenés",
-    "attendanceError": "A részvételt nem erősítették meg. Frissítse fel a névsort, és próbálja újra."
+    "attendanceConfirmed": "A jelenlét a névsorból igazolva",
+    "attendanceError": "A jelenlétet nem sikerült igazolni. Frissítsd a névsort, és próbáld újra."
   }
 }
