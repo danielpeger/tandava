@@ -5,6 +5,8 @@
  * database repeats the important ones (00042).
  */
 
+import { formatCurrency } from "../currency";
+
 export const PURCHASE_SCOPES = ['unknown', 'in_person', 'digital_or_mixed'] as const;
 export type PurchaseScope = (typeof PURCHASE_SCOPES)[number];
 export const purchaseScopeLabel = (scope?: PurchaseScope): string =>
@@ -117,7 +119,7 @@ const parseWhole = (input: string): number | null => {
 export function formatPrice(cents: number | null, currency = "USD"): string {
   if (cents === null) return "Members and packs only";
   if (cents === 0) return "Free";
-  return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(cents / 100);
+  return formatCurrency(cents, currency, "en-US");
 }
 
 // ---------------------------------------------------------------------------

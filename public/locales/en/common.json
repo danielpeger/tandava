@@ -87,8 +87,8 @@
   },
   "classTime": {
     "watchAnyTime": "Watch any time",
-    "viewerNote": "That's {{time}} your time ({{zone}})",
-    "viewerNoteOtherDay": "That's {{time}} {{day}} your time ({{zone}})",
+    "viewerNote": "That's {{time}} your time",
+    "viewerNoteOtherDay": "That's {{time}} {{day}} your time",
     "zoneTime": "{{name}} time",
     "zones": {
       "Pacific/Honolulu": "Hawaii time",
@@ -1010,6 +1010,7 @@
     "studioStorefront": {
       "studioPagesAreLiveOnly": "Studio pages are live-only",
       "studioNotAvailable": "Studio not available",
+      "offerings": "Classes",
       "upcomingClasses": "Upcoming classes",
       "membershipPricing": "Membership & pricing",
       "comingSoon": "Coming soon",

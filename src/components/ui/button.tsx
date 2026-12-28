@@ -10,26 +10,35 @@ const buttonVariants = cva(
     variants: {
       variant: {
         // Primary - ink pill
-        default: "bg-primary text-primary-foreground rounded-full shadow-md hover:shadow-lg hover:bg-primary/90",
+        default:
+          "bg-primary text-primary-foreground rounded-full shadow-md hover:brightness-110",
         // Secondary - white with border
-        secondary: "bg-card text-foreground border border-border-strong rounded-full hover:bg-secondary hover:shadow-md",
+        secondary:
+          "bg-card text-foreground border border-border-strong rounded-full hover:bg-secondary",
         // Destructive
-        destructive: "bg-destructive text-destructive-foreground rounded-full shadow-md hover:bg-destructive/90",
+        destructive:
+          "bg-destructive text-destructive-foreground rounded-full shadow-md hover:bg-destructive/90",
         // Outline
-        outline: "border border-border bg-background rounded-full hover:bg-accent hover:text-accent-foreground",
+        outline:
+          "border border-border bg-background rounded-full hover:bg-white hover:text-accent-foreground",
         // Ghost - minimal
-        ghost: "text-muted-foreground hover:bg-muted hover:text-foreground rounded-full",
+        ghost:
+          "text-muted-foreground hover:bg-muted hover:text-foreground rounded-full",
         // Link style
         link: "text-primary underline-offset-4 hover:underline",
         // Hero CTA - larger ink pill
-        hero: "bg-primary text-primary-foreground rounded-full shadow-lg hover:shadow-xl hover:bg-primary/90 transition-all duration-300",
+        hero: "bg-primary text-primary-foreground rounded-full shadow-lg hover:bg-primary/90 transition-all duration-300",
         // Soft pastel variants
         soft: "bg-accent text-accent-foreground rounded-full hover:bg-accent/80",
-        "soft-mint": "bg-accent-mint text-foreground rounded-full hover:bg-accent-mint/80",
-        "soft-peach": "bg-accent-peach text-foreground rounded-full hover:bg-accent-peach/80",
-        "soft-lilac": "bg-accent-lilac text-foreground rounded-full hover:bg-accent-lilac/80",
+        "soft-mint":
+          "bg-accent-mint text-foreground rounded-full hover:bg-accent-mint/80",
+        "soft-peach":
+          "bg-accent-peach text-foreground rounded-full hover:bg-accent-peach/80",
+        "soft-lilac":
+          "bg-accent-lilac text-foreground rounded-full hover:bg-accent-lilac/80",
         // Success
-        success: "bg-success text-success-foreground rounded-full shadow-md hover:bg-success/90",
+        success:
+          "bg-success text-success-foreground rounded-full shadow-md hover:bg-success/90",
       },
       size: {
         default: "h-10 px-5 py-2 text-sm",
@@ -49,7 +58,8 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
@@ -57,7 +67,13 @@ export interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
-    return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />;
+    return (
+      <Comp
+        className={cn(buttonVariants({ variant, size, className }))}
+        ref={ref}
+        {...props}
+      />
+    );
   },
 );
 Button.displayName = "Button";

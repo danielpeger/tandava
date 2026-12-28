@@ -108,6 +108,9 @@ export function summarizeCancellation(people: CancelPerson[]): CancelSummary {
 export function formatMoney(cents: number, currency?: string | null): string {
   const code = (currency || "USD").toUpperCase();
   try {
+    if (code === "HUF") {
+      return `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(cents / 100)} Ft`;
+    }
     return new Intl.NumberFormat("en-US", { style: "currency", currency: code }).format(cents / 100);
   } catch {
     return `${(cents / 100).toFixed(2)} ${code}`;

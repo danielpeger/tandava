@@ -42,7 +42,7 @@
     },
     "class-time-zone": {
       "question": "Melyik időzónában látszanak az óra időpontjai?",
-      "answer": "Mindig a stúdióéban, kiírva: például „6:00 hawaii idő”. Ha a telefonod más zónában van, a második sorban a helyi idő is látszik, és a nap is, ha eltér. Az igény szerinti videóknak nincs órájuk."
+      "answer": "Mindig a stúdióéban. Ha a telefonod más zónában van, a második sorban a helyi idő is látszik, és a nap is, ha eltér. Az igény szerinti videóknak nincs órájuk."
     },
     "add-to-calendar": {
       "question": "Működik a „Hozzáadás a naptárhoz” iPhone-on és Androidon?",

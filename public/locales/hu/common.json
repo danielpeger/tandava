@@ -87,8 +87,8 @@
   },
   "classTime": {
     "watchAnyTime": "Bármikor megnézhető",
-    "viewerNote": "Ez nálad {{time}} ({{zone}})",
-    "viewerNoteOtherDay": "Ez nálad {{time}}, {{day}} ({{zone}})",
+    "viewerNote": "Ez nálad {{time}}",
+    "viewerNoteOtherDay": "Ez nálad {{time}}, {{day}}",
     "zoneTime": "{{name}} ideje",
     "zones": {
       "Pacific/Honolulu": "hawaii idő",
@@ -897,7 +897,7 @@
       "instructordataName": "instructorData.name",
       "instructordataTagline": "instructorData.tagline",
       "instructordataRating": "instructorData.rating",
-      "upcomingClasses": "Közelgő órák",
+      "upcomingClasses": "Következő órák",
       "about": "Bemutatkozás",
       "reviews": "Vélemények",
       "bio": "Bemutatkozás",
@@ -1010,7 +1010,8 @@
     "studioStorefront": {
       "studioPagesAreLiveOnly": "A stúdióoldalak csak élő háttérrel mennek",
       "studioNotAvailable": "Ez a stúdió most nem elérhető",
-      "upcomingClasses": "Közelgő órák",
+      "offerings": "Óratípusok",
+      "upcomingClasses": "Következő órák",
       "membershipPricing": "Tagság és árak",
       "comingSoon": "Hamarosan",
       "signIn": "Bejelentkezés",

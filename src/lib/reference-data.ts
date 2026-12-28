@@ -5,6 +5,8 @@
  * Used for autocomplete, filtering, and data normalization.
  */
 
+import { formatCurrency } from "./currency";
+
 // ============================================================================
 // CLASS STYLES (49 options)
 // ============================================================================
@@ -272,12 +274,10 @@ export function formatTime(time: string, locale = 'en-US'): string {
  *   rendering in React components, prefer `useLocale().formatPrice()` instead.
  */
 export function formatPrice(cents: number, currency = 'USD', locale = 'en-US'): string {
-  return new Intl.NumberFormat(locale, {
-    style: 'currency',
-    currency,
+  return formatCurrency(cents, currency, locale, {
     minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
     maximumFractionDigits: 2,
-  }).format(cents / 100);
+  });
 }
 
 /**

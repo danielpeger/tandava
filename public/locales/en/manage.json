@@ -1711,6 +1711,7 @@
     "sectionDescription": "Teacher out? Cancel one class here. Everyone booked gets their class or money back and an email.",
     "title": "Upcoming classes",
     "empty": "No classes in the next {{days}} days.",
+    "cancel": "Cancel",
     "cancelClass": "Cancel class",
     "cancelAndTell": "Cancel and tell {{count}} {{peopleLabel}}",
     "person": "person",

@@ -85,14 +85,14 @@
     },
     "cancelWindow": {
       "anyTime": "Az óra kezdete előtt bármikor lemondhatod.",
-      "atLeast": "Legalább {{window}} előtt mondd le.",
-      "countsAsUsed": "Ezután az óra felhasználtnak számít.",
-      "window_day_one": "{{count}} nap",
-      "window_day_other": "{{count}} nap",
-      "window_hour_one": "{{count}} óra",
-      "window_hour_other": "{{count}} óra",
-      "window_minute_one": "{{count}} perc",
-      "window_minute_other": "{{count}} perc"
+      "atLeast": "Legkésőbb {{window}} a kezdés előtt lemondható.",
+      "countsAsUsed": "",
+      "window_day_one": "{{count}} nappal",
+      "window_day_other": "{{count}} nappal",
+      "window_hour_one": "{{count}} órával",
+      "window_hour_other": "{{count}} órával",
+      "window_minute_one": "{{count}} perccel",
+      "window_minute_other": "{{count}} perccel"
     },
     "spot_left_one": "{{count}} szabad hely",
     "spot_left_other": "{{count}} szabad hely",

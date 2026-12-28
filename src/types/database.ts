@@ -2617,6 +2617,9 @@ export interface TaskTemplate {
  * @param locale - BCP 47 locale code (default: 'en-US')
  */
 export function formatCents(cents: number, currency: string = 'USD', locale: string = 'en-US'): string {
+  if ((currency || "USD").toUpperCase() === "HUF") {
+    return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(cents / 100)} Ft`;
+  }
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency,

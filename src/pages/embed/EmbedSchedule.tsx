@@ -14,7 +14,7 @@ interface Row {
   id: string;
   name: string;
   when: string;
-  /** "That's 11:00 AM your time (Central time)" when the visitor's zone differs. */
+  /** "That's 11:00 AM your time" when the visitor's zone differs. */
   viewerNote?: string | null;
   location?: string;
   spotsLeft: number;
@@ -28,9 +28,9 @@ const DEMO_ROWS: Row[] = [
   { id: "d4", name: "Sunrise Flow", when: "Wed · 6:30 AM", location: "Main Studio", spotsLeft: 8 },
 ];
 
-// Studio time with the zone named in plain words (PRD-022), e.g.
-// "Sat, Oct 10 · 6:00 AM Hawaii time", plus the visitor's own time when their
-// zone differs. The widget sits on the studio's site; visitors may be anywhere.
+// Studio time (PRD-022), e.g. "Sat, Oct 10 · 6:00 AM", plus the visitor's own
+// time when their zone differs. The widget sits on the studio's site; visitors
+// may be anywhere. The zone itself is not written next to the time.
 function formatWhen(iso: string, timeZone: string): { when: string; viewerNote: string | null } {
   try {
     const t = describeClassTime({ startsAt: iso, studioTimeZone: timeZone, viewerTimeZone: deviceTimeZone() });

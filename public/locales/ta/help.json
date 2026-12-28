@@ -42,7 +42,7 @@
     },
     "class-time-zone": {
       "question": "Which time zone are class times shown in?",
-      "answer": "The studio's, always, with the zone named in words: \"6:00 AM Hawaii time\". If your phone is in a different zone, a second line shows your local time, and names the day when it differs. On-demand videos have no clock."
+      "answer": "The studio's, always. If your phone is in a different zone, a second line shows your local time, and names the day when it differs. On-demand videos have no clock."
     },
     "add-to-calendar": {
       "question": "Does \"Add to calendar\" work on iPhone and Android?",

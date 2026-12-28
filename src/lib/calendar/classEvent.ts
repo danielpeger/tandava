@@ -98,12 +98,12 @@ export function eventDescription(e: ClassEventInput): string {
   const lines: string[] = [];
   if (e.teacherName) lines.push(`Teacher: ${e.teacherName}`);
   if (e.room) lines.push(`Room: ${e.room}`);
-  lines.push(`Time: ${t.primary}, ${t.zoneLabel ?? ""}`.replace(/, $/, ""));
+  lines.push(`Time: ${t.primary}`);
   if (e.delivery === "hybrid") lines.push("Hybrid class: join in person or online.");
   if (e.cancellationMinutes && e.cancellationMinutes > 0) {
     const deadline = new Date(new Date(e.startsAt).getTime() - e.cancellationMinutes * 60000);
     const d = describeClassTime({ startsAt: deadline, studioTimeZone: e.studioTimeZone });
-    lines.push(`Free cancellation until ${d.primary} ${d.zoneLabel ?? ""}`.trim());
+    lines.push(`Free cancellation until ${d.primary}`);
   }
   if (e.joinUrl) lines.push(`Join: ${e.joinUrl}`);
   if (e.manageUrl) lines.push(`View or cancel: ${e.manageUrl}`);

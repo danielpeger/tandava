@@ -3,11 +3,10 @@
  *
  * Rules (PRD-022 "Time zones"):
  *   1. A scheduled class (in person, hybrid or livestream) is shown in the
- *      STUDIO's time zone, always with the zone named in plain words:
- *      "6:00 AM Hawaii time". The studio's clock is the one on the door.
+ *      STUDIO's time zone: "6:00 AM". The studio's clock is the one on the door.
+ *      The zone itself is not written next to the time.
  *   2. When the viewer's own zone has a different offset at that moment, add one
- *      line with their time: "That's 11:00 AM your time (Central time)". Never a
- *      bare abbreviation the viewer has to decode.
+ *      line with their time: "That's 11:00 AM your time".
  *   3. If the viewer's day differs from the studio's day, say which day.
  *   4. On-demand video has no start time. Show "Watch any time", no clock.
  *
@@ -35,11 +34,11 @@ export interface ClassTimeInput {
 export interface ClassTimeDisplay {
   /** "Sat, Oct 10 · 6:00 – 7:00 AM", or "Watch any time" for on-demand. */
   primary: string;
-  /** "Hawaii time (HST)". Null for on-demand. */
+  /** Always null: times are shown without a zone name. */
   zoneLabel: string | null;
-  /** Primary + zone in one line, for compact rows. */
+  /** Same as primary, for compact rows. */
   short: string;
-  /** "That's 11:00 AM your time (Central time)". Null when it adds nothing. */
+  /** "That's 11:00 AM your time". Null when it adds nothing. */
   viewerNote: string | null;
   /** True when the viewer is (by offset) in the studio's zone at that instant. */
   sameZoneAsViewer: boolean;
@@ -48,9 +47,9 @@ export interface ClassTimeDisplay {
 /** Phrases around the clock. English is the default so callers and tests stay stable. */
 export interface ClassTimeLabels {
   watchAnyTime: string;
-  /** "That's {{time}} your time ({{zone}})" */
+  /** "That's {{time}} your time" */
   viewerNote: string;
-  /** "That's {{time}} {{day}} your time ({{zone}})" when the viewer's day differs. */
+  /** "That's {{time}} {{day}} your time" when the viewer's day differs. */
   viewerNoteOtherDay: string;
   /** "{{name}} time" for a zone that has no friendly name. */
   zoneTime: string;
@@ -60,8 +59,8 @@ export interface ClassTimeLabels {
 
 const DEFAULT_LABELS: ClassTimeLabels = {
   watchAnyTime: "Watch any time",
-  viewerNote: "That's {{time}} your time ({{zone}})",
-  viewerNoteOtherDay: "That's {{time}} {{day}} your time ({{zone}})",
+  viewerNote: "That's {{time}} your time",
+  viewerNoteOtherDay: "That's {{time}} {{day}} your time",
   zoneTime: "{{name}} time",
 };
 
@@ -188,10 +187,6 @@ export function describeClassTime(input: ClassTimeInput): ClassTimeDisplay {
   }
   const primary = `${date} · ${range}`;
 
-  const abbr = zoneAbbreviation(tz, start, locale);
-  const name = zoneName(tz, labels);
-  const zoneLabel = abbr ? `${name} (${abbr})` : name;
-
   const viewer = input.viewerTimeZone || null;
   const sameZone = !viewer || offsetMinutes(viewer, start) === offsetMinutes(tz, start);
 
@@ -199,16 +194,15 @@ export function describeClassTime(input: ClassTimeInput): ClassTimeDisplay {
   if (viewer && !sameZone) {
     const viewerTime = fmt(start, viewer, locale, TIME);
     const otherDay = dayKey(viewer, start) !== dayKey(tz, start);
-    const zone = zoneName(viewer, labels);
     viewerNote = otherDay
-      ? fill(labels.viewerNoteOtherDay, { time: viewerTime, day: fmt(start, viewer, locale, { weekday: "short" }), zone })
-      : fill(labels.viewerNote, { time: viewerTime, zone });
+      ? fill(labels.viewerNoteOtherDay, { time: viewerTime, day: fmt(start, viewer, locale, { weekday: "short" }) })
+      : fill(labels.viewerNote, { time: viewerTime });
   }
 
   return {
     primary,
-    zoneLabel,
-    short: `${primary} ${name}`,
+    zoneLabel: null,
+    short: primary,
     viewerNote,
     sameZoneAsViewer: sameZone,
   };

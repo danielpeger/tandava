@@ -15,7 +15,7 @@ import { nativeApp } from "@/lib/native/platform";
  *   - Every error names what happened and what to do next
  *     (COMPETITOR_ISSUES_PRIORITY #5), using the copy in
  *     `src/lib/booking/express.ts` so the page and the server cannot drift.
- *   - Times render in the STUDIO's timezone, labelled as such
+ *   - Times render in the STUDIO's timezone
  *     (COMPETITOR_ISSUES_PRIORITY #1).
  *
  * Eligibility shown here is advisory. The authoritative checks run server-side
@@ -38,6 +38,7 @@ import { captureSettled, currentSessionId, getVisitorId, trackVisit } from "@/li
 import type { ClassEventInput } from "@/lib/calendar/classEvent";
 import { expressBookingPath, loginHref } from "@/lib/auth/next";
 import { isBackendConfigured } from "@/lib/backend";
+import { formatCurrency } from "@/lib/currency";
 import {
   checkOccurrenceEligibility,
   type ExpressOccurrence,
@@ -112,7 +113,7 @@ function demoOccurrence(occurrenceId: string): PublicOccurrenceRow {
 
 function formatMoney(cents: number, currency: string): string {
   try {
-    return new Intl.NumberFormat(undefined, { style: "currency", currency }).format(cents / 100);
+    return formatCurrency(cents, currency);
   } catch {
     return `$${(cents / 100).toFixed(2)}`;
   }
@@ -906,8 +907,10 @@ function ClassSummary({
           )}
           {/* Shown before any booking or payment; the late-cancel rule depends on it. */}
           <p className="text-muted-foreground">
-            {formatBookingCancelWindow(t, row.cancellation_minutes)}{" "}
-            {t("express.cancelWindow.countsAsUsed")}
+            {formatBookingCancelWindow(t, row.cancellation_minutes)}
+            {t("express.cancelWindow.countsAsUsed")
+              ? ` ${t("express.cancelWindow.countsAsUsed")}`
+              : null}
           </p>
         </div>
       </CardContent>

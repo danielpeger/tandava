@@ -39,3 +39,34 @@ export function currencyMark(code: string | null | undefined): string {
     return currency;
   }
 }
+
+function normalizeCurrency(code: string | null | undefined): string {
+  return (code || "USD").trim().toUpperCase() || "USD";
+}
+
+/** Display price from minor units. Forint is written as "30,000 Ft". */
+export function formatCurrency(
+  cents: number,
+  currency: string | null | undefined = "USD",
+  locale?: string,
+  options: Intl.NumberFormatOptions = {},
+): string {
+  const code = normalizeCurrency(currency);
+  const amount = cents / 100;
+  try {
+    if (code === "HUF") {
+      const number = new Intl.NumberFormat(locale, {
+        minimumFractionDigits: options.minimumFractionDigits ?? 0,
+        maximumFractionDigits: options.maximumFractionDigits ?? 0,
+      }).format(amount);
+      return `${number} Ft`;
+    }
+    return new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: code,
+      ...options,
+    }).format(amount);
+  } catch {
+    return `${amount.toFixed(2)} ${code}`;
+  }
+}

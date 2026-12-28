@@ -1712,8 +1712,9 @@
   "upcomingClasses": {
     "sectionTitle": "Következő két hét",
     "sectionDescription": "Nincs oktató? Itt mondhatod le az órát. Minden foglaló visszakapja az óráját vagy a pénzét, és kap egy e-mailt.",
-    "title": "Közelgő órák",
+    "title": "Következő órák",
     "empty": "Nincs óra a következő {{days}} napban.",
+    "cancel": "Lemondás",
     "cancelClass": "Óra lemondása",
     "cancelAndTell": "Lemondás, és szólunk {{count}} {{peopleLabel}}",
     "person": "személynek",

@@ -57,12 +57,13 @@ describe("event text", () => {
     );
   });
 
-  it("description states the studio's time zone and the cancellation deadline in it", () => {
+  it("description states the studio's time and the cancellation deadline in it", () => {
     const d = eventDescription(hawaii);
     expect(d).toContain("Teacher: Kai Akana");
-    expect(d).toContain("Time: Sat, Oct 10 · 6:00 – 7:15 AM, Hawaii time (HST)");
+    expect(d).toContain("Time: Sat, Oct 10 · 6:00 – 7:15 AM");
     // 12 hours before 6:00 AM Sat = 6:00 PM Fri, Hawaii time.
-    expect(d).toContain("Free cancellation until Fri, Oct 9 · 6:00 PM Hawaii time (HST)");
+    expect(d).toContain("Free cancellation until Fri, Oct 9 · 6:00 PM");
+    expect(d).not.toContain("Hawaii time");
     expect(d).toContain("View or cancel: https://tandavastudio.com/my-schedule");
   });
 });

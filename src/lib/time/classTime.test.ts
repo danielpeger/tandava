@@ -13,8 +13,9 @@ describe("booking a class in another time zone", () => {
       viewerTimeZone: "America/Chicago",
     });
     expect(t.primary).toBe("Sat, Oct 10 · 6:00 – 7:00 AM");
-    expect(t.zoneLabel).toBe("Hawaii time (HST)");
-    expect(t.viewerNote).toBe("That's 11:00 AM your time (Central time)");
+    expect(t.zoneLabel).toBeNull();
+    expect(t.short).toBe("Sat, Oct 10 · 6:00 – 7:00 AM");
+    expect(t.viewerNote).toBe("That's 11:00 AM your time");
     expect(t.sameZoneAsViewer).toBe(false);
   });
 
@@ -25,7 +26,7 @@ describe("booking a class in another time zone", () => {
       viewerTimeZone: "America/Chicago",
     });
     expect(t.primary).toBe("Sat, Oct 10 · 6:00 PM");
-    expect(t.zoneLabel).toBe("Central time (CDT)");
+    expect(t.zoneLabel).toBeNull();
     expect(t.viewerNote).toBeNull();
   });
 
@@ -37,7 +38,7 @@ describe("booking a class in another time zone", () => {
       viewerTimeZone: "Asia/Makassar",
     });
     expect(t.primary).toBe("Fri, Oct 9 · 7:00 PM");
-    expect(t.viewerNote).toBe("That's 8:00 AM Sat your time (Bali time)");
+    expect(t.viewerNote).toBe("That's 8:00 AM Sat your time");
   });
 
   it("handles a period change across the range (11:30 AM – 12:30 PM)", () => {
@@ -59,7 +60,7 @@ describe("booking a class in another time zone", () => {
     expect(
       describeClassTime({ startsAt: winter, studioTimeZone: "America/Phoenix", viewerTimeZone: "America/Los_Angeles" })
         .viewerNote,
-    ).toBe("That's 9:00 AM your time (Pacific time)");
+    ).toBe("That's 9:00 AM your time");
   });
 
   it("follows the DST change: Austin class the morning after fall-back", () => {
@@ -70,14 +71,15 @@ describe("booking a class in another time zone", () => {
       viewerTimeZone: "Pacific/Honolulu",
     });
     expect(t.primary).toBe("Sun, Nov 1 · 9:00 AM");
-    expect(t.zoneLabel).toBe("Central time (CST)");
-    expect(t.viewerNote).toBe("That's 5:00 AM your time (Hawaii time)");
+    expect(t.zoneLabel).toBeNull();
+    expect(t.viewerNote).toBe("That's 5:00 AM your time");
   });
 
-  it("unknown viewer zone: studio time and zone only, never a guess", () => {
+  it("unknown viewer zone: studio time only, never a guess", () => {
     const t = describeClassTime({ startsAt: "2026-10-10T16:00:00Z", studioTimeZone: "Pacific/Honolulu" });
     expect(t.viewerNote).toBeNull();
-    expect(t.short).toBe("Sat, Oct 10 · 6:00 AM Hawaii time");
+    expect(t.short).toBe("Sat, Oct 10 · 6:00 AM");
+    expect(t.zoneLabel).toBeNull();
   });
 
   it("a livestream is still shown in studio time with the viewer line", () => {
@@ -87,8 +89,8 @@ describe("booking a class in another time zone", () => {
       viewerTimeZone: "America/New_York",
       delivery: "virtual",
     });
-    expect(t.zoneLabel).toBe("Hawaii time (HST)");
-    expect(t.viewerNote).toBe("That's 12:00 PM your time (Eastern time)");
+    expect(t.zoneLabel).toBeNull();
+    expect(t.viewerNote).toBe("That's 12:00 PM your time");
   });
 
   it("on-demand video has no clock at all", () => {
@@ -114,8 +116,8 @@ describe("zone helpers", () => {
   it("uses translated zone names and the viewer-line phrase when labels are supplied", () => {
     const labels = {
       watchAnyTime: "Bármikor megnézhető",
-      viewerNote: "Ez nálad {{time}} ({{zone}})",
-      viewerNoteOtherDay: "Ez nálad {{time}}, {{day}} ({{zone}})",
+      viewerNote: "Ez nálad {{time}}",
+      viewerNoteOtherDay: "Ez nálad {{time}}, {{day}}",
       zoneTime: "{{name}} ideje",
       zones: { "Pacific/Honolulu": "hawaii idő", "America/Chicago": "központi idő" },
     };
@@ -126,9 +128,9 @@ describe("zone helpers", () => {
       locale: "en-US",
       labels,
     });
-    expect(t.zoneLabel).toBe("hawaii idő (HST)");
-    expect(t.short).toBe("Sat, Oct 10 · 6:00 AM hawaii idő");
-    expect(t.viewerNote).toBe("Ez nálad 11:00 AM (központi idő)");
+    expect(t.zoneLabel).toBeNull();
+    expect(t.short).toBe("Sat, Oct 10 · 6:00 AM");
+    expect(t.viewerNote).toBe("Ez nálad 11:00 AM");
     expect(zoneName("Europe/Lisbon", labels)).toBe("Lisbon ideje");
   });
 

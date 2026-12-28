@@ -101,7 +101,7 @@ export function UpcomingClasses({ studioId }: { studioId: string }) {
         </div>
       ) : (
         <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={() => setTarget(c)}>
-          {t("shared.cancel")}
+          {t("upcomingClasses.cancel")}
         </Button>
       )}
     </div>

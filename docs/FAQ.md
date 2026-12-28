@@ -230,7 +230,7 @@ Yes, when you turn on instant booking for your studio (it is off by default). A 
 
 ### Which time zone do students see class times in?
 
-Yours, always, with the zone named in words ("6:00 AM Hawaii time"). A student whose phone is in another zone also sees their local time on a second line, with the day when it differs. Booking confirmations offer Add to calendar for Apple Calendar, Google Calendar and Outlook, with your address, the teacher and the cancellation deadline in your time. See [PRD-022](prd/PRD-022-home-studio-time-zones-calendar.md).
+Yours, always. A student whose phone is in another zone also sees their local time on a second line, with the day when it differs. Booking confirmations offer Add to calendar for Apple Calendar, Google Calendar and Outlook, with your address, the teacher and the cancellation deadline in your time. See [PRD-022](prd/PRD-022-home-studio-time-zones-calendar.md).
 
 ### Will my booking page show other studios?
 

@@ -21,6 +21,7 @@
 import { createContext, useContext, useCallback, useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getIntlLocale } from '@/i18n';
+import { formatCurrency } from '@/lib/currency';
 
 // ============================================================================
 // Types
@@ -126,13 +127,11 @@ export function LocaleProvider({ children, studioSettings: studioOverrides }: Lo
   // ---- Currency formatting ----
   const formatPrice = useCallback((cents: number, currencyOverride?: string) => {
     const curr = currencyOverride ?? studioSettings.currency;
-    return new Intl.NumberFormat(intlLocale, {
-      style: 'currency',
-      currency: curr,
+    return formatCurrency(cents, curr, intlLocale, {
       // Omit cents for round numbers (e.g., "$65" not "$65.00")
       minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
       maximumFractionDigits: 2,
-    }).format(cents / 100);
+    });
   }, [intlLocale, studioSettings.currency]);
 
   // ---- Date formatting ----

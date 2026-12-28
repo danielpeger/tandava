@@ -3,6 +3,7 @@
  * Pure and unit-tested.
  */
 import type { Profile, MyProfilePatch, MyEntitlementRow } from "@/types/database";
+import { formatCurrency } from "./currency";
 
 export interface MyProfileForm {
   firstName: string;
@@ -76,7 +77,7 @@ const CYCLE: Record<string, string> = { weekly: "week", monthly: "month", quarte
 
 function money(cents: number, currency: string | null): string {
   try {
-    return new Intl.NumberFormat("en-US", { style: "currency", currency: currency || "USD", minimumFractionDigits: cents % 100 === 0 ? 0 : 2 }).format(cents / 100);
+    return formatCurrency(cents, currency || "USD", "en-US", { minimumFractionDigits: cents % 100 === 0 ? 0 : 2 });
   } catch {
     return `$${(cents / 100).toFixed(cents % 100 === 0 ? 0 : 2)}`;
   }
