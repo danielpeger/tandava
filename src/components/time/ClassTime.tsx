@@ -20,7 +20,7 @@ export function ClassTime({
   endsAt?: string | null;
   studioTimeZone: string;
   delivery?: ClassDelivery;
-  /** One line ("Sat, Oct 10 · 6:00 AM"), viewer line below when it differs. */
+  /** One line ("Saturday, Oct 10 · 6:00 AM"), viewer line below when it differs. */
   compact?: boolean;
   showIcon?: boolean;
 }) {

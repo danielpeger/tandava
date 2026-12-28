@@ -16,27 +16,19 @@
 import { ClassTime } from "@/components/time/ClassTime";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { useEffect } from "react";
-import { useAuth } from "@/contexts/AuthContext";
 import { trackVisit } from "@/lib/analytics/session";
-import { hasPermission } from "@/types/roles";
-import { workspacePath } from "@/lib/homeMode";
-import { isSingleStudioDeployment } from "@/lib/singleStudio";
-import { productName, showPlatformCredit } from "@/lib/brand";
-import { offersSignUp } from "@/lib/native/platform";
 import { useStudioStorefront, usePublicSchedule } from "@/hooks/useBooking";
 import { isBackendConfigured } from "@/lib/backend";
 import { formatPrice } from "@/lib/reference-data";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { PurchaseButton } from "@/components/booking/PurchaseButton";
 import { CheckoutTermsNote } from "@/components/legal/CheckoutTermsNote";
-import { LEGAL_LINKS } from "@/content/legal";
-import { authHref } from "@/lib/authReturn";
+import { StudioPublicShell, useStorefrontSession } from "@/components/layout/StudioPublicShell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
 import {
-  Calendar,
   Clock,
   Flame,
   MapPin,
@@ -58,20 +50,6 @@ const LEVEL_KEYS: Record<string, string> = {
 function levelLabel(level: string, translate: (key: string) => string): string {
   const key = LEVEL_KEYS[level.trim().toLowerCase()];
   return key ? translate(key) : level;
-}
-
-/** Signed-in visitors get their workspace link instead of auth CTAs. */
-function useStorefrontSession() {
-  const { user, profile, isLoading, permissions } = useAuth();
-  const signedIn = Boolean(user && profile);
-  const canManage = hasPermission(permissions, "studio.manage_schedule");
-  const workspaceHref = canManage
-    ? "/manage"
-    : workspacePath("workspace-member", isSingleStudioDeployment());
-  const workspaceLabel = canManage
-    ? "userMenu.studioManager"
-    : "nav.mySchedule";
-  return { signedIn, isLoading, workspaceHref, workspaceLabel };
 }
 
 export default function StudioStorefront({
@@ -103,34 +81,34 @@ export default function StudioStorefront({
   // Storefronts read from the live backend; the demo build has none.
   if (!isBackendConfigured()) {
     return (
-      <Shell>
+      <StudioPublicShell>
         <Empty
           title={t("pages.studioStorefront.studioPagesAreLiveOnly")}
           body={t("pages.studioStorefront.demoOnlyBody")}
         />
-      </Shell>
+      </StudioPublicShell>
     );
   }
 
   if (isLoading) {
     return (
-      <Shell>
+      <StudioPublicShell>
         <div className="flex items-center justify-center py-32 text-muted-foreground">
           <Loader2 className="h-6 w-6 animate-spin" />
         </div>
-      </Shell>
+      </StudioPublicShell>
     );
   }
 
   // Null = slug didn't match a studio with a live booking page.
   if (isError || !storefront) {
     return (
-      <Shell>
+      <StudioPublicShell>
         <Empty
           title={t("pages.studioStorefront.studioNotAvailable")}
           body={t("pages.studioStorefront.notPublicBody")}
         />
-      </Shell>
+      </StudioPublicShell>
     );
   }
 
@@ -152,7 +130,7 @@ export default function StudioStorefront({
     : all.slice(0, 6);
 
   return (
-    <Shell
+    <StudioPublicShell
       studioName={studio.name}
       accent={accent}
       registerHref={registerHref}
@@ -178,22 +156,6 @@ export default function StudioStorefront({
             {studio.description}
           </p>
         )}
-        <div className="mt-6 flex flex-wrap gap-3">
-          {session.signedIn ? (
-            <Button
-              asChild
-              size="lg"
-              style={accent ? { backgroundColor: accent } : undefined}
-            >
-              <Link to={session.workspaceHref}>
-                {t(session.workspaceLabel)}
-                <ArrowRight className="ms-2 h-4 w-4" />
-              </Link>
-            </Button>
-          ) : (
-            <></>
-          )}
-        </div>
       </section>
 
       {/* Offerings */}
@@ -320,13 +282,6 @@ export default function StudioStorefront({
                           count: m.classes_per_cycle,
                         })}
                   </p>
-                  {m.purchase_scope === "in_person" && (
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      {t(
-                        "pages.studioStorefront.inPersonClassesOnlyOnlineClassesAndRecordings",
-                      )}
-                    </p>
-                  )}
                   <PurchaseButton
                     kind="membership"
                     purchaseScope={m.purchase_scope}
@@ -352,13 +307,6 @@ export default function StudioStorefront({
                       days: p.validity_days,
                     })}
                   </p>
-                  {p.purchase_scope === "in_person" && (
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      {t(
-                        "pages.studioStorefront.inPersonClassesOnlyOnlineClassesAndRecordings",
-                      )}
-                    </p>
-                  )}
                   <PurchaseButton
                     kind="class_pack"
                     purchaseScope={p.purchase_scope}
@@ -387,98 +335,7 @@ export default function StudioStorefront({
             })}
           />
         )}
-    </Shell>
-  );
-}
-
-type StorefrontSession = ReturnType<typeof useStorefrontSession>;
-
-function Shell({
-  children,
-  studioName,
-  accent,
-  registerHref = "/auth/register",
-  loginHref = "/auth/login",
-  session,
-}: {
-  children: React.ReactNode;
-  studioName?: string;
-  accent?: string;
-  registerHref?: string;
-  loginHref?: string;
-  session?: StorefrontSession;
-}) {
-  const { t } = useTranslation("common");
-  const fallbackSession = useStorefrontSession();
-  const headerSession = session ?? fallbackSession;
-  return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2">
-            <span
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-primary-foreground font-bold"
-              style={{ backgroundColor: accent || "hsl(var(--primary))" }}
-            >
-              {(studioName ?? productName()).charAt(0)}
-            </span>
-            <span className="font-semibold tracking-tight">
-              {studioName ?? productName()}
-            </span>
-          </Link>
-          <div className="flex items-center gap-2 min-h-9">
-            {headerSession.isLoading ? null : headerSession.signedIn ? (
-              <Button
-                asChild
-                size="sm"
-                style={accent ? { backgroundColor: accent } : undefined}
-              >
-                <Link to={headerSession.workspaceHref}>
-                  {t(headerSession.workspaceLabel)}
-                </Link>
-              </Button>
-            ) : (
-              <>
-                <Button asChild variant="ghost" size="sm">
-                  <Link to={loginHref}>
-                    {t("pages.studioStorefront.signIn")}
-                  </Link>
-                </Button>
-                {offersSignUp() && (
-                  <Button
-                    asChild
-                    size="sm"
-                    style={accent ? { backgroundColor: accent } : undefined}
-                  >
-                    <Link to={registerHref}>
-                      {t("pages.studioStorefront.signUp")}
-                    </Link>
-                  </Button>
-                )}
-              </>
-            )}
-          </div>
-        </div>
-      </header>
-      <main className="max-w-5xl mx-auto px-6 py-8">{children}</main>
-      <footer className="border-t border-border mt-16">
-        <div className="max-w-5xl mx-auto px-6 py-6 text-xs text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-2">
-          {showPlatformCredit() && (
-            <span className="flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5" />
-              {t("embed.poweredBy")}
-            </span>
-          )}
-          {LEGAL_LINKS.map((l) => (
-            <Link key={l.to} to={l.to} className="hover:text-foreground">
-              {t(`pages.studioStorefront.legal.${l.to.slice(1)}`, {
-                defaultValue: l.label,
-              })}
-            </Link>
-          ))}
-        </div>
-      </footer>
-    </div>
+    </StudioPublicShell>
   );
 }
 

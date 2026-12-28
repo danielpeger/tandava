@@ -386,7 +386,7 @@ export default function ShareLinks() {
                   });
                   const when = new Date(c.starts_at).toLocaleString(undefined, {
                     timeZone: c.studio_timezone,
-                    weekday: "short",
+                    weekday: "long",
                     hour: "numeric",
                     minute: "2-digit",
                   });

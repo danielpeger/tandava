@@ -12,9 +12,9 @@ describe("booking a class in another time zone", () => {
       studioTimeZone: "Pacific/Honolulu",
       viewerTimeZone: "America/Chicago",
     });
-    expect(t.primary).toBe("Sat, Oct 10 · 6:00 – 7:00 AM");
+    expect(t.primary).toBe("Saturday, Oct 10 · 6:00 – 7:00 AM");
     expect(t.zoneLabel).toBeNull();
-    expect(t.short).toBe("Sat, Oct 10 · 6:00 – 7:00 AM");
+    expect(t.short).toBe("Saturday, Oct 10 · 6:00 – 7:00 AM");
     expect(t.viewerNote).toBe("That's 11:00 AM your time");
     expect(t.sameZoneAsViewer).toBe(false);
   });
@@ -25,7 +25,7 @@ describe("booking a class in another time zone", () => {
       studioTimeZone: "America/Chicago",
       viewerTimeZone: "America/Chicago",
     });
-    expect(t.primary).toBe("Sat, Oct 10 · 6:00 PM");
+    expect(t.primary).toBe("Saturday, Oct 10 · 6:00 PM");
     expect(t.zoneLabel).toBeNull();
     expect(t.viewerNote).toBeNull();
   });
@@ -37,8 +37,8 @@ describe("booking a class in another time zone", () => {
       studioTimeZone: "America/Chicago",
       viewerTimeZone: "Asia/Makassar",
     });
-    expect(t.primary).toBe("Fri, Oct 9 · 7:00 PM");
-    expect(t.viewerNote).toBe("That's 8:00 AM Sat your time");
+    expect(t.primary).toBe("Friday, Oct 9 · 7:00 PM");
+    expect(t.viewerNote).toBe("That's 8:00 AM Saturday your time");
   });
 
   it("handles a period change across the range (11:30 AM – 12:30 PM)", () => {
@@ -47,7 +47,7 @@ describe("booking a class in another time zone", () => {
       endsAt: "2026-10-10T17:30:00Z",
       studioTimeZone: "America/Chicago",
     });
-    expect(t.primary).toBe("Sat, Oct 10 · 11:30 AM – 12:30 PM");
+    expect(t.primary).toBe("Saturday, Oct 10 · 11:30 AM – 12:30 PM");
   });
 
   it("Arizona does not observe DST: same offset as Pacific in summer, not in winter", () => {
@@ -70,7 +70,7 @@ describe("booking a class in another time zone", () => {
       studioTimeZone: "America/Chicago",
       viewerTimeZone: "Pacific/Honolulu",
     });
-    expect(t.primary).toBe("Sun, Nov 1 · 9:00 AM");
+    expect(t.primary).toBe("Sunday, Nov 1 · 9:00 AM");
     expect(t.zoneLabel).toBeNull();
     expect(t.viewerNote).toBe("That's 5:00 AM your time");
   });
@@ -78,7 +78,7 @@ describe("booking a class in another time zone", () => {
   it("unknown viewer zone: studio time only, never a guess", () => {
     const t = describeClassTime({ startsAt: "2026-10-10T16:00:00Z", studioTimeZone: "Pacific/Honolulu" });
     expect(t.viewerNote).toBeNull();
-    expect(t.short).toBe("Sat, Oct 10 · 6:00 AM");
+    expect(t.short).toBe("Saturday, Oct 10 · 6:00 AM");
     expect(t.zoneLabel).toBeNull();
   });
 
@@ -91,6 +91,16 @@ describe("booking a class in another time zone", () => {
     });
     expect(t.zoneLabel).toBeNull();
     expect(t.viewerNote).toBe("That's 12:00 PM your time");
+  });
+
+  it("writes the full weekday in Hungarian, not the short form", () => {
+    const t = describeClassTime({
+      startsAt: "2026-12-30T17:00:00Z",
+      studioTimeZone: "Europe/Budapest",
+      locale: "hu",
+    });
+    expect(t.primary).toMatch(/^dec\. 30\., szerda · /);
+    expect(t.primary).not.toMatch(/Sze/);
   });
 
   it("on-demand video has no clock at all", () => {
@@ -129,7 +139,7 @@ describe("zone helpers", () => {
       labels,
     });
     expect(t.zoneLabel).toBeNull();
-    expect(t.short).toBe("Sat, Oct 10 · 6:00 AM");
+    expect(t.short).toBe("Saturday, Oct 10 · 6:00 AM");
     expect(t.viewerNote).toBe("Ez nálad 11:00 AM");
     expect(zoneName("Europe/Lisbon", labels)).toBe("Lisbon ideje");
   });

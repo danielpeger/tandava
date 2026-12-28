@@ -18,6 +18,7 @@ import { Link, NavLink } from "react-router-dom";
 import { LEGAL_LINKS } from "@/content/legal";
 import { STUDIO_SIGNUP_HREF } from "@/lib/audience";
 import { productInitial, productName, showPlatformCredit } from "@/lib/brand";
+import { ProductMark } from "@/components/brand/ProductMark";
 
 const NAV_ROUTES = [
   { to: "/", key: "forStudios", end: true },
@@ -29,14 +30,19 @@ const NAV_ROUTES = [
 function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <span className="flex items-center gap-2">
-      <span
-        aria-hidden
-        className={`flex h-8 w-8 items-center justify-center rounded-lg font-brand text-lg font-extrabold leading-none ${
-          dark ? "bg-lime text-ink" : "bg-ink text-lime"
-        }`}
-      >
-        {productInitial()}
-      </span>
+      <ProductMark
+        className={`h-8 w-8 ${dark ? "text-paper" : "text-ink"}`}
+        fallback={
+          <span
+            aria-hidden
+            className={`flex h-8 w-8 items-center justify-center rounded-lg font-brand text-lg font-extrabold leading-none ${
+              dark ? "bg-lime text-ink" : "bg-ink text-lime"
+            }`}
+          >
+            {productInitial()}
+          </span>
+        }
+      />
       <span className="whitespace-nowrap font-brand text-xl font-extrabold tracking-tight">{productName()}</span>
     </span>
   );

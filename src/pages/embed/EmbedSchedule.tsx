@@ -25,10 +25,10 @@ const DEMO_ROWS: Row[] = [
   { id: "d1", name: "Power Vinyasa Flow", when: "Today · 6:00 PM", location: "Main Studio", spotsLeft: 4 },
   { id: "d2", name: "Gentle Restorative", when: "Tomorrow · 9:00 AM", location: "Meditation Room", spotsLeft: 12 },
   { id: "d3", name: "Heated Hatha", when: "Tomorrow · 5:30 PM", location: "Hot Room", spotsLeft: 0 },
-  { id: "d4", name: "Sunrise Flow", when: "Wed · 6:30 AM", location: "Main Studio", spotsLeft: 8 },
+  { id: "d4", name: "Sunrise Flow", when: "Wednesday · 6:30 AM", location: "Main Studio", spotsLeft: 8 },
 ];
 
-// Studio time (PRD-022), e.g. "Sat, Oct 10 · 6:00 AM", plus the visitor's own
+// Studio time (PRD-022), e.g. "Saturday, Oct 10 · 6:00 AM", plus the visitor's own
 // time when their zone differs. The widget sits on the studio's site; visitors
 // may be anywhere. The zone itself is not written next to the time.
 function formatWhen(iso: string, timeZone: string): { when: string; viewerNote: string | null } {
@@ -37,7 +37,7 @@ function formatWhen(iso: string, timeZone: string): { when: string; viewerNote: 
     return { when: t.short, viewerNote: t.viewerNote };
   } catch {
     return {
-      when: new Date(iso).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }),
+      when: new Date(iso).toLocaleString(undefined, { weekday: "long", hour: "numeric", minute: "2-digit" }),
       viewerNote: null,
     };
   }

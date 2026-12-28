@@ -40,6 +40,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Textarea } from "@/components/ui/textarea";
 import { PayoutsCard } from "@/components/manage/PayoutsCard";
+import { LocationSettingsCard } from "@/components/manage/LocationSettingsCard";
 import { nativeApp } from "@/lib/native/platform";
 import { useToast } from "@/hooks/use-toast";
 import { OXATL_STUDIO } from "@/data/demo/oxatl-yoga";
@@ -232,7 +233,7 @@ export default function SettingsManage() {
             </TabsTrigger>
             {showSettingsTab("locations", live) && (
             <TabsTrigger value="locations" className="text-xs">
-              <MapPin className="h-3.5 w-3.5 me-1.5" />{t("pages.settings.locations")}</TabsTrigger>
+              <MapPin className="h-3.5 w-3.5 me-1.5" />{t("pages.settings.location")}</TabsTrigger>
             )}
             <TabsTrigger value="policies" className="text-xs">
               <Shield className="h-3.5 w-3.5 me-1.5" />
@@ -367,39 +368,9 @@ export default function SettingsManage() {
             </Card>
           </TabsContent>
 
-          {/* Locations */}
-          {/* No backing store yet: shown in the demo only. */}
           {showSettingsTab("locations", live) && (
           <TabsContent value="locations" className="space-y-6">
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle>{t("pages.settings.locations")}</CardTitle>
-                    <CardDescription>{t("pages.settings.manageYourStudioLocations")}</CardDescription>
-                  </div>
-                  <Button size="sm" onClick={() => toast({ title: t("pages.settings.addLocation"), description: t("pages.settings.locationFormOpenedConfigureWithSupabaseForPersis") })}>
-                    <MapPin className="h-4 w-4 me-2" />
-                    Add Location
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="p-4 rounded-xl border border-border">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h3 className="text-sm font-semibold">{t("pages.settings.somaLocation")}</h3>
-                      <p className="text-xs text-muted-foreground mt-0.5">{t("pages.settings.east6thStreetAustinTx")}</p>
-                      <div className="flex gap-2 mt-2 text-xs text-muted-foreground">
-                        <span>{t("pages.settings.s3Rooms")}</span>
-                        <span>{t("pages.settings.mainStudioHotRoomMeditationRoom")}</span>
-                      </div>
-                    </div>
-                    <Button variant="outline" size="sm">{t("shared.edit")}</Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <LocationSettingsCard live={live} studioId={studioId} />
           </TabsContent>
           )}
 

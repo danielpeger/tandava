@@ -34,3 +34,15 @@ export function brandedCopy(text: string, env: Env = import.meta.env as Env): st
   const name = productName(env);
   return text.replaceAll("Tandava Studio", name).replaceAll("Tandava", name);
 }
+
+function isYogaLoftName(name: string | undefined): boolean {
+  return name?.trim().toLowerCase() === "yoga loft";
+}
+
+/** Yoga Loft's own mark, on this studio's deploy or storefront. */
+export function showYogaLoftMark(
+  studioName?: string,
+  env: Env = import.meta.env as Env,
+): boolean {
+  return isYogaLoftName(productName(env)) || isYogaLoftName(studioName);
+}

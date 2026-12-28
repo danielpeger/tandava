@@ -64,9 +64,9 @@ Module: `src/lib/time/classTime.ts` (`describeClassTime`). Component: `src/compo
 ### Test cases (`src/lib/time/classTime.test.ts`)
 | Case | Studio | Viewer | Expect |
 |---|---|---|---|
-| Austin books Hawaii | Pacific/Honolulu 6:00 AM | America/Chicago | "Sat, Oct 10 · 6:00 – 7:00 AM", "Hawaii time (HST)", "That's 11:00 AM your time (Central time)" |
+| Austin books Hawaii | Pacific/Honolulu 6:00 AM | America/Chicago | "Saturday, Oct 10 · 6:00 – 7:00 AM", "Hawaii time (HST)", "That's 11:00 AM your time (Central time)" |
 | Same zone | Chicago | Chicago | No viewer line |
-| Date changes for viewer | Chicago Fri 7 PM | Asia/Makassar | "That's 8:00 AM Sat your time (Bali time)" |
+| Date changes for viewer | Chicago Fri 7 PM | Asia/Makassar | "That's 8:00 AM Saturday your time (Bali time)" |
 | AM/PM across range | Chicago 11:30 | none | "11:30 AM – 12:30 PM" |
 | Arizona, no DST | Phoenix | Los Angeles | No line in July, one-hour line in December |
 | DST weekend | Chicago Sun Nov 1, 9 AM | Honolulu | "Central time (CST)", "5:00 AM your time" |

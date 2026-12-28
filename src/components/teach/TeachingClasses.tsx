@@ -15,7 +15,7 @@ import { canScanPasses } from "@/lib/native/scanner";
 
 function classTime(value: string, timeZone: string) {
   return new Intl.DateTimeFormat(undefined, {
-    weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
+    weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
     timeZone: timeZone || "UTC",
   }).format(new Date(value));
 }

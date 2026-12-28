@@ -53,8 +53,8 @@ describe("studio settings mapping", () => {
 
 describe("showSettingsTab", () => {
   it("hides tabs with no backing store from a live studio", () => {
-    for (const t of ["locations", "notifications", "seo"] as const) expect(showSettingsTab(t, true)).toBe(false);
-    for (const t of ["general", "policies", "branding", "billing"] as const) expect(showSettingsTab(t, true)).toBe(true);
+    for (const t of ["notifications", "seo"] as const) expect(showSettingsTab(t, true)).toBe(false);
+    for (const t of ["general", "locations", "policies", "branding", "billing"] as const) expect(showSettingsTab(t, true)).toBe(true);
   });
   it("shows every tab in the demo", () => {
     expect(showSettingsTab("seo", false)).toBe(true);

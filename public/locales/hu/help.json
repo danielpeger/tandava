@@ -33,8 +33,8 @@
       "answer": "Igen, ha a stúdió bekapcsolta az azonnali foglalást. Az új vendég névvel és e-maillel lefoglal egy alkalmi vagy ingyenes órát, fizetős óránál a következő képernyőn fizet, és kész. Tagsághoz és bérlethez továbbra is kell fiók, mert az ismétlődő terhelés ellenőrizetlen e-mailre más kockázat.\nStúdiónként kapcsolható; alapból ki van kapcsolva."
     },
     "save-your-details": {
-      "question": "Mit jelent a „Mentsd el az adataimat legközelebbre”?",
-      "answer": "Foglalás után ugyanarra a címre küldünk egy linket, amivel jelszót állíthatsz be. Ha megnyitod, a foglalásaid a fiókodhoz kerülnek, legközelebb egy koppintás az egész, és vehetsz bérletet vagy tagságot is. Ha nem nyitod meg a levelet, semmi nem változik."
+      "question": "Mit jelent a „Mentsd el az adataimat”?",
+      "answer": "Foglalás után az emailcímedre küldünk egy linket, amivel jelszót állíthatsz be. Ha megnyitod, a foglalásaid a fiókodhoz kerülnek, legközelebb egy kattintással foglalhatsz, vehetsz bérletet vagy tagságot. Ha nem állítasz be jelszót, semmi nem történik, továbbra is ugyanígy foglalhatsz."
     },
     "existing-account-booking": {
       "question": "Miért kérte a bejelentkezést a foglalás helyett?",

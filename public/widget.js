@@ -31,7 +31,7 @@
     try {
       return new Date(iso).toLocaleString(undefined, {
         timeZone: tz || undefined,
-        weekday: "short",
+        weekday: "long",
         hour: "numeric",
         minute: "2-digit",
       });

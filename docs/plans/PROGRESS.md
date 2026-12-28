@@ -572,3 +572,6 @@ built through 00044. Verified: function present, security definer, authenticated
 can execute, anon cannot. The review seed also runs cleanly on a 00044 schema.
 Still not on prod: 00046 to 00051. Nothing records applied migrations on prod, so
 check the schema, not a tracking table.
+
+## 2026-12-28: studio location editor
+- Settings → Location edits the studio's one location (name, address, rooms, amenities). 00054 lets owners and admins UPDATE those columns. LOC-01..05. Prod: `scripts/db/prod/apply-00054.sql`.

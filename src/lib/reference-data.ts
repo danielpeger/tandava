@@ -291,7 +291,7 @@ export function formatPrice(cents: number, currency = 'USD', locale = 'en-US'): 
 export function formatDate(dateString: string, options?: Intl.DateTimeFormatOptions, locale = 'en-US'): string {
   const date = new Date(dateString);
   return new Intl.DateTimeFormat(locale, options ?? {
-    weekday: 'short',
+    weekday: 'long',
     month: 'short',
     day: 'numeric',
   }).format(date);

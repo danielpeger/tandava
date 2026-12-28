@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { brandedCopy, productInitial, productName, showPlatformCredit } from "./brand";
+import { brandedCopy, productInitial, productName, showPlatformCredit, showYogaLoftMark } from "./brand";
 
 describe("productName", () => {
   it("uses VITE_APP_NAME when set", () => {
@@ -25,6 +25,19 @@ describe("showPlatformCredit", () => {
   it("hides it for a named studio or a single-studio deploy", () => {
     expect(showPlatformCredit({ VITE_APP_NAME: "Yoga Loft" })).toBe(false);
     expect(showPlatformCredit({ VITE_APEX_STUDIO_SLUG: "yoga-loft-y6ar" })).toBe(false);
+  });
+});
+
+describe("showYogaLoftMark", () => {
+  it("shows the mark on the Yoga Loft deploy", () => {
+    expect(showYogaLoftMark(undefined, { VITE_APP_NAME: "Yoga Loft" })).toBe(true);
+  });
+  it("shows the mark on a Yoga Loft storefront", () => {
+    expect(showYogaLoftMark("Yoga Loft", {})).toBe(true);
+  });
+  it("keeps the letter avatar for other studios", () => {
+    expect(showYogaLoftMark("Oxatl Yoga", {})).toBe(false);
+    expect(showYogaLoftMark(undefined, {})).toBe(false);
   });
 });
 

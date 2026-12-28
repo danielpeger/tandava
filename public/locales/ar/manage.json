@@ -822,7 +822,8 @@
         "classesPerCycle": "Classes per cycle",
         "classesPerCycleHint": "Blank for unlimited.",
         "membershipEditHint": "Current members keep their price. The new price is for new sign-ups. Billing and the class limit cannot change: add a new membership and turn this one off."
-      }
+      },
+      "classTypes": "Classes"
     },
     "liveSchedule": {
       "editClassTime": "Edit class time",
@@ -1505,7 +1506,25 @@
       "facebookPixelId": "Facebook Pixel ID",
       "googleBusinessProfileId": "Google Business Profile ID",
       "linksYourStudioToGoogleMapsAndLocal": "Links your studio to Google Maps and local search",
-      "aiAssistantDiscovery": "AI Assistant Discovery"
+      "aiAssistantDiscovery": "AI Assistant Discovery",
+      "location": "Location",
+      "editYourStudioLocation": "Name, address, rooms and amenities for your studio.",
+      "locationName": "Location name",
+      "streetAddress": "Street address",
+      "addressLine2": "Address line 2",
+      "city": "City",
+      "postalCode": "Postal code",
+      "stateOrCounty": "State or county",
+      "country": "Country",
+      "roomsCommaSeparated": "Rooms (comma-separated)",
+      "amenitiesCommaSeparated": "Amenities (comma-separated)",
+      "saveLocation": "Save location",
+      "couldNotLoadYourLocation": "Could not load your location",
+      "yourLocationHasNotLoadedYet": "Your location has not loaded yet. Try again in a moment.",
+      "locationNameIsRequired": "Location name is required.",
+      "yourLocationHasBeenUpdated": "Your location has been updated.",
+      "noLocationYet": "This studio has no location yet. Finish studio setup first.",
+      "tryAgainInAMoment": "Try again in a moment."
     },
     "shareLinks": {
       "springChallenge": "spring challenge",

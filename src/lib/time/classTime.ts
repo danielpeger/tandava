@@ -32,7 +32,7 @@ export interface ClassTimeInput {
 }
 
 export interface ClassTimeDisplay {
-  /** "Sat, Oct 10 · 6:00 – 7:00 AM", or "Watch any time" for on-demand. */
+  /** "Saturday, Oct 10 · 6:00 – 7:00 AM", or "Watch any time" for on-demand. */
   primary: string;
   /** Always null: times are shown without a zone name. */
   zoneLabel: string | null;
@@ -150,7 +150,7 @@ function fmt(at: Date, timeZone: string, locale: string, opts: Intl.DateTimeForm
 }
 
 const TIME: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digit" };
-const DATE: Intl.DateTimeFormatOptions = { weekday: "short", month: "short", day: "numeric" };
+const DATE: Intl.DateTimeFormatOptions = { weekday: "long", month: "short", day: "numeric" };
 
 export function describeClassTime(input: ClassTimeInput): ClassTimeDisplay {
   const locale = input.locale ?? "en-US";
@@ -195,7 +195,7 @@ export function describeClassTime(input: ClassTimeInput): ClassTimeDisplay {
     const viewerTime = fmt(start, viewer, locale, TIME);
     const otherDay = dayKey(viewer, start) !== dayKey(tz, start);
     viewerNote = otherDay
-      ? fill(labels.viewerNoteOtherDay, { time: viewerTime, day: fmt(start, viewer, locale, { weekday: "short" }) })
+      ? fill(labels.viewerNoteOtherDay, { time: viewerTime, day: fmt(start, viewer, locale, { weekday: "long" }) })
       : fill(labels.viewerNote, { time: viewerTime });
   }
 

@@ -13,7 +13,7 @@
  * Usage:
  *   const { formatPrice, formatDate, formatTime, formatNumber, locale } = useLocale();
  *   <span>{formatPrice(6500)}</span>         // → "$65.00" or "฿2,100"
- *   <span>{formatDate(dateStr)}</span>        // → "Sat, Dec 7" or "ส. 7 ธ.ค."
+ *   <span>{formatDate(dateStr)}</span>        // → "Monday, Dec 7" or "วันจันทร์ที่ 7 ธ.ค."
  *   <span>{formatTime('18:00')}</span>        // → "6:00 PM" (US calendar style)
  *   <span>{formatNumber(1234.5)}</span>       // → "1,234.5" or "1.234,5"
  */
@@ -141,7 +141,7 @@ export function LocaleProvider({ children, studioSettings: studioOverrides }: Lo
   ) => {
     const date = typeof dateOrString === 'string' ? new Date(dateOrString) : dateOrString;
     return new Intl.DateTimeFormat(intlLocale, options ?? {
-      weekday: 'short',
+      weekday: 'long',
       month: 'short',
       day: 'numeric',
     }).format(date);
@@ -180,7 +180,7 @@ export function LocaleProvider({ children, studioSettings: studioOverrides }: Lo
 
     if (includeDate) {
       return new Intl.DateTimeFormat(intlLocale, {
-        weekday: 'short',
+        weekday: 'long',
         month: 'short',
         day: 'numeric',
         hour: 'numeric',
@@ -275,10 +275,10 @@ export function LocaleProvider({ children, studioSettings: studioOverrides }: Lo
  * formatPrice(210000, 'THB')     // "฿2,100" (th, THB)
  *
  * // Dates — locale-aware but consistent week start
- * formatDate('2026-02-10')       // "Tue, Feb 10" (en)  /  "อ. 10 ก.พ." (th)
+ * formatDate('2026-02-10')       // "Tuesday, Feb 10" (en)  /  "วันอังคารที่ 10 ก.พ." (th)
  *
  * // Class times — always in the CLASS location's timezone
- * formatClassDateTime(startsAt, { timezone: 'America/Chicago' })  // "Sat, Feb 7, 6:00 PM"
+ * formatClassDateTime(startsAt, { timezone: 'America/Chicago' })  // "Saturday, Feb 7, 6:00 PM"
  */
 export function useLocale(): LocaleContextType {
   const context = useContext(LocaleContext);

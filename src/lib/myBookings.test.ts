@@ -24,8 +24,8 @@ const row = (over: Partial<MyBookingRow> = {}): MyBookingRow => ({
 describe("toMyBookingView", () => {
   it("shows the class in the studio's timezone with a cancel deadline", () => {
     const v = toMyBookingView(row(), NOW);
-    expect(v.when).toBe("Sat, Oct 10, 10:00 AM");
-    expect(v.cancelDeadline).toBe("Cancel by Sat, Oct 10, 8:00 AM");
+    expect(v.when).toBe("Saturday, Oct 10, 10:00 AM");
+    expect(v.cancelDeadline).toBe("Cancel by Saturday, Oct 10, 8:00 AM");
     expect(v.durationMinutes).toBe(60);
     expect(v.place).toBe("Main, Downtown");
     expect(v.status).toBe("BOOKED");
@@ -43,7 +43,7 @@ describe("toMyBookingView", () => {
     expect(v.cancelDeadline).toBeNull();
   });
   it("uses cancel_booking's 120-minute default when the studio left the policy blank", () => {
-    expect(toMyBookingView(row({ cancellation_minutes: null }), NOW).cancelDeadline).toBe("Cancel by Sat, Oct 10, 8:00 AM");
+    expect(toMyBookingView(row({ cancellation_minutes: null }), NOW).cancelDeadline).toBe("Cancel by Saturday, Oct 10, 8:00 AM");
   });
   it("maps late cancels to canceled", () => {
     expect(toMyBookingView(row({ status: "late_cancel" }), NOW).status).toBe("CANCELED");

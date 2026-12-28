@@ -6,6 +6,8 @@
 
 **Estimated time:** 15--20 minutes.
 
+The live studio manager currently edits **one** location: Settings → Location. Adding a second location is not in that editor yet. The rest of this guide describes the multi-location model.
+
 ---
 
 ## When to Add a Location vs. Create a New Studio

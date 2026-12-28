@@ -108,7 +108,7 @@ export default function LiveOfferings() {
     body = (
       <Tabs defaultValue="classes">
         <TabsList>
-          <TabsTrigger value="classes">{t("pages.liveOfferings.classes")}</TabsTrigger>
+          <TabsTrigger value="classes">{t("pages.liveOfferings.classTypes")}</TabsTrigger>
           <TabsTrigger value="pricing">{t("pages.liveOfferings.packsAndMemberships")}</TabsTrigger>
         </TabsList>
 

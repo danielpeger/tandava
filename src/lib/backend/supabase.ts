@@ -21,6 +21,9 @@ import { safeNextPath } from "@/lib/auth/next";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database";
 import { STUDIO_SETTINGS_COLUMNS, type StudioSettingsRow } from "@/lib/hosted/studioSettings";
+import {
+  STUDIO_LOCATION_COLUMNS, pickStudioLocation, type StudioLocationPatch, type StudioLocationRow,
+} from "@/lib/hosted/studioLocation";
 import { CATALOG_COLUMNS, type StudioCatalog, type StaffName } from "@/lib/hosted/catalog";
 import type {
   AuthProvider,
@@ -576,6 +579,28 @@ const supabaseData: DataProvider = {
       .select(STUDIO_SETTINGS_COLUMNS)
       .single();
     return { data: (data as unknown as StudioSettingsRow) ?? null, error: error ? { message: error.message } : null };
+  },
+
+  async getStudioLocation(studioId): Promise<DataResult<StudioLocationRow>> {
+    const { data, error } = await getClient()
+      .from("locations")
+      .select(STUDIO_LOCATION_COLUMNS)
+      .eq("studio_id", studioId);
+    if (error) return { data: null, error: { message: error.message } };
+    return { data: pickStudioLocation((data as unknown as StudioLocationRow[]) ?? []), error: null };
+  },
+
+  async updateStudioLocation(studioId, locationId, patch): Promise<DataResult<StudioLocationRow>> {
+    const { data, error } = await getClient()
+      .from("locations")
+      .update(patch as never)
+      .eq("id", locationId)
+      .eq("studio_id", studioId)
+      .select(STUDIO_LOCATION_COLUMNS)
+      .maybeSingle();
+    if (error) return { data: null, error: { message: error.message } };
+    if (!data) return { data: null, error: { message: "Not saved: you may not have permission to edit this studio." } };
+    return { data: data as unknown as StudioLocationRow, error: null };
   },
 
   async getMyStudio(): Promise<DataResult<MyStudioRow>> {

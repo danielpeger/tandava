@@ -27,7 +27,7 @@ import { nativeApp } from "@/lib/native/platform";
 import { LEGAL_PUBLISHED } from "@/content/legal";
 import { useEffect, useMemo, useState, useRef } from "react";
 import { useParams, useSearchParams, Link } from "react-router-dom";
-import { usePublicOccurrence, useExpressBook } from "@/hooks/useBooking";
+import { usePublicOccurrence, useExpressBook, useStudioStorefront } from "@/hooks/useBooking";
 import { useAuth } from "@/contexts/AuthContext";
 import { Turnstile, useCaptchaReady } from "@/components/auth/Turnstile";
 import { MemberBookingPanel } from "@/components/booking/MemberBookingPanel";
@@ -50,6 +50,7 @@ import {
   formatBookingCancelWindow,
 } from "@/lib/booking/expressI18n";
 import { SEOHead } from "@/components/seo/SEOHead";
+import { StudioPublicShell } from "@/components/layout/StudioPublicShell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -66,6 +67,7 @@ import {
   User,
 } from "lucide-react";
 import type { PublicOccurrenceRow } from "@/types/database";
+import { formatPublicPlace } from "@/lib/hosted/studioLocation";
 import { useTranslation } from "react-i18next";
 
 // ---------------------------------------------------------------------------
@@ -94,6 +96,10 @@ function demoOccurrence(occurrenceId: string): PublicOccurrenceRow {
     drop_in_price_cents: 2200,
     location_name: "Oxatl Yoga, East Austin",
     location_city: "Austin",
+    location_address_line1: "2401 E 6th St",
+    location_state: "TX",
+    location_zip: "78702",
+    location_country: "US",
     teacher_name: "Daniella Cruz",
     studio_name: "Oxatl Yoga",
     studio_slug: "oxatl",
@@ -542,20 +548,16 @@ export default function ExpressBooking() {
             <h2 className="text-lg font-semibold">
               {waitlisting ? t("express.waitlistHeading") : t("express.reserveHeading")}
             </h2>
-            <p className="text-sm text-muted-foreground mt-1">{t("express.formIntro")}</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              {t("express.formIntro")}{" "}
+              <Link to={signInHref} className="underline">
+                {t("express.signInInstead")}
+              </Link>
+            </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field
-                id="firstName"
-                label={t("express.firstName")}
-                value={form.firstName}
-                onChange={(v) => set("firstName", v)}
-                error={fieldErrors.firstName}
-                autoComplete="given-name"
-                required
-              />
               <Field
                 id="lastName"
                 label={t("express.lastName")}
@@ -563,6 +565,15 @@ export default function ExpressBooking() {
                 onChange={(v) => set("lastName", v)}
                 error={fieldErrors.lastName}
                 autoComplete="family-name"
+                required
+              />
+              <Field
+                id="firstName"
+                label={t("express.firstName")}
+                value={form.firstName}
+                onChange={(v) => set("firstName", v)}
+                error={fieldErrors.firstName}
+                autoComplete="given-name"
                 required
               />
             </div>
@@ -623,26 +634,6 @@ export default function ExpressBooking() {
                 </span>
               </label>
             )}
-
-            {/* State the commitment before the button, not after it. */}
-            <div className="rounded-md bg-muted/40 p-3 text-sm">
-              {waitlisting ? (
-                <p>{t("express.waitlistCommit")}</p>
-              ) : price && price > 0 ? (
-                <p>
-                  {t("express.payNextScreen", {
-                    price: formatMoney(price, row.studio_currency || "USD"),
-                  })}{" "}
-                  {t("express.haveMembershipSignIn")}{" "}
-                  <Link to={signInHref} className="underline">
-                    {t("express.signInInstead")}
-                  </Link>
-                  .
-                </p>
-              ) : (
-                <p>{t("express.classFreeNoPayment")}</p>
-              )}
-            </div>
 
             {LEGAL_PUBLISHED && (
             <p className="text-xs text-muted-foreground">
@@ -852,12 +843,29 @@ function toCalendarEvent(row: PublicOccurrenceRow, occurrenceId: string, signedI
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
-
-  const { t } = useTranslation("booking");
+  const { slug, occurrenceId } = useParams<{ slug: string; occurrenceId: string }>();
+  const live = isBackendConfigured();
+  const { data: fetched } = usePublicOccurrence(slug, occurrenceId);
+  const { data: storefront } = useStudioStorefront(live ? slug : undefined);
+  const demo = live ? null : demoOccurrence(occurrenceId ?? "demo-occurrence");
+  const studioName = fetched?.studio_name ?? storefront?.studio.name ?? demo?.studio_name;
+  const accent = fetched?.studio_primary_color
+    ?? storefront?.studio.primary_color
+    ?? demo?.studio_primary_color
+    ?? undefined;
+  const bookingPath = slug && occurrenceId ? expressBookingPath(slug, occurrenceId) : "/";
+  const registerHref = bookingPath === "/"
+    ? "/auth/register"
+    : `/auth/register?next=${encodeURIComponent(bookingPath)}`;
   return (
-    <div className="min-h-screen bg-background">
-      <div className="mx-auto w-full max-w-lg px-4 py-10 space-y-5">{children}</div>
-    </div>
+    <StudioPublicShell
+      studioName={studioName}
+      accent={accent || undefined}
+      loginHref={loginHref(bookingPath)}
+      registerHref={registerHref}
+    >
+      <div className="mx-auto w-full max-w-lg space-y-5">{children}</div>
+    </StudioPublicShell>
   );
 }
 
@@ -870,6 +878,16 @@ function ClassSummary({
 }) {
 
   const { t } = useTranslation("booking");
+  const place = formatPublicPlace({
+    locationName: row.location_name,
+    addressLine1: row.location_address_line1,
+    addressLine2: row.location_address_line2,
+    city: row.location_city,
+    state: row.location_state,
+    zip: row.location_zip,
+    country: row.location_country,
+    room: row.room,
+  });
   return (
     <Card>
       <CardContent className="pt-6 space-y-3">
@@ -899,10 +917,10 @@ function ClassSummary({
               <span>{row.teacher_name}</span>
             </div>
           )}
-          {(row.location_name || row.room) && (
-            <div className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
-              <span>{[row.location_name, row.room].filter(Boolean).join(" · ")}</span>
+          {place && (
+            <div className="flex items-start gap-2">
+              <MapPin className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{place}</span>
             </div>
           )}
           {/* Shown before any booking or payment; the late-cancel rule depends on it. */}

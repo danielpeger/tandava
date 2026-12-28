@@ -11,6 +11,7 @@
 
 import type { Profile, Booking, ClassOccurrence, Membership, ClassPack, PublicScheduleRow, PublicOccurrenceRow, MyStudioRow, MyBookingRow, MyEntitlementRow, MyProfilePatch, MyAdminStudioRow, StudioStorefront, DiscoverClassRow, DiscoverClassesArgs, BookClassAutoResult } from "@/types/database";
 import type { StudioSettingsPatch, StudioSettingsRow } from "@/lib/hosted/studioSettings";
+import type { StudioLocationPatch, StudioLocationRow } from "@/lib/hosted/studioLocation";
 import type { StudioCatalog, StaffName, CatalogTable } from "@/lib/hosted/catalog";
 import type { FeedbackType } from "@/types/database";
 import type { AttributionModel, AttributionSourceRow, AutomationSettingsRow, MemberAttribution } from "@/types/attribution";
@@ -314,6 +315,16 @@ export interface DataProvider {
     studioId: string,
     patch: StudioSettingsPatch | { discoverable?: boolean; express_booking_enabled?: boolean; page_live?: boolean },
   ): Promise<DataResult<StudioSettingsRow>>;
+
+  /** The studio's location for /manage/settings. Prefers the primary row. */
+  getStudioLocation(studioId: string): Promise<DataResult<StudioLocationRow>>;
+
+  /** Update the owner-editable location fields. RLS: owner/admin of the studio. */
+  updateStudioLocation(
+    studioId: string,
+    locationId: string,
+    patch: StudioLocationPatch,
+  ): Promise<DataResult<StudioLocationRow>>;
 
   /** Upcoming (non-cancelled, future) class occurrences for a studio, with offering + location joined. */
   getUpcomingClasses(studioId: string): Promise<DataResult<ClassOccurrence[]>>;

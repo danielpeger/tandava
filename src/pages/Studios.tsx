@@ -339,7 +339,7 @@ function EventCard({ event, featured }: { event: StudioEvent; featured?: boolean
           {/* Date overlay */}
           <div className="absolute bottom-3 start-3 text-white">
             <p className="text-xs opacity-80">
-              {startDate.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}
+              {startDate.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" })}
               {event.isMultiSession && ` · ${event.sessionCount} sessions`}
             </p>
             <p className="text-xs opacity-60 flex items-center gap-1 mt-0.5">

@@ -135,12 +135,12 @@ export function toPatch(
 }
 
 /**
- * Settings tabs that save to the live backend. The others (locations,
- * notifications, SEO) have no backing store yet, so a live studio does not
- * see them: a tab that toasts "saved" without saving is worse than no tab.
+ * Settings tabs that save to the live backend. Notifications and SEO have no
+ * backing store yet, so a live studio does not see them: a tab that toasts
+ * "saved" without saving is worse than no tab.
  */
-export const LIVE_SETTINGS_TABS = ["general", "policies", "branding", "billing"] as const;
-export type SettingsTab = typeof LIVE_SETTINGS_TABS[number] | "locations" | "notifications" | "seo";
+export const LIVE_SETTINGS_TABS = ["general", "locations", "policies", "branding", "billing"] as const;
+export type SettingsTab = typeof LIVE_SETTINGS_TABS[number] | "notifications" | "seo";
 
 export function showSettingsTab(tab: SettingsTab, live: boolean): boolean {
   return !live || (LIVE_SETTINGS_TABS as readonly string[]).includes(tab);

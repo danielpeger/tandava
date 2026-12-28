@@ -194,7 +194,7 @@ async function sendOutstandingRefunds(db: Db, occurrenceId: string): Promise<voi
 function formatWhen(iso: string, timeZone: string | null): string {
   try {
     return new Intl.DateTimeFormat("en-US", {
-      weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
+      weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
       timeZone: timeZone || "UTC",
     }).format(new Date(iso));
   } catch {

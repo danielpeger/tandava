@@ -18,7 +18,7 @@ export interface MyBookingView {
   status: MyBookingStatus;
   isUpcoming: boolean;
   canCancel: boolean;
-  /** "Cancel by Sat, Oct 10, 8:00 AM" when the studio has a late-cancel window. */
+  /** "Cancel by Saturday, Oct 10, 8:00 AM" when the studio has a late-cancel window. */
   cancelDeadline: string | null;
   classCancelled: boolean;
 }
@@ -37,7 +37,7 @@ const STATUS: Record<MyBookingRow["status"], MyBookingStatus> = {
 
 function formatInZone(iso: string, timeZone: string): string {
   const opts: Intl.DateTimeFormatOptions = {
-    weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone,
+    weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone,
   };
   try {
     return new Intl.DateTimeFormat("en-US", opts).format(new Date(iso));
