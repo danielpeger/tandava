@@ -41,7 +41,7 @@ export function websiteLd(siteUrl: string) {
   };
 }
 
-/** The hosted web product. No price is published until decision D1. */
+/** The hosted web product. No Offer in structured data while pricing is beta and by contact (BETA_PRICE in pages.ts). */
 export function webAppLd(siteUrl: string) {
   return {
     "@context": "https://schema.org",
@@ -49,7 +49,7 @@ export function webAppLd(siteUrl: string) {
     "@id": `${siteUrl}/#web-app`,
     name: "Tandava",
     description:
-      "Studio management software for yoga, pilates and movement studios: class schedule, class packs, memberships, online booking, check-in and reports.",
+      "Studio management software for yoga, pilates and movement studios: class schedule, class packs, memberships, online booking and check-in.",
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "Studio management",
     operatingSystem: "Web",
@@ -60,7 +60,7 @@ export function webAppLd(siteUrl: string) {
   };
 }
 
-/** The iPhone staff app. Install links only once it is on the App Store. */
+/** The staff app. Install links only once it is on the App Store. */
 export function studioAppLd(siteUrl: string, live: boolean) {
   return {
     "@context": "https://schema.org",
@@ -70,12 +70,16 @@ export function studioAppLd(siteUrl: string, live: boolean) {
     description:
       "Staff app for studios on Tandava: scan members' check-in passes with the camera, check in from the class roster, see today's classes and share the booking link.",
     applicationCategory: "BusinessApplication",
-    operatingSystem: "iOS",
+    operatingSystem: live ? "iOS, Android" : "iOS",
     url: `${siteUrl}/studio-app`,
     publisher: { "@id": `${siteUrl}/#organization` },
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     ...(live
-      ? { installUrl: STUDIO_APP.appStoreUrl, downloadUrl: STUDIO_APP.appStoreUrl, sameAs: [STUDIO_APP.appStoreUrl] }
+      ? {
+          installUrl: [STUDIO_APP.appStoreUrl, STUDIO_APP.playUrl],
+          downloadUrl: STUDIO_APP.appStoreUrl,
+          sameAs: [STUDIO_APP.appStoreUrl, STUDIO_APP.playUrl],
+        }
       : { releaseNotes: "Coming soon to the App Store.", identifier: `id${STUDIO_APP_APPLE_ID}` }),
   };
 }
@@ -103,12 +107,28 @@ export function breadcrumbLd(siteUrl: string, page: Pick<MarketingPage, "route" 
   };
 }
 
+/** A page that quotes dated facts (decision pages): says when it was last checked. */
+export function webPageLd(siteUrl: string, page: Pick<MarketingPage, "route" | "title" | "description" | "updated">) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${siteUrl}${page.route}#webpage`,
+    url: `${siteUrl}${page.route}`,
+    name: page.title,
+    description: page.description,
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    publisher: { "@id": `${siteUrl}/#organization` },
+    ...(page.updated ? { dateModified: page.updated } : {}),
+  };
+}
+
 export function homeLd(siteUrl: string, live: boolean) {
   return [organizationLd(siteUrl), websiteLd(siteUrl), webAppLd(siteUrl), studioAppLd(siteUrl, live)];
 }
 
 export function landingLd(siteUrl: string, page: MarketingPage, live: boolean) {
   const out: Record<string, unknown>[] = [breadcrumbLd(siteUrl, page)];
+  if (page.updated) out.push(webPageLd(siteUrl, page));
   if (page.isAppPage) out.push(studioAppLd(siteUrl, live));
   else out.push(webAppLd(siteUrl));
   if (page.faq.length) out.push(faqLd(page.faq));

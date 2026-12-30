@@ -50,7 +50,44 @@ export async function mockSupabase(page: Page) {
     }
     if (url.includes("/rpc/discover_classes")) return json([CLASS_ROW]);
     if (url.includes("/rpc/get_studio_storefront")) return json(STUDIO);
-    if (url.includes("/rpc/get_public_schedule")) return json([]);
+    if (url.includes("/rpc/get_public_schedule")) return json([{
+      occurrence_id: CLASS_ROW.occurrence_id,
+      starts_at: CLASS_ROW.starts_at,
+      ends_at: CLASS_ROW.ends_at,
+      room: null,
+      offering_name: CLASS_ROW.offering_name,
+      location_name: CLASS_ROW.location_name,
+      teacher_name: CLASS_ROW.teacher_name,
+      capacity: 20,
+      booked_count: 12,
+      studio_name: CLASS_ROW.studio_name,
+      studio_timezone: CLASS_ROW.studio_timezone,
+      studio_primary_color: CLASS_ROW.studio_primary_color,
+    }]);
+    if (url.includes("/rpc/get_public_occurrence")) return json([{
+      occurrence_id: CLASS_ROW.occurrence_id,
+      starts_at: CLASS_ROW.starts_at,
+      ends_at: CLASS_ROW.ends_at,
+      room: null,
+      is_cancelled: false,
+      capacity: 20,
+      booked_count: 12,
+      offering_name: CLASS_ROW.offering_name,
+      offering_description: null,
+      drop_in_price_cents: CLASS_ROW.drop_in_price_cents,
+      location_name: CLASS_ROW.location_name,
+      location_city: CLASS_ROW.city,
+      teacher_name: CLASS_ROW.teacher_name,
+      studio_name: CLASS_ROW.studio_name,
+      studio_slug: CLASS_ROW.studio_slug,
+      studio_timezone: CLASS_ROW.studio_timezone,
+      studio_currency: CLASS_ROW.currency,
+      studio_primary_color: CLASS_ROW.studio_primary_color,
+      express_booking_enabled: true,
+      express_booking_cutoff_minutes: 0,
+      express_waitlist_enabled: true,
+      express_waiver_required: false,
+    }]);
     if (url.includes("/auth/v1/settings")) return json({ external: { email: true, google: true, apple: false } });
     if (url.includes("/auth/v1/")) return json({});
     return json([]);

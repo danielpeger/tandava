@@ -114,7 +114,7 @@ test("teacher sign-out reports errors and navigates only after success", async (
   await page.goto("/teach");
   await page.getByRole("button", { name: "Teacher account menu" }).click();
   await page.getByRole("menuitem", { name: "Sign out" }).click();
-  await expect(page.getByText("Couldn't sign out").first()).toBeVisible();
+  await expect(page.getByText("Could not sign out").first()).toBeVisible();
   await expect(page).toHaveURL(/\/teach$/);
   state.rejectLogout = false;
   await page.getByRole("button", { name: "Teacher account menu" }).click();

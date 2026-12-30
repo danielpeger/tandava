@@ -216,8 +216,7 @@ const clvTrend = [
 // Helpers
 // ---------------------------------------------------------------------------
 
-function riskBadge(level: string) {
-  const { t } = useTranslation("manage");
+function riskBadge(level: string, t: (key: string) => string) {
   switch (level) {
     case "high":
       return <Badge className="text-[10px] bg-destructive/10 text-destructive">High Risk</Badge>;
@@ -457,7 +456,7 @@ export default function MemberAnalytics() {
                           <td className="py-2.5 pe-4 font-medium">{member.name}</td>
                           <td className="py-2.5 pe-4 text-muted-foreground">{member.lastVisit}</td>
                           <td className="py-2.5 pe-4 text-muted-foreground">{member.daysSince}</td>
-                          <td className="py-2.5 pe-4">{riskBadge(member.risk)}</td>
+                          <td className="py-2.5 pe-4">{riskBadge(member.risk, t)}</td>
                           <td className="py-2.5 pe-4">
                             <span className={member.score < 30 ? "text-destructive font-semibold" : "text-accent-gold font-semibold"}>
                               {member.score}

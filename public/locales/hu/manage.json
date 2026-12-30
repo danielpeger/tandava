@@ -1241,7 +1241,18 @@
       "studentsCanBookAndBuyOnYourOwn": "A tagok a saját oldaladon foglalhatnak és vásárolhatnak. A Beállításokban bármikor kikapcsolhatod.",
       "studentsSearchingTandavaDiscoverCanFindAndBook": "Akik a Tandava Felfedezésben keresnek, megtalálhatják és lefoglalhatják az óráidat.",
       "studioSetup": "Stúdió beállítása",
-      "completeTheseStepsToGetYourStudioUp": "Végezd el ezeket a lépéseket, hogy a stúdiód működjön. Bármelyiket kihagyhatod, és később befejezheted. A haladásod mentve marad menet közben."
+      "completeTheseStepsToGetYourStudioUp": "Végezd el ezeket a lépéseket, hogy a stúdiód működjön. Bármelyiket kihagyhatod, és később befejezheted. A haladásod mentve marad menet közben.",
+      "locationName": "Helyszín neve",
+      "mainLocation": "Fő helyszín",
+      "otherLocations": "A beállítás létrehozza az első helyszínt. A StudioGoUpból ezek is megvannak: {{locations}}.",
+      "prefillPlatform": "A StudioGoUpnak azt jelezted, hogy a(z) {{platform}} rendszert használod.",
+      "goToImportTool": "Ugrás az importálóhoz",
+      "prefillBrought": "Áthoztuk a StudioGoUpból a következőket: {{fields}}. Nézd át őket, és mentsd el, miután bármit módosítottál.",
+      "prefillStudioName": "stúdió neve",
+      "prefillTimezone": "időzóna",
+      "prefillLocationName": "helyszín neve",
+      "prefillAnd": "és",
+      "clearThese": "Ezek törlése"
     },
     "products": {
       "searchByNameSkuOrBarcode": "Keresés név, SKU vagy vonalkód szerint...",
@@ -1779,5 +1790,18 @@
         "preview": "Előnézet"
       }
     }
+  },
+  "capacityReview": {
+    "title": "Kapacitás-áttekintés",
+    "body": "Legfeljebb öt óra, ahol a következő {{days}} napban várólistát jeleztek, vagy a foglalások elérték a kapacitást. Az óra- és foglalásszámok hiányosak lehetnek.",
+    "loading": "Órák betöltése…",
+    "loadError": "Nem sikerült betölteni az óraszámokat.",
+    "tryAgain": "Újra",
+    "booked": "Jelzett foglalások: {{count}}",
+    "capacity": "Kapacitás: {{capacity}}",
+    "unknown": "ismeretlen",
+    "waitlist": "Jelzett várólista: {{count}}",
+    "empty": "A rendelkezésre álló óraadatok között nincs találat.",
+    "reviewSchedule": "Órarend áttekintése"
   }
 }

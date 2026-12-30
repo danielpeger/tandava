@@ -20,7 +20,7 @@ Events carry an anonymous visitor id (`tandava.vid`, a random id in localStorage
 
 ### Events
 
-The original six funnel names are unchanged. The rest follow the shared portfolio taxonomy (snake_case, same names in every Purafield app).
+The original six funnel names are unchanged. New event names use `snake_case`.
 
 | Event | When | Props | Emitted by |
 |---|---|---|---|
@@ -68,11 +68,13 @@ Retention (D1, D7, D30) comes from `app_opened` cohorts in PostHog; cohorts, fun
 `src/lib/analytics/web.ts`, started from `src/main.tsx`. Neither runs inside the native apps.
 
 - **Vercel Web Analytics** loads `/_vercel/insights/script.js` (first-party, no cookies). A `beforeSend` hook drops every signed-in page (`/manage`, `/teach`, `/staff`, `/account`, `/admin`, `/auth`...) and strips query strings down to campaign tags. It counts marketing pages, Discover and studio pages.
-- **GA4** loads only when `VITE_GA4_MEASUREMENT_ID` is set, and only once the visitor is on a marketing page: `/` (platform landing), `/for-studios`, `/studio-app`, `/yoga-studio-software`, `/class-booking-software`, `/blog/*`, `/tools/*`, `/open-source`, `/support`, `/terms`, `/privacy`, `/refunds`. On any other route Google's own `ga-disable-<ID>` flag is set, so a visitor who moves into the booking app or dashboard sends nothing more. `/` counts only when it shows the platform landing (not on a studio subdomain or with `VITE_HOME_MODE=discover`). Page views are sent manually with the URL reduced to path plus campaign tags. Google signals and ad personalization are off.
+- **GA4** loads only when `VITE_GA4_MEASUREMENT_ID` is set, and only once the visitor is on a marketing page: `/` (platform landing), `/for-studios`, `/studio-app`, `/yoga-studio-software`, `/class-booking-software`, `/mindbody-alternatives`, `/blog/*`, `/tools/*`, `/open-source`, `/support`, `/terms`, `/privacy`, `/refunds`. On any other route Google's own `ga-disable-<ID>` flag is set, so a visitor who moves into the booking app or dashboard sends nothing more. `/` counts only when it shows the platform landing (not on a studio subdomain or with `VITE_HOME_MODE=discover`). Page views are sent manually with the URL reduced to path plus campaign tags. Google signals and ad personalization are off.
 - **Do Not Track and Global Privacy Control**: GA4 does not load.
-- **Consent Mode v2**: default `analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization` denied in the EEA, UK and Switzerland (`CONSENT_REGIONS`); elsewhere analytics granted, ads always denied. A small Allow / No thanks notice shows only when the browser time zone starts with `Europe/`; the choice is kept in `tandava.analytics_consent`.
+- **Consent Mode v2**: default `analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization` denied in the EEA, UK and Switzerland (`CONSENT_REGIONS`); elsewhere analytics granted, ads always denied. 
+- **No cookie pop-up**: GA4 is not loaded in European time zones (`inEuropeTimeZone`), so there is nothing to ask. The regional default above covers a visitor there whose clock is set elsewhere. A "No thanks" saved by the old notice (`tandava.analytics_consent`) still keeps GA4 off. Vercel Web Analytics is cookie-free and still counts those visits.
 - **Self-exclusion**: `?notrack=1` on any page turns website and product analytics off in that browser; `?track=1` turns them back on. `/privacy` has the same switch for visitors.
 - **Events** (GA4 and Vercel): `store_click` (`store`, `app`, `placement`, `page_path`), `outbound_click` (`host`), `contact_click` (`method`). `placement` comes from a `data-placement` attribute or the page region (`header`, `menu`, `footer`, `body`).
+- **Sister app links** in the marketing footer (`src/config/sisterApps.ts`, hosted site only) arrive as `outbound_click` with `placement` `more_from_purafield`. They carry `utm_source=tandava_site&utm_medium=referral&utm_campaign=tandava_more_from_purafield`.
 
 The site's CSP already allows this (`script-src 'self' https:`, `connect-src https:`); no inline script is used.
 
@@ -81,7 +83,7 @@ The site's CSP already allows this (`script-src 'self' https:`, `connect-src htt
 `src/lib/analytics/storeLinks.ts`:
 
 - App Store: `https://apps.apple.com/app/id<APP_ID>?pt=<PROVIDER_TOKEN>&ct=<campaign>&mt=8`. `pt` comes from `VITE_APP_STORE_PROVIDER_TOKEN`; with no token the link is plain (`mt=8` only), since Apple ignores `ct` without `pt`. Results show in App Store Connect > App Analytics > Acquisition > Campaigns.
-- Google Play: `https://play.google.com/store/apps/details?id=<PKG>&referrer=utm_source%3D...%26utm_medium%3D...%26utm_campaign%3D...`, package from `VITE_PLAY_STUDIO_PACKAGE` (empty until the Studio app has a Play listing).
+- Google Play: `https://play.google.com/store/apps/details?id=<PKG>&referrer=utm_source%3D...%26utm_medium%3D...%26utm_campaign%3D...`, package from `STUDIO_APP_PLAY_PACKAGE` in `src/config/studioApp.ts`. `VITE_PLAY_STUDIO_PACKAGE` overrides which package counts as the Studio app in `store_click`.
 - Campaign values follow the shared vocabulary (PRD-024, shared UTM conventions): lowercase with underscores, `ct` at most 40 characters, `utm_medium=organic_social` for unpaid posts. `StudioAppBadge` passes the visitor's original `utm_campaign` when there is one, else `tandava_site_<placement>` (default placement `app_badge`), so the store sees the first source. The JSON-LD and prerendered fallback keep the plain canonical link.
 
 ## Privacy
@@ -127,7 +129,7 @@ Separate from the funnel, Tandava has first-party attribution for marketing sour
 | Edge function | `supabase/functions/analytics-session` | Server-side session endpoint with a per-source rate limit (salted IP hash kept at most a day; salt via `ANALYTICS_IP_SALT` Supabase secret, falling back to `EXPRESS_IP_SALT`) |
 | Owner UI | `/manage/analytics/sources`, `/manage/utm-builder` | Attribution sources dashboard and UTM builder for studio owners |
 
-Specs: `docs/prd/ATTRIBUTION_TRACKING.md` and PRD-024, which applies the same pattern and UTM vocabulary across Purafield's sites and store listings.
+Specs are in [Attribution tracking](prd/ATTRIBUTION_TRACKING.md) and [PRD-024](prd/PRD-024-attribution-everywhere.md).
 
 ```mermaid
 graph LR

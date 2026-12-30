@@ -111,7 +111,7 @@ test("studio sign out ends the session and a failed request remains retryable", 
   await page.goto("/manage/onboarding");
   await page.getByRole("button", { name: "Open user menu" }).click();
   await page.getByRole("menuitem", { name: "Sign out", exact: true }).click();
-  await expect(page.getByText("Couldn't sign out").first()).toBeVisible();
+  await expect(page.getByText("Could not sign out").first()).toBeVisible();
   expect(state.logoutAttempts).toBe(1);
   await expect(page).toHaveURL(/\/manage\/onboarding$/);
   state.rejectLogout = false;

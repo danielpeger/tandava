@@ -9,8 +9,16 @@ export default defineConfig({
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL: "http://127.0.0.1:4173",
+    locale: "en-US",
     trace: "retain-on-failure",
     launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
+    storageState: {
+      cookies: [],
+      origins: [{
+        origin: "http://127.0.0.1:4173",
+        localStorage: [{ name: "tandava-language", value: "en" }],
+      }],
+    },
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
@@ -22,6 +30,12 @@ export default defineConfig({
       VITE_SUPABASE_URL: "http://127.0.0.1:54321",
       VITE_SUPABASE_ANON_KEY: "e2e-anon-key",
       VITE_HOME_MODE: "platform",
+      // Specs assert English copy. The app default UI locale is Hungarian.
+      VITE_DEFAULT_LOCALE: "en",
+      // Keep e2e on the multi-studio product even when a local .env.local
+      // points this checkout at a single-studio deploy.
+      VITE_APP_NAME: "Tandava",
+      VITE_APEX_STUDIO_SLUG: "",
       // The hosted policies publish only on tandavastudio.com or in a hosted build.
       VITE_LEGAL_HOSTED: "true",
     },

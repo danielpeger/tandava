@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Tag, Share2, Settings, Code2, Workflow, ScanLine } from 'lucide-react';
 import { canScanPasses } from '@/lib/native/scanner';
 import { useAuth } from '@/contexts/AuthContext';
+import { CapacityReview } from '@/components/manage/CapacityReview';
 import { ManageLayout } from '@/components/manage/ManageLayout';
 import { Button } from '@/components/ui/button';
 import { useMyAdminStudio } from '@/hooks/useAttribution';
@@ -9,7 +10,7 @@ import { canOpenLiveStudioRoute } from '@/lib/hosted/studioRoutes';
 import { useTranslation } from 'react-i18next';
 
 export default function LiveDashboard() {
-  const { permissions } = useAuth();
+  const { permissions, profile } = useAuth();
   const { data: studio, isLoading, isError, refetch } = useMyAdminStudio();
   const { t } = useTranslation('manage');
 
@@ -75,6 +76,11 @@ export default function LiveDashboard() {
                 </Link>
               </Button>
             </section>
+            {(profile?.role === 'owner' || profile?.role === 'admin') &&
+              (studio.staff_role === 'owner' || studio.staff_role === 'admin') &&
+              canOpenLiveStudioRoute('/manage/schedule', permissions) && (
+                <CapacityReview studioId={studio.studio_id} profileId={profile.id} />
+              )}
             <section aria-label={t('liveDashboard.toolsAria')} className="grid gap-3 sm:grid-cols-2">
               {actions
                 .filter((action) => canOpenLiveStudioRoute(action.href, permissions))

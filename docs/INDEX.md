@@ -22,21 +22,22 @@ Welcome to the Tandava documentation. This guide covers everything you need to s
 - [Release acceptance](testing/RELEASE-RISK-PLAN.md) — Candidate-specific checks for Member and Studio, including physical purchases, native returns and live Studio/import recovery
 - [Reviewer walkthrough](app-store/REVIEWER-WALKTHROUGH.md) — Real-account journeys and review setup
 - [Data API permissions](security/data-api-permissions.md) — Restricted access rollout, staff email boundaries and verification
+- [Cancellation refund access](security/data-api-permissions.md#cancellation-refund-access)
 - [Account deletion](operations/ACCOUNT-DELETION.md) — Approved 30-day direction, fulfillment procedure and remaining retention/processor gates
 
 - **Growth specs (Oct 2026):** [PRD-020 Express Booking](prd/PRD-020-express-booking.md) · [PRD-021 Privates](prd/PRD-021-privates-and-appointments.md) · [PRD-022 Home studio, time zones, calendar](prd/PRD-022-home-studio-time-zones-calendar.md) · [PRD-023 Studio Network](prd/PRD-023-studio-network.md) · [PRD-024 Attribution everywhere](prd/PRD-024-attribution-everywhere.md) · [PRD-025 Off-site privates and private events](prd/PRD-025-offsite-privates-and-private-events.md) · [PRD-026 Booking links and widget install](prd/PRD-026-booking-links-and-widget-install.md) · [PRD-027 CRM marketing, measured ads, switching](prd/PRD-027-crm-marketing-ads-and-migration.md) · [PRD-028 Studio Directory](prd/PRD-028-studio-directory.md) · [Store apps](app-store/STORE-APPS.md) · [Help and FAQ rule](HELP-AND-FAQ.md)
 
-- [Studio Directory](directory/README.md) — Public `/studios` directory spec set (not built, nothing published): shared core with the TeacherTree teacher directory, booking-platform taxonomy and detection, scraping plan, task board with owner gates
+- [Studio Directory](directory/README.md) — Public `/studios` directory (live, not indexed yet): where the data lives and who copies it, shared core with the TeacherTree teacher directory, booking-platform taxonomy and detection, scraping plan, task board with owner gates
 
 - [Implementation Handoff](IMPLEMENTATION_HANDOFF.md) — Bug fixes, tested hosted foundations, remaining blockers and three product decisions
 
+- [Hosted and open source](HOSTED_AND_OPEN_SOURCE.md) — canonical: what the hosted service adds, beta price, and which screens are live versus demo
 - [Hosted Product Review](HOSTED_PRODUCT_REVIEW.md) — September 2026 completeness audit, competitor comparison, demo fixes, hosted onboarding/pricing proposal, costs and phased app strategy
 - [Studio Sprout](developer/studio-sprout.md) — Blog-only studio-economics game, domain-scoped Vercel publication, build boundary, currency-preserving prerender, and verification
 
 - [README](../README.md) — Project overview, architecture, and getting started
-- [STATUS](STATUS.md) — Current project status and known limitations
+- [STATUS](STATUS.md) — Where to find current project status
 - [ROADMAP](ROADMAP.md) — Development phases and feature status
-- [Launch PRD](plans/PRD-launch-v1.md), [Backlog](plans/BACKLOG.md), [Progress](plans/PROGRESS.md) — Launch v1 plan, ordered tasks, state
 - [Launch architecture diagrams](developer/07-launch-architecture.md) — Booking, payments, RLS model
 - [FEATURE_INDEX](FEATURE_INDEX.md) — Complete feature status reference
 - [DEMO_MODE](DEMO_MODE.md) — Demo mode setup and customization
@@ -56,7 +57,7 @@ Welcome to the Tandava documentation. This guide covers everything you need to s
 |----------|---------|
 | [Deployment Guide](../DEPLOYMENT.md) | Self-host Tandava for a single studio |
 | [Operator Setup](OPERATOR_SETUP.md) | Run the hosted service (`tandavastudio.com`) many studios sign up for |
-| [Deploy Cowork Prompt](cowork-prompts/deploy-hosted.md) | Paste-ready prompt to stand up the hosted service against your cloud accounts |
+| [Deploy Agent Prompt](agent-prompts/deploy-hosted.md) | Paste-ready prompt to stand up the hosted service against your cloud accounts |
 | [Device Installation](guides/DEVICE_INSTALLATION.md) | Installing Tandava as a PWA on Chromebook / Mac / iPad (no native installers) |
 | [Multi-Tenancy & Host-Based Routing](architecture/MULTI_TENANCY.md) | How one deployment serves many studios; subdomain & custom-domain roadmap |
 

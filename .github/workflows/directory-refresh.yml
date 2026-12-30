@@ -14,15 +14,6 @@ on:
         required: false
   schedule:
     - cron: "17 9 3 * *" # monthly, 09:17 UTC on the 3rd
-  push:
-    branches: [claude/studio-directory]
-    paths:
-      - scripts/directory/markets.json
-      - scripts/directory/osm-pull.mjs
-      - scripts/directory/site-check.mjs
-      - data/directory/overrides.json
-      - data/directory/seeds.json
-      - .github/workflows/directory-refresh.yml
 
 permissions:
   contents: write
@@ -54,6 +45,8 @@ jobs:
         run: node scripts/directory/site-check.mjs
       - name: Rebuild with site check results
         run: node scripts/directory/build-studios.mjs
+      - name: Update links to whereyoga.com
+        run: node scripts/directory/where-yoga-links.mjs
       - name: Test pipeline
         run: node --test scripts/directory/*.test.mjs
       - name: Commit the refresh

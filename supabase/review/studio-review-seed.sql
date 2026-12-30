@@ -1,6 +1,6 @@
 -- Tandava Studio 1.0: synthetic App Review studio.
 --
--- RUN ONLY WITH TAYLOR'S YES, after migrations 00050 to 00052 are applied to
+-- RUN ONLY WITH THE OWNER'S APPROVAL, after migrations 00050 to 00052 are applied to
 -- tandava-prod (org Purafield Studio, project id <project-ref>).
 --
 -- Before running, create the five review sign-ins in the Supabase dashboard
@@ -42,7 +42,7 @@ INSERT INTO review_people VALUES
   ('owner',   :'owner_email',   'Riley',  'Owner (review)'),
   ('teacher', :'teacher_email', 'Sam',    'Teacher (review)'),
   ('member1', :'member1_email', 'Avery',  'Member One'),
-  ('member2', :'member2_email', 'Jordan', 'Member Two'),
+  ('member2', :'member2_email', 'Jules', 'Member Two'),
   ('member3', :'member3_email', 'Quinn',  'Member Three');
 
 DO $$

@@ -1,11 +1,11 @@
 /**
  * Search landing pages for studio owners (/studio-app, /yoga-studio-software,
- * /class-booking-software). Copy and structure come from
+ * /class-booking-software) and decision pages (/mindbody-alternatives). Copy and structure come from
  * src/content/marketing/pages.ts; scripts/prerender-pages.ts writes the same
  * content as static HTML for crawlers. Look: docs/design/DESIGN_SYSTEM.md.
  */
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { MarketingShell } from "@/components/layout/MarketingShell";
 import { StudioAppBadge } from "@/components/marketing/StudioAppBadge";
@@ -13,7 +13,7 @@ import { CtaLink, Eyebrow, PhoneShot, ScanFrame } from "@/components/marketing/b
 import { RuledList, Section, TickList } from "@/components/marketing/primitives";
 import { STUDIO_SIGNUP_HREF } from "@/lib/audience";
 import { STUDIO_APP_LIVE } from "@/config/studioApp";
-import { landingPageFor } from "@/content/marketing/pages";
+import { landingPageForUi, isHungarianUi } from "@/content/marketing/pagesHu";
 import { landingLd } from "@/content/marketing/schema";
 import { useTranslation } from "react-i18next";
 import NotFound from "@/pages/NotFound";
@@ -22,8 +22,9 @@ const SITE_URL = import.meta.env.VITE_APP_URL || "https://tandavastudio.com";
 
 export default function LandingPage({ route }: { route: string }) {
 
-  const { t } = useTranslation("common");
-  const page = landingPageFor(route, STUDIO_APP_LIVE);
+  const { t, i18n } = useTranslation("common");
+  const hu = isHungarianUi(i18n.language);
+  const page = landingPageForUi(route, i18n.language, STUDIO_APP_LIVE);
   if (!page) return <NotFound />;
 
   return (
@@ -48,12 +49,12 @@ export default function LandingPage({ route }: { route: string }) {
               {page.isAppPage ? (
                 <>
                   <StudioAppBadge />
-                  <CtaLink to={STUDIO_SIGNUP_HREF} variant="secondary">Set up your studio on the web</CtaLink>
+                  <CtaLink to={STUDIO_SIGNUP_HREF} variant="secondary">{hu ? "Állítsd be a stúdiódat a weben" : "Set up your studio on the web"}</CtaLink>
                 </>
               ) : (
                 <>
-                  <CtaLink to={STUDIO_SIGNUP_HREF}>Set up your studio <ArrowRight className="h-4 w-4" /></CtaLink>
-                  <CtaLink to="/demo" variant="secondary">Look around a demo studio</CtaLink>
+                  <CtaLink to={STUDIO_SIGNUP_HREF}>{hu ? "Állítsd be a stúdiódat" : "Set up your studio"} <ArrowRight className="h-4 w-4" /></CtaLink>
+                  <CtaLink to="/demo" variant="secondary">{hu ? "Nézz körül egy demó stúdióban" : "Look around a demo studio"}</CtaLink>
                 </>
               )}
             </div>
@@ -61,7 +62,7 @@ export default function LandingPage({ route }: { route: string }) {
           {page.isAppPage && (
             <div className="mx-auto w-full max-w-[16rem]">
               <ScanFrame className="-rotate-2" color="border-coral">
-                <PhoneShot src="/marketing/studio-dashboard.webp" alt="Tandava Studio dashboard on iPhone with the Scan passes card on top" />
+                <PhoneShot src="/marketing/studio-dashboard.webp" alt={hu ? "Tandava Studio műszerfal iPhone-on, felül a Bérlet szkennelése kártyával" : "Tandava Studio dashboard on iPhone with the Scan passes card on top"} />
               </ScanFrame>
             </div>
           )}
@@ -83,11 +84,28 @@ export default function LandingPage({ route }: { route: string }) {
               <RuledList items={s.steps.map((st) => ({ title: st.title, body: st.body }))} />
             </div>
           )}
+          {s.links && (
+            <ul className="mt-5 flex flex-col gap-2">
+              {s.links.map((l) => (
+                <li key={l.href}>
+                  {l.href.startsWith("/") ? (
+                    <Link to={l.href} className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-plum">
+                      {l.label} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                    </Link>
+                  ) : (
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-plum">
+                      {l.label} <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
         </Section>
       ))}
 
       {page.faq.length > 0 && (
-        <Section id="landing-faq" eyebrow="Questions" title={t("pages.marketing.landingPage.whatPeopleAsk")} className="mt-16">
+        <Section id="landing-faq" eyebrow={hu ? "Kérdések" : "Questions"} title={t("pages.marketing.landingPage.whatPeopleAsk")} className="mt-16">
           <dl className="divide-y divide-ink/15 border-y border-ink/15">
             {page.faq.map((f) => (
               <div key={f.q} className="py-4">
@@ -105,12 +123,12 @@ export default function LandingPage({ route }: { route: string }) {
             <h2 id="ready-title" className="font-brand text-3xl font-extrabold tracking-[-0.03em] sm:text-[2.6rem]">{t("pages.marketing.landingPage.readyWhenYouAre")}</h2>
             <p className="mt-3 max-w-[60ch] text-ink/80">{t("pages.marketing.landingPage.studiosSignUpOnTheWebSetupTakes")}</p>
           </div>
-          <CtaLink to={STUDIO_SIGNUP_HREF}>Set up your studio</CtaLink>
+          <CtaLink to={STUDIO_SIGNUP_HREF}>{hu ? "Állítsd be a stúdiódat" : "Set up your studio"}</CtaLink>
         </div>
       </section>
 
       <nav className="max-w-6xl mx-auto px-6 pt-16" aria-label={t("pages.marketing.landingPage.related")}>
-        <Eyebrow>Read more</Eyebrow>
+        <Eyebrow>{hu ? "Tovább" : "Read more"}</Eyebrow>
         <ul className="mt-3 grid gap-x-8 border-t border-ink/15 sm:grid-cols-2">
           {page.related.map((r) => (
             <li key={r.to} className="border-b border-ink/15">

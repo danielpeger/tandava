@@ -907,7 +907,9 @@
         "active": "Active"
       },
       "roles": {
-        "owner": { "label": "Owner" },
+        "owner": {
+          "label": "Owner"
+        },
         "teacher": {
           "label": "Teacher",
           "description": "Sees their own classes and checks in their students."
@@ -1238,7 +1240,18 @@
       "studentsCanBookAndBuyOnYourOwn": "Students can book and buy on your own page. You can turn it off any time in Settings.",
       "studentsSearchingTandavaDiscoverCanFindAndBook": "Students searching Tandava Discover can find and book your classes.",
       "studioSetup": "Studio Setup",
-      "completeTheseStepsToGetYourStudioUp": "Complete these steps to get your studio up and running. Every step can be skipped and finished later. Your progress is saved as you go."
+      "completeTheseStepsToGetYourStudioUp": "Complete these steps to get your studio up and running. Every step can be skipped and finished later. Your progress is saved as you go.",
+      "locationName": "Location Name",
+      "mainLocation": "Main Location",
+      "otherLocations": "Setup creates your first location. From StudioGoUp you also have: {{locations}}.",
+      "prefillPlatform": "You told StudioGoUp you use {{platform}}.",
+      "goToImportTool": "Go to Import Tool",
+      "prefillBrought": "We brought over your {{fields}} from StudioGoUp. Check them and change anything before you save.",
+      "prefillStudioName": "studio name",
+      "prefillTimezone": "time zone",
+      "prefillLocationName": "location name",
+      "prefillAnd": "and",
+      "clearThese": "Clear these"
     },
     "products": {
       "searchByNameSkuOrBarcode": "Search by name, SKU, or barcode...",
@@ -1776,5 +1789,18 @@
         "preview": "Preview"
       }
     }
+  },
+  "capacityReview": {
+    "title": "Capacity review",
+    "body": "Up to five classes with a reported waitlist or bookings at capacity in the next {{days}} days. Class and booking counts may be incomplete.",
+    "loading": "Loading classes…",
+    "loadError": "We couldn’t load class counts.",
+    "tryAgain": "Try again",
+    "booked": "Reported bookings {{count}}",
+    "capacity": "Capacity {{capacity}}",
+    "unknown": "unknown",
+    "waitlist": "Reported waitlist {{count}}",
+    "empty": "No matches in the available class data.",
+    "reviewSchedule": "Review schedule"
   }
 }

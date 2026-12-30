@@ -49,3 +49,6 @@ __pycache__/
 
 # Supabase CLI local state (link target, service versions)
 supabase/.temp/
+
+# Local Stripe smoke stack (scripts/smoke/local-stack.sh)
+.smoke/

@@ -4,11 +4,11 @@
  *
  * Audience: a studio owner or manager deciding whether to run their studio on
  * the hosted Tandava. Three things must land in the first screen: you sign up
- * on the web, staff use the Tandava Studio iPhone app at the door, and open
+ * on the web, staff use the Tandava Studio app at the door, and open
  * source exists for those who want it (one block, below the fold).
  *
  * Copy lives in src/content/marketing/pages.ts so the prerendered HTML and
- * llms.txt say the same thing. No pricing numbers until decision D1.
+ * llms.txt say the same thing. The beta price is BETA_PRICE in that file.
  * Look: docs/design/DESIGN_SYSTEM.md (front desk: paper, ink, one highlighter;
  * the pass and the class board are the motifs).
  */
@@ -22,7 +22,8 @@ import { Band, CtaLink, Eyebrow, PhoneShot, ScanFrame } from "@/components/marke
 import { PassStub, RuledList, ScheduleBoard, Section, TickList } from "@/components/marketing/primitives";
 import { STUDIO_SIGNUP_HREF } from "@/lib/audience";
 import { STUDIO_APP_LIVE } from "@/config/studioApp";
-import { HOME_FAQ_IDS, homeContent, STUDIO_APP_FEATURES, WEB_FEATURES } from "@/content/marketing/pages";
+import { COMING_LINE, HOME_FAQ_IDS, STUDIO_APP_FEATURES, WEB_FEATURES } from "@/content/marketing/pages";
+import { COMING_LINE_HU, STUDIO_APP_FEATURES_HU, WEB_FEATURES_HU, homeContentForUi, isHungarianUi } from "@/content/marketing/pagesHu";
 import { EXAMPLE_DAY } from "@/content/marketing/exampleSchedule";
 import { homeLd } from "@/content/marketing/schema";
 import { useTranslation } from "react-i18next";
@@ -37,8 +38,12 @@ function splitHeadline(h1: string): [string, string] {
 
 export default function ForStudios() {
 
-  const { t } = useTranslation("common");
-  const c = homeContent(STUDIO_APP_LIVE);
+  const { t, i18n } = useTranslation("common");
+  const hu = isHungarianUi(i18n.language);
+  const c = homeContentForUi(i18n.language, STUDIO_APP_LIVE);
+  const webFeatures = hu ? WEB_FEATURES_HU : WEB_FEATURES;
+  const appFeatures = hu ? STUDIO_APP_FEATURES_HU : STUDIO_APP_FEATURES;
+  const comingLine = hu ? COMING_LINE_HU : COMING_LINE;
   const [lead, banded] = splitHeadline(c.h1);
 
   return (
@@ -55,38 +60,39 @@ export default function ForStudios() {
             <p className="mt-7 max-w-[54ch] text-lg leading-relaxed text-ink/75">{c.intro}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <CtaLink to={STUDIO_SIGNUP_HREF}>
-                Set up your studio <ArrowRight className="h-4 w-4" aria-hidden />
+                {hu ? "Állítsd be a stúdiódat" : "Set up your studio"} <ArrowRight className="h-4 w-4" aria-hidden />
               </CtaLink>
-              <CtaLink to="/demo" variant="secondary">Look around a demo studio</CtaLink>
+              <CtaLink to="/demo" variant="secondary">{hu ? "Nézz körül egy demó stúdióban" : "Look around a demo studio"}</CtaLink>
             </div>
             <p className="mt-4 text-sm text-ink/60">{c.finePrint}</p>
           </div>
 
           <div className="relative mx-auto w-full max-w-[17rem] pb-10 md:max-w-[18.5rem]">
             <ScanFrame className="rotate-2">
-              <PhoneShot src="/marketing/studio-scan.webp" alt="Tandava Studio on iPhone showing a member checked in after a pass scan" />
+              <PhoneShot src="/marketing/studio-scan.webp" alt={hu ? "Tandava Studio iPhone-on: egy tag bejelentkezett a kód beolvasása után" : "Tandava Studio on iPhone showing a member checked in after a pass scan"} />
             </ScanFrame>
             <PassStub
               className="absolute -left-8 bottom-0 w-[15.5rem] -rotate-3 sm:-left-20"
-              label="Pass, 6:30 am"
+              label={hu ? "Bérlet, 6:30" : "Pass, 6:30 am"}
               name="Ines Calderón"
-              detail="Morning Vinyasa"
+              detail={hu ? "Reggeli vinyasa" : "Morning Vinyasa"}
               code="#4821"
-              status="In"
+              status={hu ? "Bent" : "In"}
             />
           </div>
         </div>
       </section>
 
-      <Section id="how" eyebrow="How it works" title={t("pages.forStudios.threeStepsAllOnTheWeb")} className="pt-4">
+      <Section id="how" eyebrow={hu ? "Hogyan működik" : "How it works"} title={t("pages.forStudios.threeStepsAllOnTheWeb")} className="pt-4">
         <RuledList items={c.steps.map((s) => ({ title: s.title, body: s.body }))} />
       </Section>
 
-      <Section id="web" eyebrow="On the web" title={c.webCard.heading} lead={c.webCard.body} className="mt-20">
+      <Section id="web" eyebrow={hu ? "A weben" : "On the web"} title={c.webCard.heading} lead={c.webCard.body} className="mt-20">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)]">
           <div className="min-w-0">
-            <TickList items={WEB_FEATURES} />
-            <CtaLink to={STUDIO_SIGNUP_HREF} className="mt-7">Set up your studio</CtaLink>
+            <TickList items={webFeatures} />
+            <p className="mt-4 text-sm text-ink/60">{comingLine}</p>
+            <CtaLink to={STUDIO_SIGNUP_HREF} className="mt-7">{hu ? "Állítsd be a stúdiódat" : "Set up your studio"}</CtaLink>
           </div>
           <div className="min-w-0">
             <ScheduleBoard day={EXAMPLE_DAY.day} place={EXAMPLE_DAY.place} rows={EXAMPLE_DAY.rows} />
@@ -95,13 +101,13 @@ export default function ForStudios() {
         </div>
       </Section>
 
-      <Section id="app" eyebrow="At the door" title={c.appCard.heading} lead={c.appCard.body} className="mt-20">
+      <Section id="app" eyebrow={hu ? "Az ajtónál" : "At the door"} title={c.appCard.heading} lead={c.appCard.body} className="mt-20">
         <div className="rounded-3xl bg-ink p-6 text-paper sm:p-8">
-          <TickList items={STUDIO_APP_FEATURES} tone="ink" />
+          <TickList items={appFeatures} tone="ink" />
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <StudioAppBadge />
             <Link to="/studio-app" className="text-sm font-semibold text-paper underline underline-offset-4 hover:text-lime">
-              More about the app
+              {hu ? "Többet az appról" : "More about the app"}
             </Link>
           </div>
         </div>
@@ -115,15 +121,15 @@ export default function ForStudios() {
             </h2>
             <p className="mt-3 max-w-[60ch] text-ink/80">{c.pilot.body}</p>
           </div>
-          <CtaLink to={STUDIO_SIGNUP_HREF}>Set up your studio</CtaLink>
+          <CtaLink to={STUDIO_SIGNUP_HREF}>{hu ? "Állítsd be a stúdiódat" : "Set up your studio"}</CtaLink>
         </div>
       </section>
 
-      <Section id="faq" eyebrow="Questions" title={t("pages.forStudios.whatOwnersAskFirst")} className="mt-20">
+      <Section id="faq" eyebrow={hu ? "Kérdések" : "Questions"} title={t("pages.forStudios.whatOwnersAskFirst")} className="mt-20">
         <FaqSection audience="owner" ids={HOME_FAQ_IDS} title={t("faq.defaultOwnerTitle")} bare />
       </Section>
 
-      <Section id="oss" eyebrow="Open source" title={c.openSource.heading} className="mt-20">
+      <Section id="oss" eyebrow={hu ? "Nyílt forráskód" : "Open source"} title={c.openSource.heading} className="mt-20">
         <p className="max-w-[62ch] leading-relaxed text-ink/75">{c.openSource.body}</p>
         <Link to="/open-source" className="mt-4 inline-block font-semibold underline underline-offset-4">
           {c.openSource.linkLabel}
@@ -131,7 +137,7 @@ export default function ForStudios() {
       </Section>
 
       <nav className="max-w-6xl mx-auto px-6 pt-16" aria-label={t("pages.forStudios.guides")}>
-        <Eyebrow>Read more</Eyebrow>
+        <Eyebrow>{hu ? "Tovább" : "Read more"}</Eyebrow>
         <ul className="mt-3 grid gap-x-8 border-t border-ink/15 sm:grid-cols-2">
           {c.guides.map((g) => (
             <li key={g.to} className="border-b border-ink/15">
