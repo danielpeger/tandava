@@ -22,6 +22,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const results = [];
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'en-US', timezoneId: 'America/Chicago' });
+await ctx.addInitScript(() => localStorage.setItem('tandava-language', 'en'));
 const page = await ctx.newPage();
 const consoleErrors = [];
 page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });

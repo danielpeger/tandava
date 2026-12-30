@@ -2,8 +2,10 @@
 """Fail when a change to a public repo carries private details.
 
 Checks what a change adds, not what was already there:
-  - lines added between --base and --head (default: origin/main and HEAD)
-  - commit messages in that range
+  - lines added on the first-parent history between --base and --head
+    (default: origin/main and HEAD), plus the net diff so merge resolutions
+    are covered
+  - first-parent commit messages in that range
   - pull request title and body (PR_TITLE, PR_BODY) and any --text-file
 
 Two kinds of rule:
@@ -41,6 +43,7 @@ SELF = {
 EMAIL_OK = re.compile(
     r"@(?:[\w-]+\.)*(?:example\.(?:com|org|net)|example|test|invalid|localhost)$"
     r"|@(?:test|co|domain|company|acme|email)\.(?:com|co|org|net)$"
+    r"|@purafieldstudio\.com$"
     r"|@users\.noreply\.github\.com$|^(?:no-?reply|git)@|your",
     re.I,
 )
@@ -143,31 +146,39 @@ def parse_diff(diff):
 
 
 def outgoing_commits(base, head):
-    return [c for c in git("rev-list", "--no-merges", f"{base}..{head}").split() if c]
+    # First-parent only: a merge of already-published upstream history should
+    # not re-scan every commit that already landed on the other mainline.
+    # The net diff against base still catches anything the merge result adds.
+    return [c for c in git("rev-list", "--first-parent", "--no-merges", f"{base}..{head}").split() if c]
 
 
 def added_lines(base, head):
     """Lines added by each outgoing commit, so a detail added in one commit and
-    removed in a later one is still caught (both commits get published)."""
+    removed in a later one is still caught (both commits get published).
+    Also scan the net diff so a merge commit's conflict resolution is checked."""
+    seen = set()
     commits = outgoing_commits(base, head)
-    if not commits:
-        yield from ((p, n, t, None) for p, n, t in parse_diff(git("diff", "--unified=0", "--no-color", "--no-ext-diff", f"{base}...{head}")))
-        return
     for c in commits:
         diff = git("show", "--format=", "--unified=0", "--no-color", "--no-ext-diff", "--first-parent", c)
         for p, n, t in parse_diff(diff):
-            yield p, n, t, c[:7]
+            key = (p, n, t, c[:7])
+            if key not in seen:
+                seen.add(key)
+                yield p, n, t, c[:7]
+    for p, n, t in parse_diff(git("diff", "--unified=0", "--no-color", "--no-ext-diff", f"{base}...{head}")):
+        key = (p, n, t, None)
+        if key not in seen:
+            seen.add(key)
+            yield p, n, t, None
 
 
 def added_paths(base, head):
     paths = set()
-    commits = outgoing_commits(base, head) or [None]
-    for c in commits:
-        if c is None:
-            out = git("diff", "--name-only", "-z", "--diff-filter=ACMR", f"{base}...{head}")
-        else:
-            out = git("show", "--format=", "--name-only", "-z", "--diff-filter=ACMR", "--first-parent", c)
+    for c in outgoing_commits(base, head):
+        out = git("show", "--format=", "--name-only", "-z", "--diff-filter=ACMR", "--first-parent", c)
         paths.update(p for p in out.split("\0") if p)
+    out = git("diff", "--name-only", "-z", "--diff-filter=ACMR", f"{base}...{head}")
+    paths.update(p for p in out.split("\0") if p)
     return sorted(paths)
 
 
@@ -226,7 +237,7 @@ def main(argv=None):
             for h in hits(text, terms):
                 where = f" (commit {sha})" if sha else ""
                 problems.append(f"{show(path)}:{n}: {h}{where}")
-        log = git("log", "--format=%h%x00%B%x01", f"{a.base}..{a.head}")
+        log = git("log", "--first-parent", "--format=%h%x00%B%x01", f"{a.base}..{a.head}")
         for entry in log.split("\x01"):
             if "\x00" not in entry:
                 continue

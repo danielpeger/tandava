@@ -42,7 +42,7 @@ null, `postgres` has BYPASSRLS, the webhook RPC is owned by `postgres`,
 
 - Prod access as the Postgres role `postgres`: the Supabase connector's
   SQL tool on the tandava-prod project, or the dashboard SQL editor
-  signed in with the operator account. Never write the project ref or any
+  for the production project. Never write the project ref or any
   key into this repo.
 - Local rehearsal green in prod order: throwaway Postgres, the stub
   (`supabase/tests/support/supabase_stub.sql`), migrations 00001-00053

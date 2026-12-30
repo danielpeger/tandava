@@ -97,6 +97,7 @@ describe("initWebAnalytics in a page", () => {
     } as Record<string, unknown>;
     vi.stubGlobal("window", w);
     vi.stubGlobal("navigator", nav);
+    vi.stubGlobal("Intl", { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: "America/Chicago" }) }) });
     vi.stubGlobal("document", {
       title: "Tandava",
       referrer: "",

@@ -79,7 +79,7 @@ async function connectedCountry(
     .select("country")
     .eq("studio_id", studioId)
     .limit(5);
-  for (const row of locations ?? []) {
+  for (const row of (locations ?? []) as Array<{ country?: string | null }>) {
     const raw = String(row.country ?? "").trim();
     if (/^[A-Za-z]{2}$/.test(raw)) return raw.toUpperCase();
   }
@@ -141,7 +141,7 @@ serve(async (req) => {
     if (action === "start") {
       let accountId = studio.stripe_account_id as string | null;
       if (!accountId) {
-        const country = await connectedCountry(db, stripe, studioId);
+        const country = await connectedCountry(db as ReturnType<typeof createClient>, stripe, studioId);
         const account = await stripeV2("POST", "/v2/core/accounts", {
           contact_email: studio.email ?? user.email ?? undefined,
           display_name: studio.name,

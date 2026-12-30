@@ -79,6 +79,14 @@ for (const source of ['free', 'class_pack'] as const) {
       if (url.includes('/rpc/get_my_effective_role')) return json('student');
       if (url.includes('/rest/v1/profiles')) return json({ ...user, first_name: 'Test', last_name: 'Member' });
       if (url.includes('/rpc/get_public_occurrence')) return json([occurrence]);
+      if (url.includes('/rpc/get_studio_storefront')) return json({
+        studio: {
+          id: occurrence.studio_id, name: occurrence.studio_name, slug: occurrence.studio_slug,
+          description: null, primary_color: null, secondary_color: null, font: null,
+          timezone: occurrence.studio_timezone, currency: occurrence.studio_currency,
+        },
+        offerings: [], memberships: [], packs: [],
+      });
       if (url.includes('/rest/v1/class_packs')) return json(source === 'free' ? [] : [{
         id: packId, status: 'active', classes_remaining: 5, expires_at: new Date(Date.now() + 864000000).toISOString(),
         class_pack_type: { name: 'Review five pack', offering_ids: [], locations: [] },

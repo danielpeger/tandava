@@ -167,8 +167,7 @@ function formatDuration(seconds: number): string {
   return `${minutes} min`;
 }
 
-function getStatusBadge(status: string) {
-  const { t } = useTranslation("manage");
+function getStatusBadge(status: string, t: (key: string) => string) {
   switch (status) {
     case 'published':
       return <Badge className="bg-success/10 text-success border-success/30">{t("pages.onDemand.published")}</Badge>;
@@ -183,8 +182,7 @@ function getStatusBadge(status: string) {
   }
 }
 
-function getAccessBadge(accessType: string) {
-  const { t } = useTranslation("manage");
+function getAccessBadge(accessType: string, t: (key: string) => string) {
   switch (accessType) {
     case 'free':
       return <Badge variant="outline" className="text-success border-success/40">Free</Badge>;
@@ -491,8 +489,8 @@ export default function OnDemand() {
                     <p className="text-sm text-muted-foreground mb-3">{video.instructor}</p>
 
                     <div className="flex items-center gap-2 mb-3">
-                      {getStatusBadge(video.status)}
-                      {getAccessBadge(video.accessType)}
+                      {getStatusBadge(video.status, t)}
+                      {getAccessBadge(video.accessType, t)}
                     </div>
 
                     <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -561,8 +559,8 @@ export default function OnDemand() {
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3">{getStatusBadge(video.status)}</td>
-                      <td className="px-4 py-3">{getAccessBadge(video.accessType)}</td>
+                      <td className="px-4 py-3">{getStatusBadge(video.status, t)}</td>
+                      <td className="px-4 py-3">{getAccessBadge(video.accessType, t)}</td>
                       <td className="px-4 py-3 text-sm text-muted-foreground">{video.views.toLocaleString()}</td>
                       <td className="px-4 py-3">
                         {video.rating ? (

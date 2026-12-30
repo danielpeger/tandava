@@ -46,8 +46,8 @@ two `m53_*` verify checks come back false.
 
 - Prod access as the Postgres role `postgres` (the owner of every public
   table). Either the Supabase connector's SQL tool on the tandava-prod
-  project, or the dashboard SQL editor signed in with the operator
-  account that can see tandava-prod. Never write the project ref or any
+  project, or the dashboard SQL editor for the production project.
+  Never write the project ref or any
   key into this repo.
 - Local rehearsal green, in **prod order**: throwaway Postgres, the
   stub (`supabase/tests/support/supabase_stub.sql`), migrations 00001

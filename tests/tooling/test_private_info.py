@@ -109,6 +109,23 @@ class PrivateInfoCheck(unittest.TestCase):
         r = self.run_check()
         self.assertEqual(r.returncode, 0, r.stdout)
 
+    def test_published_support_domain_passes(self):
+        self.write("docs/guide.md", "Write to hello@purafieldstudio.com to start.\n")
+        self.commit("docs: add guide")
+        r = self.run_check()
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_merge_still_fails_when_side_branch_keeps_a_secret(self):
+        sh(self.dir, "git", "checkout", "-q", "-b", "side")
+        self.write("docs/guide.md", "Reach me at " + FAKE_EMAIL + "\n")
+        self.commit("docs: add guide")
+        sh(self.dir, "git", "checkout", "-q", "change")
+        sh(self.dir, "git", "merge", "-q", "side")
+        r = self.run_check()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("email address", r.stdout)
+        self.assertNotIn("jane.doe", r.stdout)
+
     def test_home_and_icloud_paths_fail(self):
         self.write("docs/setup.md", "cd " + FAKE_HOME + "\nOpen " + FAKE_ICLOUD + "\nUse /Users/<you>/code\n")
         self.commit("docs: setup")

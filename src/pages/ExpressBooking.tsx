@@ -850,7 +850,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   const demo = live ? null : demoOccurrence(occurrenceId ?? "demo-occurrence");
   const studioName = fetched?.studio_name ?? storefront?.studio.name ?? demo?.studio_name;
   const accent = fetched?.studio_primary_color
-    ?? storefront?.studio.primary_color
+    ?? storefront?.studio?.primary_color
     ?? demo?.studio_primary_color
     ?? undefined;
   const bookingPath = slug && occurrenceId ? expressBookingPath(slug, occurrenceId) : "/";
