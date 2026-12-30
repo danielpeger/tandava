@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
+import { useLocale } from "@/contexts/LocaleContext";
 
 interface SubOpportunity {
   id: string;
@@ -189,6 +190,41 @@ const mockRequests: SubRequest[] = [
 export default function TeachSubs() {
 
   const { t } = useTranslation("common");
+  const { getDayName } = useLocale();
+  const weekdayIndex: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const demoDay = (value: string) =>
+    value in weekdayIndex ? getDayName(weekdayIndex[value], "short") : value;
+  const demoDate = (value: string) => {
+    const map: Record<string, string> = {
+      "Feb 5": "pages.teach.demo.feb5",
+      "Feb 10": "pages.teach.demo.feb10",
+      "Feb 12": "pages.teach.demo.feb12",
+      "Feb 14": "pages.teach.demo.feb14",
+      "Feb 18": "pages.teach.demo.feb18",
+      "Jan 20": "pages.teach.demo.jan20",
+      "Jan 25": "pages.teach.demo.jan25",
+      "Jan 28": "pages.teach.demo.jan28",
+      "Feb 1": "pages.teach.demo.feb1",
+    };
+    return map[value] ? t(map[value]) : value;
+  };
+  const demoRoom = (value: string) => {
+    if (value === "Main Studio") return t("pages.teach.demo.mainStudio");
+    if (value === "Hot Room") return t("pages.teach.demo.hotRoom");
+    return value;
+  };
+  const demoPosted = (value: string) => {
+    if (value === "2 hours ago") return t("pages.teach.demo.twoHoursAgo");
+    if (value === "1 day ago") return t("pages.teach.demo.oneDayAgo");
+    if (value === "3 days ago") return t("pages.teach.demo.threeDaysAgo");
+    if (value === "5 hours ago") return t("pages.teach.demo.fiveHoursAgo");
+    return value;
+  };
+  const demoReason = (value?: string) => {
+    if (value === "Doctor appointment") return t("pages.teach.demo.doctorAppointment");
+    if (value === "Personal emergency") return t("pages.teach.demo.personalEmergency");
+    return value;
+  };
   const [claimDialogOpen, setClaimDialogOpen] = useState(false);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
   const [selectedOpportunity, setSelectedOpportunity] =
@@ -205,7 +241,7 @@ export default function TeachSubs() {
     if (!selectedOpportunity) return;
     toast({
       title: t("pages.teach.subs.subClaimed"),
-      description: `You are now teaching ${selectedOpportunity.className} on ${selectedOpportunity.date} at ${selectedOpportunity.time}.`,
+      description: t("pages.teach.subs.claimedDesc", { name: selectedOpportunity.className, date: demoDate(selectedOpportunity.date), time: selectedOpportunity.time }),
     });
     setClaimDialogOpen(false);
     setSelectedOpportunity(null);
@@ -215,7 +251,7 @@ export default function TeachSubs() {
     if (!selectedRequest) return;
     toast({
       title: t("pages.teach.subs.requestCancelled"),
-      description: `Your sub request for ${selectedRequest.className} has been cancelled.`,
+      description: t("pages.teach.subs.cancelledDesc", { name: selectedRequest.className }),
     });
     setCancelDialogOpen(false);
     setSelectedRequest(null);
@@ -233,7 +269,7 @@ export default function TeachSubs() {
       case "claimed":
         return (
           <Badge className="text-[10px] bg-accent-mint/30 text-foreground border-0">
-            Covered
+            {t("pages.teach.subs.covered")}
           </Badge>
         );
       case "cancelled":
@@ -258,14 +294,14 @@ export default function TeachSubs() {
           <TabsList>
             <TabsTrigger value="opportunities" className="gap-2">
               <Repeat2 className="h-4 w-4" />
-              Open Opportunities
+              {t("pages.teach.subs.openOpportunities")}
               <Badge variant="secondary" className="ms-1 text-[10px]">
                 {mockOpportunities.length}
               </Badge>
             </TabsTrigger>
             <TabsTrigger value="requests" className="gap-2">
               <Clock className="h-4 w-4" />
-              My Requests
+              {t("pages.teach.subs.myRequests")}
               {pendingRequests.length > 0 && (
                 <Badge className="ms-1 text-[10px] bg-accent-gold/20 text-accent-gold border-0">
                   {pendingRequests.length}
@@ -305,9 +341,9 @@ export default function TeachSubs() {
                           {/* Date & Time */}
                           <div className="shrink-0 w-24 text-center p-3 rounded-xl bg-secondary/50">
                             <p className="text-xs text-muted-foreground">
-                              {opp.dayOfWeek}
+                              {demoDay(opp.dayOfWeek)}
                             </p>
-                            <p className="text-sm font-bold">{opp.date}</p>
+                            <p className="text-sm font-bold">{demoDate(opp.date)}</p>
                             <p className="text-xs font-medium mt-1">{opp.time}</p>
                           </div>
 
@@ -325,20 +361,17 @@ export default function TeachSubs() {
                                   variant="secondary"
                                   className="text-[10px]"
                                 >
-                                  Outside Qualifications
+                                  {t("pages.teach.subs.outsideQualifications")}
                                 </Badge>
                               )}
                             </div>
                             <p className="text-sm text-muted-foreground mt-1">
-                              Covering for{" "}
-                              <span className="font-medium">
-                                {opp.originalTeacher}
-                              </span>
+                              {t("pages.teach.subs.coveringFor", { teacher: opp.originalTeacher })}
                             </p>
                             <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
                               <span className="flex items-center gap-1">
                                 <MapPin className="h-3 w-3" />
-                                {opp.room}
+                                {demoRoom(opp.room)}
                               </span>
                               <span className="flex items-center gap-1">
                                 <Clock className="h-3 w-3" />
@@ -346,11 +379,11 @@ export default function TeachSubs() {
                               </span>
                               <span className="flex items-center gap-1">
                                 <Users className="h-3 w-3" />
-                                {opp.booked}/{opp.capacity} booked
+                                {t("pages.teach.subs.bookedOfCapacity", { booked: opp.booked, capacity: opp.capacity })}
                               </span>
                             </div>
                             <p className="text-xs text-muted-foreground mt-2">
-                              Posted {opp.postedAt}
+                              {t("pages.teach.subs.postedWhen", { when: demoPosted(opp.postedAt) })}
                             </p>
                           </div>
                         </div>
@@ -370,7 +403,7 @@ export default function TeachSubs() {
                             }}
                           >
                             <Check className="h-3 w-3 me-1" />
-                            Claim
+                            {t("pages.teach.subs.claim")}
                           </Button>
                         </div>
                       </div>
@@ -398,9 +431,9 @@ export default function TeachSubs() {
                           {/* Date & Time */}
                           <div className="shrink-0 w-24 text-center p-3 rounded-xl bg-accent-gold/10">
                             <p className="text-xs text-muted-foreground">
-                              {req.dayOfWeek}
+                              {demoDay(req.dayOfWeek)}
                             </p>
-                            <p className="text-sm font-bold">{req.date}</p>
+                            <p className="text-sm font-bold">{demoDate(req.date)}</p>
                             <p className="text-xs font-medium mt-1">{req.time}</p>
                           </div>
 
@@ -415,20 +448,20 @@ export default function TeachSubs() {
                             <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
                               <span className="flex items-center gap-1">
                                 <MapPin className="h-3 w-3" />
-                                {req.room}
+                                {demoRoom(req.room)}
                               </span>
                               <span className="flex items-center gap-1">
                                 <Users className="h-3 w-3" />
-                                {req.booked} booked
+                                {t("pages.teach.subs.bookedCount", { count: req.booked })}
                               </span>
                             </div>
                             {req.reason && (
                               <p className="text-xs text-muted-foreground mt-2">
-                                Reason: {req.reason}
+                                {t("pages.teach.subs.reasonLabel", { reason: demoReason(req.reason) })}
                               </p>
                             )}
                             <p className="text-xs text-muted-foreground mt-1">
-                              Requested {req.requestedAt}
+                              {t("pages.teach.dashboard.requestedWhen", { when: demoDate(req.requestedAt) })}
                             </p>
                           </div>
                         </div>
@@ -463,9 +496,9 @@ export default function TeachSubs() {
                           {/* Date & Time */}
                           <div className="shrink-0 w-24 text-center p-3 rounded-xl bg-secondary/50">
                             <p className="text-xs text-muted-foreground">
-                              {req.dayOfWeek}
+                              {demoDay(req.dayOfWeek)}
                             </p>
-                            <p className="text-sm font-bold">{req.date}</p>
+                            <p className="text-sm font-bold">{demoDate(req.date)}</p>
                             <p className="text-xs font-medium mt-1">{req.time}</p>
                           </div>
 
@@ -480,20 +513,20 @@ export default function TeachSubs() {
                             <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
                               <span className="flex items-center gap-1">
                                 <MapPin className="h-3 w-3" />
-                                {req.room}
+                                {demoRoom(req.room)}
                               </span>
                               <span className="flex items-center gap-1">
                                 <Users className="h-3 w-3" />
-                                {req.booked} booked
+                                {t("pages.teach.subs.bookedCount", { count: req.booked })}
                               </span>
                             </div>
                             {req.claimedBy && (
                               <p className="text-xs text-foreground mt-2">
-                                Covered by {req.claimedBy}
+                                {t("pages.teach.subs.coveredBy", { name: req.claimedBy })}
                               </p>
                             )}
                             <p className="text-xs text-muted-foreground mt-1">
-                              Requested {req.requestedAt}
+                              {t("pages.teach.dashboard.requestedWhen", { when: demoDate(req.requestedAt) })}
                             </p>
                           </div>
                         </div>
@@ -523,7 +556,7 @@ export default function TeachSubs() {
           <DialogHeader>
             <DialogTitle>{t("pages.teach.subs.claimThisSub")}</DialogTitle>
             <DialogDescription>
-              Confirm that you want to teach this class.
+              {t("pages.teach.subs.confirmTeach")}
             </DialogDescription>
           </DialogHeader>
           {selectedOpportunity && (
@@ -533,13 +566,13 @@ export default function TeachSubs() {
                   {selectedOpportunity.className}
                 </h3>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Covering for {selectedOpportunity.originalTeacher}
+                  {t("pages.teach.subs.coveringFor", { teacher: selectedOpportunity.originalTeacher })}
                 </p>
                 <div className="grid grid-cols-2 gap-3 mt-3">
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-muted-foreground" />
                     <span className="text-sm">
-                      {selectedOpportunity.dayOfWeek}, {selectedOpportunity.date}
+                      {demoDay(selectedOpportunity.dayOfWeek)}, {demoDate(selectedOpportunity.date)}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -548,12 +581,12 @@ export default function TeachSubs() {
                   </div>
                   <div className="flex items-center gap-2">
                     <MapPin className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm">{selectedOpportunity.room}</span>
+                    <span className="text-sm">{demoRoom(selectedOpportunity.room)}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Users className="h-4 w-4 text-muted-foreground" />
                     <span className="text-sm">
-                      {selectedOpportunity.booked} booked
+                      {t("pages.teach.subs.bookedCount", { count: selectedOpportunity.booked })}
                     </span>
                   </div>
                 </div>
@@ -571,7 +604,7 @@ export default function TeachSubs() {
             <Button variant="outline" onClick={() => setClaimDialogOpen(false)}>{t("actions.cancel")}</Button>
             <Button onClick={handleClaimSub}>
               <Check className="h-4 w-4 me-2" />
-              Confirm Claim
+              {t("pages.teach.subs.confirmClaim")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -581,20 +614,18 @@ export default function TeachSubs() {
       <AlertDialog open={cancelDialogOpen} onOpenChange={setCancelDialogOpen}>
         <AlertDialogContent className="rounded-2xl">
           <AlertDialogHeader>
-            <AlertDialogTitle>Cancel Sub Request?</AlertDialogTitle>
+            <AlertDialogTitle>{t("pages.teach.subs.cancelSubRequest")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to cancel your sub request for{" "}
-              {selectedRequest?.className} on {selectedRequest?.date}? You will
-              need to teach this class yourself.
+              {t("pages.teach.subs.cancelSubBody", { name: selectedRequest?.className ?? "", date: demoDate(selectedRequest?.date ?? "") })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep Request</AlertDialogCancel>
+            <AlertDialogCancel>{t("pages.teach.subs.keepRequest")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleCancelRequest}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Cancel Request
+              {t("pages.teach.subs.cancelRequest")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

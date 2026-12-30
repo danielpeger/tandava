@@ -33,6 +33,7 @@ import {
 import type { DeliveryMode } from "@/types/database";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { useLocale } from "@/contexts/LocaleContext";
 
 // Mock data for instructor dashboard
 interface UpcomingClass {
@@ -209,7 +210,33 @@ const TIPS_ENABLED = false;
 function DemoTeachDashboard() {
 
   const { t } = useTranslation("common");
+  const { formatDate } = useLocale();
   const { toast } = useToast();
+
+  const demoDate = (value: string) => {
+    if (value === "Today") return t("pages.teach.demo.today");
+    if (value === "Wednesday") return t("pages.teach.demo.wednesday");
+    if (value === "Saturday") return t("pages.teach.demo.saturday");
+    if (value === "Yesterday") return t("pages.teach.demo.yesterday");
+    if (value === "Feb 10") return t("pages.teach.demo.feb10");
+    if (value === "Feb 12") return t("pages.teach.demo.feb12");
+    if (value === "Feb 14") return t("pages.teach.demo.feb14");
+    if (value === "Jan 16") return t("pages.teach.demo.jan16");
+    if (value === "Jan 31") return t("pages.teach.demo.jan31");
+    if (value === "Jan 28") return t("pages.teach.demo.jan28");
+    return value;
+  };
+  const demoRoom = (value: string) => {
+    if (value === "Main Studio") return t("pages.teach.demo.mainStudio");
+    if (value === "Online") return t("pages.teach.demo.online");
+    return value;
+  };
+  const demoMembership = (value: string) => {
+    if (value === "Unlimited") return t("pages.teach.demo.unlimited");
+    if (value === "10-Pack") return t("pages.teach.demo.tenPack");
+    if (value === "Drop-in") return t("pages.teach.demo.dropIn");
+    return value;
+  };
   const [checkInClassId, setCheckInClassId] = useState<string | null>(null);
   const [students, setStudents] = useState<Record<string, BookedStudent[]>>(mockStudents);
   const [searchQuery, setSearchQuery] = useState("");
@@ -248,11 +275,7 @@ function DemoTeachDashboard() {
           <div>
             <h1 className="text-2xl font-bold tracking-tight">{t("teachNav.dashboard")}</h1>
             <p className="text-sm text-muted-foreground mt-1">
-              {new Date().toLocaleDateString("en-US", {
-                weekday: "long",
-                month: "long",
-                day: "numeric",
-              })}
+              {formatDate(new Date(), { weekday: "long", month: "long", day: "numeric" })}
             </p>
           </div>
         </div>
@@ -263,7 +286,7 @@ function DemoTeachDashboard() {
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center gap-2">
                 <ClipboardCheck className="h-5 w-5 text-foreground" />
-                Today's Classes
+                {t("pages.teach.dashboard.todaysClasses")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -284,21 +307,21 @@ function DemoTeachDashboard() {
                         <span className="text-lg font-bold">{cls.time}</span>
                         {cls.isStartingSoon && (
                           <Badge className="bg-accent text-accent-foreground text-[10px] animate-pulse">
-                            Starting Soon
+                            {t("pages.teach.dashboard.startingSoon")}
                           </Badge>
                         )}
                       </div>
                       <div className="flex items-center gap-1 text-sm text-muted-foreground">
                         <Users className="h-4 w-4" />
-                        <span>{clsCheckedIn}/{cls.booked} checked in</span>
+                        <span>{t("pages.teach.dashboard.checkedInCount", { checkedIn: clsCheckedIn, booked: cls.booked })}</span>
                       </div>
                     </div>
                     <p className="font-medium">{cls.name}</p>
                     <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
-                      <span>{cls.room}</span>
+                      <span>{demoRoom(cls.room)}</span>
                       {cls.deliveryMode === 'hybrid' && (
                         <span className="flex items-center gap-1 text-foreground">
-                          <Wifi className="h-3 w-3" /> + Online
+                          <Wifi className="h-3 w-3" /> {t("pages.teach.dashboard.plusOnline")}
                         </span>
                       )}
                       {cls.deliveryMode === 'virtual' && (
@@ -316,12 +339,12 @@ function DemoTeachDashboard() {
                         }}
                       >
                         <ClipboardCheck className="h-4 w-4 me-2" />
-                        Check-in Students ({clsCheckedIn}/{cls.booked})
+                        {t("pages.teach.dashboard.checkInStudents", { checkedIn: clsCheckedIn, booked: cls.booked })}
                       </Button>
                       {(cls.deliveryMode === 'virtual' || cls.deliveryMode === 'hybrid') && (
                         <Button size="sm" variant="outline" onClick={() => toast({ title: t("pages.teach.dashboard.streamStarting"), description: t("pages.teach.dashboard.virtualClassStreamIsBeingPrepared") })}>
                           <Video className="h-4 w-4 me-2" />
-                          Start Stream
+                          {t("pages.teach.dashboard.startStream")}
                         </Button>
                       )}
                     </div>
@@ -338,10 +361,10 @@ function DemoTeachDashboard() {
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <ClipboardCheck className="h-5 w-5 text-foreground" />
-                Check-in: {checkInClass?.name}
+                {t("pages.teach.dashboard.checkInTitle", { name: checkInClass?.name ?? "" })}
               </DialogTitle>
               <p className="text-sm text-muted-foreground">
-                {checkInClass?.time} · {checkInClass?.room} · {checkedInCount}/{classStudents.length} checked in
+                {t("pages.teach.dashboard.checkInMeta", { time: checkInClass?.time ?? "", room: demoRoom(checkInClass?.room ?? ""), checkedIn: checkedInCount, total: classStudents.length })}
               </p>
             </DialogHeader>
 
@@ -356,7 +379,7 @@ function DemoTeachDashboard() {
                 />
               </div>
               <Button variant="outline" size="sm" onClick={checkInAll}>
-                <UserCheck className="h-4 w-4 me-1" />{t("pages.directory.studioDirectory.all")}</Button>
+                <UserCheck className="h-4 w-4 me-1" />{t("pages.teach.dashboard.checkInAll")}</Button>
             </div>
 
             <div className="flex-1 overflow-y-auto mt-3 space-y-1 min-h-0">
@@ -381,11 +404,11 @@ function DemoTeachDashboard() {
                   </Avatar>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">{student.name}</p>
-                    <p className="text-[10px] text-muted-foreground">{student.membershipType}</p>
+                    <p className="text-[10px] text-muted-foreground">{demoMembership(student.membershipType)}</p>
                   </div>
                   {student.checkedIn && (
                     <Badge className="text-[10px] bg-accent-mint/30 text-foreground border-0 shrink-0">
-                      Checked In
+                      {t("pages.teach.dashboard.checkedInBadge")}
                     </Badge>
                   )}
                 </button>
@@ -402,19 +425,19 @@ function DemoTeachDashboard() {
           <Button variant="outline" size="sm" asChild>
             <Link to="/teach/schedule">
               <Calendar className="h-4 w-4 me-2" />
-              View Schedule
+              {t("pages.teach.dashboard.viewSchedule")}
             </Link>
           </Button>
           <Button variant="outline" size="sm" asChild>
             <Link to="/teach/subs">
               <Repeat2 className="h-4 w-4 me-2" />
-              Request Sub
+              {t("pages.teach.dashboard.requestSub")}
             </Link>
           </Button>
           <Button variant="outline" size="sm" asChild>
             <Link to="/teach/earnings">
               <DollarSign className="h-4 w-4 me-2" />
-              View Earnings
+              {t("pages.teach.dashboard.viewEarnings")}
             </Link>
           </Button>
         </div>
@@ -458,7 +481,7 @@ function DemoTeachDashboard() {
                 </div>
               </div>
               <p className="text-xs text-muted-foreground mt-2">
-                {upcomingClasses.filter((c) => c.isToday).length} today
+                {t("pages.teach.dashboard.todayCount", { count: upcomingClasses.filter((c) => c.isToday).length })}
               </p>
             </CardContent>
           </Card>
@@ -477,7 +500,7 @@ function DemoTeachDashboard() {
                 </div>
               </div>
               <p className="text-xs text-muted-foreground mt-2">
-                {earningsSummary.classesThisPeriod} classes
+                {t("pages.teach.dashboard.classesCount", { count: earningsSummary.classesThisPeriod })}
               </p>
             </CardContent>
           </Card>
@@ -528,7 +551,7 @@ function DemoTeachDashboard() {
                   <CardTitle className="text-lg">{t("pages.instructorDetail.upcomingClasses")}</CardTitle>
                   <Button variant="ghost" size="sm" asChild>
                     <Link to="/teach/schedule" className="text-xs">
-                      View Full Schedule <ArrowRight className="h-3 w-3 ms-1" />
+                      {t("pages.teach.dashboard.viewFullSchedule")} <ArrowRight className="h-3 w-3 ms-1" />
                     </Link>
                   </Button>
                 </div>
@@ -545,12 +568,12 @@ function DemoTeachDashboard() {
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="text-center shrink-0 w-20">
-                        <p className="text-xs text-muted-foreground">{cls.date}</p>
+                        <p className="text-xs text-muted-foreground">{demoDate(cls.date)}</p>
                         <p className="text-sm font-semibold">{cls.time}</p>
                       </div>
                       <div className="min-w-0">
                         <p className="text-sm font-medium truncate">{cls.name}</p>
-                        <p className="text-xs text-muted-foreground">{cls.room}</p>
+                        <p className="text-xs text-muted-foreground">{demoRoom(cls.room)}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -562,7 +585,7 @@ function DemoTeachDashboard() {
                       </div>
                       {cls.isToday && (
                         <Badge className="text-[10px] bg-accent text-accent-foreground border-0">
-                          Today
+                          {t("pages.teach.demo.today")}
                         </Badge>
                       )}
                     </div>
@@ -577,14 +600,14 @@ function DemoTeachDashboard() {
                 <CardHeader className="pb-3">
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Heart className="h-4 w-4 text-accent-coral" />
-                    Recent Tips
+                    {t("pages.teach.dashboard.recentTips")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
                   {[
-                    { id: "1", from: "Anonymous", amount: 20, className: "Morning Vinyasa", date: "Today" },
-                    { id: "2", from: "Wren S.", amount: 15, className: "Evening Vinyasa", date: "Yesterday" },
-                    { id: "3", from: "Caleb D.", amount: 10, className: "Community Flow", date: "Jan 28" },
+                    { id: "1", from: t("pages.teach.demo.anonymous"), amount: 20, className: "Morning Vinyasa", date: t("pages.teach.demo.today") },
+                    { id: "2", from: "Wren S.", amount: 15, className: "Evening Vinyasa", date: t("pages.teach.demo.yesterday") },
+                    { id: "3", from: "Caleb D.", amount: 10, className: "Community Flow", date: t("pages.teach.demo.jan28") },
                   ].map((tip) => (
                     <div
                       key={tip.id}
@@ -614,7 +637,7 @@ function DemoTeachDashboard() {
                 <CardHeader className="pb-3">
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Clock className="h-4 w-4 text-accent-gold" />
-                    Pending Sub Requests
+                    {t("pages.teach.dashboard.pendingSubRequests")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
@@ -631,10 +654,10 @@ function DemoTeachDashboard() {
                         >{t("status.pending")}</Badge>
                       </div>
                       <p className="text-xs text-muted-foreground mt-1">
-                        {req.date} at {req.time}
+                        {t("pages.teach.dashboard.dateAtTime", { date: demoDate(req.date), time: req.time })}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        Requested {req.requestedAt}
+                        {t("pages.teach.dashboard.requestedWhen", { when: t("pages.teach.demo.twoDaysAgo") })}
                       </p>
                     </div>
                   ))}
@@ -645,7 +668,7 @@ function DemoTeachDashboard() {
                     asChild
                   >
                     <Link to="/teach/subs">
-                      Manage Requests <ChevronRight className="h-3 w-3 ms-1" />
+                      {t("pages.teach.dashboard.manageRequests")} <ChevronRight className="h-3 w-3 ms-1" />
                     </Link>
                   </Button>
                 </CardContent>
@@ -657,7 +680,7 @@ function DemoTeachDashboard() {
               <CardHeader className="pb-3">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Repeat2 className="h-4 w-4 text-primary" />
-                  Sub Opportunities
+                  {t("pages.teach.dashboard.subOpportunities")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
@@ -673,10 +696,10 @@ function DemoTeachDashboard() {
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">
-                      For {opp.teacher}
+                      {t("pages.teach.dashboard.forTeacher", { teacher: opp.teacher })}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {opp.date} at {opp.time}
+                      {t("pages.teach.dashboard.dateAtTime", { date: demoDate(opp.date), time: opp.time })}
                     </p>
                   </div>
                 ))}
@@ -687,7 +710,7 @@ function DemoTeachDashboard() {
                   asChild
                 >
                   <Link to="/teach/subs">
-                    View All <ChevronRight className="h-3 w-3 ms-1" />
+                    {t("pages.teach.dashboard.viewAll")} <ChevronRight className="h-3 w-3 ms-1" />
                   </Link>
                 </Button>
               </CardContent>
@@ -698,7 +721,7 @@ function DemoTeachDashboard() {
               <CardHeader className="pb-3">
                 <CardTitle className="text-lg">{t("pages.teach.dashboard.currentPeriod")}</CardTitle>
                 <p className="text-xs text-muted-foreground">
-                  {earningsSummary.periodStart} - {earningsSummary.periodEnd}
+                  {demoDate(earningsSummary.periodStart)} – {demoDate(earningsSummary.periodEnd)}
                 </p>
               </CardHeader>
               <CardContent className="space-y-3">
@@ -737,7 +760,7 @@ function DemoTeachDashboard() {
                   asChild
                 >
                   <Link to="/teach/earnings">
-                    View Details <ChevronRight className="h-3 w-3 ms-1" />
+                    {t("pages.teach.dashboard.viewDetails")} <ChevronRight className="h-3 w-3 ms-1" />
                   </Link>
                 </Button>
               </CardContent>

@@ -106,10 +106,10 @@ export function TeachLayout({ children }: TeachLayoutProps) {
               />
               <div className="hidden sm:block">
                 <p className="text-sm font-semibold leading-none">
-                  Teacher Portal
+                  {t("teachNav.portal")}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {isDemoMode ? "Oxatl Yoga" : "Your teaching studios"}
+                  {isDemoMode ? "Oxatl Yoga" : t("teachNav.yourStudios")}
                 </p>
               </div>
             </Link>
@@ -125,7 +125,7 @@ export function TeachLayout({ children }: TeachLayoutProps) {
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button aria-label="Teacher account menu" variant="ghost" className="relative h-9 w-9 rounded-full">
+                <Button aria-label={t("teachNav.accountMenu")} variant="ghost" className="relative h-9 w-9 rounded-full">
                   <Avatar className="h-9 w-9 border-2 border-border">
                     <AvatarImage src={profile?.avatar_url ?? undefined} />
                     <AvatarFallback className="bg-accent text-accent-foreground text-xs font-semibold">
@@ -138,7 +138,7 @@ export function TeachLayout({ children }: TeachLayoutProps) {
                 <div className="flex items-center gap-2 p-2 mb-1">
                   <div className="flex flex-col">
                     <p className="text-sm font-semibold">{profileName}</p>
-                    <p className="text-xs text-muted-foreground">Instructor</p>
+                    <p className="text-xs text-muted-foreground">{t("teachNav.instructor")}</p>
                   </div>
                 </div>
                 <DropdownMenuSeparator />
@@ -148,7 +148,7 @@ export function TeachLayout({ children }: TeachLayoutProps) {
                     className="flex items-center gap-2 cursor-pointer"
                   >
                     <User className="h-4 w-4" />
-                    My Profile
+                    {t("teachNav.myProfile")}
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="rounded-lg">
@@ -157,7 +157,7 @@ export function TeachLayout({ children }: TeachLayoutProps) {
                     className="flex items-center gap-2 cursor-pointer"
                   >
                     <Settings className="h-4 w-4" />
-                    Account Settings
+                    {t("teachNav.accountSettings")}
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
@@ -226,7 +226,7 @@ export function TeachLayout({ children }: TeachLayoutProps) {
         {/* Main Content */}
         <main className="flex-1 min-w-0 p-4 lg:p-6">{isDemoMode || ["/teach", "/teach/schedule"].includes(location.pathname.replace(/\/$/, ""))
           ? children
-          : <div className="space-y-3"><h1 className="text-2xl font-bold">Not available yet</h1><p>This part of the teacher portal is not available for live studios yet.</p><Button asChild><Link to="/teach">View my classes</Link></Button></div>}</main>
+          : <div className="space-y-3"><h1 className="text-2xl font-bold">{t("teachNav.notAvailableYet")}</h1><p>{t("teachNav.notAvailableBody")}</p><Button asChild><Link to="/teach">{t("teachNav.viewMyClasses")}</Link></Button></div>}</main>
       </div>
     </div>
   );

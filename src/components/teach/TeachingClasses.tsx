@@ -12,16 +12,18 @@ import { useToast } from "@/hooks/use-toast";
 import type { TeachingClass } from "@/lib/backend/types";
 import { Link } from "react-router-dom";
 import { canScanPasses } from "@/lib/native/scanner";
+import { getIntlLocale } from "@/i18n";
 
-function classTime(value: string, timeZone: string) {
-  return new Intl.DateTimeFormat(undefined, {
+function classTime(value: string, timeZone: string, language: string) {
+  return new Intl.DateTimeFormat(getIntlLocale(language), {
     weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
+    hour12: true,
     timeZone: timeZone || "UTC",
   }).format(new Date(value));
 }
 
 export function TeachingClasses({ title }: { title: string }) {
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -71,7 +73,7 @@ export function TeachingClasses({ title }: { title: string }) {
         await queryClient.invalidateQueries({ queryKey: ["teaching-classes", user?.id] });
         toast({ title: t("teach.attendanceConfirmed") });
       } else {
-        toast({ title: "Could not confirm check-in", description: error instanceof Error ? error.message : "Refresh the roster before retrying.", variant: "destructive" });
+        toast({ title: t("teach.checkInFailed"), description: error instanceof Error ? error.message : t("teach.refreshBeforeRetry"), variant: "destructive" });
       }
     } finally {
       inFlight.current = false;
@@ -82,34 +84,34 @@ export function TeachingClasses({ title }: { title: string }) {
   return <TeachLayout>
     <div className="space-y-6">
       <div><h1 className="text-2xl font-bold">{title}</h1>
-        <p className="text-muted-foreground">Your assigned classes in the next 14 days. Times are shown in each studio's timezone.</p></div>
-      {canScanPasses() && <Button asChild size="lg" className="w-full"><Link to="/scan">Scan passes at the door</Link></Button>}
-      {classes.isPending ? <p role="status">Loading your classes…</p>
-        : classes.error ? <div role="alert"><p>Couldn't load your teaching schedule.</p><Button onClick={() => classes.refetch()}>Retry schedule</Button></div>
-        : !classes.data?.length ? <p>No classes assigned to you in the next 14 days. Your studio owner assigns teachers on the web: Manage, then Schedule.</p>
+        <p className="text-muted-foreground">{t("teach.assignedNext14")}</p></div>
+      {canScanPasses() && <Button asChild size="lg" className="w-full"><Link to="/scan">{t("teach.scanPassesAtDoor")}</Link></Button>}
+      {classes.isPending ? <p role="status">{t("teach.loadingClasses")}</p>
+        : classes.error ? <div role="alert"><p>{t("teach.loadScheduleFailed")}</p><Button onClick={() => classes.refetch()}>{t("teach.retrySchedule")}</Button></div>
+        : !classes.data?.length ? <p>{t("teach.noAssignedClasses")}</p>
         : classes.data.map(cls => <Card key={cls.occurrence_id}>
-          <CardHeader><CardTitle>{cls.offering_name}{cls.is_cancelled ? " (cancelled)" : ""}</CardTitle></CardHeader>
+          <CardHeader><CardTitle>{cls.offering_name}{cls.is_cancelled ? t("teach.cancelledSuffix") : ""}</CardTitle></CardHeader>
           <CardContent className="space-y-2">
             <p>{cls.studio_name} · {[cls.location_name, cls.room].filter(Boolean).join(" · ")}</p>
-            <p>{classTime(cls.starts_at, cls.studio_timezone)}</p>
-            <p>{cls.booked} / {cls.capacity} booked · {cls.checked_in} checked in</p>
-            <Button onClick={() => setSelected(cls)} disabled={cls.is_cancelled}>View roster for {cls.offering_name}</Button>
+            <p>{classTime(cls.starts_at, cls.studio_timezone, i18n.language)}</p>
+            <p>{t("teach.bookedCheckedIn", { booked: cls.booked, capacity: cls.capacity, checkedIn: cls.checked_in })}</p>
+            <Button onClick={() => setSelected(cls)} disabled={cls.is_cancelled}>{t("teach.viewRosterFor", { name: cls.offering_name })}</Button>
           </CardContent>
         </Card>)}
     </div>
     <Dialog open={Boolean(selected)} onOpenChange={open => { if (!open && !inFlight.current) setSelected(null); }}>
       <DialogContent onEscapeKeyDown={event => { if (inFlight.current) event.preventDefault(); }} onPointerDownOutside={event => { if (inFlight.current) event.preventDefault(); }}>
-        <DialogHeader><DialogTitle>{selected?.offering_name} roster</DialogTitle>
-          <DialogDescription>Check-in opens 60 minutes before class and closes when class ends. Recorded attendance cannot be undone here.</DialogDescription></DialogHeader>
-        <Button variant="outline" disabled={pendingId !== null || roster.isFetching} onClick={() => roster.refetch()}>Refresh roster</Button>
-        {roster.isPending ? <p role="status">Loading roster…</p>
-          : roster.error ? <div role="alert"><p>Couldn't load this roster.</p><Button onClick={() => roster.refetch()}>Retry roster</Button></div>
-          : !roster.data?.length ? <p>No attendees available for this class.</p>
+        <DialogHeader><DialogTitle>{t("teach.rosterTitle", { name: selected?.offering_name ?? "" })}</DialogTitle>
+          <DialogDescription>{t("teach.checkInWindow")}</DialogDescription></DialogHeader>
+        <Button variant="outline" disabled={pendingId !== null || roster.isFetching} onClick={() => roster.refetch()}>{t("teach.refreshRoster")}</Button>
+        {roster.isPending ? <p role="status">{t("teach.loadingRoster")}</p>
+          : roster.error ? <div role="alert"><p>{t("teach.loadRosterFailed")}</p><Button onClick={() => roster.refetch()}>{t("teach.retryRoster")}</Button></div>
+          : !roster.data?.length ? <p>{t("teach.noAttendees")}</p>
           : <ul className="space-y-3 max-h-[60vh] overflow-auto">{roster.data.map(attendee => <li key={attendee.booking_id} className="flex items-center justify-between gap-4">
             <span>{attendee.student_name}</span>
             {attendee.status === "confirmed"
-              ? <Button aria-label={`Check in ${attendee.student_name}`} disabled={pendingId !== null} onClick={() => checkIn(attendee.booking_id)}>{pendingId === attendee.booking_id ? "Recording…" : "Check in"}</Button>
-              : <span>{attendee.status === "checked_in" ? "Checked in" : "Waitlisted"}</span>}
+              ? <Button aria-label={t("teach.checkInName", { name: attendee.student_name })} disabled={pendingId !== null} onClick={() => checkIn(attendee.booking_id)}>{pendingId === attendee.booking_id ? t("teach.recording") : t("teach.checkIn")}</Button>
+              : <span>{attendee.status === "checked_in" ? t("teach.checkedIn") : t("teach.waitlisted")}</span>}
           </li>)}</ul>}
       </DialogContent>
     </Dialog>

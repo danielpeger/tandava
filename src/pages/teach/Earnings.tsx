@@ -203,6 +203,29 @@ const mockEarnings: EarningsEntry[] = [
 export default function TeachEarnings() {
 
   const { t } = useTranslation("common");
+  const demoDate = (value: string) => {
+    const map: Record<string, string> = {
+      "Jan 16, 2026": "pages.teach.demo.jan16Full",
+      "Jan 31, 2026": "pages.teach.demo.jan31Full",
+      "Jan 1, 2026": "pages.teach.demo.jan1Full",
+      "Jan 15, 2026": "pages.teach.demo.jan15Full",
+      "Dec 16, 2025": "pages.teach.demo.dec16Full",
+      "Dec 31, 2025": "pages.teach.demo.dec31Full",
+      "Jan 20": "pages.teach.demo.jan20",
+      "Jan 22": "pages.teach.demo.jan22",
+      "Jan 24": "pages.teach.demo.jan24",
+      "Jan 25": "pages.teach.demo.jan25",
+      "Jan 26": "pages.teach.demo.jan26",
+      "Jan 27": "pages.teach.demo.jan27",
+    };
+    return map[value] ? t(map[value]) : value;
+  };
+  const periodLabel = (period: PayPeriod) => {
+    if (period.id === "current") return t("pages.teach.demo.currentPeriod");
+    if (period.id === "jan1-15") return t("pages.teach.demo.jan115");
+    if (period.id === "dec16-31") return t("pages.teach.demo.dec1631");
+    return period.label;
+  };
   const [selectedPeriod, setSelectedPeriod] = useState("current");
   const { toast } = useToast();
 
@@ -211,12 +234,21 @@ export default function TeachEarnings() {
 
   const handleExportCSV = () => {
     // Generate CSV content
-    const headers = ["Date", "Time", "Class", "Type", "Base Pay", "Tips", "Total", "Attendance"];
+    const headers = [
+      t("pages.teach.earnings.csvDate"),
+      t("pages.teach.earnings.csvTime"),
+      t("pages.teach.earnings.csvClass"),
+      t("pages.teach.earnings.csvType"),
+      t("pages.teach.earnings.csvBasePay"),
+      t("pages.teach.earnings.csvTips"),
+      t("pages.teach.earnings.csvTotal"),
+      t("pages.teach.earnings.csvAttendance"),
+    ];
     const rows = mockEarnings.map((e) => [
       e.date,
       e.time,
       e.className,
-      e.type,
+      e.type === "sub" ? t("pages.teach.earnings.sub") : t("pages.teach.earnings.regular"),
       `$${e.basePay}`,
       `$${e.tips}`,
       `$${e.basePay + e.tips}`,
@@ -243,13 +275,13 @@ export default function TeachEarnings() {
       case "current":
         return (
           <Badge className="text-[10px] bg-accent-gold/20 text-accent-gold border-0">
-            In Progress
+            {t("pages.teach.earnings.inProgress")}
           </Badge>
         );
       case "paid":
         return (
           <Badge className="text-[10px] bg-accent-mint/30 text-foreground border-0">
-            Paid
+            {t("pages.teach.earnings.paid")}
           </Badge>
         );
       default:
@@ -270,7 +302,7 @@ export default function TeachEarnings() {
           </div>
           <Button variant="outline" size="sm" onClick={handleExportCSV}>
             <Download className="h-4 w-4 me-2" />
-            Export CSV
+            {t("pages.teach.earnings.exportCsv")}
           </Button>
         </div>
 
@@ -285,7 +317,7 @@ export default function TeachEarnings() {
               {mockPayPeriods.map((period) => (
                 <SelectItem key={period.id} value={period.id}>
                   <div className="flex items-center gap-2">
-                    <span>{period.label}</span>
+                    <span>{periodLabel(period)}</span>
                     {period.status === "current" && (
                       <span className="text-[10px] text-accent-gold">{t("pages.teach.earnings.current")}</span>
                     )}
@@ -301,9 +333,9 @@ export default function TeachEarnings() {
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle className="text-lg">{currentPeriod.label}</CardTitle>
+                <CardTitle className="text-lg">{periodLabel(currentPeriod)}</CardTitle>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {currentPeriod.startDate} - {currentPeriod.endDate}
+                  {demoDate(currentPeriod.startDate)} – {demoDate(currentPeriod.endDate)}
                 </p>
               </div>
               {getStatusBadge(currentPeriod.status)}
@@ -332,9 +364,7 @@ export default function TeachEarnings() {
                   ${currentPeriod.basePay.toLocaleString()}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {currentPeriod.classCount -
-                    Math.round(currentPeriod.subs / 55)}{" "}
-                  classes
+                  {t("pages.teach.earnings.classesCount", { count: currentPeriod.classCount - Math.round(currentPeriod.subs / 55) })}
                 </p>
               </div>
 
@@ -348,8 +378,7 @@ export default function TeachEarnings() {
                   ${currentPeriod.tips.toLocaleString()}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {Math.round(currentPeriod.tips / currentPeriod.classCount)}{" "}
-                  avg/class
+                  {t("pages.teach.earnings.avgPerClass", { amount: `$${Math.round(currentPeriod.tips / currentPeriod.classCount)}` })}
                 </p>
               </div>
 
@@ -363,7 +392,7 @@ export default function TeachEarnings() {
                   ${currentPeriod.subs.toLocaleString()}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {Math.round(currentPeriod.subs / 55)} classes
+                  {t("pages.teach.earnings.classesCount", { count: Math.round(currentPeriod.subs / 55) })}
                 </p>
               </div>
 
@@ -377,10 +406,7 @@ export default function TeachEarnings() {
                   {currentPeriod.classCount}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  ${Math.round(
-                    currentPeriod.totalEarnings / currentPeriod.classCount
-                  )}{" "}
-                  avg/class
+                  {t("pages.teach.earnings.avgPerClass", { amount: `$${Math.round(currentPeriod.totalEarnings / currentPeriod.classCount)}` })}
                 </p>
               </div>
             </div>
@@ -413,13 +439,13 @@ export default function TeachEarnings() {
                 <div>
                   <p className="text-sm font-medium">{entry.className}</p>
                   <p className="text-xs text-muted-foreground md:hidden">
-                    {entry.date} at {entry.time}
+                    {t("pages.teach.earnings.dateAtTime", { date: demoDate(entry.date), time: entry.time })}
                   </p>
                 </div>
 
                 {/* Date/Time - Desktop */}
                 <div className="hidden md:block">
-                  <p className="text-sm">{entry.date}</p>
+                  <p className="text-sm">{demoDate(entry.date)}</p>
                   <p className="text-xs text-muted-foreground">{entry.time}</p>
                 </div>
 
@@ -430,11 +456,11 @@ export default function TeachEarnings() {
                       variant="outline"
                       className="text-[10px] border-primary/50 text-primary"
                     >
-                      Sub
+                      {t("pages.teach.earnings.sub")}
                     </Badge>
                   ) : (
                     <Badge variant="secondary" className="text-[10px]">
-                      Regular
+                      {t("pages.teach.earnings.regular")}
                     </Badge>
                   )}
                 </div>
@@ -460,7 +486,7 @@ export default function TeachEarnings() {
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    {Math.round((entry.attendance / entry.capacity) * 100)}% full
+                    {t("pages.teach.earnings.percentFull", { percent: Math.round((entry.attendance / entry.capacity) * 100) })}
                   </p>
                 </div>
 
@@ -496,9 +522,9 @@ export default function TeachEarnings() {
                   }`}
                 >
                   <div>
-                    <p className="text-sm font-medium">{period.label}</p>
+                    <p className="text-sm font-medium">{periodLabel(period)}</p>
                     <p className="text-xs text-muted-foreground">
-                      {period.classCount} classes
+                      {t("pages.teach.earnings.classesCount", { count: period.classCount })}
                     </p>
                   </div>
                   <div className="text-end">

@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { useTranslation } from "react-i18next";
+import { useLocale } from "@/contexts/LocaleContext";
 import {
   ChevronLeft,
   ChevronRight,
@@ -45,7 +46,10 @@ interface ScheduledClass {
 
 type ViewMode = "week" | "month";
 
-const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
+const WEEKDAY_INDEX: Record<(typeof weekDays)[number], number> = {
+  Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 0,
+};
 
 // Mock data for instructor's schedule
 const mockSchedule: ScheduledClass[] = [
@@ -184,7 +188,30 @@ const mockSchedule: ScheduledClass[] = [
 function DemoTeachSchedule() {
 
   const { t } = useTranslation("common");
+  const { getDayName } = useLocale();
   const { toast } = useToast();
+
+  const demoDate = (value: string) => {
+    const map: Record<string, string> = {
+      "Feb 1": "pages.teach.demo.feb1",
+      "Feb 3": "pages.teach.demo.feb3",
+      "Feb 4": "pages.teach.demo.feb4",
+      "Feb 5": "pages.teach.demo.feb5",
+      "Feb 7": "pages.teach.demo.feb7",
+      "Feb 8": "pages.teach.demo.feb8",
+      "Feb 10": "pages.teach.demo.feb10",
+    };
+    return map[value] ? t(map[value]) : value;
+  };
+  const demoRoom = (value: string) => {
+    if (value === "Main Studio") return t("pages.teach.demo.mainStudio");
+    if (value === "Hot Room") return t("pages.teach.demo.hotRoom");
+    return value;
+  };
+  const demoDay = (value: string) =>
+    weekDays.includes(value as (typeof weekDays)[number])
+      ? getDayName(WEEKDAY_INDEX[value as (typeof weekDays)[number]], "short")
+      : value;
   const [viewMode, setViewMode] = useState<ViewMode>("week");
   const [currentWeekOffset, setCurrentWeekOffset] = useState(0);
   const [subDialogOpen, setSubDialogOpen] = useState(false);
@@ -235,7 +262,7 @@ function DemoTeachSchedule() {
       case "subbing":
         return (
           <Badge className="text-[10px] bg-accent-mint/30 text-foreground border-0">
-            Subbing for {cls.originalTeacher}
+            {t("pages.teach.schedule.subbingFor", { teacher: cls.originalTeacher })}
           </Badge>
         );
       case "pending_sub":
@@ -254,7 +281,7 @@ function DemoTeachSchedule() {
     if (!selectedClass) return;
     toast({
       title: t("pages.teach.schedule.subRequestSent"),
-      description: `Sub request for ${selectedClass.name} has been submitted.`,
+      description: t("pages.teach.schedule.subRequestSubmitted", { name: selectedClass.name }),
     });
     setSubDialogOpen(false);
     setSelectedClass(null);
@@ -263,10 +290,10 @@ function DemoTeachSchedule() {
 
   const weekLabel =
     currentWeekOffset === 0
-      ? "This Week"
+      ? t("pages.teach.schedule.thisWeek")
       : currentWeekOffset === 1
-      ? "Next Week"
-      : `Week of Feb ${10 + (currentWeekOffset - 1) * 7}`;
+      ? t("pages.teach.schedule.nextWeek")
+      : t("pages.teach.schedule.weekOfFeb", { day: 10 + (currentWeekOffset - 1) * 7 });
 
   return (
     <TeachLayout>
@@ -283,14 +310,14 @@ function DemoTeachSchedule() {
               size="sm"
               onClick={() => setViewMode("week")}
             >
-              Week
+              {t("pages.teach.schedule.week")}
             </Button>
             <Button
               variant={viewMode === "month" ? "default" : "outline"}
               size="sm"
               onClick={() => setViewMode("month")}
             >
-              Month
+              {t("pages.teach.schedule.month")}
             </Button>
           </div>
         </div>
@@ -342,11 +369,11 @@ function DemoTeachSchedule() {
             {weekDays.map((day) => (
               <div key={day} className="space-y-2">
                 <div className="text-center py-2 rounded-lg bg-secondary/50">
-                  <p className="text-sm font-semibold">{day}</p>
+                  <p className="text-sm font-semibold">{demoDay(day)}</p>
                 </div>
                 {classesByDay[day].length === 0 ? (
                   <div className="p-3 text-center text-xs text-muted-foreground rounded-lg border border-dashed border-border">
-                    No classes
+                    {t("pages.teach.schedule.noClasses")}
                   </div>
                 ) : (
                   classesByDay[day].map((cls) => (
@@ -368,7 +395,7 @@ function DemoTeachSchedule() {
                           {cls.name}
                         </p>
                         <p className="text-xs text-muted-foreground truncate">
-                          {cls.room}
+                          {demoRoom(cls.room)}
                         </p>
                         <div className="flex items-center gap-1 mt-2 text-xs text-muted-foreground">
                           <Users className="h-3 w-3" />
@@ -409,7 +436,7 @@ function DemoTeachSchedule() {
                     <div className="flex gap-4 min-w-0">
                       {/* Date & Time */}
                       <div className="shrink-0 w-24 text-center">
-                        <p className="text-xs text-muted-foreground">{cls.date}</p>
+                        <p className="text-xs text-muted-foreground">{demoDate(cls.date)}</p>
                         <p className="text-sm font-semibold">{cls.time}</p>
                         <p className="text-xs text-muted-foreground">
                           {cls.endTime}
@@ -425,7 +452,7 @@ function DemoTeachSchedule() {
                         <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
                           <span className="flex items-center gap-1">
                             <MapPin className="h-3 w-3" />
-                            {cls.room}
+                            {demoRoom(cls.room)}
                           </span>
                           <span className="flex items-center gap-1">
                             <Clock className="h-3 w-3" />
@@ -456,7 +483,7 @@ function DemoTeachSchedule() {
                           }}
                         >
                           <Repeat2 className="h-3 w-3 me-1" />
-                          Request Sub
+                          {t("pages.teach.schedule.requestSub")}
                         </Button>
                       )}
                     </div>
@@ -483,7 +510,7 @@ function DemoTeachSchedule() {
           <DialogHeader>
             <DialogTitle>{t("pages.teach.schedule.requestASub")}</DialogTitle>
             <DialogDescription>
-              Submit a request for another instructor to cover this class.
+              {t("pages.teach.schedule.submitRequestDesc")}
             </DialogDescription>
           </DialogHeader>
           {selectedClass && (
@@ -491,17 +518,16 @@ function DemoTeachSchedule() {
               <div className="p-3 rounded-xl bg-secondary/50">
                 <p className="text-sm font-semibold">{selectedClass.name}</p>
                 <p className="text-xs text-muted-foreground">
-                  {selectedClass.date} ({selectedClass.dayOfWeek}) at{" "}
-                  {selectedClass.time}
+                  {t("pages.teach.schedule.classWhen", { date: demoDate(selectedClass.date), day: demoDay(selectedClass.dayOfWeek), time: selectedClass.time })}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {selectedClass.room} - {selectedClass.booked} students booked
+                  {t("pages.teach.schedule.roomBooked", { room: demoRoom(selectedClass.room), count: selectedClass.booked })}
                 </p>
               </div>
 
               <div className="space-y-2">
                 <label className="text-sm font-medium">
-                  Reason (optional)
+                  {t("pages.teach.schedule.reasonOptional")}
                 </label>
                 <Textarea
                   placeholder={t("pages.teach.schedule.letTheTeamKnowWhyYouNeedCoverage")}
@@ -513,8 +539,7 @@ function DemoTeachSchedule() {
 
               <div className="p-3 rounded-xl bg-accent-gold/10 border border-accent-gold/20">
                 <p className="text-xs text-accent-gold">
-                  Your request will be sent to qualified instructors. You will
-                  be notified once someone accepts.
+                  {t("pages.teach.schedule.requestNotice")}
                 </p>
               </div>
             </div>

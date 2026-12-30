@@ -20,11 +20,11 @@ export default function TeachProfile() {
   const { profile } = useAuth();
 
   const profileName = profile?.display_name
-    || (profile ? `${profile.first_name} ${profile.last_name}` : "Instructor");
+    || (profile ? `${profile.first_name} ${profile.last_name}` : t("pages.teach.profile.instructorFallback"));
   const initials = profileName.split(" ").map((n: string) => n[0]).join("").toUpperCase();
 
   const [bio, setBio] = useState(
-    "E-RYT 500 certified yoga instructor with a passion for dynamic vinyasa and restorative practices. Teaching for 8+ years across multiple studios."
+    t("pages.teach.profile.demoBio")
   );
   const [specialties, setSpecialties] = useState(["Vinyasa", "Power Yoga", "Yin"]);
   const [newSpecialty, setNewSpecialty] = useState("");
@@ -64,7 +64,7 @@ export default function TeachProfile() {
           </div>
           <Button onClick={handleSave}>
             <Save className="h-4 w-4 me-2" />
-            Save Profile
+            {t("pages.teach.profile.saveProfile")}
           </Button>
         </div>
 
@@ -94,7 +94,7 @@ export default function TeachProfile() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BookOpen className="h-5 w-5" />
-              About Me
+              {t("pages.teach.profile.aboutMe")}
             </CardTitle>
             <CardDescription>{t("pages.teach.profile.thisAppearsOnYourPublicProfile")}</CardDescription>
           </CardHeader>
@@ -105,7 +105,7 @@ export default function TeachProfile() {
               rows={4}
               placeholder={t("pages.teach.profile.tellStudentsAboutYourselfYourTeachingStyleAnd")}
             />
-            <p className="text-xs text-muted-foreground mt-2">{bio.length}/500 characters</p>
+            <p className="text-xs text-muted-foreground mt-2">{t("pages.teach.profile.charactersCount", { count: bio.length })}</p>
           </CardContent>
         </Card>
 
@@ -146,7 +146,7 @@ export default function TeachProfile() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Award className="h-5 w-5" />
-              Certifications
+              {t("pages.teach.profile.certifications")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -157,7 +157,7 @@ export default function TeachProfile() {
                     <p className="font-medium">{cert.name}</p>
                     <p className="text-sm text-muted-foreground">{cert.issuer} • {cert.year}</p>
                   </div>
-                  <Badge variant="outline">Verified</Badge>
+                  <Badge variant="outline">{t("pages.teach.profile.verified")}</Badge>
                 </div>
               ))}
             </div>

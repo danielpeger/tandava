@@ -7,6 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
+import { useLocale } from "@/contexts/LocaleContext";
 import { Clock, Save, Calendar } from "lucide-react";
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -30,6 +31,10 @@ const defaultAvailability: Record<string, TimeSlot> = {
 export default function TeachAvailability() {
 
   const { t } = useTranslation("common");
+  const { getDayName } = useLocale();
+  const dayIndex: Record<string, number> = {
+    Sunday: 0, Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4, Friday: 5, Saturday: 6,
+  };
   const { toast } = useToast();
   const [availability, setAvailability] = useState(defaultAvailability);
   const [subAvailable, setSubAvailable] = useState(true);
@@ -75,7 +80,7 @@ export default function TeachAvailability() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Calendar className="h-5 w-5" />
-              Weekly Schedule
+              {t("pages.teach.availability.weeklySchedule")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -84,7 +89,7 @@ export default function TeachAvailability() {
               return (
                 <div key={day} className="flex items-center gap-4 py-3 border-b last:border-0">
                   <Switch checked={slot.enabled} onCheckedChange={() => toggleDay(day)} />
-                  <span className="w-28 font-medium">{day}</span>
+                  <span className="w-28 font-medium">{getDayName(dayIndex[day], "long")}</span>
                   {slot.enabled ? (
                     <div className="flex items-center gap-2">
                       <input
@@ -115,7 +120,7 @@ export default function TeachAvailability() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Clock className="h-5 w-5" />
-              Sub Preferences
+              {t("pages.teach.availability.subPreferences")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -138,7 +143,7 @@ export default function TeachAvailability() {
                       className="cursor-pointer"
                       onClick={() => setSubRadius(option)}
                     >
-                      {option === "any" ? "Any class" : option === "same-studio" ? "Same studio only" : "Same style only"}
+                      {option === "any" ? t("pages.teach.availability.anyClass") : option === "same-studio" ? t("pages.teach.availability.sameStudioOnly") : t("pages.teach.availability.sameStyleOnly")}
                     </Badge>
                   ))}
                 </div>
