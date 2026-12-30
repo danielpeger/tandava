@@ -159,9 +159,9 @@ function StudioBody({ s }: { s: DirectoryStudio }) {
 
       {twin && (
         <p className="mt-6 text-sm" data-placement="where_yoga">
-          Planning a visit?{" "}
-          <a className="font-semibold underline underline-offset-4" href={twin} target="_blank" rel="noopener">See {s.name} on Where Yoga</a>
-          , our guide to yoga when you travel.
+          {t("pages.directory.studioDirectoryDetail.whereYogaLead")}{" "}
+          <a className="font-semibold underline underline-offset-4" href={twin} target="_blank" rel="noopener">{t("pages.directory.studioDirectoryDetail.whereYogaLink", { name: s.name })}</a>
+          {t("pages.directory.studioDirectoryDetail.whereYogaTail")}
         </p>
       )}
 

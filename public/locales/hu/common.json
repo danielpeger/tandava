@@ -986,7 +986,39 @@
       "stack": "Technológia",
       "tenancy": "Többstúdiós működés",
       "sameCodeAsHosted": "Ugyanaz a kód, mint a hosztolt változat",
-      "studioSoftwareYouCanBandToneTealRead": "Stúdiószoftver, amit <Band tone=\"teal\">elolvashatsz, futtathatsz és átírhatsz."
+      "studioSoftwareYouCanBandToneTealRead": "Stúdiószoftver, amit <Band tone=\"teal\">elolvashatsz, futtathatsz és átírhatsz.",
+      "seoDescription": "Nyílt forráskódú órarend, tagság, foglalás és fizetés jóga-, pilates- és mozgásstúdióknak. AGPL-3.0. Olvasd a kódot, futtasd saját szerveren, vagy járulj hozzá.",
+      "eyebrow": "Nyílt forráskód, AGPL-3.0",
+      "headline": "Stúdiószoftver, amit",
+      "headlineBand": "elolvashatsz, futtathatsz és átírhatsz.",
+      "intro": "A Tandava órarendet, tagságot, foglalást és fizetést ad jóga-, pilates- és mozgásstúdióknak. Klónozd, telepítsd a saját infrastruktúrádra, küldj javítást.",
+      "viewOnGithub": "Megtekintés a GitHubon",
+      "selfHostingGuide": "Saját szerveres útmutató",
+      "notADeveloper": "Nem vagy fejlesztő?",
+      "hostedCta": "Futtasd a stúdiódat a hosztolt változaton",
+      "instead": "helyette.",
+      "architecture": "Felépítés",
+      "stackBody": "Elöl React 18, TypeScript és Vite. Mögötte Supabase (Postgres, Auth, Storage). A fizetésekhez Stripe Connect.",
+      "tenancyBody": "Egy adatbázis, sok stúdió. A sorszintű jogosultság külön tartja az egyes stúdiók adatait, és az SQL tesztek ezt ellenőrzik.",
+      "sameCodeBody": "A hosztolt termék ebből a tárolóból készül, tehát amit olvasol, az fut. Néhány képernyő még csak mintaadatokkal megy; a dokumentáció felsorolja, melyek élnek.",
+      "tryIt": "Próbáld ki",
+      "demoLead": "A demó módhoz nem kell háttér, és egy kitalált stúdió mintaadatait tölti be.",
+      "orTryDemo": "Vagy",
+      "tryDemo": "próbáld ki ugyanezt a demót a böngészőben",
+      "selfHosting": "Saját szerver",
+      "selfHostLead": "Az üzemeltetés a tiéd: migrációk, mentések, frissítések és támogatás. Ez az ára annak, hogy az adat és a kód is a tiéd.",
+      "needSupabase": "Egy Supabase projekt (felhős vagy saját Postgres Supabase Auth-tal)",
+      "needHost": "Statikus tárhely a webappnak, például Vercel, Netlify vagy Cloudflare Pages",
+      "needStripe": "Stripe fiók, ha fizetést fogadsz",
+      "needEmail": "E-mail szolgáltató, például Resend, a visszaigazolásokhoz és a nyugtákhoz",
+      "hostedEyebrow": "Hosztolt vagy saját szerver",
+      "hostedTitle": "Ugyanaz a kód, más üzemeltető",
+      "hostedBody": "Mint a WordPressnél, a Tandava olyan szoftver, amit magad is futtathatsz, és van olyan szolgáltatás, ami helyetted üzemelteti. A tandavastudio.com hosztolt változata ebből a tárolóból készül, zárt extrák nélkül. Az üzemeltetést adja hozzá: az éles adatbázist, a Stripe Connectet, az e-mailt, a Tandava Studio bolti appokat és egy embert, akinek írhatsz. A saját szerveres futtatás az AGPL-3.0 szerint ingyenes, és mindezt te üzemelteted.",
+      "licenseBody": "A Tandavát szabadon használhatod és módosíthatod. Ha a módosított változatot másoknak szolgáltatásként futtatod, a változtatásaidat ugyanazon a licencen osztod meg. Hibajegyek, dokumentációs javítások és pull requestek jöhetnek.",
+      "contributingGuide": "Közreműködési útmutató",
+      "documentation": "Dokumentáció",
+      "hostedVsOpenSource": "Hosztolt és nyílt forráskódú",
+      "tryDemoEnd": "."
     },
     "studioDetail": {
       "armBalanceInversionWorkshop": "Karegyensúly és inverzió workshop",
@@ -1101,7 +1133,10 @@
         "studioNotFound": "A stúdió nem található",
         "weDonTListThatStudio": "Ez a stúdió nincs a listánkon",
         "itMayHaveBeenRemovedAtTheStudio": "Lehet, hogy a stúdió kérésére távolították el, vagy rossz a link.",
-        "sStatusNote": "s.status_note"
+        "sStatusNote": "s.status_note",
+        "whereYogaLead": "Utazást tervezel?",
+        "whereYogaLink": "Nézd meg a(z) {{name}} stúdiót a Where Yoga oldalon",
+        "whereYogaTail": ", az utazós jóga kalauzunkban."
       }
     },
     "embed": {
@@ -1424,7 +1459,10 @@
     "setUp": "Beállítás",
     "setUpYourStudio": "a stúdiód",
     "blog": "Blog",
-    "footerLocation": "Purafield Studio, Austin, Texas"
+    "footerLocation": "Purafield Studio, Austin, Texas",
+    "moreFromPurafield": "Továbbiak a Purafield Studiótól",
+    "cueCraftBlurb": "segít az oktatóidnak megtervezni az órát és gyakorolni a vezényszavakat",
+    "teacherTreeBlurb": "egy oldalon megosztja az oktató heti órarendjét"
   },
   "blogLayout": {
     "skipToMain": "Ugrás a fő tartalomra",

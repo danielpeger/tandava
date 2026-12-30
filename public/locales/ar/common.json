@@ -980,7 +980,39 @@
       "stack": "Stack",
       "tenancy": "Tenancy",
       "sameCodeAsHosted": "Same code as hosted",
-      "studioSoftwareYouCanBandToneTealRead": "Studio software you can <Band tone=\"teal\">read, run and change."
+      "studioSoftwareYouCanBandToneTealRead": "Studio software you can <Band tone=\"teal\">read, run and change.",
+      "seoDescription": "Open source scheduling, memberships, booking and payments for yoga, pilates and movement studios. AGPL-3.0. Read the code, self-host it, or contribute.",
+      "eyebrow": "Open source, AGPL-3.0",
+      "headline": "Studio software you can",
+      "headlineBand": "read, run and change.",
+      "intro": "Tandava covers scheduling, memberships, bookings and payments for yoga, pilates and movement studios. Clone it, deploy it on your own infrastructure, send a patch.",
+      "viewOnGithub": "View on GitHub",
+      "selfHostingGuide": "Self-hosting guide",
+      "notADeveloper": "Not a developer?",
+      "hostedCta": "Run your studio on the hosted version",
+      "instead": "instead.",
+      "architecture": "Architecture",
+      "stackBody": "React 18, TypeScript and Vite on the front end. Supabase (Postgres, Auth, Storage) behind it. Stripe Connect for payments.",
+      "tenancyBody": "One database, many studios. Row-level security keeps each studio's data separate, and the SQL test suite checks it.",
+      "sameCodeBody": "The hosted product is built from this repository, so what you read is what runs. Some screens still run on sample data only; the docs list which are live.",
+      "tryIt": "Try it",
+      "demoLead": "Demo mode needs no backend and loads sample data from a fictional studio.",
+      "orTryDemo": "Or",
+      "tryDemo": "try the same demo in your browser",
+      "selfHosting": "Self-hosting",
+      "selfHostLead": "You own the operations: migrations, backups, upgrades and support. That is the trade for owning the data and the code.",
+      "needSupabase": "A Supabase project (cloud or self-hosted Postgres with Supabase Auth)",
+      "needHost": "A static host for the web app, such as Vercel, Netlify or Cloudflare Pages",
+      "needStripe": "A Stripe account if you take payments",
+      "needEmail": "An email provider such as Resend for confirmations and receipts",
+      "hostedEyebrow": "Hosted or self-hosted",
+      "hostedTitle": "Same code, different operator",
+      "hostedBody": "Like WordPress, Tandava is software you can run yourself and a service that runs it for you. The hosted version on tandavastudio.com is built from this repository with no private features. It adds operations: the production database, Stripe Connect, email, the Tandava Studio store apps and a person to write to. Self-hosting is free under AGPL-3.0 and you run all of that yourself.",
+      "licenseBody": "You can use and modify Tandava freely. If you run a modified version as a service for others, you share your changes under the same license. Issues, docs fixes and pull requests are welcome.",
+      "contributingGuide": "Contributing guide",
+      "documentation": "Documentation",
+      "hostedVsOpenSource": "Hosted vs open source",
+      "tryDemoEnd": "."
     },
     "studioDetail": {
       "armBalanceInversionWorkshop": "Arm Balance & Inversion Workshop",
@@ -1095,7 +1127,10 @@
         "studioNotFound": "Studio not found",
         "weDonTListThatStudio": "We don't list that studio",
         "itMayHaveBeenRemovedAtTheStudio": "It may have been removed at the studio's request, or the link is wrong.",
-        "sStatusNote": "s.status_note"
+        "sStatusNote": "s.status_note",
+        "whereYogaLead": "Planning a visit?",
+        "whereYogaLink": "See {{name}} on Where Yoga",
+        "whereYogaTail": ", our guide to yoga when you travel."
       }
     },
     "embed": {
@@ -1418,7 +1453,10 @@
     "setUp": "Set up",
     "setUpYourStudio": "your studio",
     "blog": "Blog",
-    "footerLocation": "Purafield Studio, Austin, Texas"
+    "footerLocation": "Purafield Studio, Austin, Texas",
+    "moreFromPurafield": "More from Purafield Studio",
+    "cueCraftBlurb": "helps your teachers plan a class and practice the cues",
+    "teacherTreeBlurb": "puts a teacher's weekly schedule on one page to share"
   },
   "blogLayout": {
     "skipToMain": "Skip to main content",

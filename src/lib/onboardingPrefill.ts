@@ -171,6 +171,24 @@ export function clearStashedPrefill(storage: StorageLike | null = defaultStorage
 export type PrefillField = "studioName" | "timezone" | "locationName";
 
 /**
+ * True when a saved onboarding draft means the owner picked the time zone.
+ * The wizard always stores a default zone, so the mere presence of `timezone`
+ * in the draft is not a choice. Older drafts without `timezoneChosen` count a
+ * zone other than the browser default, unless a previous pre-fill set it.
+ */
+export function draftTimezoneIsOwnerChoice(
+  draft: { timezoneChosen?: unknown; f?: { timezone?: unknown }; prefillFilled?: unknown },
+  browserZone: string,
+): boolean {
+  if (draft.timezoneChosen === true) return true;
+  if (draft.timezoneChosen === false) return false;
+  const tz = typeof draft.f?.timezone === "string" ? draft.f.timezone : "";
+  if (!tz || tz === browserZone) return false;
+  const filled = Array.isArray(draft.prefillFilled) ? draft.prefillFilled : [];
+  return !filled.includes("timezone");
+}
+
+/**
  * Fills wizard fields from the pre-fill. A field is filled only when it is empty, or
  * (for the time zone) when the owner has not chosen one yet. Returns the new fields and
  * which keys were filled, so the wizard can say so and offer to clear them.

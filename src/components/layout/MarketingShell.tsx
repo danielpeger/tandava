@@ -144,14 +144,14 @@ export function MarketingShell({
           </div>
           {SHOW_SISTER_APPS && (
             <div className="mt-8 border-t border-paper/15 pt-6 text-sm text-paper/70" data-placement="more_from_purafield">
-              <p className="font-semibold text-paper">More from Purafield Studio</p>
+              <p className="font-semibold text-paper">{t("marketingShell.moreFromPurafield")}</p>
               <ul className="mt-2 space-y-1">
                 {SISTER_APPS.map((app) => (
                   <li key={app.name}>
                     <a href={app.href} target="_blank" rel="noopener" className="text-paper underline underline-offset-4 hover:text-lime">
                       {app.name}
                     </a>{" "}
-                    {app.blurb}.
+                    {t(app.blurbKey)}.
                   </li>
                 ))}
               </ul>

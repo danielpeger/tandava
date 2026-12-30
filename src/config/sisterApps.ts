@@ -10,12 +10,12 @@ const UTM = "utm_source=tandava_site&utm_medium=referral&utm_campaign=tandava_mo
 export const SISTER_APPS = [
   {
     name: "CueCraft",
-    blurb: "helps your teachers plan a class and practice the cues",
+    blurbKey: "marketingShell.cueCraftBlurb",
     href: `https://www.cuecraftyoga.com/?${UTM}`,
   },
   {
     name: "TeacherTree",
-    blurb: "puts a teacher's weekly schedule on one page to share",
+    blurbKey: "marketingShell.teacherTreeBlurb",
     href: `https://teachertree.app/?${UTM}`,
   },
 ] as const;

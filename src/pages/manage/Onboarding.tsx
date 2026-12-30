@@ -44,13 +44,15 @@ const STEPS = [
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-const PREFILL_FIELD_LABELS: Record<PrefillField, string> = {
-  studioName: "studio name", timezone: "time zone", locationName: "location name",
+const PREFILL_FIELD_KEYS: Record<PrefillField, string> = {
+  studioName: "pages.onboarding.prefillStudioName",
+  timezone: "pages.onboarding.prefillTimezone",
+  locationName: "pages.onboarding.prefillLocationName",
 };
 
 /** "a", "a and b", "a, b and c". */
-const listOf = (items: string[]) =>
-  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+const listOf = (items: string[], andWord: string) =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} ${andWord} ${items[items.length - 1]}`;
 
 /** Where in-progress answers live so a refresh (or a lost session) can resume. */
 const DRAFT_KEY = "tandava:onboarding-draft";
@@ -506,10 +508,10 @@ export default function Onboarding() {
       );
       case 1: return (
         <StepCard title={t("pages.inventory.location")} desc="Where is your studio located?">
-          <Field label="Location Name" id="locationName" placeholder="Main Location" value={f.locationName ?? ""} onChange={set("locationName")} />
+          <Field label={t("pages.onboarding.locationName")} id="locationName" placeholder={t("pages.onboarding.mainLocation")} value={f.locationName ?? ""} onChange={set("locationName")} />
           {prefill && prefill.locations.length > 1 && (
             <p className="text-xs text-muted-foreground" data-testid="prefill-other-locations">
-              Setup creates your first location. From StudioGoUp you also have: {prefill.locations.slice(1).join(", ")}.
+              {t("pages.onboarding.otherLocations", { locations: prefill.locations.slice(1).join(", ") })}
             </p>
           )}
           <Field label="Street Address" id="address" placeholder={t("pages.onboarding.s123MainStAustinTx78704")} value={f.address ?? ""} onChange={set("address")} />
@@ -629,10 +631,10 @@ export default function Onboarding() {
         <StepCard title={t("pages.onboarding.importExistingData")} desc="Migrate students, schedules, and memberships from another platform">
           <p className="text-sm text-muted-foreground">If you have existing data from Mindbody, Momoyoga, or another platform, you can import it now or come back later. Completing an import checks this step off automatically.</p>
           {platformLabel(prefill) && (
-            <p className="text-sm" data-testid="prefill-platform">You told StudioGoUp you use {platformLabel(prefill)}.</p>
+            <p className="text-sm" data-testid="prefill-platform">{t("pages.onboarding.prefillPlatform", { platform: platformLabel(prefill) })}</p>
           )}
           <Button variant="outline" asChild>
-            <Link to={importHref(prefill)}><ExternalLink className="h-4 w-4 me-2" />Go to Import Tool</Link>
+            <Link to={importHref(prefill)}><ExternalLink className="h-4 w-4 me-2" />{t("pages.onboarding.goToImportTool")}</Link>
           </Button>
         </StepCard>
       );
@@ -749,9 +751,9 @@ export default function Onboarding() {
               <div role="status" data-testid="prefill-note" className="flex flex-col gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4 sm:flex-row sm:items-center">
                 <Sparkles className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                 <p className="flex-1 text-sm">
-                  We brought over your {listOf(prefillFilled.map((k) => PREFILL_FIELD_LABELS[k]))} from StudioGoUp. Check them and change anything before you save.
+                  {t("pages.onboarding.prefillBrought", { fields: listOf(prefillFilled.map((k) => t(PREFILL_FIELD_KEYS[k])), t("pages.onboarding.prefillAnd")) })}
                 </p>
-                <Button variant="ghost" size="sm" onClick={handleClearPrefill}>Clear these</Button>
+                <Button variant="ghost" size="sm" onClick={handleClearPrefill}>{t("pages.onboarding.clearThese")}</Button>
               </div>
             )}
             <div className="flex items-center gap-2">

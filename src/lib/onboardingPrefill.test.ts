@@ -5,6 +5,7 @@ import {
   cleanText,
   cleanTimeZone,
   clearPrefill,
+  draftTimezoneIsOwnerChoice,
   clearStashedPrefill,
   importHref,
   parseOnboardingPrefill,
@@ -176,6 +177,30 @@ describe("applyPrefill and clearPrefill", () => {
     const edited = { ...fields, locationName: "Riverside Annex" };
     const cleared = clearPrefill(edited, p, filled, { timezone: "UTC" });
     expect(cleared).toMatchObject({ studioName: "", timezone: "UTC", locationName: "Riverside Annex" });
+  });
+
+  it("a saved draft with only the default time zone is not an owner choice", () => {
+    // The wizard always stores timezone, so a returning draft must not block StudioGoUp.
+    expect(draftTimezoneIsOwnerChoice({ f: { timezone: "Europe/London" } }, "Europe/London")).toBe(false);
+    const chose = draftTimezoneIsOwnerChoice({ f: { timezone: "Europe/London" } }, "Europe/London")
+      ? new Set(["timezone"])
+      : new Set<string>();
+    const { fields, filled } = applyPrefill({ ...defaults, timezone: "Europe/London" }, p, chose);
+    expect(fields.timezone).toBe("America/Chicago");
+    expect(filled).toContain("timezone");
+  });
+
+  it("keeps a time zone the owner picked, including the browser default", () => {
+    expect(draftTimezoneIsOwnerChoice({ timezoneChosen: true, f: { timezone: "Europe/London" } }, "Europe/London")).toBe(true);
+    expect(draftTimezoneIsOwnerChoice({ timezoneChosen: false, f: { timezone: "America/New_York" } }, "Europe/London")).toBe(false);
+  });
+
+  it("treats an older draft with a non-default zone as an owner choice unless a pre-fill set it", () => {
+    expect(draftTimezoneIsOwnerChoice({ f: { timezone: "America/New_York" } }, "Europe/London")).toBe(true);
+    expect(draftTimezoneIsOwnerChoice({
+      f: { timezone: "America/Chicago" },
+      prefillFilled: ["timezone"],
+    }, "Europe/London")).toBe(false);
   });
 });
 
