@@ -5,13 +5,13 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>
-	<string>Tandava Studio uses the camera to scan a member's check-in pass at the door.</string>
+	<string>Yoga Loft uses the camera to scan a member's check-in pass at the door.</string>
   <key>CAPACITOR_DEBUG</key>
 	<string>$(CAPACITOR_DEBUG)</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>Tandava Studio</string>
+        <string>Yoga Loft</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleURLTypes</key>

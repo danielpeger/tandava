@@ -8,7 +8,7 @@ const shared = ['@capacitor/app', '@capacitor/browser', '@capacitor/haptics', '@
 const plugins = target === 'studio' ? [...shared, '@capacitor/barcode-scanner'] : shared;
 const config: CapacitorConfig = {
   appId: target === 'member' ? 'com.tandava.app' : 'com.tandava.studio',
-  appName: target === 'member' ? 'Tandava' : 'Tandava Studio',
+  appName: target === 'member' ? 'Yoga Loft' : 'Yoga Loft Studio',
   webDir: `dist-native/${target}`,
   ios: { path: `native/${target}/ios`, contentInset: 'automatic' },
   android: { path: `native/${target}/android` },
