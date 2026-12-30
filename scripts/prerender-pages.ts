@@ -18,12 +18,14 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from
 import { resolve, join } from "path";
 import { isStudioAppLive, STUDIO_APP, studioAppAvailability } from "../src/config/studioApp";
 import {
+  BETA_PRICE,
   appStatusPhrase,
   HOME_FAQ_IDS,
   homeContent,
   landingPages,
   STUDIO_APP_FEATURES,
   WEB_FEATURES,
+  COMING_LINE,
   type MarketingPage,
 } from "../src/content/marketing/pages";
 import { homeLd, landingLd, REPO_URL, SUPPORT_EMAIL } from "../src/content/marketing/schema";
@@ -133,7 +135,7 @@ const SITE_NAV = `<nav aria-label="Site"><ul>
 
 function appStatusHtml(): string {
   return live
-    ? `<p><a href="${esc(STUDIO_APP.appStoreUrl)}">Download ${esc(STUDIO_APP.name)} on the App Store</a></p>`
+    ? `<p><a href="${esc(STUDIO_APP.appStoreUrl)}">Download ${esc(STUDIO_APP.name)} on the App Store</a> or <a href="${esc(STUDIO_APP.playUrl)}">get it on Google Play</a></p>`
     : `<p>${esc(STUDIO_APP.name)}: ${esc(studioAppAvailability(false))}.</p>`;
 }
 
@@ -150,7 +152,7 @@ function homeBody(): string {
     <p>${esc(c.finePrint)}</p>
     <h2>How it works</h2>
     <ol>${c.steps.map((s) => `<li><strong>${esc(s.title)}.</strong> ${esc(s.body)}</li>`).join("")}</ol>
-    <h2>${esc(c.webCard.heading)}</h2><p>${esc(c.webCard.body)}</p>${list(WEB_FEATURES)}
+    <h2>${esc(c.webCard.heading)}</h2><p>${esc(c.webCard.body)}</p>${list(WEB_FEATURES)}<p>${esc(COMING_LINE)}</p>
     <h2>${esc(c.appCard.heading)}</h2><p>${esc(c.appCard.body)}</p>${list(STUDIO_APP_FEATURES)}
     ${appStatusHtml()}
     <h2>${esc(c.pilot.heading)}</h2><p>${esc(c.pilot.body)}</p>
@@ -166,6 +168,7 @@ function landingBody(p: MarketingPage): string {
       if (s.paragraphs) out += s.paragraphs.map((x) => `<p>${esc(x)}</p>`).join("");
       if (s.bullets) out += list(s.bullets);
       if (s.steps) out += `<ol>${s.steps.map((st) => `<li><strong>${esc(st.title)}.</strong> ${esc(st.body)}</li>`).join("")}</ol>`;
+      if (s.links) out += `<ul>${s.links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join("")}</ul>`;
       return out;
     })
     .join("");
@@ -188,14 +191,16 @@ export function llmsTxt(): string {
   const pages = landingPages(live);
   return `# Tandava
 
-> Tandava is studio management software for yoga, pilates and movement studios: class schedule, drop-ins, class packs, memberships, online booking, check-in and reports. Studio owners sign up and run their studio on the web at ${SITE_URL}. Staff check members in at the door with ${STUDIO_APP.name}, an iPhone app (${appStatusPhrase(live)}). The code is open source under AGPL-3.0.
+> Tandava is studio management software for yoga, pilates and movement studios: class schedule, drop-ins, class packs, memberships, online booking and check-in. Studio owners sign up and run their studio on the web at ${SITE_URL}. Staff check members in at the door with ${STUDIO_APP.name}, ${live ? "an app for iPhone and Android" : "an iPhone app"} (${appStatusPhrase(live)}). The code is open source under AGPL-3.0.
 
 Key facts:
-- Owners create their studio on the web only: ${SITE_URL}/auth/register?intent=studio. The iPhone app has no sign-up; staff sign in with the email their studio invited.
-- ${STUDIO_APP.name} (iPhone, free${live ? "" : `, ${appStatusPhrase(live)}). What it will do at launch`}${live ? ")" : ""}: ${STUDIO_APP_FEATURES.join(" ")}${live ? ` App Store: ${STUDIO_APP.appStoreUrl}` : ""}
-- On the web: ${WEB_FEATURES.map((f) => f.toLowerCase()).join("; ")}.
+- Owners create their studio on the web only: ${SITE_URL}/auth/register?intent=studio. The app has no sign-up; staff sign in with the email their studio invited.
+- ${STUDIO_APP.name} (${live ? STUDIO_APP.platform : "iPhone"}, free${live ? "" : `, ${appStatusPhrase(live)}). What it will do at launch`}${live ? ")" : ""}: ${STUDIO_APP_FEATURES.join(" ")}${live ? ` App Store: ${STUDIO_APP.appStoreUrl} Google Play: ${STUDIO_APP.playUrl}` : ""}
+- On the web: ${WEB_FEATURES.map((f) => f.charAt(0).toLowerCase() + f.slice(1)).join("; ")}.
+- ${COMING_LINE}
 - Students book on the studio's booking page in a phone browser. No student app is needed.
-- Status: onboarding first studios (Austin, Texas). ${c.pilot.body.split(". ").slice(-1)[0]}
+- Status: onboarding first studios (Austin, Texas).
+- Price: ${BETA_PRICE.line} ${BETA_PRICE.contact}
 - Hosted vs self-hosted: most studios use the hosted version. Developers can self-host from ${REPO_URL} (AGPL-3.0); they run their own backups, upgrades and support.
 - Made by Purafield Studio LLC, Austin, Texas. Contact: ${SUPPORT_EMAIL}
 

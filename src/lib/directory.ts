@@ -3,7 +3,7 @@
  *
  * Data: src/data/directory/studios.public.json, built from public map data by
  * scripts/directory/build-studios.mjs. Taxonomy: src/data/taxonomy/, the
- * vendored copy of app-launch-playbook/taxonomy (styles + studio software).
+ * vendored copy of the shared taxonomy (styles + studio software).
  * Spec: docs/prd/PRD-028-studio-directory.md and docs/directory/.
  */
 
@@ -208,6 +208,23 @@ export function placeLine(s: DirectoryStudio): string {
 
 export function formatRefreshed(iso: string): string {
   return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(iso));
+}
+
+/**
+ * The same studio's page on whereyoga.com, or null. `paths` is
+ * src/data/directory/where-yoga.json, written by scripts/directory/where-yoga-links.mjs.
+ */
+export function whereYogaUrl(s: Pick<DirectoryStudio, "slug" | "is_active" | "address">, paths: Record<string, string>): string | null {
+  const path = paths[s.slug];
+  if (!path || !s.is_active) return null;
+  const place = norm(s.address.locality).replace(/[^a-z0-9]+/g, "_");
+  const q = new URLSearchParams({
+    utm_source: "tandava_site",
+    utm_medium: "referral",
+    utm_campaign: "tandava_also_useful",
+    utm_content: `link.same_as.${place}`.slice(0, 40),
+  });
+  return `https://whereyoga.com${path}?${q}`;
 }
 
 /** mailto for update/removal requests, subject prefilled with the studio. */

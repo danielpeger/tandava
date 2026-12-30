@@ -2,7 +2,7 @@
  * Website analytics: Vercel Web Analytics and Google Analytics 4.
  *
  * - Vercel Web Analytics (cookie-free) counts public pages only: the marketing
- *   pages, Discover and studio pages. Signed-in areas (/manage, /teach, /staff,
+ *   pages, Discover, studio pages and the studio directory. Signed-in areas (/manage, /teach, /staff,
  *   /account, /admin...) are dropped before anything is sent.
  * - GA4 runs on the public marketing pages only, never in the booking app or
  *   the studio dashboard. It loads only when VITE_GA4_MEASUREMENT_ID is set,
@@ -12,8 +12,10 @@
  *   marketing page.
  * - Consent Mode v2: analytics and ad storage denied by default in the EEA,
  *   the UK and Switzerland; analytics granted elsewhere; ad storage always
- *   denied (no ads). A small Allow / No thanks notice shows only when the
- *   browser's time zone is in Europe, and the choice is kept in this browser.
+ *   denied (no ads).
+ * - No cookie pop-up: GA4 needs a yes before it sets a cookie in the EEA, UK and
+ *   Switzerland, so it is not loaded in European time zones and nobody is asked.
+ *   A "No thanks" given to the notice this site used to show still holds.
  * - `?notrack=1` on any page turns both off in this browser (for the team's own
  *   devices); `?track=1` turns them back on. /privacy has the same switch.
  *
@@ -22,7 +24,7 @@
  * No names, emails, ids or free text go into any of them.
  */
 
-import { STUDIO_APP_APPLE_ID } from "../../config/studioApp";
+import { STUDIO_APP_APPLE_ID, STUDIO_APP_PLAY_PACKAGE } from "../../config/studioApp";
 import type { WebAnalyticsConfig } from "../../config/analytics";
 import { trackFunnel } from "../funnel";
 import { sanitizeUrl } from "./landing";
@@ -43,6 +45,7 @@ const MARKETING_EXACT = new Set([
   "/studio-app",
   "/yoga-studio-software",
   "/class-booking-software",
+  "/mindbody-alternatives",
   "/open-source",
   "/support",
   "/terms",
@@ -66,11 +69,11 @@ export function isMarketingPath(pathname: string, rootIsMarketing: boolean): boo
   return MARKETING_PREFIXES.some((pre) => p === pre || p.startsWith(`${pre}/`));
 }
 
-/** Pages anyone can open without signing in: marketing, Discover and studio pages. */
+/** Pages anyone can open without signing in: marketing, Discover, studio pages and the studio directory. */
 export function isPublicPath(pathname: string, rootIsMarketing: boolean): boolean {
   const p = normalize(pathname);
   if (p === "/" || isMarketingPath(p, rootIsMarketing)) return true;
-  return p === "/discover" || p.startsWith("/s/");
+  return p === "/discover" || p.startsWith("/s/") || p === "/studios" || p.startsWith("/studios/");
 }
 
 interface PrivacySignals {
@@ -83,10 +86,13 @@ export function privacySignalOn(nav: PrivacySignals | undefined, winDnt?: string
   return nav?.doNotTrack === "1" || winDnt === "1" || nav?.globalPrivacyControl === true;
 }
 
+/** Time zones of the EEA, UK and Switzerland, and the rest of Europe/. */
+const EUROPE = /^(Europe\/|Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)$|Asia\/(Famagusta|Nicosia)$|Arctic\/Longyearbyen$|Africa\/Ceuta$)/;
+
 export function inEuropeTimeZone(timeZone?: string): boolean {
   try {
     const tz = timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
-    return tz.startsWith("Europe/");
+    return EUROPE.test(tz);
   } catch {
     return false;
   }
@@ -136,7 +142,7 @@ export function classifyLink(href: string, pageHost: string, opts: { playStudioP
   }
   if (u.host === "play.google.com") {
     const pkg = u.searchParams.get("id") ?? "";
-    const app = opts.playStudioPackage && pkg === opts.playStudioPackage ? "tandava_studio" : "tandava";
+    const app = pkg === (opts.playStudioPackage || STUDIO_APP_PLAY_PACKAGE) ? "tandava_studio" : "tandava";
     return { event: "store_click", params: { store: "google_play", app } };
   }
   if (u.host === pageHost) return null;
@@ -222,7 +228,11 @@ export function initWebAnalytics({ config, rootIsMarketing }: WebAnalyticsOption
     if (analyticsOptedOut()) return;
 
     const useVercel = config.vercel;
-    const gaId = config.ga4Id && !privacySignalOn(navigator as PrivacySignals, (w as unknown as { doNotTrack?: string }).doNotTrack) ? config.ga4Id : null;
+    const gaAllowed =
+      !privacySignalOn(navigator as PrivacySignals, (w as unknown as { doNotTrack?: string }).doNotTrack) &&
+      !inEuropeTimeZone() &&
+      getItem(CONSENT_KEY) !== "denied";
+    const gaId = config.ga4Id && gaAllowed ? config.ga4Id : null;
     if (!useVercel && !gaId) {
       listenForClicks(w, null, false, config, rootIsMarketing);
       return;
@@ -284,8 +294,6 @@ function startGa(w: AnalyticsWindow, id: string) {
     w.dataLayer!.push(arguments);
   };
   for (const d of consentDefaults()) w.gtag("consent", "default", d);
-  const choice = getItem(CONSENT_KEY);
-  if (choice === "granted" || choice === "denied") w.gtag("consent", "update", { analytics_storage: choice });
   w.gtag("js", new Date());
   w.gtag("config", id, {
     send_page_view: false,
@@ -297,7 +305,6 @@ function startGa(w: AnalyticsWindow, id: string) {
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
   document.head.appendChild(s);
-  if (!choice && inEuropeTimeZone()) showConsentNotice(w);
 }
 
 /** React Router navigates with pushState; see every route change without touching the router. */
@@ -347,45 +354,6 @@ function listenForClicks(w: AnalyticsWindow, gaId: string | null, useVercel: boo
     },
     true,
   );
-}
-
-function showConsentNotice(w: AnalyticsWindow) {
-  const box = document.createElement("div");
-  box.setAttribute("role", "region");
-  box.setAttribute("aria-label", "Analytics choice");
-  box.style.cssText =
-    "position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:420px;margin:0 auto;padding:14px 16px;" +
-    "border-radius:12px;border:1px solid hsl(var(--border,0 0% 85%));background:hsl(var(--background,0 0% 100%));" +
-    "color:hsl(var(--foreground,0 0% 10%));font:14px/1.45 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.12)";
-  const text = document.createElement("p");
-  text.style.margin = "0 0 10px";
-  text.append("We use Google Analytics cookies on these pages to see which ones help studios. No ads. ");
-  const more = document.createElement("a");
-  more.href = "/privacy";
-  more.textContent = "Privacy";
-  more.style.textDecoration = "underline";
-  text.append(more);
-  const row = document.createElement("div");
-  row.style.cssText = "display:flex;gap:8px;justify-content:flex-end";
-  const button = (label: string, value: "granted" | "denied", primary: boolean) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = label;
-    b.style.cssText =
-      "padding:6px 14px;border-radius:8px;cursor:pointer;font:inherit;border:1px solid hsl(var(--border,0 0% 80%));" +
-      (primary ? "background:hsl(var(--foreground,0 0% 10%));color:hsl(var(--background,0 0% 100%))" : "background:transparent;color:inherit");
-    b.addEventListener("click", () => {
-      setItem(CONSENT_KEY, value);
-      w.gtag?.("consent", "update", { analytics_storage: value });
-      box.remove();
-    });
-    return b;
-  };
-  row.append(button("No thanks", "denied", false), button("Allow", "granted", true));
-  box.append(text, row);
-  const attach = () => document.body?.appendChild(box);
-  if (document.body) attach();
-  else w.addEventListener("DOMContentLoaded", attach, { once: true });
 }
 
 /** Test hook. */

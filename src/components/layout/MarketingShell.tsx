@@ -6,7 +6,6 @@
  *   /discover      students who want a class
  *   /              studio owners who want the hosted product
  *   /open-source   developers and self-hosters
- * See docs/plans/AUDIENCES_AND_COPY.md.
  *
  * Look: the studio front door style from the Tandava Studio store art, light
  * only (index.css `.mkt`). Discover passes `classic` and keeps the app theme
@@ -19,6 +18,7 @@ import { LEGAL_LINKS } from "@/content/legal";
 import { STUDIO_SIGNUP_HREF } from "@/lib/audience";
 import { productInitial, productName, showPlatformCredit } from "@/lib/brand";
 import { ProductMark } from "@/components/brand/ProductMark";
+import { SHOW_SISTER_APPS, SISTER_APPS } from "@/config/sisterApps";
 
 const NAV_ROUTES = [
   { to: "/", key: "forStudios", end: true },
@@ -142,6 +142,21 @@ export function MarketingShell({
               <Link key={l.to} to={l.to} className="hover:text-paper">{l.label}</Link>
             ))}
           </div>
+          {SHOW_SISTER_APPS && (
+            <div className="mt-8 border-t border-paper/15 pt-6 text-sm text-paper/70" data-placement="more_from_purafield">
+              <p className="font-semibold text-paper">More from Purafield Studio</p>
+              <ul className="mt-2 space-y-1">
+                {SISTER_APPS.map((app) => (
+                  <li key={app.name}>
+                    <a href={app.href} target="_blank" rel="noopener" className="text-paper underline underline-offset-4 hover:text-lime">
+                      {app.name}
+                    </a>{" "}
+                    {app.blurb}.
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {showPlatformCredit() && (
             <p className="mt-6 font-brand-mono text-xs uppercase tracking-[0.2em] text-paper/60">
               {t("marketingShell.footerLocation")}

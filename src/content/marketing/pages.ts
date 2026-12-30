@@ -5,14 +5,29 @@
  *   - the static HTML that scripts/prerender-pages.ts writes for crawlers
  *   - llms.txt, written by the same script
  *
- * Rules (docs/plans/AUDIENCES_AND_COPY.md):
+ * Rules:
  *   - Every claim is true of the hosted product today. The app is "coming
  *     soon" until STUDIO_APP_LIVE flips, and the copy reads that flag.
- *   - No price until decision D1. Pilot wording stays.
+ *   - Price: BETA_PRICE below (decision D1, Nov 27, 2026). Always say it is
+ *     beta pricing and that studios contact us to start.
  *   - Open source is a trust line below the fold here; /open-source owns it.
  *   - Plain words. No hype, no dashes as punctuation.
  */
 import { STUDIO_APP, STUDIO_APP_LIVE, studioAppAvailability } from "../../config/studioApp";
+import { SUPPORT_EMAIL } from "./schema";
+
+/**
+ * Hosted beta price (decision D1, Nov 27, 2026): about half the average entry
+ * price of Mindbody, Arketa and Momence. The same price is stated in
+ * docs/HOSTED_AND_OPEN_SOURCE.md. Change the number there and here together.
+ * Terms: month to month, no fee to leave, no fixed price hold (maintainer's
+ * pick, Dec 24, 2026).
+ */
+export const BETA_PRICE = {
+  monthlyUsd: 29,
+  line: "Beta pricing: $29 a month per location, with no cut of your payments. Stripe's card fees are the only other cost.",
+  contact: `Month to month, with no fee to leave. This price holds while we onboard our first studios. Write to ${SUPPORT_EMAIL} to start.`,
+} as const;
 
 export interface MarketingSection {
   heading: string;
@@ -20,6 +35,14 @@ export interface MarketingSection {
   bullets?: string[];
   /** Ordered steps, rendered as a numbered list. */
   steps?: { title: string; body: string }[];
+  /** Source or follow-up links, rendered as a list under the section. */
+  links?: MarketingLink[];
+}
+
+export interface MarketingLink {
+  /** A site path ("/blog/...") or a full https URL for an outside source. */
+  href: string;
+  label: string;
 }
 
 export interface MarketingFaq {
@@ -43,35 +66,45 @@ export interface MarketingPage {
   ogImage: string;
   /** True for the page about the iPhone app itself. */
   isAppPage?: boolean;
+  /** Last fact check (YYYY-MM-DD), for pages that quote other vendors' prices. */
+  updated?: string;
 }
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+/** The app in a sentence: both platforms once the App Store switch is on. */
+const ourApp = (live: boolean) => (live ? "our app for iPhone and Android" : "our iPhone app");
 
-/** "coming soon to the App Store" or "on the App Store for iPhone". */
+/** "coming soon to the App Store" or "on the App Store and Google Play". */
 export function appStatusPhrase(live: boolean = STUDIO_APP_LIVE): string {
   return lower(studioAppAvailability(live));
 }
 
-/** What the iPhone app does. Only what Tandava Studio 1.0 does (PR 113 scope). */
+/** What the staff app does. Only what Tandava Studio 1.0 does (PR 113 scope). */
 export const STUDIO_APP_FEATURES = [
   "Scan a member's check-in pass with the camera. A green card and a short buzz confirm it.",
   "Check people in from the class roster when they don't have their pass.",
   "See today's classes, and the next two weeks of what you teach.",
   "Move a weekly class or change a price without opening a laptop.",
-  "Share your booking link from the iPhone share sheet.",
+  "Share your booking link from your phone's share menu.",
 ];
 
 /** What owners run on the web. Each line is live on the hosted product. */
 export const WEB_FEATURES = [
-  "Class schedule, rooms and teachers",
-  "Drop-ins, class packs and memberships",
-  "Online booking, waitlists and cancellations",
+  "Weekly class schedule, teachers and staff",
+  "Drop-ins, class packs and memberships, paid by card through Stripe",
+  "Online booking, waitlists, and class cancellations with refunds",
   "A booking page you can share, and a schedule you can embed on your own site",
-  "Front desk check-in, including a kiosk screen",
-  "Student records and attendance",
-  "Revenue and attendance reports",
-  "Workshops and events",
+  "Check-in from the class roster",
+  "Member import from a spreadsheet (CSV)",
+  "Follow-up emails for new students, and where your bookings come from",
 ];
+
+/**
+ * On the roadmap, not live yet. Shown as "coming", never as a feature.
+ * Matches the demo-only list in docs/HOSTED_AND_OPEN_SOURCE.md.
+ */
+export const COMING_WEB_FEATURES = ["member profiles", "revenue reports", "workshops and events", "a front desk kiosk screen"];
+export const COMING_LINE = `Coming next: ${COMING_WEB_FEATURES.join(", ")}.`;
 
 /**
  * Owner questions on the home page (src/content/help.ts ids, in order). Only things that work today: planned
@@ -96,12 +129,12 @@ export function homeContent(live: boolean = STUDIO_APP_LIVE) {
     route: "/",
     title: "Studio software for yoga and pilates studios",
     description: live
-      ? "Set up your yoga, pilates or barre studio on the web: schedule, packs, memberships and booking. Staff check members in with the Tandava Studio iPhone app."
+      ? "Set up your yoga, pilates or barre studio on the web: schedule, packs, memberships and booking. Staff check members in with the Tandava Studio app."
       : "Set up your yoga, pilates or barre studio on the web: schedule, packs, memberships and booking. A staff check-in app for iPhone is coming soon.",
     eyebrow: "For yoga, pilates and movement studios",
     h1: "Set up your studio on the web. Check people in from your phone.",
-    intro: `Tandava runs your class schedule, class packs, memberships and online booking. You set it up here, in your browser. Your front desk and teachers check members in at the door with ${STUDIO_APP.name}, our iPhone app, ${appStatusPhrase(live)}.`,
-    finePrint: "No card needed to set up. Pricing is agreed with you before you take a single payment.",
+    intro: `Tandava runs your class schedule, class packs, memberships and online booking. You set it up here, in your browser. Your front desk and teachers check members in at the door with ${STUDIO_APP.name}, ${ourApp(live)}, ${appStatusPhrase(live)}.`,
+    finePrint: `No card needed to set up. ${BETA_PRICE.line} ${BETA_PRICE.contact}`,
     steps: [
       {
         title: "Create your studio on the web",
@@ -122,11 +155,11 @@ export function homeContent(live: boolean = STUDIO_APP_LIVE) {
     },
     appCard: {
       heading: `In the app, for the door`,
-      body: `${STUDIO_APP.name} for iPhone is for owners, front desk staff and teachers. Staff sign in with the account their studio invited.`,
+      body: `${STUDIO_APP.name}${live ? " for iPhone and Android" : " for iPhone"} is for owners, front desk staff and teachers. Staff sign in with the account their studio invited.`,
     },
     pilot: {
       heading: "We are starting with a few studios",
-      body: "Tandava is new. We are onboarding our first studios in Austin and working with each owner directly, so when something is rough you talk to the person who can fix it. Pricing is agreed with you before you take a single payment.",
+      body: `Tandava is new. We are onboarding our first studios in Austin and working with each owner directly, so when something is rough you talk to the person who can fix it. ${BETA_PRICE.line} ${BETA_PRICE.contact}`,
     },
     openSource: {
       heading: "Open source, if you ever want it",
@@ -154,13 +187,13 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
       isAppPage: true,
       title: "Tandava Studio: check-in app for yoga studios",
       description: live
-        ? "Scan members in at the door with your iPhone camera, check in from the roster and run today's classes. Free for studios on Tandava."
+        ? "Scan members in at the door with your phone's camera, check in from the roster and run today's classes. Free for studios on Tandava."
         : "Scan members in at the door with your iPhone camera, check in from the roster and run today's classes. Coming soon to the App Store.",
-      eyebrow: `${STUDIO_APP.name} for iPhone`,
+      eyebrow: `${STUDIO_APP.name} for ${live ? STUDIO_APP.platform : "iPhone"}`,
       h1: "Check members in at the door with your phone.",
       intro: [
         `${STUDIO_APP.name} is the staff app for studios that run on Tandava. Point the camera at a member's check-in pass and they're in. No pass? Tap their name on the roster.`,
-        `It's free, it's for iPhone, and it's ${status}.`,
+        live ? `It's free, and it's ${status}.` : `It's free, it's for iPhone, and it's ${status}.`,
       ],
       sections: [
         { heading: "What it does", bullets: STUDIO_APP_FEATURES },
@@ -192,7 +225,7 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
         },
         {
           q: "Is there an Android version?",
-          a: "Not yet. Tandava Studio is iPhone only for now. On any other device, staff can check people in from the class roster in a web browser.",
+          a: `Yes. ${STUDIO_APP.name} is on Google Play${live ? " and the App Store" : `, and the iPhone version is ${status}`}. On any other device, staff can check people in from the class roster in a web browser.`,
         },
         {
           q: "Do members need the app?",
@@ -216,7 +249,7 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
       route: "/yoga-studio-software",
       title: "Yoga studio software for small, independent studios",
       description:
-        "Schedule, class packs, memberships, online booking and check-in for small yoga studios. Set it up on the web; staff check people in from an iPhone app.",
+        "Schedule, class packs, memberships, online booking and check-in for small yoga studios. Set it up on the web; staff check people in from an app on their phone.",
       eyebrow: "Yoga studio software",
       h1: "Yoga studio software for small, independent studios",
       intro: [
@@ -224,6 +257,7 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
       ],
       sections: [
         { heading: "What it covers", bullets: WEB_FEATURES },
+        { heading: "On the roadmap", paragraphs: [COMING_LINE] },
         {
           heading: "Built around classes",
           paragraphs: [
@@ -233,13 +267,14 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
         {
           heading: "Run the door from your phone",
           paragraphs: [
-            `${STUDIO_APP.name}, our iPhone app for owners, front desk and teachers, scans members' check-in passes and checks people in from the roster. It is ${status}. Until then, check-in works from the roster in a browser.`,
+            `${STUDIO_APP.name}, our app for owners, front desk and teachers, scans members' check-in passes and checks people in from the roster. It is ${status}. ${live ? "On any other device" : "Until then"}, check-in works from the roster in a browser.`,
           ],
         },
         {
           heading: "What it costs",
           paragraphs: [
-            "We are onboarding our first studios now, and pricing for the hosted version is agreed with each studio before you take a single payment. The code is open source under AGPL-3.0, so a studio with a developer can also run its own copy and pay only for hosting.",
+            `${BETA_PRICE.line} ${BETA_PRICE.contact}`,
+            "The code is open source under AGPL-3.0, so a studio with a developer can also run its own copy and pay only for hosting.",
           ],
         },
       ],
@@ -310,7 +345,7 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
           heading: "At the door",
           paragraphs: [
             live
-              ? `Every booking comes with a check-in pass. Your staff scan it with ${STUDIO_APP.name}, our iPhone app, or check people in from the roster.`
+              ? `Every booking comes with a check-in pass. Your staff scan it with ${STUDIO_APP.name}, ${ourApp(live)}, or check people in from the roster.`
               : `Today your staff check people in from the class roster. With ${STUDIO_APP.name}, our iPhone app ${status}, each booking also gets a check-in pass they scan at the door.`,
           ],
         },
@@ -322,7 +357,7 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
         },
         {
           q: "How do I get paid?",
-          a: "Students pay by card through Stripe. You add your bank details once and payouts go to your account. While we onboard our first studios, payments are switched on with you after pricing is agreed.",
+          a: "Students pay by card through Stripe. You add your bank details once and payouts go to your account. While we onboard our first studios, we switch payments on with you once you start on beta pricing.",
         },
         {
           q: "Which time zone do students see?",
@@ -336,10 +371,137 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
       ],
       ogImage: "/og-image.png",
     },
+    mindbodyAlternativesPage(),
   ];
 }
 
 export const LANDING_ROUTES = ["/studio-app", "/yoga-studio-software", "/class-booking-software"] as const;
+
+/**
+ * Decision pages: landing pages that compare Tandava with named vendors. They
+ * are the only marketing pages allowed to print another vendor's price, and
+ * only with the date it was read and a link to that vendor's own pricing page.
+ */
+export const DECISION_ROUTES = ["/mindbody-alternatives"] as const;
+
+// ---------------------------------------------------------------------------
+// Decision pages (see DECISION_ROUTES)
+// ---------------------------------------------------------------------------
+
+/**
+ * Date every competitor price on the decision pages was read, each from the
+ * vendor's own pricing page. Re-read them all before changing this date.
+ */
+export const COMPETITOR_PRICES_CHECKED = { iso: "2026-12-18", label: "December 18, 2026" } as const;
+
+const asOf = `as of ${COMPETITOR_PRICES_CHECKED.label}`;
+
+/**
+ * /mindbody-alternatives. Facts: competitor prices from each vendor's own
+ * pricing page (links below); benchmark from
+ * src/content/blog/studio-software-market-benchmark-2026.md; switching scope
+ * from src/content/help.ts id "switching". Beta terms come from
+ * BETA_PRICE.contact.
+ */
+function mindbodyAlternativesPage(): MarketingPage {
+  return {
+    route: "/mindbody-alternatives",
+    title: "Mindbody alternatives for small yoga studios",
+    description:
+      "Leaving Mindbody? Compare staying, moving to Arketa, Walla or Momence, or Tandava at $29 a month per location. Prices checked December 18, 2026.",
+    eyebrow: "Switching from Mindbody",
+    h1: "Mindbody alternatives for small yoga studios",
+    intro: [
+      `Small yoga studios leaving Mindbody usually want a lower monthly bill, no added cut of card payments, and their client list in hand. As of ${COMPETITOR_PRICES_CHECKED.label}, Mindbody's entry plan starts at $79 a month per location, and Mindbody Payments adds $0.10 to $0.30 per transaction on top of its card rate. Tandava's hosted beta is $29 a month per location, takes no cut, and imports a Mindbody client list from a CSV export today.`,
+    ],
+    sections: [
+      {
+        heading: "Your options, and who each one fits",
+        bullets: [
+          "Stay on Mindbody if new clients find you through the Mindbody app. Its consumer marketplace sends you people who have never heard of your studio, and Tandava has nothing like it yet.",
+          "Move to an established platform such as Arketa, Walla, Momence or Mariana Tek if you want a mature product with a longer feature list. These are where the studios in our benchmark went when they left Mindbody.",
+          "Pick a lower-cost tool with a published monthly price, such as Punchpass, if price matters most and you want to see it before any sales call.",
+          "Try Tandava if you run one or two rooms and need a class schedule, packs, memberships, online booking, card payments and check-in, at $29 a month per location with no cut of your payments.",
+        ],
+      },
+      {
+        heading: `What each option costs, ${asOf}`,
+        paragraphs: [
+          "Each figure below was read from the vendor's own pricing page. Prices change, so check the linked page before you decide. Where a vendor does not publish a number, we say so rather than repeat one from a review site.",
+        ],
+        bullets: [
+          "Mindbody: Starter from $79 a month per location. Accelerate and Ultimate are priced on a sales call. Mindbody Payments adds $0.10 to $0.30 per transaction on top of a rate the page does not list. A new client's first purchase through the Mindbody app costs 20%, capped at $30. Moving your data out: the page says fees may apply.",
+          "Arketa: Lite is $59 a month, with card fees from 5.9% plus 30 cents. Core and The Bundle are priced in a demo, with card fees from 2.9% plus 30 cents.",
+          "Walla: Core from $299 a month per location, with a one-year minimum contract. Pro is from $499 and Scale from $749.",
+          "Momence: no public price. Its pricing page asks you to request a custom package.",
+          "Punchpass: plans from $59 a month, month to month, with no add-on processing fee.",
+          "Tandava: $29 a month per location during the beta, month to month. No platform cut. Card payments run through your own Stripe account, so Stripe's own fee is the only other cost. For reference, Stripe's standard US online card rate is 2.9% plus 30 cents.",
+        ],
+        links: [
+          { href: "https://www.mindbodyonline.com/business/pricing", label: "Mindbody pricing" },
+          { href: "https://www.arketa.com/pricing", label: "Arketa pricing" },
+          { href: "https://www.hellowalla.com/us/pricing", label: "Walla pricing" },
+          { href: "https://momence.com/pricing", label: "Momence pricing" },
+          { href: "https://punchpass.com/llms.txt", label: "Punchpass plans" },
+          { href: "https://stripe.com/pricing", label: "Stripe pricing" },
+        ],
+      },
+      {
+        heading: "Where studios that left Mindbody went",
+        paragraphs: [
+          "In June 2026 we checked the live booking link of 301 independent studios. We found 12 documented platform switches. Nine left Mindbody and three left WellnessLiving. None moved toward Mindbody, and none moved to Tandava.",
+          "The 12 landed on Arketa (4), Mariana Tek (4), Walla (3) and Momence (1). Twelve is a floor, not a rate: it only counts switches that left a public trail.",
+        ],
+        links: [{ href: "/blog/studio-software-market-benchmark-2026", label: "The 301-studio benchmark, with every switch listed" }],
+      },
+      {
+        heading: "What moves across to Tandava today",
+        paragraphs: [
+          "Your client list. Export it from Mindbody as a CSV file and import it into Tandava. The same import reads exports from Momence, Walla, Arketa, WellnessLiving or any spreadsheet.",
+          "Not yet: attendance and transaction history, class pack balances, active memberships with their renewal dates, marketing opt-ins, and cards on file. Those are planned, not live. Until they are, plan how to carry over members who still have a pack balance or an active membership.",
+          "Your old provider may charge for an export or need notice to release cards on file. Ask Mindbody before you set a switch date.",
+        ],
+      },
+      {
+        heading: "What Mindbody does that Tandava does not",
+        paragraphs: [
+          "Mindbody's consumer app puts your classes in front of people looking for a class nearby. For a studio that fills classes that way, the 20% first-purchase fee, capped at $30, can be worth paying. Tandava has no marketplace like that live today.",
+        ],
+      },
+      {
+        heading: "What Tandava covers today",
+        paragraphs: ["Each of these works on the hosted product now:"],
+        bullets: WEB_FEATURES,
+      },
+      {
+        heading: "What is still to come",
+        paragraphs: [
+          "Tandava is new. We are onboarding our first studios in Austin and working with each owner directly.",
+          COMING_LINE,
+        ],
+      },
+      {
+        heading: "Try it before you decide",
+        paragraphs: [
+          `Look around a demo studio first. When you are ready, set up your studio on the web. ${BETA_PRICE.line} ${BETA_PRICE.contact}`,
+        ],
+        links: [
+          { href: "/demo", label: "Look around a demo studio" },
+          { href: "/yoga-studio-software", label: "Yoga studio software for small studios" },
+        ],
+      },
+    ],
+    faq: [],
+    related: [
+      { to: "/blog/studio-software-pricing-and-what-the-cut-buys", label: "What studio software costs, and what the cut buys" },
+      { to: "/blog/how-to-choose-studio-software", label: "How to choose studio software" },
+      { to: "/blog/discovery-platforms-vs-your-own-funnel", label: "Discovery platforms vs your own funnel" },
+      { to: "/class-booking-software", label: "Online class booking" },
+    ],
+    ogImage: "/og-image.png",
+    updated: COMPETITOR_PRICES_CHECKED.iso,
+  };
+}
 
 export function landingPageFor(route: string, live: boolean = STUDIO_APP_LIVE): MarketingPage | undefined {
   return landingPages(live).find((p) => p.route === route);

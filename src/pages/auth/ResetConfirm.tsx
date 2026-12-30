@@ -31,7 +31,7 @@ import { brandedCopy, productName } from "@/lib/brand";
 import { useTranslation } from "react-i18next";
 
 // Store pages for the Tandava Studio app. The iPhone link shows only once that listing is live.
-const STUDIO_ANDROID_URL = "https://play.google.com/store/apps/details?id=com.tandava.studio";
+const STUDIO_ANDROID_URL = STUDIO_APP.playUrl;
 const STUDIO_IOS_URL = STUDIO_APP_LIVE ? STUDIO_APP.appStoreUrl : "";
 
 const MIN_PASSWORD = 8;

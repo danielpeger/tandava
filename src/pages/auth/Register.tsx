@@ -16,6 +16,7 @@ import { apexStudioSlugFromEnv, isSingleStudioDeployment } from "@/lib/singleStu
 import { productInitial, productName, showPlatformCredit } from "@/lib/brand";
 import { ProductMark } from "@/components/brand/ProductMark";
 import { authHref, resolveAfterAuth, safeNext, stashReturn } from "@/lib/authReturn";
+import { prefillFromPath, stashPrefill } from "@/lib/onboardingPrefill";
 import { studioSlugFromPath } from "@/lib/auth/next";
 import { clearSignupConsent } from "@/lib/analytics/session";
 import { Turnstile, useCaptchaReady } from "@/components/auth/Turnstile";
@@ -40,6 +41,8 @@ const Register = () => {
   useEffect(() => {
     // Survives the Google redirect and a confirmation email opened in another tab.
     if (nextParam) stashReturn(nextParam);
+    // Studio details from StudioGoUp ride in `next`; keep a day-long copy for an owner who confirms later.
+    stashPrefill(prefillFromPath(nextParam));
   }, [nextParam]);
   const [step, setStep] = useState<RegistrationStep>("info");
   const [needsEmailConfirmation, setNeedsEmailConfirmation] = useState(false);

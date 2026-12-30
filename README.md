@@ -6,10 +6,12 @@ Scheduling. Memberships. Payments. Check-in. Analytics. Built for yoga, pilates,
 
 Two ways to use Tandava:
 
-- **Hosted:** sign up at **[tandavastudio.com](https://tandavastudio.com)**, complete the setup wizard, and go live. No servers, no DNS, no deployment. Free to run: we make money only by taking a small percentage of the payments you process, so we only earn when your studio does.
+- **Hosted:** sign up at **[tandavastudio.com](https://tandavastudio.com)**, complete the setup wizard, and go live. No servers, no DNS, no deployment. Beta pricing is $29 a month per location with no cut of your payments (Stripe's card fees only); contact hello@purafieldstudio.com to start. See [Hosted and open source](docs/HOSTED_AND_OPEN_SOURCE.md).
 - **Self-host:** clone this repo and deploy it on your own infrastructure. Own every byte, pay only your hosting costs, change anything. AGPL-3.0.
 
-> **[Live Demo](https://tandavastudio.com):** explore the full platform with sample data. No signup required.
+> **[Live Demo](https://tandavastudio.com/demo):** explore the full platform with sample data. No signup required.
+>
+> **Hosted vs open source:** same code, different operator, like wordpress.org and wordpress.com. The one-page explanation is [docs/HOSTED_AND_OPEN_SOURCE.md](docs/HOSTED_AND_OPEN_SOURCE.md).
 
 *Tandava* is the cosmic dance in Hindu tradition, representing the rhythm of creation, preservation, and transformation. We chose this name because running a studio should feel like a practice: purposeful, flowing, and yours to shape.
 
@@ -25,9 +27,9 @@ It handles the operational reality of running a movement studio: scheduling clas
 
 It is designed for studios with 1-3 locations where the owner is often also the lead teacher, the person handling check-ins, and the one reconciling the books at month-end.
 
-**Open core, not open bait.** Every feature is in this repository. Nothing is held back for a paid tier. The hosted version runs this exact code; you pay for the convenience of not operating it, not for locked features. The software is licensed AGPL-3.0, which keeps it open for everyone and lets the project sustain itself by offering hosting.
+**Open core, not open bait.** Every line of code is in this repository. Nothing is held back for a paid tier. The hosted version runs this exact code; you pay for the convenience of not operating it, not for locked features. The software is licensed AGPL-3.0, which keeps it open for everyone and lets the project sustain itself by offering hosting.
 
-**What you get:**
+**What you get** (on the hosted product today, only the [live screens](docs/HOSTED_AND_OPEN_SOURCE.md#what-is-live-versus-demo) run on real data; the rest are demo screens on sample data, ready for contributors to wire up):
 - Full scheduling with recurring classes, subs, and cancellations
 - Membership and class pack management with purchase and consumption tracking
 - Student profiles with visit history and waiver tracking
@@ -35,7 +37,7 @@ It is designed for studios with 1-3 locations where the owner is often also the 
 - Check-in system with kiosk mode and QR codes
 - Analytics dashboards for attendance, revenue, and retention
 - Event and workshop management with historical trends
-- Data import from MindBody, Momence, Walla, and others
+- Data import from MindBody, Momence, Walla, and others (member records by CSV today)
 
 **What you don't get:**
 - Vendor lock-in
@@ -51,7 +53,7 @@ It is designed for studios with 1-3 locations where the owner is often also the 
 
 ### Honest status
 
-The frontend and workflows are complete; the backend (Supabase schema, auth, RLS, edge functions) is architecturally ready and being hardened under real use. If you self-host today, budget time to verify RLS, payments, and email against your own project before real members rely on it. The hosted version exists precisely so you don't have to.
+Live on real data today: scheduling, classes and pricing, booking and payments through Stripe Connect, staff and teachers, member CSV import, share and embed, check-in (roster and QR scan in the Tandava Studio app). The rest of the screens are demo only; see [what is live versus demo](docs/HOSTED_AND_OPEN_SOURCE.md#what-is-live-versus-demo). If you self-host today, budget time to verify RLS, payments, and email against your own project before real members rely on it. The hosted version exists precisely so you don't have to.
 
 **Tandava is multi-tenant by design.** One deployment serves many studios, isolated by row-level security, which is exactly what makes the hosted version possible. Self-hosters typically run it for a single studio (or a few locations under one owner), but the platform capabilities are real, not scaffolding.
 
@@ -73,7 +75,7 @@ Studios also reach customers outside the app: the embeddable booking widget (`pu
 
 ### Native apps (separate implementation review)
 
-Two store apps are planned, following the "two apps, one backend" model: **Tandava** for members (`com.tandava.app`) and **Tandava Studio** for owners and staff (`com.tandava.studio`). The base branch documents the Oct 8 plan; native implementation is being reviewed separately in PR #102. No native project is included in this documentation PR. Consult that PR and `docs/app-store/STORE-APPS.md` for current build and release evidence. The recommended shell is Capacitor, the same approach used by the sibling Purafield apps.
+Tandava uses one backend for two apps. **Tandava** (`com.tandava.app`) serves members. **Tandava Studio** (`com.tandava.studio`) serves owners and staff. See [the native app guide](docs/app-store/STORE-APPS.md) for build and release notes.
 
 ```mermaid
 graph TB
@@ -338,13 +340,9 @@ The database uses Row Level Security (RLS) for multi-tenant isolation. Each stud
 | [docs/developer/](docs/developer/) | Developer guides (domain model, key flows, integrations; mermaid diagrams) |
 | [docs/prd/](docs/prd/) | Product requirements documents |
 | [docs/architecture/](docs/architecture/) | Domain model, RBAC, multi-tenancy, reliability, compliance |
-| [docs/app-store/STORE-APPS.md](docs/app-store/STORE-APPS.md) | Planned native apps: two apps, one backend (decided Oct 8, 2026; nothing built yet) |
+| [docs/app-store/STORE-APPS.md](docs/app-store/STORE-APPS.md) | Native apps, shared backend and release notes |
 | [docs/data/CLASS_TYPES_TAXONOMY.md](docs/data/CLASS_TYPES_TAXONOMY.md) | Class-style taxonomy (class styles, not poses; Tandava has no pose library) |
 | [DATA_INTEROPERABILITY.md](DATA_INTEROPERABILITY.md) | Data ownership principles |
-
-### Portfolio context
-
-Tandava sits in the Purafield portfolio of yoga apps. The concrete cross-property link is attribution: PRD-024 prescribes the same attribution pattern and UTM vocabulary across purafieldstudio.com, cuecraftyoga.com, rationalyoga.com, and the CueCraft and WakeState listings. TeacherTree appears only as a link-in-bio referrer domain in `src/lib/analytics/channel.ts`; no doc describes Tandava as coupled to the other app repos, and it isn't: one SPA, one database, no shared backend with any sibling.
 
 ---
 
@@ -360,7 +358,7 @@ Tandava takes the opposite approach:
 
 **No lock-in by design.** We're building toward a standardized data interchange format so moving to or from Tandava is straightforward.
 
-**Aligned incentives.** The hosted service earns a small percentage of the payments a studio processes. Nothing else. There's no per-member fee, no seat pricing, no locked features. We grow only when studios grow, and any studio that outgrows the arrangement can take the open-source code and self-host. That option existing is what keeps the hosted version honest.
+**Aligned incentives.** During beta the hosted service charges a flat $29 a month per location and takes no cut of a studio's payments. There's no per-member fee, no seat pricing, no locked features. We grow only when studios grow, and any studio that outgrows the arrangement can take the open-source code and self-host. That option existing is what keeps the hosted version honest.
 
 ---
 
@@ -383,7 +381,7 @@ Two teacher-facing companions to Tandava, each usable on its own.
 | [ai-yoga](https://github.com/TaylorONeal/ai-yoga) | Individual teachers: bios, class reconstruction, feedback, practice logs | [Open the toolkit](https://tayloroneal.github.io/ai-yoga/) |
 | CueCraft | Teachers planning and cueing classes | [cuecraftyoga.com](https://cuecraftyoga.com) |
 
-Mobile apps are in review, not yet on the App Store or Google Play. The web apps above work today.
+The Tandava Studio staff app is on the [App Store](https://apps.apple.com/app/id6831459731) and [Google Play](https://play.google.com/store/apps/details?id=com.tandava.studio).
 
 ## More from me
 
