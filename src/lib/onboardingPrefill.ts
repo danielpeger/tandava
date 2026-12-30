@@ -175,6 +175,19 @@ export type PrefillField = "studioName" | "timezone" | "locationName";
  * (for the time zone) when the owner has not chosen one yet. Returns the new fields and
  * which keys were filled, so the wizard can say so and offer to clear them.
  */
+/**
+ * A saved draft always includes the browser's default time zone. That default is
+ * not an owner choice, so a later StudioGoUp link may still fill the studio zone.
+ * A draft zone that differs from the browser default is treated as chosen.
+ */
+export function ownerChoseTimeZone(
+  savedTimeZone: string | undefined,
+  defaultTimeZone: string,
+): boolean {
+  const saved = savedTimeZone?.trim();
+  return Boolean(saved && saved !== defaultTimeZone);
+}
+
 export function applyPrefill(
   fields: Record<string, string>,
   p: OnboardingPrefill,

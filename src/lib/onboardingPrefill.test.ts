@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   applyPrefill,
+  ownerChoseTimeZone,
   cleanText,
   cleanTimeZone,
   clearPrefill,
@@ -150,6 +151,16 @@ describe("applyPrefill and clearPrefill", () => {
     const { fields, filled } = applyPrefill({ ...defaults }, p);
     expect(fields).toMatchObject({ studioName: "Juniper Yoga", timezone: "America/Chicago", locationName: "Main Street", currency: "USD" });
     expect(filled).toEqual(["studioName", "timezone", "locationName"]);
+  });
+
+  it("does not treat the browser default time zone in a saved draft as an owner choice", () => {
+    expect(ownerChoseTimeZone("UTC", "UTC")).toBe(false);
+    expect(ownerChoseTimeZone(undefined, "UTC")).toBe(false);
+    expect(ownerChoseTimeZone("America/Chicago", "UTC")).toBe(true);
+    const savedDefault = applyPrefill({ ...defaults }, p, new Set(ownerChoseTimeZone("UTC", "UTC") ? ["timezone"] : []));
+    expect(savedDefault.fields.timezone).toBe("America/Chicago");
+    const chosen = applyPrefill({ ...defaults, timezone: "Europe/Budapest" }, p, new Set(["timezone"]));
+    expect(chosen.fields.timezone).toBe("Europe/Budapest");
   });
 
   it("never overwrites what the owner already typed or chose", () => {

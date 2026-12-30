@@ -18,7 +18,7 @@ import { localTimeZone } from "@/lib/time/timeZones";
 import { STUDIO_CURRENCIES, currencyMark } from "@/lib/currency";
 import { useTranslation } from "react-i18next";
 import {
-  applyPrefill, clearPrefill, clearStashedPrefill, importHref, parseOnboardingPrefill, platformLabel,
+  applyPrefill, clearPrefill, clearStashedPrefill, importHref, ownerChoseTimeZone, parseOnboardingPrefill, platformLabel,
   prefillFromStored, readStashedPrefill, stashPrefill, withoutPrefillParams, type OnboardingPrefill, type PrefillField,
 } from "@/lib/onboardingPrefill";
 import { Link } from "react-router-dom";
@@ -173,8 +173,6 @@ export default function Onboarding() {
   const [incoming, setIncoming] = useState<OnboardingPrefill | null>(null);
   const [prefill, setPrefill] = useState<OnboardingPrefill | null>(null);
   const [prefillFilled, setPrefillFilled] = useState<PrefillField[]>([]);
-  // Field keys the owner's saved draft already holds: a pre-fill never overrides them.
-  const draftKeysRef = useRef<Set<string>>(new Set());
   const [draftLoaded, setDraftLoaded] = useState(false);
 
   const set = (key: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -198,7 +196,6 @@ export default function Onboarding() {
       if (!raw) return;
       const draft = JSON.parse(raw);
       if (draft.f && typeof draft.f === "object") {
-        draftKeysRef.current = new Set(Object.keys(draft.f));
         setF((p) => ({ ...p, ...draft.f }));
       }
       if (typeof draft.memberUnlimited === "boolean") setMemberUnlimited(draft.memberUnlimited);
@@ -276,7 +273,7 @@ export default function Onboarding() {
     if (!incoming || restoring || !draftLoaded) return;
     // Pre-fill is for setting up a new studio. An owner who already has one resumes as is.
     if (!studioId) {
-      const chose = new Set(draftKeysRef.current.has("timezone") ? ["timezone"] : []);
+      const chose = new Set(ownerChoseTimeZone(f.timezone, localTimeZone()) ? ["timezone"] : []);
       const r = applyPrefill(f, incoming, chose);
       setF(r.fields);
       setPrefillFilled(r.filled);
